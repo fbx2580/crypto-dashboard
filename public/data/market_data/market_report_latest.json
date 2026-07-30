@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-07-30T01:10:01.774Z",
+  "date": "2026-07-30",
+  "btcState": "weak_bear",
+  "altState": "eth_leading",
+  "sentiment": "neutral",
+  "riskLevel": "medium",
+  "suggestedPosition": "30-50%",
+  "topGainer": "UAI",
+  "topLoser": "SOON",
+  "eventsToday": 30
+}

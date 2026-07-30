@@ -1,0 +1,441 @@
+{
+  "startedAt": "2026-07-30T14:00:02.160Z",
+  "totalFetched": 636,
+  "afterFilter": 634,
+  "success": 196,
+  "failed": 104,
+  "failures": [
+    {
+      "symbol": "KOMA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ON",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ESPORTS",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CAP",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "UAI",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "GWEI",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "PRL",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "RE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SNDKB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SOXLB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "KORUB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "HYPE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "NBISB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SNXXB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "UB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "LAB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SLX",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SKHYB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "Q",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "TAKE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MSFTB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "WDCB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SOXSB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "1000SHIB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "1000PEPE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AERO",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "VVV",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SOON",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BULLA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BEAT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MUB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CRCLB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SPCXB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BEB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AKT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ALCH",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SWARMS",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SKYAI",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AGT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "1000000BOB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CROSS",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "TAC",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "TAG",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "XNY",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BTR",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "FLUID",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "4",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AIA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ARX",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AMDB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "INTCB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "METAB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "DRAMB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "QCOMB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "LITEB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CRWVB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "INTWB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "1000XEC",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "LUNA2",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "DODOX",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ZETA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BRETT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SAFE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CHILLGUY",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "SPX",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "FARTCOIN",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AIOT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "B",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MYX",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "H",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "VELVET",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ARIA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "FLOCK",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BLESS",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "HANA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "LIGHT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "XAN",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "TRUTH",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "EVAA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "KGEN",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "RIVER",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CC",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "FOLKS",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "STABLE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "POWER",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "WET",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "US",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "RAVE",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "GUA",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "COLLECT",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "我踏马来了",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BIRB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "BTW",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "EWYB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "HOODB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MRVLB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MUUB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "TQQQB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "ETHW",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "CBRSB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AAOIB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "NOKB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "AXTIB",
+      "reason": "数据不足或K线拉取失败"
+    },
+    {
+      "symbol": "MVLLB",
+      "reason": "数据不足或K线拉取失败"
+    }
+  ],
+  "byRole": {
+    "趋势跟随": 12,
+    "观望": 91,
+    "反弹交易": 5,
+    "底部观察": 88
+  },
+  "marketSources": {
+    "spot": 110,
+    "futures": 526
+  },
+  "skipped": {
+    "lowVol": 2,
+    "noData": 0
+  },
+  "durationSec": "55.1",
+  "completedAt": "2026-07-30T14:00:57.230Z"
+}

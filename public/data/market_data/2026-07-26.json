@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-07-26T15:30:23.909Z",
+  "date": "2026-07-26",
+  "btc": {
+    "symbol": "BTC",
+    "price": 64722.8,
+    "price_24h_ago": 64338.1,
+    "change24h": 0.881,
+    "volume24h": 2971654033.42,
+    "quoteVolume24h": 2103962243.8164,
+    "high24h": 64757,
+    "low24h": 64092.2,
+    "updatedAt": "2026-07-26T15:30:23.974Z",
+    "source": "Binance FAPI",
+    "ma20": 64333.90962314545,
+    "ma60": 65533.76124549167,
+    "ma120": 68099.77933843613,
+    "ma200": 69693.44076064393,
+    "atr14": 1618.2736665318764,
+    "atrPct": 0.025003146750942114,
+    "volatility30d": 0.3032005184838323,
+    "rsi14": 54.29606076664903,
+    "athDistance": -33.91053597339381,
+    "lowDistance": 12.057425214600084,
+    "ret7d": 0.0434347790468248,
+    "ret30d": 7.7420428818750775,
+    "ret90d": -16.304415294215
+  },
+  "eth": {
+    "symbol": "ETH",
+    "price": 1906.6,
+    "change24h": 1.743937841530046,
+    "volume24h": 1155460.392,
+    "quoteVolume24h": 2181464951.36545,
+    "athDistance": -43.98563945272448,
+    "ret7d": 1.8760452901164237,
+    "ret30d": 20.834548058763147
+  },
+  "ethbtc": {
+    "price": 0.029437,
+    "change24h": 1.1476480087963472,
+    "ret7d": 1.79120993118711,
+    "ret30d": 12.085443399459317,
+    "ret90d": -1.0687279448832077,
+    "low52w": 0.02577,
+    "high52w": 0.035042
+  },
+  "coingecko": {
+    "totalMarketCap": 2298394317392.0933,
+    "totalVolume24h": 37437586104.03509,
+    "btcDominance": 56.47924568683415,
+    "ethDominance": 10.003742843871063,
+    "activeCoins": 17831,
+    "trendingCoins": [
+      "BMX",
+      "PENGU",
+      "ESP",
+      "EUL",
+      "SHIB"
+    ]
+  },
+  "traditional": {
+    "nasdaq": {
+      "price": 24975.824,
+      "changePct": 0
+    },
+    "sp500": {
+      "price": 7411.98,
+      "changePct": 0
+    },
+    "gold": {
+      "price": 4070.8,
+      "changePct": 0
+    },
+    "oil": {
+      "price": 89.31,
+      "changePct": 0
+    }
+  },
+  "funding": {
+    "totalSymbols": 848,
+    "avgFunding": -0.0000418271698113207,
+    "positiveRatio": 55.89622641509434,
+    "negativeRatio": 12.735849056603774,
+    "extremeRatio": 0.4716981132075472
+  },
+  "meta": {
+    "version": "market-data-v1",
+    "source": "Binance FAPI + CoinGecko + Yahoo Finance"
+  }
+}

@@ -1,0 +1,4693 @@
+{
+  "scan_time": "2026-07-30T14:00:04.190Z",
+  "binance_symbols_total": 636,
+  "ticker_success_count": 636,
+  "liquidity_pass_count": 634,
+  "lifecycle_analyzed_count": 196,
+  "lifecycle_skipped_count": 334,
+  "skipped_symbols": [
+    {
+      "symbol": "ORCLB",
+      "priorityScore": 13,
+      "volume24h": 420209.5272,
+      "change24h": 6.558,
+      "reason": "优先级13分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XTZ",
+      "priorityScore": 10,
+      "volume24h": 1248149.69779,
+      "change24h": 0.532,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ONT",
+      "priorityScore": 10,
+      "volume24h": 1508812.082891,
+      "change24h": -0.845,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEO",
+      "priorityScore": 10,
+      "volume24h": 3522611.358,
+      "change24h": -1.56,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QTUM",
+      "priorityScore": 10,
+      "volume24h": 1510762.83529,
+      "change24h": -0.232,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IOST",
+      "priorityScore": 10,
+      "volume24h": 1485394.2597081,
+      "change24h": 0.973,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "THETA",
+      "priorityScore": 10,
+      "volume24h": 3170654.6372,
+      "change24h": 0.479,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COMP",
+      "priorityScore": 10,
+      "volume24h": 2248678.33,
+      "change24h": 1.598,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SNX",
+      "priorityScore": 10,
+      "volume24h": 4535760.91392,
+      "change24h": 0.527,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YFI",
+      "priorityScore": 10,
+      "volume24h": 2147956.9,
+      "change24h": 0.755,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRB",
+      "priorityScore": 10,
+      "volume24h": 2751050.327,
+      "change24h": -0.48,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EGLD",
+      "priorityScore": 10,
+      "volume24h": 2324601.331,
+      "change24h": -1.725,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENJ",
+      "priorityScore": 10,
+      "volume24h": 1703565.66858,
+      "change24h": 1.337,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KSM",
+      "priorityScore": 10,
+      "volume24h": 1430822.61,
+      "change24h": 1.714,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AXS",
+      "priorityScore": 10,
+      "volume24h": 5031010.681,
+      "change24h": 0.98,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZEN",
+      "priorityScore": 10,
+      "volume24h": 3485616.969,
+      "change24h": -0.26,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKL",
+      "priorityScore": 10,
+      "volume24h": 3371167.572687,
+      "change24h": -0.979,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRT",
+      "priorityScore": 10,
+      "volume24h": 2770644.6813,
+      "change24h": 0.539,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1INCH",
+      "priorityScore": 10,
+      "volume24h": 1802780.65036,
+      "change24h": 1.215,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAND",
+      "priorityScore": 10,
+      "volume24h": 5505741.89821,
+      "change24h": 0.17,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ANKR",
+      "priorityScore": 10,
+      "volume24h": 1111570.250913,
+      "change24h": 1.471,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALICE",
+      "priorityScore": 10,
+      "volume24h": 1488183.79436,
+      "change24h": -0.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MTL",
+      "priorityScore": 10,
+      "volume24h": 749904.0009,
+      "change24h": 3.744,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GTC",
+      "priorityScore": 10,
+      "volume24h": 1486741.331081,
+      "change24h": -1.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BTCDOM",
+      "priorityScore": 10,
+      "volume24h": 1815147.3,
+      "change24h": -0.783,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MASK",
+      "priorityScore": 10,
+      "volume24h": 1800599.5365,
+      "change24h": 1.404,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DYDX",
+      "priorityScore": 10,
+      "volume24h": 6653962.02286,
+      "change24h": -1.707,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GALA",
+      "priorityScore": 10,
+      "volume24h": 6956134.660241,
+      "change24h": -0.556,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CELO",
+      "priorityScore": 10,
+      "volume24h": 2988736.543399,
+      "change24h": 2,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AR",
+      "priorityScore": 10,
+      "volume24h": 2887898.733,
+      "change24h": 0.29,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENS",
+      "priorityScore": 10,
+      "volume24h": 3213678.23,
+      "change24h": 0.868,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ROSE",
+      "priorityScore": 10,
+      "volume24h": 2654494.413624,
+      "change24h": 0.385,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DUSK",
+      "priorityScore": 10,
+      "volume24h": 1140454.56245,
+      "change24h": 0.893,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IMX",
+      "priorityScore": 10,
+      "volume24h": 2227258.3817,
+      "change24h": 0.636,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "API3",
+      "priorityScore": 10,
+      "volume24h": 2804056.2101,
+      "change24h": 1.689,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GMT",
+      "priorityScore": 10,
+      "volume24h": 2220854.077028,
+      "change24h": 0.108,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JASMY",
+      "priorityScore": 10,
+      "volume24h": 2090849.985658,
+      "change24h": 0.904,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STG",
+      "priorityScore": 10,
+      "volume24h": 2452337.8149,
+      "change24h": 1.595,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPELL",
+      "priorityScore": 10,
+      "volume24h": 1116081.5273252,
+      "change24h": -0.382,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000LUNC",
+      "priorityScore": 10,
+      "volume24h": 5261052.45913,
+      "change24h": -0.219,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QNT",
+      "priorityScore": 10,
+      "volume24h": 2888543.259,
+      "change24h": 1.731,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "T",
+      "priorityScore": 10,
+      "volume24h": 4067647.669205,
+      "change24h": -1.785,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MINA",
+      "priorityScore": 10,
+      "volume24h": 1206016.49678,
+      "change24h": 0.543,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SSV",
+      "priorityScore": 10,
+      "volume24h": 2603855.42087,
+      "change24h": 1.632,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ID",
+      "priorityScore": 10,
+      "volume24h": 3184394.75076,
+      "change24h": -0.436,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TLM",
+      "priorityScore": 10,
+      "volume24h": 7210348.689033,
+      "change24h": -1.628,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000FLOKI",
+      "priorityScore": 10,
+      "volume24h": 4770148.37062,
+      "change24h": -1.162,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "UMA",
+      "priorityScore": 10,
+      "volume24h": 2599557.6606,
+      "change24h": 0.148,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XVG",
+      "priorityScore": 10,
+      "volume24h": 1328061.192066,
+      "change24h": 0.742,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PENDLE",
+      "priorityScore": 10,
+      "volume24h": 9276574.0188,
+      "change24h": 0.77,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARKM",
+      "priorityScore": 10,
+      "volume24h": 2079311.0644,
+      "change24h": -1.142,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YGG",
+      "priorityScore": 10,
+      "volume24h": 2317736.58445,
+      "change24h": 1.564,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SEI",
+      "priorityScore": 10,
+      "volume24h": 8911536.43616,
+      "change24h": 0.451,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CYBER",
+      "priorityScore": 10,
+      "volume24h": 817422.85453,
+      "change24h": 2.105,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARK",
+      "priorityScore": 10,
+      "volume24h": 761167.6285,
+      "change24h": 2.03,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BICO",
+      "priorityScore": 10,
+      "volume24h": 1411975.33034,
+      "change24h": -0.171,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BIGTIME",
+      "priorityScore": 10,
+      "volume24h": 1533565.296214,
+      "change24h": 0.83,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WAXP",
+      "priorityScore": 10,
+      "volume24h": 685212.472647,
+      "change24h": 4.538,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BSV",
+      "priorityScore": 10,
+      "volume24h": 1150351.192,
+      "change24h": -0.16,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GAS",
+      "priorityScore": 10,
+      "volume24h": 994901.8503,
+      "change24h": 2.595,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POWR",
+      "priorityScore": 10,
+      "volume24h": 1323753.33754,
+      "change24h": 1.824,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TWT",
+      "priorityScore": 10,
+      "volume24h": 2917074.4418,
+      "change24h": -0.137,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STEEM",
+      "priorityScore": 10,
+      "volume24h": 747149.70832,
+      "change24h": 2.325,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KAS",
+      "priorityScore": 10,
+      "volume24h": 2060208.54255,
+      "change24h": -0.253,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000SATS",
+      "priorityScore": 10,
+      "volume24h": 1298634.05035407,
+      "change24h": 0.667,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000RATS",
+      "priorityScore": 10,
+      "volume24h": 1071147.36283,
+      "change24h": -1.453,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XAI",
+      "priorityScore": 10,
+      "volume24h": 1556649.73296,
+      "change24h": 0.016,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MANTA",
+      "priorityScore": 10,
+      "volume24h": 1517322.869975,
+      "change24h": -1.282,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALT",
+      "priorityScore": 10,
+      "volume24h": 1318492.665505,
+      "change24h": 1.509,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DYM",
+      "priorityScore": 10,
+      "volume24h": 1931752.773978,
+      "change24h": 0.916,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIXEL",
+      "priorityScore": 10,
+      "volume24h": 2170581.746192,
+      "change24h": 1.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PORTAL",
+      "priorityScore": 10,
+      "volume24h": 1791910.213663,
+      "change24h": 0.308,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AEVO",
+      "priorityScore": 10,
+      "volume24h": 1038684.92111,
+      "change24h": 1.256,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "W",
+      "priorityScore": 10,
+      "volume24h": 3031229.353147,
+      "change24h": -0.356,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TNSR",
+      "priorityScore": 10,
+      "volume24h": 1557758.295163,
+      "change24h": -0.647,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAGA",
+      "priorityScore": 10,
+      "volume24h": 2365326.150975,
+      "change24h": 0.164,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NOT",
+      "priorityScore": 10,
+      "volume24h": 2274848.8275656,
+      "change24h": 1.304,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TURBO",
+      "priorityScore": 10,
+      "volume24h": 2581479.4825656,
+      "change24h": 1.088,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IO",
+      "priorityScore": 10,
+      "volume24h": 2243044.80164,
+      "change24h": -0.152,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MEW",
+      "priorityScore": 10,
+      "volume24h": 589275.1639809,
+      "change24h": 2.417,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BANANA",
+      "priorityScore": 10,
+      "volume24h": 1113444.9219,
+      "change24h": -0.318,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RARE",
+      "priorityScore": 10,
+      "volume24h": 856075.54527,
+      "change24h": 2.203,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POPCAT",
+      "priorityScore": 10,
+      "volume24h": 1443595.41248,
+      "change24h": 1.844,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POL",
+      "priorityScore": 10,
+      "volume24h": 6890418.46808,
+      "change24h": -1.265,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEIRO",
+      "priorityScore": 10,
+      "volume24h": 3356956.80701384,
+      "change24h": 0.635,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FIDA",
+      "priorityScore": 10,
+      "volume24h": 1592468.89088,
+      "change24h": 0.925,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CATI",
+      "priorityScore": 10,
+      "volume24h": 1162516.72576,
+      "change24h": 1.281,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HMSTR",
+      "priorityScore": 10,
+      "volume24h": 2052351.2242108,
+      "change24h": -1.019,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EIGEN",
+      "priorityScore": 10,
+      "volume24h": 8228219.65922,
+      "change24h": 0.717,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000CAT",
+      "priorityScore": 10,
+      "volume24h": 888060.963606,
+      "change24h": 4.613,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOODENG",
+      "priorityScore": 10,
+      "volume24h": 1730171.65277,
+      "change24h": 1.547,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRASS",
+      "priorityScore": 10,
+      "volume24h": 4139944.97363,
+      "change24h": -1.586,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DRIFT",
+      "priorityScore": 10,
+      "volume24h": 1200090.30889,
+      "change24h": 1.606,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACT",
+      "priorityScore": 10,
+      "volume24h": 1290551.491199,
+      "change24h": -1.879,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PNUT",
+      "priorityScore": 10,
+      "volume24h": 3685387.16272,
+      "change24h": 0.667,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SCRT",
+      "priorityScore": 10,
+      "volume24h": 765615.40147,
+      "change24h": -3.713,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000CHEEMS",
+      "priorityScore": 10,
+      "volume24h": 1125260.8536012,
+      "change24h": 0.798,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "THE",
+      "priorityScore": 10,
+      "volume24h": 1620774.845095,
+      "change24h": 1.653,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MORPHO",
+      "priorityScore": 10,
+      "volume24h": 5680538.24258,
+      "change24h": 1.097,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACX",
+      "priorityScore": 10,
+      "volume24h": 885767.023057,
+      "change24h": 3.572,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ORCA",
+      "priorityScore": 10,
+      "volume24h": 1603593.9268,
+      "change24h": 1.748,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOVE",
+      "priorityScore": 10,
+      "volume24h": 2674412.40318,
+      "change24h": -0.634,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAYSOL",
+      "priorityScore": 10,
+      "volume24h": 904868.52528,
+      "change24h": 2.105,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ME",
+      "priorityScore": 10,
+      "volume24h": 1218963.895564,
+      "change24h": 1.21,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "VELODROME",
+      "priorityScore": 10,
+      "volume24h": 621274.52468,
+      "change24h": 3.631,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOCA",
+      "priorityScore": 10,
+      "volume24h": 563943.370184,
+      "change24h": 2.13,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUMIA",
+      "priorityScore": 10,
+      "volume24h": 2473323.669356,
+      "change24h": 0.253,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "USUAL",
+      "priorityScore": 10,
+      "volume24h": 1174320.048426,
+      "change24h": 1.476,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIXBT",
+      "priorityScore": 10,
+      "volume24h": 1490676.44571,
+      "change24h": 1.374,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PHA",
+      "priorityScore": 10,
+      "volume24h": 1156447.7776,
+      "change24h": 0.345,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRIFFAIN",
+      "priorityScore": 10,
+      "volume24h": 822306.552741,
+      "change24h": 2.424,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SONIC",
+      "priorityScore": 10,
+      "volume24h": 919361.874058,
+      "change24h": 3.366,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "S",
+      "priorityScore": 10,
+      "volume24h": 1744675.83542,
+      "change24h": 0.379,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARC",
+      "priorityScore": 10,
+      "volume24h": 1787393.94728,
+      "change24h": -1.095,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIPPIN",
+      "priorityScore": 10,
+      "volume24h": 2788190.81567,
+      "change24h": 1.625,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BERA",
+      "priorityScore": 10,
+      "volume24h": 5612008.63272,
+      "change24h": -1.227,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HEI",
+      "priorityScore": 10,
+      "volume24h": 3391805.908601,
+      "change24h": -0.743,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GPS",
+      "priorityScore": 10,
+      "volume24h": 1514858.108452,
+      "change24h": 1.302,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SHELL",
+      "priorityScore": 10,
+      "volume24h": 1169025.65995,
+      "change24h": -0.437,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FORM",
+      "priorityScore": 10,
+      "volume24h": 2013858.96081,
+      "change24h": 0.749,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BROCCOLIF3B",
+      "priorityScore": 10,
+      "volume24h": 1910955.597196,
+      "change24h": 0.108,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SIREN",
+      "priorityScore": 10,
+      "volume24h": 6061798.79193,
+      "change24h": 1.193,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BANANAS31",
+      "priorityScore": 10,
+      "volume24h": 1017047.436353,
+      "change24h": 1.686,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLUME",
+      "priorityScore": 10,
+      "volume24h": 3238122.90711,
+      "change24h": -0.835,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PARTI",
+      "priorityScore": 10,
+      "volume24h": 2406092.65667,
+      "change24h": 0.905,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JELLYJELLY",
+      "priorityScore": 10,
+      "volume24h": 2342786.45174,
+      "change24h": 1.039,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GUN",
+      "priorityScore": 10,
+      "volume24h": 1277444.687698,
+      "change24h": 0.989,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ATH",
+      "priorityScore": 10,
+      "volume24h": 1944342.167643,
+      "change24h": 0.129,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PROMPT",
+      "priorityScore": 10,
+      "volume24h": 831331.567,
+      "change24h": 2.896,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WCT",
+      "priorityScore": 10,
+      "volume24h": 1140721.27259,
+      "change24h": 1.26,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "INIT",
+      "priorityScore": 10,
+      "volume24h": 677097.01971,
+      "change24h": 2.648,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HYPER",
+      "priorityScore": 10,
+      "volume24h": 1195919.17906,
+      "change24h": 1.549,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JST",
+      "priorityScore": 10,
+      "volume24h": 2871803.889,
+      "change24h": 0.732,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SIGN",
+      "priorityScore": 10,
+      "volume24h": 1408529.338849,
+      "change24h": 0.169,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HAEDAL",
+      "priorityScore": 10,
+      "volume24h": 688531.43261,
+      "change24h": 3.784,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SXT",
+      "priorityScore": 10,
+      "volume24h": 3225721.197774,
+      "change24h": 1.889,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NXPC",
+      "priorityScore": 10,
+      "volume24h": 1328219.1172,
+      "change24h": -0.16,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AWE",
+      "priorityScore": 10,
+      "volume24h": 1021482.29314,
+      "change24h": 0.79,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RESOLV",
+      "priorityScore": 10,
+      "volume24h": 1625660.76327,
+      "change24h": -1.899,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TAIKO",
+      "priorityScore": 10,
+      "volume24h": 1619279.20731,
+      "change24h": 1.87,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PUMPBTC",
+      "priorityScore": 10,
+      "volume24h": 754163.71719,
+      "change24h": 2.455,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPK",
+      "priorityScore": 10,
+      "volume24h": 1324421.32333,
+      "change24h": 1.603,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "F",
+      "priorityScore": 10,
+      "volume24h": 1028380.63588,
+      "change24h": 0.448,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEWT",
+      "priorityScore": 10,
+      "volume24h": 819108.9354,
+      "change24h": 2.565,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAHARA",
+      "priorityScore": 10,
+      "volume24h": 4331471.845158,
+      "change24h": 1.163,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IDOL",
+      "priorityScore": 10,
+      "volume24h": 2762014.11729,
+      "change24h": -1.209,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIN",
+      "priorityScore": 10,
+      "volume24h": 688626.03422,
+      "change24h": 3.928,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "C",
+      "priorityScore": 10,
+      "volume24h": 529816.22908,
+      "change24h": 2.49,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SLP",
+      "priorityScore": 10,
+      "volume24h": 805352.0926944,
+      "change24h": 3.192,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZORA",
+      "priorityScore": 10,
+      "volume24h": 1267790.4177,
+      "change24h": -0.406,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TREE",
+      "priorityScore": 10,
+      "volume24h": 1523081.81386,
+      "change24h": 0.506,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLAY",
+      "priorityScore": 10,
+      "volume24h": 1504949.02722,
+      "change24h": -1.462,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NAORIS",
+      "priorityScore": 10,
+      "volume24h": 801293.78201,
+      "change24h": 2.849,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TOWNS",
+      "priorityScore": 10,
+      "volume24h": 1560641.570069,
+      "change24h": 0.552,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IN",
+      "priorityScore": 10,
+      "volume24h": 1860449.98426,
+      "change24h": 1.355,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CARV",
+      "priorityScore": 10,
+      "volume24h": 778578.22393,
+      "change24h": 2.446,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIO",
+      "priorityScore": 10,
+      "volume24h": 2434420.5704,
+      "change24h": 0.585,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "USELESS",
+      "priorityScore": 10,
+      "volume24h": 4624483.01339,
+      "change24h": 1.346,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAPIEN",
+      "priorityScore": 10,
+      "volume24h": 1310423.12802,
+      "change24h": -1.821,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SOMI",
+      "priorityScore": 10,
+      "volume24h": 824944.3767,
+      "change24h": 2.029,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAS",
+      "priorityScore": 10,
+      "volume24h": 1529978.87167,
+      "change24h": 1.375,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MITO",
+      "priorityScore": 10,
+      "volume24h": 1029673.13269,
+      "change24h": -0.499,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HEMI",
+      "priorityScore": 10,
+      "volume24h": 4312195.616722,
+      "change24h": 1.187,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LINEA",
+      "priorityScore": 10,
+      "volume24h": 2295920.582727,
+      "change24h": -0.927,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PTB",
+      "priorityScore": 10,
+      "volume24h": 3344969.341077,
+      "change24h": -0.297,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPEN",
+      "priorityScore": 10,
+      "volume24h": 9598030.2635,
+      "change24h": 0.615,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKY",
+      "priorityScore": 10,
+      "volume24h": 5294206.03879,
+      "change24h": -1.099,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XPIN",
+      "priorityScore": 10,
+      "volume24h": 2043477.635141,
+      "change24h": 1.433,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZKC",
+      "priorityScore": 10,
+      "volume24h": 1325236.42427,
+      "change24h": -1.857,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STBL",
+      "priorityScore": 10,
+      "volume24h": 1226418.12016,
+      "change24h": 0.088,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BARD",
+      "priorityScore": 10,
+      "volume24h": 2325981.887,
+      "change24h": -0.87,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRADOOR",
+      "priorityScore": 10,
+      "volume24h": 2092205.3448,
+      "change24h": -0.157,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COAI",
+      "priorityScore": 10,
+      "volume24h": 2984771.7069,
+      "change24h": 0.575,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MIRA",
+      "priorityScore": 10,
+      "volume24h": 9330592.14776,
+      "change24h": 0.047,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ORDER",
+      "priorityScore": 10,
+      "volume24h": 888197.2488,
+      "change24h": 2.207,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NOM",
+      "priorityScore": 10,
+      "volume24h": 1557757.693632,
+      "change24h": 0,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "2Z",
+      "priorityScore": 10,
+      "volume24h": 1072071.98611,
+      "change24h": 0.053,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LYN",
+      "priorityScore": 10,
+      "volume24h": 1053461.33544,
+      "change24h": 0.441,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MON",
+      "priorityScore": 10,
+      "volume24h": 3293878.64151,
+      "change24h": 1.95,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YB",
+      "priorityScore": 10,
+      "volume24h": 1459984.85855,
+      "change24h": 0.891,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENSO",
+      "priorityScore": 10,
+      "volume24h": 4388670.98647,
+      "change24h": -1.335,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CLO",
+      "priorityScore": 10,
+      "volume24h": 8930484.92523,
+      "change24h": 1.771,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZBT",
+      "priorityScore": 10,
+      "volume24h": 4565106.95111,
+      "change24h": -1.15,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "币安人生",
+      "priorityScore": 10,
+      "volume24h": 3874217.82737,
+      "change24h": 0.747,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BLUAI",
+      "priorityScore": 10,
+      "volume24h": 1702475.073641,
+      "change24h": -0.156,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KITE",
+      "priorityScore": 10,
+      "volume24h": 7994127.35502,
+      "change24h": -0.676,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AT",
+      "priorityScore": 10,
+      "volume24h": 587145.41612,
+      "change24h": 3.194,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRUST",
+      "priorityScore": 10,
+      "volume24h": 901006.0819,
+      "change24h": 2.122,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIEVERSE",
+      "priorityScore": 10,
+      "volume24h": 3667720.1155,
+      "change24h": -1.168,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IRYS",
+      "priorityScore": 10,
+      "volume24h": 4322975.1771,
+      "change24h": -1.52,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAGMA",
+      "priorityScore": 10,
+      "volume24h": 1588305.65354,
+      "change24h": 0.454,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FOGO",
+      "priorityScore": 10,
+      "volume24h": 1261749.332797,
+      "change24h": 1.193,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPORTFUN",
+      "priorityScore": 10,
+      "volume24h": 2286539.74161,
+      "change24h": 0.922,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACU",
+      "priorityScore": 10,
+      "volume24h": 1273987.44479,
+      "change24h": 1.119,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ELSA",
+      "priorityScore": 10,
+      "volume24h": 3795203.31397,
+      "change24h": 0.546,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKR",
+      "priorityScore": 10,
+      "volume24h": 537346.967115,
+      "change24h": 3.317,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPACE",
+      "priorityScore": 10,
+      "volume24h": 1417914.442546,
+      "change24h": 1.433,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FIGHT",
+      "priorityScore": 10,
+      "volume24h": 688499.33391,
+      "change24h": 2.857,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MEGA",
+      "priorityScore": 10,
+      "volume24h": 4486221.18495,
+      "change24h": 1.72,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRIA",
+      "priorityScore": 10,
+      "volume24h": 4124157.113591,
+      "change24h": 1.85,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPN",
+      "priorityScore": 10,
+      "volume24h": 5717048.68997,
+      "change24h": -0.321,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MANTRA",
+      "priorityScore": 10,
+      "volume24h": 2652933.095535,
+      "change24h": -0.544,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "龙虾",
+      "priorityScore": 10,
+      "volume24h": 2725302.834087,
+      "change24h": 0.701,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EDGE",
+      "priorityScore": 10,
+      "volume24h": 4585474.8641,
+      "change24h": 1.278,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BSB",
+      "priorityScore": 10,
+      "volume24h": 8535211.90994,
+      "change24h": 0.008,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BASED",
+      "priorityScore": 10,
+      "volume24h": 4973106.0784,
+      "change24h": 0.842,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GENIUS",
+      "priorityScore": 10,
+      "volume24h": 2174529.4976,
+      "change24h": -1.891,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPG",
+      "priorityScore": 10,
+      "volume24h": 2676387.1712,
+      "change24h": 0.536,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PHAROS",
+      "priorityScore": 10,
+      "volume24h": 4472727.6384,
+      "change24h": 0.811,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CTR",
+      "priorityScore": 10,
+      "volume24h": 469079.850859,
+      "change24h": 2.648,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZEST",
+      "priorityScore": 10,
+      "volume24h": 1693880.78569,
+      "change24h": 1.096,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "O",
+      "priorityScore": 10,
+      "volume24h": 4816448.0652,
+      "change24h": 1.638,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRAM",
+      "priorityScore": 10,
+      "volume24h": 8888662.1862,
+      "change24h": 0.782,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DATAIP",
+      "priorityScore": 10,
+      "volume24h": 1660176.62,
+      "change24h": 0.314,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WIN",
+      "priorityScore": 10,
+      "volume24h": 102749.47347683,
+      "change24h": 3.374,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUNA",
+      "priorityScore": 10,
+      "volume24h": 553245.361424,
+      "change24h": 3.96,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ATM",
+      "priorityScore": 10,
+      "volume24h": 1462868.96884,
+      "change24h": 1.64,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAY",
+      "priorityScore": 10,
+      "volume24h": 304532.20988,
+      "change24h": 2.083,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "REQ",
+      "priorityScore": 10,
+      "volume24h": 282056.4748,
+      "change24h": -2.119,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XEC",
+      "priorityScore": 10,
+      "volume24h": 694817.31456608,
+      "change24h": -3.247,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GLMR",
+      "priorityScore": 10,
+      "volume24h": 395102.9855395,
+      "change24h": 2.455,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XNO",
+      "priorityScore": 10,
+      "volume24h": 272751.46721,
+      "change24h": -2.2,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUNC",
+      "priorityScore": 10,
+      "volume24h": 1221945.36832589,
+      "change24h": -0.219,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WBTC",
+      "priorityScore": 10,
+      "volume24h": 2029423.0911419,
+      "change24h": 0.635,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLOKI",
+      "priorityScore": 10,
+      "volume24h": 1260155.98757675,
+      "change24h": -1.255,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BONK",
+      "priorityScore": 10,
+      "volume24h": 1844147.41224498,
+      "change24h": 0,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AI",
+      "priorityScore": 10,
+      "volume24h": 230172.08495,
+      "change24h": -2.717,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EURI",
+      "priorityScore": 10,
+      "volume24h": 1105681.98002,
+      "change24h": 1.123,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NVDAB",
+      "priorityScore": 10,
+      "volume24h": 1205919.47938,
+      "change24h": 0.976,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TSLAB",
+      "priorityScore": 10,
+      "volume24h": 1388291.52377,
+      "change24h": 0.284,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MSTRB",
+      "priorityScore": 10,
+      "volume24h": 1661902.28136,
+      "change24h": -0.654,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QQQB",
+      "priorityScore": 10,
+      "volume24h": 4911316.55493,
+      "change24h": 1.287,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COINB",
+      "priorityScore": 10,
+      "volume24h": 597846.87107,
+      "change24h": -2.67,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GLWB",
+      "priorityScore": 10,
+      "volume24h": 715910.69709,
+      "change24h": 4.097,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARMB",
+      "priorityScore": 10,
+      "volume24h": 1241541.89137,
+      "change24h": 1.173,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVGOB",
+      "priorityScore": 10,
+      "volume24h": 214107.21196,
+      "change24h": 2.024,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IBMB",
+      "priorityScore": 10,
+      "volume24h": 209547.6856,
+      "change24h": -2.135,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TSMB",
+      "priorityScore": 10,
+      "volume24h": 335895.97316,
+      "change24h": 4.296,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QNTB",
+      "priorityScore": 10,
+      "volume24h": 111487.0938,
+      "change24h": 2.613,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AAPLB",
+      "priorityScore": 10,
+      "volume24h": 518439.30404,
+      "change24h": -3.025,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLNCB",
+      "priorityScore": 10,
+      "volume24h": 119740.3774,
+      "change24h": 4.344,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SMHB",
+      "priorityScore": 10,
+      "volume24h": 135202.22292,
+      "change24h": 3.28,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BNT",
+      "priorityScore": 8,
+      "volume24h": 465632.4368,
+      "change24h": -0.474,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TOSHI",
+      "priorityScore": 8,
+      "volume24h": 817872.2130429,
+      "change24h": 1.959,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMATB",
+      "priorityScore": 8,
+      "volume24h": 90265.83146,
+      "change24h": 9.607,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DELLB",
+      "priorityScore": 8,
+      "volume24h": 89897.69546,
+      "change24h": 6.282,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KNC",
+      "priorityScore": 5,
+      "volume24h": 761784.2765,
+      "change24h": 1.644,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZRX",
+      "priorityScore": 5,
+      "volume24h": 937972.1503,
+      "change24h": 1.535,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "C98",
+      "priorityScore": 5,
+      "volume24h": 848497.87983,
+      "change24h": 1.932,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARPA",
+      "priorityScore": 5,
+      "volume24h": 880256.520141,
+      "change24h": 0.321,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WOO",
+      "priorityScore": 5,
+      "volume24h": 899907.15188,
+      "change24h": 0.519,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ASTR",
+      "priorityScore": 5,
+      "volume24h": 642895.232589,
+      "change24h": 1.851,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CKB",
+      "priorityScore": 5,
+      "volume24h": 762334.689242,
+      "change24h": 0.362,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JOE",
+      "priorityScore": 5,
+      "volume24h": 691706.26093,
+      "change24h": -1.828,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XVS",
+      "priorityScore": 5,
+      "volume24h": 683989.0913,
+      "change24h": -0.886,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAV",
+      "priorityScore": 5,
+      "volume24h": 762880.63761,
+      "change24h": 1.111,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POLYX",
+      "priorityScore": 5,
+      "volume24h": 638783.83421,
+      "change24h": 0.887,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BEAMX",
+      "priorityScore": 5,
+      "volume24h": 836341.92498,
+      "change24h": 1.655,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ONG",
+      "priorityScore": 5,
+      "volume24h": 630551.17053,
+      "change24h": 1.786,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOVR",
+      "priorityScore": 5,
+      "volume24h": 977613.77059,
+      "change24h": 1.215,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LSK",
+      "priorityScore": 5,
+      "volume24h": 519015.1122,
+      "change24h": 1.146,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RONIN",
+      "priorityScore": 5,
+      "volume24h": 898884.733757,
+      "change24h": 1.124,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AXL",
+      "priorityScore": 5,
+      "volume24h": 628356.265787,
+      "change24h": 0.592,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "METIS",
+      "priorityScore": 5,
+      "volume24h": 767508.3309,
+      "change24h": 0.485,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SUN",
+      "priorityScore": 5,
+      "volume24h": 673083.851084,
+      "change24h": 1.168,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLUX",
+      "priorityScore": 5,
+      "volume24h": 938663.49571,
+      "change24h": 1.226,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RPL",
+      "priorityScore": 5,
+      "volume24h": 669557.1246,
+      "change24h": 0.959,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SCR",
+      "priorityScore": 5,
+      "volume24h": 904335.51763,
+      "change24h": 0.788,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GOAT",
+      "priorityScore": 5,
+      "volume24h": 508327.39961,
+      "change24h": 1.301,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COW",
+      "priorityScore": 5,
+      "volume24h": 725684.1055,
+      "change24h": -1.43,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CETUS",
+      "priorityScore": 5,
+      "volume24h": 575699.30912,
+      "change24h": 1.912,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000000MOG",
+      "priorityScore": 5,
+      "volume24h": 634345.63289,
+      "change24h": -0.298,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAN",
+      "priorityScore": 5,
+      "volume24h": 861355.80685,
+      "change24h": -0.671,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVA",
+      "priorityScore": 5,
+      "volume24h": 669534.74233,
+      "change24h": 1.987,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KMNO",
+      "priorityScore": 5,
+      "volume24h": 908604.39676,
+      "change24h": 0.836,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HIVE",
+      "priorityScore": 5,
+      "volume24h": 814704.57947,
+      "change24h": 1.556,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVAAI",
+      "priorityScore": 5,
+      "volume24h": 945387.37871,
+      "change24h": -0.683,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MELANIA",
+      "priorityScore": 5,
+      "volume24h": 818112.569601,
+      "change24h": 1.516,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "VTHO",
+      "priorityScore": 5,
+      "volume24h": 682190.1227519,
+      "change24h": 1.218,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ANIME",
+      "priorityScore": 5,
+      "volume24h": 750806.126877,
+      "change24h": 0.739,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RED",
+      "priorityScore": 5,
+      "volume24h": 859949.5526,
+      "change24h": 1.461,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BMT",
+      "priorityScore": 5,
+      "volume24h": 757690.91516,
+      "change24h": 1.795,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BR",
+      "priorityScore": 5,
+      "volume24h": 799768.98047,
+      "change24h": 1.948,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAVIA",
+      "priorityScore": 5,
+      "volume24h": 702247.42321,
+      "change24h": -1.006,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DEEP",
+      "priorityScore": 5,
+      "volume24h": 943210.02878,
+      "change24h": 0.932,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DOLO",
+      "priorityScore": 5,
+      "volume24h": 544590.08541,
+      "change24h": 1.603,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ASR",
+      "priorityScore": 5,
+      "volume24h": 638367.3735,
+      "change24h": 1.818,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALPINE",
+      "priorityScore": 5,
+      "volume24h": 861570.88178,
+      "change24h": 1.629,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DOOD",
+      "priorityScore": 5,
+      "volume24h": 900253.680546,
+      "change24h": -0.305,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MERL",
+      "priorityScore": 5,
+      "volume24h": 755338.00547,
+      "change24h": 0.583,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SQD",
+      "priorityScore": 5,
+      "volume24h": 732747.14918,
+      "change24h": 1.972,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ICNT",
+      "priorityScore": 5,
+      "volume24h": 800826.6439,
+      "change24h": 0.144,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TA",
+      "priorityScore": 5,
+      "volume24h": 745141.06242,
+      "change24h": 1.859,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CVX",
+      "priorityScore": 5,
+      "volume24h": 920426.1546,
+      "change24h": 0.826,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALL",
+      "priorityScore": 5,
+      "volume24h": 450779.477,
+      "change24h": 0.788,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RECALL",
+      "priorityScore": 5,
+      "volume24h": 694714.52546,
+      "change24h": -1.954,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CLANKER",
+      "priorityScore": 5,
+      "volume24h": 922690.28,
+      "change24h": -1.153,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AZTEC",
+      "priorityScore": 5,
+      "volume24h": 852277.65467,
+      "change24h": -0.683,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FTT",
+      "priorityScore": 5,
+      "volume24h": 103435.103565,
+      "change24h": 0.873,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MBL",
+      "priorityScore": 5,
+      "volume24h": 249336.963718,
+      "change24h": 0.901,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AUDIO",
+      "priorityScore": 5,
+      "volume24h": 193063.636762,
+      "change24h": -0.405,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STRAX",
+      "priorityScore": 5,
+      "volume24h": 217432.65228,
+      "change24h": 0.824,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JUV",
+      "priorityScore": 5,
+      "volume24h": 257097.16309,
+      "change24h": -1.294,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PSG",
+      "priorityScore": 5,
+      "volume24h": 161250.11645,
+      "change24h": 0.207,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACM",
+      "priorityScore": 5,
+      "volume24h": 199152.7527,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TKO",
+      "priorityScore": 5,
+      "volume24h": 93105.22368,
+      "change24h": 2.059,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAR",
+      "priorityScore": 5,
+      "volume24h": 208128.1188,
+      "change24h": 0.379,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QUICK",
+      "priorityScore": 5,
+      "volume24h": 59182.51227,
+      "change24h": 2.577,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAD",
+      "priorityScore": 5,
+      "volume24h": 115582.5804,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LAZIO",
+      "priorityScore": 5,
+      "volume24h": 163675.35445,
+      "change24h": 0.593,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ADX",
+      "priorityScore": 5,
+      "volume24h": 456408.7268,
+      "change24h": 0.558,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CITY",
+      "priorityScore": 5,
+      "volume24h": 195805.89524,
+      "change24h": 0.557,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PORTO",
+      "priorityScore": 5,
+      "volume24h": 544374.44251,
+      "change24h": 1.144,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMP",
+      "priorityScore": 5,
+      "volume24h": 320962.491939,
+      "change24h": -1.97,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PYR",
+      "priorityScore": 5,
+      "volume24h": 486686.737806,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BTTC",
+      "priorityScore": 5,
+      "volume24h": 128793.99837511,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEXO",
+      "priorityScore": 5,
+      "volume24h": 357953.82423,
+      "change24h": -0.677,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OSMO",
+      "priorityScore": 5,
+      "volume24h": 159568.793903,
+      "change24h": 1.476,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QKC",
+      "priorityScore": 5,
+      "volume24h": 55505.090427,
+      "change24h": 2.94,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WBETH",
+      "priorityScore": 5,
+      "volume24h": 444281.436764,
+      "change24h": 1.04,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIVX",
+      "priorityScore": 5,
+      "volume24h": 181081.5699,
+      "change24h": -1.78,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BNSOL",
+      "priorityScore": 5,
+      "volume24h": 404354.8052,
+      "change24h": 1.695,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KGST",
+      "priorityScore": 5,
+      "volume24h": 117372.539009,
+      "change24h": 0.009,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLTRB",
+      "priorityScore": 5,
+      "volume24h": 242988.65744,
+      "change24h": -0.665,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GOOGLB",
+      "priorityScore": 5,
+      "volume24h": 670899.51891,
+      "change24h": -0.171,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPYB",
+      "priorityScore": 5,
+      "volume24h": 520929.72014,
+      "change24h": 0.07,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BABAB",
+      "priorityScore": 5,
+      "volume24h": 138946.95061,
+      "change24h": -1.241,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RKLBB",
+      "priorityScore": 5,
+      "volume24h": 251351.6759,
+      "change24h": 1.639,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMZNB",
+      "priorityScore": 5,
+      "volume24h": 71071.62005,
+      "change24h": 2.731,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TFUEL",
+      "priorityScore": 0,
+      "volume24h": 63348.23612,
+      "change24h": 0.136,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SC",
+      "priorityScore": 0,
+      "volume24h": 69935.377907,
+      "change24h": 1.603,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GNO",
+      "priorityScore": 0,
+      "volume24h": 80951.89016,
+      "change24h": 1.52,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GNS",
+      "priorityScore": 0,
+      "volume24h": 67663.97336,
+      "change24h": 1.636,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IQ",
+      "priorityScore": 0,
+      "volume24h": 51316.864292,
+      "change24h": -0.299,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    }
+  ],
+  "unscanned_symbols": [
+    {
+      "symbol": "ORCLB",
+      "priorityScore": 13,
+      "volume24h": 420209.5272,
+      "change24h": 6.558,
+      "reason": "优先级13分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XTZ",
+      "priorityScore": 10,
+      "volume24h": 1248149.69779,
+      "change24h": 0.532,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ONT",
+      "priorityScore": 10,
+      "volume24h": 1508812.082891,
+      "change24h": -0.845,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEO",
+      "priorityScore": 10,
+      "volume24h": 3522611.358,
+      "change24h": -1.56,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QTUM",
+      "priorityScore": 10,
+      "volume24h": 1510762.83529,
+      "change24h": -0.232,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IOST",
+      "priorityScore": 10,
+      "volume24h": 1485394.2597081,
+      "change24h": 0.973,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "THETA",
+      "priorityScore": 10,
+      "volume24h": 3170654.6372,
+      "change24h": 0.479,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COMP",
+      "priorityScore": 10,
+      "volume24h": 2248678.33,
+      "change24h": 1.598,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SNX",
+      "priorityScore": 10,
+      "volume24h": 4535760.91392,
+      "change24h": 0.527,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YFI",
+      "priorityScore": 10,
+      "volume24h": 2147956.9,
+      "change24h": 0.755,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRB",
+      "priorityScore": 10,
+      "volume24h": 2751050.327,
+      "change24h": -0.48,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EGLD",
+      "priorityScore": 10,
+      "volume24h": 2324601.331,
+      "change24h": -1.725,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENJ",
+      "priorityScore": 10,
+      "volume24h": 1703565.66858,
+      "change24h": 1.337,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KSM",
+      "priorityScore": 10,
+      "volume24h": 1430822.61,
+      "change24h": 1.714,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AXS",
+      "priorityScore": 10,
+      "volume24h": 5031010.681,
+      "change24h": 0.98,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZEN",
+      "priorityScore": 10,
+      "volume24h": 3485616.969,
+      "change24h": -0.26,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKL",
+      "priorityScore": 10,
+      "volume24h": 3371167.572687,
+      "change24h": -0.979,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRT",
+      "priorityScore": 10,
+      "volume24h": 2770644.6813,
+      "change24h": 0.539,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1INCH",
+      "priorityScore": 10,
+      "volume24h": 1802780.65036,
+      "change24h": 1.215,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAND",
+      "priorityScore": 10,
+      "volume24h": 5505741.89821,
+      "change24h": 0.17,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ANKR",
+      "priorityScore": 10,
+      "volume24h": 1111570.250913,
+      "change24h": 1.471,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALICE",
+      "priorityScore": 10,
+      "volume24h": 1488183.79436,
+      "change24h": -0.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MTL",
+      "priorityScore": 10,
+      "volume24h": 749904.0009,
+      "change24h": 3.744,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GTC",
+      "priorityScore": 10,
+      "volume24h": 1486741.331081,
+      "change24h": -1.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BTCDOM",
+      "priorityScore": 10,
+      "volume24h": 1815147.3,
+      "change24h": -0.783,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MASK",
+      "priorityScore": 10,
+      "volume24h": 1800599.5365,
+      "change24h": 1.404,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DYDX",
+      "priorityScore": 10,
+      "volume24h": 6653962.02286,
+      "change24h": -1.707,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GALA",
+      "priorityScore": 10,
+      "volume24h": 6956134.660241,
+      "change24h": -0.556,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CELO",
+      "priorityScore": 10,
+      "volume24h": 2988736.543399,
+      "change24h": 2,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AR",
+      "priorityScore": 10,
+      "volume24h": 2887898.733,
+      "change24h": 0.29,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENS",
+      "priorityScore": 10,
+      "volume24h": 3213678.23,
+      "change24h": 0.868,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ROSE",
+      "priorityScore": 10,
+      "volume24h": 2654494.413624,
+      "change24h": 0.385,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DUSK",
+      "priorityScore": 10,
+      "volume24h": 1140454.56245,
+      "change24h": 0.893,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IMX",
+      "priorityScore": 10,
+      "volume24h": 2227258.3817,
+      "change24h": 0.636,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "API3",
+      "priorityScore": 10,
+      "volume24h": 2804056.2101,
+      "change24h": 1.689,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GMT",
+      "priorityScore": 10,
+      "volume24h": 2220854.077028,
+      "change24h": 0.108,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JASMY",
+      "priorityScore": 10,
+      "volume24h": 2090849.985658,
+      "change24h": 0.904,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STG",
+      "priorityScore": 10,
+      "volume24h": 2452337.8149,
+      "change24h": 1.595,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPELL",
+      "priorityScore": 10,
+      "volume24h": 1116081.5273252,
+      "change24h": -0.382,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000LUNC",
+      "priorityScore": 10,
+      "volume24h": 5261052.45913,
+      "change24h": -0.219,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QNT",
+      "priorityScore": 10,
+      "volume24h": 2888543.259,
+      "change24h": 1.731,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "T",
+      "priorityScore": 10,
+      "volume24h": 4067647.669205,
+      "change24h": -1.785,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MINA",
+      "priorityScore": 10,
+      "volume24h": 1206016.49678,
+      "change24h": 0.543,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SSV",
+      "priorityScore": 10,
+      "volume24h": 2603855.42087,
+      "change24h": 1.632,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ID",
+      "priorityScore": 10,
+      "volume24h": 3184394.75076,
+      "change24h": -0.436,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TLM",
+      "priorityScore": 10,
+      "volume24h": 7210348.689033,
+      "change24h": -1.628,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000FLOKI",
+      "priorityScore": 10,
+      "volume24h": 4770148.37062,
+      "change24h": -1.162,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "UMA",
+      "priorityScore": 10,
+      "volume24h": 2599557.6606,
+      "change24h": 0.148,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XVG",
+      "priorityScore": 10,
+      "volume24h": 1328061.192066,
+      "change24h": 0.742,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PENDLE",
+      "priorityScore": 10,
+      "volume24h": 9276574.0188,
+      "change24h": 0.77,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARKM",
+      "priorityScore": 10,
+      "volume24h": 2079311.0644,
+      "change24h": -1.142,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YGG",
+      "priorityScore": 10,
+      "volume24h": 2317736.58445,
+      "change24h": 1.564,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SEI",
+      "priorityScore": 10,
+      "volume24h": 8911536.43616,
+      "change24h": 0.451,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CYBER",
+      "priorityScore": 10,
+      "volume24h": 817422.85453,
+      "change24h": 2.105,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARK",
+      "priorityScore": 10,
+      "volume24h": 761167.6285,
+      "change24h": 2.03,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BICO",
+      "priorityScore": 10,
+      "volume24h": 1411975.33034,
+      "change24h": -0.171,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BIGTIME",
+      "priorityScore": 10,
+      "volume24h": 1533565.296214,
+      "change24h": 0.83,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WAXP",
+      "priorityScore": 10,
+      "volume24h": 685212.472647,
+      "change24h": 4.538,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BSV",
+      "priorityScore": 10,
+      "volume24h": 1150351.192,
+      "change24h": -0.16,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GAS",
+      "priorityScore": 10,
+      "volume24h": 994901.8503,
+      "change24h": 2.595,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POWR",
+      "priorityScore": 10,
+      "volume24h": 1323753.33754,
+      "change24h": 1.824,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TWT",
+      "priorityScore": 10,
+      "volume24h": 2917074.4418,
+      "change24h": -0.137,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STEEM",
+      "priorityScore": 10,
+      "volume24h": 747149.70832,
+      "change24h": 2.325,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KAS",
+      "priorityScore": 10,
+      "volume24h": 2060208.54255,
+      "change24h": -0.253,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000SATS",
+      "priorityScore": 10,
+      "volume24h": 1298634.05035407,
+      "change24h": 0.667,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000RATS",
+      "priorityScore": 10,
+      "volume24h": 1071147.36283,
+      "change24h": -1.453,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XAI",
+      "priorityScore": 10,
+      "volume24h": 1556649.73296,
+      "change24h": 0.016,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MANTA",
+      "priorityScore": 10,
+      "volume24h": 1517322.869975,
+      "change24h": -1.282,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALT",
+      "priorityScore": 10,
+      "volume24h": 1318492.665505,
+      "change24h": 1.509,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DYM",
+      "priorityScore": 10,
+      "volume24h": 1931752.773978,
+      "change24h": 0.916,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIXEL",
+      "priorityScore": 10,
+      "volume24h": 2170581.746192,
+      "change24h": 1.175,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PORTAL",
+      "priorityScore": 10,
+      "volume24h": 1791910.213663,
+      "change24h": 0.308,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AEVO",
+      "priorityScore": 10,
+      "volume24h": 1038684.92111,
+      "change24h": 1.256,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "W",
+      "priorityScore": 10,
+      "volume24h": 3031229.353147,
+      "change24h": -0.356,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TNSR",
+      "priorityScore": 10,
+      "volume24h": 1557758.295163,
+      "change24h": -0.647,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAGA",
+      "priorityScore": 10,
+      "volume24h": 2365326.150975,
+      "change24h": 0.164,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NOT",
+      "priorityScore": 10,
+      "volume24h": 2274848.8275656,
+      "change24h": 1.304,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TURBO",
+      "priorityScore": 10,
+      "volume24h": 2581479.4825656,
+      "change24h": 1.088,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IO",
+      "priorityScore": 10,
+      "volume24h": 2243044.80164,
+      "change24h": -0.152,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MEW",
+      "priorityScore": 10,
+      "volume24h": 589275.1639809,
+      "change24h": 2.417,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BANANA",
+      "priorityScore": 10,
+      "volume24h": 1113444.9219,
+      "change24h": -0.318,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RARE",
+      "priorityScore": 10,
+      "volume24h": 856075.54527,
+      "change24h": 2.203,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POPCAT",
+      "priorityScore": 10,
+      "volume24h": 1443595.41248,
+      "change24h": 1.844,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POL",
+      "priorityScore": 10,
+      "volume24h": 6890418.46808,
+      "change24h": -1.265,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEIRO",
+      "priorityScore": 10,
+      "volume24h": 3356956.80701384,
+      "change24h": 0.635,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FIDA",
+      "priorityScore": 10,
+      "volume24h": 1592468.89088,
+      "change24h": 0.925,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CATI",
+      "priorityScore": 10,
+      "volume24h": 1162516.72576,
+      "change24h": 1.281,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HMSTR",
+      "priorityScore": 10,
+      "volume24h": 2052351.2242108,
+      "change24h": -1.019,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EIGEN",
+      "priorityScore": 10,
+      "volume24h": 8228219.65922,
+      "change24h": 0.717,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000CAT",
+      "priorityScore": 10,
+      "volume24h": 888060.963606,
+      "change24h": 4.613,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOODENG",
+      "priorityScore": 10,
+      "volume24h": 1730171.65277,
+      "change24h": 1.547,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRASS",
+      "priorityScore": 10,
+      "volume24h": 4139944.97363,
+      "change24h": -1.586,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DRIFT",
+      "priorityScore": 10,
+      "volume24h": 1200090.30889,
+      "change24h": 1.606,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACT",
+      "priorityScore": 10,
+      "volume24h": 1290551.491199,
+      "change24h": -1.879,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PNUT",
+      "priorityScore": 10,
+      "volume24h": 3685387.16272,
+      "change24h": 0.667,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SCRT",
+      "priorityScore": 10,
+      "volume24h": 765615.40147,
+      "change24h": -3.713,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000CHEEMS",
+      "priorityScore": 10,
+      "volume24h": 1125260.8536012,
+      "change24h": 0.798,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "THE",
+      "priorityScore": 10,
+      "volume24h": 1620774.845095,
+      "change24h": 1.653,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MORPHO",
+      "priorityScore": 10,
+      "volume24h": 5680538.24258,
+      "change24h": 1.097,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACX",
+      "priorityScore": 10,
+      "volume24h": 885767.023057,
+      "change24h": 3.572,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ORCA",
+      "priorityScore": 10,
+      "volume24h": 1603593.9268,
+      "change24h": 1.748,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOVE",
+      "priorityScore": 10,
+      "volume24h": 2674412.40318,
+      "change24h": -0.634,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAYSOL",
+      "priorityScore": 10,
+      "volume24h": 904868.52528,
+      "change24h": 2.105,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ME",
+      "priorityScore": 10,
+      "volume24h": 1218963.895564,
+      "change24h": 1.21,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "VELODROME",
+      "priorityScore": 10,
+      "volume24h": 621274.52468,
+      "change24h": 3.631,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOCA",
+      "priorityScore": 10,
+      "volume24h": 563943.370184,
+      "change24h": 2.13,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUMIA",
+      "priorityScore": 10,
+      "volume24h": 2473323.669356,
+      "change24h": 0.253,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "USUAL",
+      "priorityScore": 10,
+      "volume24h": 1174320.048426,
+      "change24h": 1.476,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIXBT",
+      "priorityScore": 10,
+      "volume24h": 1490676.44571,
+      "change24h": 1.374,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PHA",
+      "priorityScore": 10,
+      "volume24h": 1156447.7776,
+      "change24h": 0.345,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRIFFAIN",
+      "priorityScore": 10,
+      "volume24h": 822306.552741,
+      "change24h": 2.424,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SONIC",
+      "priorityScore": 10,
+      "volume24h": 919361.874058,
+      "change24h": 3.366,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "S",
+      "priorityScore": 10,
+      "volume24h": 1744675.83542,
+      "change24h": 0.379,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARC",
+      "priorityScore": 10,
+      "volume24h": 1787393.94728,
+      "change24h": -1.095,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIPPIN",
+      "priorityScore": 10,
+      "volume24h": 2788190.81567,
+      "change24h": 1.625,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BERA",
+      "priorityScore": 10,
+      "volume24h": 5612008.63272,
+      "change24h": -1.227,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HEI",
+      "priorityScore": 10,
+      "volume24h": 3391805.908601,
+      "change24h": -0.743,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GPS",
+      "priorityScore": 10,
+      "volume24h": 1514858.108452,
+      "change24h": 1.302,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SHELL",
+      "priorityScore": 10,
+      "volume24h": 1169025.65995,
+      "change24h": -0.437,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FORM",
+      "priorityScore": 10,
+      "volume24h": 2013858.96081,
+      "change24h": 0.749,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BROCCOLIF3B",
+      "priorityScore": 10,
+      "volume24h": 1910955.597196,
+      "change24h": 0.108,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SIREN",
+      "priorityScore": 10,
+      "volume24h": 6061798.79193,
+      "change24h": 1.193,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BANANAS31",
+      "priorityScore": 10,
+      "volume24h": 1017047.436353,
+      "change24h": 1.686,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLUME",
+      "priorityScore": 10,
+      "volume24h": 3238122.90711,
+      "change24h": -0.835,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PARTI",
+      "priorityScore": 10,
+      "volume24h": 2406092.65667,
+      "change24h": 0.905,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JELLYJELLY",
+      "priorityScore": 10,
+      "volume24h": 2342786.45174,
+      "change24h": 1.039,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GUN",
+      "priorityScore": 10,
+      "volume24h": 1277444.687698,
+      "change24h": 0.989,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ATH",
+      "priorityScore": 10,
+      "volume24h": 1944342.167643,
+      "change24h": 0.129,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PROMPT",
+      "priorityScore": 10,
+      "volume24h": 831331.567,
+      "change24h": 2.896,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WCT",
+      "priorityScore": 10,
+      "volume24h": 1140721.27259,
+      "change24h": 1.26,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "INIT",
+      "priorityScore": 10,
+      "volume24h": 677097.01971,
+      "change24h": 2.648,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HYPER",
+      "priorityScore": 10,
+      "volume24h": 1195919.17906,
+      "change24h": 1.549,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JST",
+      "priorityScore": 10,
+      "volume24h": 2871803.889,
+      "change24h": 0.732,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SIGN",
+      "priorityScore": 10,
+      "volume24h": 1408529.338849,
+      "change24h": 0.169,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HAEDAL",
+      "priorityScore": 10,
+      "volume24h": 688531.43261,
+      "change24h": 3.784,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SXT",
+      "priorityScore": 10,
+      "volume24h": 3225721.197774,
+      "change24h": 1.889,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NXPC",
+      "priorityScore": 10,
+      "volume24h": 1328219.1172,
+      "change24h": -0.16,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AWE",
+      "priorityScore": 10,
+      "volume24h": 1021482.29314,
+      "change24h": 0.79,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RESOLV",
+      "priorityScore": 10,
+      "volume24h": 1625660.76327,
+      "change24h": -1.899,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TAIKO",
+      "priorityScore": 10,
+      "volume24h": 1619279.20731,
+      "change24h": 1.87,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PUMPBTC",
+      "priorityScore": 10,
+      "volume24h": 754163.71719,
+      "change24h": 2.455,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPK",
+      "priorityScore": 10,
+      "volume24h": 1324421.32333,
+      "change24h": 1.603,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "F",
+      "priorityScore": 10,
+      "volume24h": 1028380.63588,
+      "change24h": 0.448,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEWT",
+      "priorityScore": 10,
+      "volume24h": 819108.9354,
+      "change24h": 2.565,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAHARA",
+      "priorityScore": 10,
+      "volume24h": 4331471.845158,
+      "change24h": 1.163,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IDOL",
+      "priorityScore": 10,
+      "volume24h": 2762014.11729,
+      "change24h": -1.209,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIN",
+      "priorityScore": 10,
+      "volume24h": 688626.03422,
+      "change24h": 3.928,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "C",
+      "priorityScore": 10,
+      "volume24h": 529816.22908,
+      "change24h": 2.49,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SLP",
+      "priorityScore": 10,
+      "volume24h": 805352.0926944,
+      "change24h": 3.192,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZORA",
+      "priorityScore": 10,
+      "volume24h": 1267790.4177,
+      "change24h": -0.406,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TREE",
+      "priorityScore": 10,
+      "volume24h": 1523081.81386,
+      "change24h": 0.506,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLAY",
+      "priorityScore": 10,
+      "volume24h": 1504949.02722,
+      "change24h": -1.462,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NAORIS",
+      "priorityScore": 10,
+      "volume24h": 801293.78201,
+      "change24h": 2.849,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TOWNS",
+      "priorityScore": 10,
+      "volume24h": 1560641.570069,
+      "change24h": 0.552,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IN",
+      "priorityScore": 10,
+      "volume24h": 1860449.98426,
+      "change24h": 1.355,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CARV",
+      "priorityScore": 10,
+      "volume24h": 778578.22393,
+      "change24h": 2.446,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AIO",
+      "priorityScore": 10,
+      "volume24h": 2434420.5704,
+      "change24h": 0.585,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "USELESS",
+      "priorityScore": 10,
+      "volume24h": 4624483.01339,
+      "change24h": 1.346,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SAPIEN",
+      "priorityScore": 10,
+      "volume24h": 1310423.12802,
+      "change24h": -1.821,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SOMI",
+      "priorityScore": 10,
+      "volume24h": 824944.3767,
+      "change24h": 2.029,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAS",
+      "priorityScore": 10,
+      "volume24h": 1529978.87167,
+      "change24h": 1.375,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MITO",
+      "priorityScore": 10,
+      "volume24h": 1029673.13269,
+      "change24h": -0.499,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HEMI",
+      "priorityScore": 10,
+      "volume24h": 4312195.616722,
+      "change24h": 1.187,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LINEA",
+      "priorityScore": 10,
+      "volume24h": 2295920.582727,
+      "change24h": -0.927,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PTB",
+      "priorityScore": 10,
+      "volume24h": 3344969.341077,
+      "change24h": -0.297,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPEN",
+      "priorityScore": 10,
+      "volume24h": 9598030.2635,
+      "change24h": 0.615,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKY",
+      "priorityScore": 10,
+      "volume24h": 5294206.03879,
+      "change24h": -1.099,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XPIN",
+      "priorityScore": 10,
+      "volume24h": 2043477.635141,
+      "change24h": 1.433,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZKC",
+      "priorityScore": 10,
+      "volume24h": 1325236.42427,
+      "change24h": -1.857,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STBL",
+      "priorityScore": 10,
+      "volume24h": 1226418.12016,
+      "change24h": 0.088,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BARD",
+      "priorityScore": 10,
+      "volume24h": 2325981.887,
+      "change24h": -0.87,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRADOOR",
+      "priorityScore": 10,
+      "volume24h": 2092205.3448,
+      "change24h": -0.157,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COAI",
+      "priorityScore": 10,
+      "volume24h": 2984771.7069,
+      "change24h": 0.575,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MIRA",
+      "priorityScore": 10,
+      "volume24h": 9330592.14776,
+      "change24h": 0.047,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ORDER",
+      "priorityScore": 10,
+      "volume24h": 888197.2488,
+      "change24h": 2.207,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NOM",
+      "priorityScore": 10,
+      "volume24h": 1557757.693632,
+      "change24h": 0,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "2Z",
+      "priorityScore": 10,
+      "volume24h": 1072071.98611,
+      "change24h": 0.053,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LYN",
+      "priorityScore": 10,
+      "volume24h": 1053461.33544,
+      "change24h": 0.441,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MON",
+      "priorityScore": 10,
+      "volume24h": 3293878.64151,
+      "change24h": 1.95,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "YB",
+      "priorityScore": 10,
+      "volume24h": 1459984.85855,
+      "change24h": 0.891,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ENSO",
+      "priorityScore": 10,
+      "volume24h": 4388670.98647,
+      "change24h": -1.335,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CLO",
+      "priorityScore": 10,
+      "volume24h": 8930484.92523,
+      "change24h": 1.771,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZBT",
+      "priorityScore": 10,
+      "volume24h": 4565106.95111,
+      "change24h": -1.15,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "币安人生",
+      "priorityScore": 10,
+      "volume24h": 3874217.82737,
+      "change24h": 0.747,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BLUAI",
+      "priorityScore": 10,
+      "volume24h": 1702475.073641,
+      "change24h": -0.156,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KITE",
+      "priorityScore": 10,
+      "volume24h": 7994127.35502,
+      "change24h": -0.676,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AT",
+      "priorityScore": 10,
+      "volume24h": 587145.41612,
+      "change24h": 3.194,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRUST",
+      "priorityScore": 10,
+      "volume24h": 901006.0819,
+      "change24h": 2.122,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIEVERSE",
+      "priorityScore": 10,
+      "volume24h": 3667720.1155,
+      "change24h": -1.168,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IRYS",
+      "priorityScore": 10,
+      "volume24h": 4322975.1771,
+      "change24h": -1.52,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAGMA",
+      "priorityScore": 10,
+      "volume24h": 1588305.65354,
+      "change24h": 0.454,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FOGO",
+      "priorityScore": 10,
+      "volume24h": 1261749.332797,
+      "change24h": 1.193,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPORTFUN",
+      "priorityScore": 10,
+      "volume24h": 2286539.74161,
+      "change24h": 0.922,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACU",
+      "priorityScore": 10,
+      "volume24h": 1273987.44479,
+      "change24h": 1.119,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ELSA",
+      "priorityScore": 10,
+      "volume24h": 3795203.31397,
+      "change24h": 0.546,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SKR",
+      "priorityScore": 10,
+      "volume24h": 537346.967115,
+      "change24h": 3.317,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPACE",
+      "priorityScore": 10,
+      "volume24h": 1417914.442546,
+      "change24h": 1.433,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FIGHT",
+      "priorityScore": 10,
+      "volume24h": 688499.33391,
+      "change24h": 2.857,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MEGA",
+      "priorityScore": 10,
+      "volume24h": 4486221.18495,
+      "change24h": 1.72,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TRIA",
+      "priorityScore": 10,
+      "volume24h": 4124157.113591,
+      "change24h": 1.85,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPN",
+      "priorityScore": 10,
+      "volume24h": 5717048.68997,
+      "change24h": -0.321,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MANTRA",
+      "priorityScore": 10,
+      "volume24h": 2652933.095535,
+      "change24h": -0.544,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "龙虾",
+      "priorityScore": 10,
+      "volume24h": 2725302.834087,
+      "change24h": 0.701,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EDGE",
+      "priorityScore": 10,
+      "volume24h": 4585474.8641,
+      "change24h": 1.278,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BSB",
+      "priorityScore": 10,
+      "volume24h": 8535211.90994,
+      "change24h": 0.008,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BASED",
+      "priorityScore": 10,
+      "volume24h": 4973106.0784,
+      "change24h": 0.842,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GENIUS",
+      "priorityScore": 10,
+      "volume24h": 2174529.4976,
+      "change24h": -1.891,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OPG",
+      "priorityScore": 10,
+      "volume24h": 2676387.1712,
+      "change24h": 0.536,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PHAROS",
+      "priorityScore": 10,
+      "volume24h": 4472727.6384,
+      "change24h": 0.811,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CTR",
+      "priorityScore": 10,
+      "volume24h": 469079.850859,
+      "change24h": 2.648,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZEST",
+      "priorityScore": 10,
+      "volume24h": 1693880.78569,
+      "change24h": 1.096,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "O",
+      "priorityScore": 10,
+      "volume24h": 4816448.0652,
+      "change24h": 1.638,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GRAM",
+      "priorityScore": 10,
+      "volume24h": 8888662.1862,
+      "change24h": 0.782,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DATAIP",
+      "priorityScore": 10,
+      "volume24h": 1660176.62,
+      "change24h": 0.314,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WIN",
+      "priorityScore": 10,
+      "volume24h": 102749.47347683,
+      "change24h": 3.374,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUNA",
+      "priorityScore": 10,
+      "volume24h": 553245.361424,
+      "change24h": 3.96,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ATM",
+      "priorityScore": 10,
+      "volume24h": 1462868.96884,
+      "change24h": 1.64,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAY",
+      "priorityScore": 10,
+      "volume24h": 304532.20988,
+      "change24h": 2.083,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "REQ",
+      "priorityScore": 10,
+      "volume24h": 282056.4748,
+      "change24h": -2.119,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XEC",
+      "priorityScore": 10,
+      "volume24h": 694817.31456608,
+      "change24h": -3.247,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GLMR",
+      "priorityScore": 10,
+      "volume24h": 395102.9855395,
+      "change24h": 2.455,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XNO",
+      "priorityScore": 10,
+      "volume24h": 272751.46721,
+      "change24h": -2.2,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LUNC",
+      "priorityScore": 10,
+      "volume24h": 1221945.36832589,
+      "change24h": -0.219,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WBTC",
+      "priorityScore": 10,
+      "volume24h": 2029423.0911419,
+      "change24h": 0.635,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLOKI",
+      "priorityScore": 10,
+      "volume24h": 1260155.98757675,
+      "change24h": -1.255,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BONK",
+      "priorityScore": 10,
+      "volume24h": 1844147.41224498,
+      "change24h": 0,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AI",
+      "priorityScore": 10,
+      "volume24h": 230172.08495,
+      "change24h": -2.717,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "EURI",
+      "priorityScore": 10,
+      "volume24h": 1105681.98002,
+      "change24h": 1.123,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NVDAB",
+      "priorityScore": 10,
+      "volume24h": 1205919.47938,
+      "change24h": 0.976,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TSLAB",
+      "priorityScore": 10,
+      "volume24h": 1388291.52377,
+      "change24h": 0.284,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MSTRB",
+      "priorityScore": 10,
+      "volume24h": 1661902.28136,
+      "change24h": -0.654,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QQQB",
+      "priorityScore": 10,
+      "volume24h": 4911316.55493,
+      "change24h": 1.287,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COINB",
+      "priorityScore": 10,
+      "volume24h": 597846.87107,
+      "change24h": -2.67,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GLWB",
+      "priorityScore": 10,
+      "volume24h": 715910.69709,
+      "change24h": 4.097,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARMB",
+      "priorityScore": 10,
+      "volume24h": 1241541.89137,
+      "change24h": 1.173,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVGOB",
+      "priorityScore": 10,
+      "volume24h": 214107.21196,
+      "change24h": 2.024,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IBMB",
+      "priorityScore": 10,
+      "volume24h": 209547.6856,
+      "change24h": -2.135,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TSMB",
+      "priorityScore": 10,
+      "volume24h": 335895.97316,
+      "change24h": 4.296,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QNTB",
+      "priorityScore": 10,
+      "volume24h": 111487.0938,
+      "change24h": 2.613,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AAPLB",
+      "priorityScore": 10,
+      "volume24h": 518439.30404,
+      "change24h": -3.025,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLNCB",
+      "priorityScore": 10,
+      "volume24h": 119740.3774,
+      "change24h": 4.344,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SMHB",
+      "priorityScore": 10,
+      "volume24h": 135202.22292,
+      "change24h": 3.28,
+      "reason": "优先级10分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BNT",
+      "priorityScore": 8,
+      "volume24h": 465632.4368,
+      "change24h": -0.474,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TOSHI",
+      "priorityScore": 8,
+      "volume24h": 817872.2130429,
+      "change24h": 1.959,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMATB",
+      "priorityScore": 8,
+      "volume24h": 90265.83146,
+      "change24h": 9.607,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DELLB",
+      "priorityScore": 8,
+      "volume24h": 89897.69546,
+      "change24h": 6.282,
+      "reason": "优先级8分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KNC",
+      "priorityScore": 5,
+      "volume24h": 761784.2765,
+      "change24h": 1.644,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ZRX",
+      "priorityScore": 5,
+      "volume24h": 937972.1503,
+      "change24h": 1.535,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "C98",
+      "priorityScore": 5,
+      "volume24h": 848497.87983,
+      "change24h": 1.932,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ARPA",
+      "priorityScore": 5,
+      "volume24h": 880256.520141,
+      "change24h": 0.321,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WOO",
+      "priorityScore": 5,
+      "volume24h": 899907.15188,
+      "change24h": 0.519,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ASTR",
+      "priorityScore": 5,
+      "volume24h": 642895.232589,
+      "change24h": 1.851,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CKB",
+      "priorityScore": 5,
+      "volume24h": 762334.689242,
+      "change24h": 0.362,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JOE",
+      "priorityScore": 5,
+      "volume24h": 691706.26093,
+      "change24h": -1.828,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "XVS",
+      "priorityScore": 5,
+      "volume24h": 683989.0913,
+      "change24h": -0.886,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAV",
+      "priorityScore": 5,
+      "volume24h": 762880.63761,
+      "change24h": 1.111,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "POLYX",
+      "priorityScore": 5,
+      "volume24h": 638783.83421,
+      "change24h": 0.887,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BEAMX",
+      "priorityScore": 5,
+      "volume24h": 836341.92498,
+      "change24h": 1.655,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ONG",
+      "priorityScore": 5,
+      "volume24h": 630551.17053,
+      "change24h": 1.786,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MOVR",
+      "priorityScore": 5,
+      "volume24h": 977613.77059,
+      "change24h": 1.215,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LSK",
+      "priorityScore": 5,
+      "volume24h": 519015.1122,
+      "change24h": 1.146,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RONIN",
+      "priorityScore": 5,
+      "volume24h": 898884.733757,
+      "change24h": 1.124,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AXL",
+      "priorityScore": 5,
+      "volume24h": 628356.265787,
+      "change24h": 0.592,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "METIS",
+      "priorityScore": 5,
+      "volume24h": 767508.3309,
+      "change24h": 0.485,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SUN",
+      "priorityScore": 5,
+      "volume24h": 673083.851084,
+      "change24h": 1.168,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FLUX",
+      "priorityScore": 5,
+      "volume24h": 938663.49571,
+      "change24h": 1.226,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RPL",
+      "priorityScore": 5,
+      "volume24h": 669557.1246,
+      "change24h": 0.959,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SCR",
+      "priorityScore": 5,
+      "volume24h": 904335.51763,
+      "change24h": 0.788,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GOAT",
+      "priorityScore": 5,
+      "volume24h": 508327.39961,
+      "change24h": 1.301,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "COW",
+      "priorityScore": 5,
+      "volume24h": 725684.1055,
+      "change24h": -1.43,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CETUS",
+      "priorityScore": 5,
+      "volume24h": 575699.30912,
+      "change24h": 1.912,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "1000000MOG",
+      "priorityScore": 5,
+      "volume24h": 634345.63289,
+      "change24h": -0.298,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAN",
+      "priorityScore": 5,
+      "volume24h": 861355.80685,
+      "change24h": -0.671,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVA",
+      "priorityScore": 5,
+      "volume24h": 669534.74233,
+      "change24h": 1.987,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KMNO",
+      "priorityScore": 5,
+      "volume24h": 908604.39676,
+      "change24h": 0.836,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "HIVE",
+      "priorityScore": 5,
+      "volume24h": 814704.57947,
+      "change24h": 1.556,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AVAAI",
+      "priorityScore": 5,
+      "volume24h": 945387.37871,
+      "change24h": -0.683,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MELANIA",
+      "priorityScore": 5,
+      "volume24h": 818112.569601,
+      "change24h": 1.516,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "VTHO",
+      "priorityScore": 5,
+      "volume24h": 682190.1227519,
+      "change24h": 1.218,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ANIME",
+      "priorityScore": 5,
+      "volume24h": 750806.126877,
+      "change24h": 0.739,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RED",
+      "priorityScore": 5,
+      "volume24h": 859949.5526,
+      "change24h": 1.461,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BMT",
+      "priorityScore": 5,
+      "volume24h": 757690.91516,
+      "change24h": 1.795,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BR",
+      "priorityScore": 5,
+      "volume24h": 799768.98047,
+      "change24h": 1.948,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MAVIA",
+      "priorityScore": 5,
+      "volume24h": 702247.42321,
+      "change24h": -1.006,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DEEP",
+      "priorityScore": 5,
+      "volume24h": 943210.02878,
+      "change24h": 0.932,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DOLO",
+      "priorityScore": 5,
+      "volume24h": 544590.08541,
+      "change24h": 1.603,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ASR",
+      "priorityScore": 5,
+      "volume24h": 638367.3735,
+      "change24h": 1.818,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALPINE",
+      "priorityScore": 5,
+      "volume24h": 861570.88178,
+      "change24h": 1.629,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "DOOD",
+      "priorityScore": 5,
+      "volume24h": 900253.680546,
+      "change24h": -0.305,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MERL",
+      "priorityScore": 5,
+      "volume24h": 755338.00547,
+      "change24h": 0.583,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SQD",
+      "priorityScore": 5,
+      "volume24h": 732747.14918,
+      "change24h": 1.972,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ICNT",
+      "priorityScore": 5,
+      "volume24h": 800826.6439,
+      "change24h": 0.144,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TA",
+      "priorityScore": 5,
+      "volume24h": 745141.06242,
+      "change24h": 1.859,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CVX",
+      "priorityScore": 5,
+      "volume24h": 920426.1546,
+      "change24h": 0.826,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ALL",
+      "priorityScore": 5,
+      "volume24h": 450779.477,
+      "change24h": 0.788,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RECALL",
+      "priorityScore": 5,
+      "volume24h": 694714.52546,
+      "change24h": -1.954,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CLANKER",
+      "priorityScore": 5,
+      "volume24h": 922690.28,
+      "change24h": -1.153,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AZTEC",
+      "priorityScore": 5,
+      "volume24h": 852277.65467,
+      "change24h": -0.683,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "FTT",
+      "priorityScore": 5,
+      "volume24h": 103435.103565,
+      "change24h": 0.873,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "MBL",
+      "priorityScore": 5,
+      "volume24h": 249336.963718,
+      "change24h": 0.901,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AUDIO",
+      "priorityScore": 5,
+      "volume24h": 193063.636762,
+      "change24h": -0.405,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "STRAX",
+      "priorityScore": 5,
+      "volume24h": 217432.65228,
+      "change24h": 0.824,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "JUV",
+      "priorityScore": 5,
+      "volume24h": 257097.16309,
+      "change24h": -1.294,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PSG",
+      "priorityScore": 5,
+      "volume24h": 161250.11645,
+      "change24h": 0.207,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ACM",
+      "priorityScore": 5,
+      "volume24h": 199152.7527,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TKO",
+      "priorityScore": 5,
+      "volume24h": 93105.22368,
+      "change24h": 2.059,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BAR",
+      "priorityScore": 5,
+      "volume24h": 208128.1188,
+      "change24h": 0.379,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QUICK",
+      "priorityScore": 5,
+      "volume24h": 59182.51227,
+      "change24h": 2.577,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RAD",
+      "priorityScore": 5,
+      "volume24h": 115582.5804,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "LAZIO",
+      "priorityScore": 5,
+      "volume24h": 163675.35445,
+      "change24h": 0.593,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "ADX",
+      "priorityScore": 5,
+      "volume24h": 456408.7268,
+      "change24h": 0.558,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "CITY",
+      "priorityScore": 5,
+      "volume24h": 195805.89524,
+      "change24h": 0.557,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PORTO",
+      "priorityScore": 5,
+      "volume24h": 544374.44251,
+      "change24h": 1.144,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMP",
+      "priorityScore": 5,
+      "volume24h": 320962.491939,
+      "change24h": -1.97,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PYR",
+      "priorityScore": 5,
+      "volume24h": 486686.737806,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BTTC",
+      "priorityScore": 5,
+      "volume24h": 128793.99837511,
+      "change24h": 0,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "NEXO",
+      "priorityScore": 5,
+      "volume24h": 357953.82423,
+      "change24h": -0.677,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "OSMO",
+      "priorityScore": 5,
+      "volume24h": 159568.793903,
+      "change24h": 1.476,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "QKC",
+      "priorityScore": 5,
+      "volume24h": 55505.090427,
+      "change24h": 2.94,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "WBETH",
+      "priorityScore": 5,
+      "volume24h": 444281.436764,
+      "change24h": 1.04,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PIVX",
+      "priorityScore": 5,
+      "volume24h": 181081.5699,
+      "change24h": -1.78,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BNSOL",
+      "priorityScore": 5,
+      "volume24h": 404354.8052,
+      "change24h": 1.695,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "KGST",
+      "priorityScore": 5,
+      "volume24h": 117372.539009,
+      "change24h": 0.009,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "PLTRB",
+      "priorityScore": 5,
+      "volume24h": 242988.65744,
+      "change24h": -0.665,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GOOGLB",
+      "priorityScore": 5,
+      "volume24h": 670899.51891,
+      "change24h": -0.171,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SPYB",
+      "priorityScore": 5,
+      "volume24h": 520929.72014,
+      "change24h": 0.07,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "BABAB",
+      "priorityScore": 5,
+      "volume24h": 138946.95061,
+      "change24h": -1.241,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "RKLBB",
+      "priorityScore": 5,
+      "volume24h": 251351.6759,
+      "change24h": 1.639,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "AMZNB",
+      "priorityScore": 5,
+      "volume24h": 71071.62005,
+      "change24h": 2.731,
+      "reason": "优先级5分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "TFUEL",
+      "priorityScore": 0,
+      "volume24h": 63348.23612,
+      "change24h": 0.136,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "SC",
+      "priorityScore": 0,
+      "volume24h": 69935.377907,
+      "change24h": 1.603,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GNO",
+      "priorityScore": 0,
+      "volume24h": 80951.89016,
+      "change24h": 1.52,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "GNS",
+      "priorityScore": 0,
+      "volume24h": 67663.97336,
+      "change24h": 1.636,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    },
+    {
+      "symbol": "IQ",
+      "priorityScore": 0,
+      "volume24h": 51316.864292,
+      "change24h": -0.299,
+      "reason": "优先级0分，低于当前扫描阈值（前300名入选）"
+    }
+  ],
+  "liquidity_bypassed": 2,
+  "skipped_by_liquidity": {
+    "lowVol": 2,
+    "noData": 0
+  }
+}
