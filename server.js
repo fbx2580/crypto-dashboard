@@ -24,7 +24,6 @@ app.use('/api/market', require('./modules/market'));
 app.use('/api/binance', require('./modules/binance'));
 app.use('/api/news', require('./modules/news'));
 app.use('/api/wallets', require('./modules/wallet'));
-// [REMOVED] CEO 安全决策 — 后门接口已停用 (2026-08-08)
 // app.use('/api/bd', require('./modules/bd'));
 app.use('/api/config', require('./modules/config'));
 app.use('/api/defi', require('./modules/defi'));
@@ -222,19 +221,19 @@ function graceful(signal) {
 process.on('SIGTERM', () => graceful('SIGTERM'));
 process.on('SIGINT', () => graceful('SIGINT'));
 
-// ═══ 启动后门AI ═══
-const bdWorker = require('child_process').fork(path.join(__dirname, 'bd-worker.js'), [], {
-  stdio: 'pipe', env: { ...process.env }
-});
-bdWorker.stdout.on('data', d => process.stdout.write('[bd-worker] ' + d));
-bdWorker.stderr.on('data', d => process.stderr.write('[bd-worker] ' + d));
-bdWorker.on('exit', (code) => {
-  console.log(`⚠️ bd-worker exited with code ${code}, restarting in 5s...`);
-  setTimeout(() => {
-    require('child_process').fork(path.join(__dirname, 'bd-worker.js'), [], { stdio: 'pipe', env: { ...process.env } })
-      .stdout.on('data', d => process.stdout.write('[bd-worker] ' + d));
-  }, 5000);
-});
+// ═══ 启动后门AI（已禁用 — CEO 安全决策 2026-08-08） ═══
+// const bdWorker = require('child_process').fork(path.join(__dirname, 'bd-worker.js'), [], {
+//   stdio: 'pipe', env: { ...process.env }
+// });
+// bdWorker.stdout.on('data', d => process.stdout.write('[bd-worker] ' + d));
+// bdWorker.stderr.on('data', d => process.stderr.write('[bd-worker] ' + d));
+// bdWorker.on('exit', (code) => {
+//   console.log(`⚠️ bd-worker exited with code ${code}, restarting in 5s...`);
+//   setTimeout(() => {
+//     require('child_process').fork(path.join(__dirname, 'bd-worker.js'), [], { stdio: 'pipe', env: { ...process.env } })
+//       .stdout.on('data', d => process.stdout.write('[bd-worker] ' + d));
+//   }, 5000);
+// });
 
 // ═══ 启动 ═══
 const server = app.listen(PORT, '0.0.0.0', () => {

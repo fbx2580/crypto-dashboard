@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "s": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
+      "t": "2026-08-08T17:38:31.000Z",
+      "ts": 1786210711,
+      "src": "U.Today",
+      "link": "https://u.today/110-billion-shiba-inu-netflow-signals-shifting-momentum",
+      "s_cn": "1100 亿只柴犬网络流量预示着势头正在转变",
+      "_ts": 1786211587757
+    },
+    {
+      "s": "Hardware wallet sales in Russia more than double as new crypto rules near",
+      "t": "2026-08-08T17:48:02.000Z",
+      "ts": 1786211282,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/08/hardware-wallet-sales-in-russia-more-than-double-as-new-crypto-rules-near",
+      "s_cn": "随着新的加密货币规则临近，俄罗斯的硬件钱包销量增长了一倍多",
+      "_ts": 1786211407612
+    },
+    {
+      "s": "Bitcoin Red Team Says AI Is Finding Critical Exploits Across Core Projects",
+      "t": "2026-08-08T17:31:03.000Z",
+      "ts": 1786210263,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375169/bitcoin-red-team-ai-finding-critical-vulnerabilities",
+      "s_cn": "比特币红队表示人工智能正在跨核心项目寻找关键漏洞",
+      "_ts": 1786210327296
+    },
+    {
       "s": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
       "t": "2026-08-08T16:00:57.000Z",
       "ts": 1786204857,
@@ -4471,35 +4498,8 @@
       "link": "https://decrypt.co/374838/crypto-privacy-tools-serve-essential-protective-functions-report-by-changenow-coinrabbit",
       "s_cn": "加密隐私工具提供“基本保护功能”：ChangeNOW、CoinRabbit 的报告",
       "_ts": 1785827617212
-    },
-    {
-      "s": "XRP Holders Can Now Borrow Ripple's RLUSD on Ethereum Without Selling Their Crypto",
-      "t": "2026-08-03T17:51:03.000Z",
-      "ts": 1785779463,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374862/xrp-holders-borrow-ripple-rlusd-ethereum-without-selling",
-      "s_cn": "XRP 持有者现在可以在以太坊上借用 Ripple 的 RLUSD，而无需出售其加密货币",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Michigan confirms first two deaths in cyclospora outbreak",
-      "t": "2026-08-03T18:32:42.000Z",
-      "ts": 1785781962,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/cyclospora-outbreak-first-two-deaths-reported-in-michigan.html",
-      "s_cn": "密歇根州确认环孢子虫爆发中首批两人死亡",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "More tech millionaires are using donor-advised funds for tax savings and giving",
-      "t": "2026-08-03T18:56:51.000Z",
-      "ts": 1785783411,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/tech-millionaires-donor-advised-funds-tax-savings-giving.html",
-      "s_cn": "越来越多的科技百万富翁正在使用捐赠者建议的资金来节税和捐赠",
-      "_ts": 1785827617212
     }
   ],
-  "updated": 1786208400681,
+  "updated": 1786211948098,
   "sources": 6
 }

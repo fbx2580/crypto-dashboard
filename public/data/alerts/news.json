@@ -1,6 +1,30 @@
 {
-  "updated": 1786208166316,
+  "updated": 1786211587764,
   "alerts": [
+    {
+      "ts": 1786210711,
+      "detected": 1786211587764,
+      "src": "U.Today",
+      "title": "1100 亿只柴犬网络流量预示着势头正在转变",
+      "orig": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
+      "link": "https://u.today/110-billion-shiba-inu-netflow-signals-shifting-momentum"
+    },
+    {
+      "ts": 1786211282,
+      "detected": 1786211407620,
+      "src": "CoinDesk",
+      "title": "随着新的加密货币规则临近，俄罗斯的硬件钱包销量增长了一倍多",
+      "orig": "Hardware wallet sales in Russia more than double as new crypto rules near",
+      "link": "https://www.coindesk.com/business/2026/08/08/hardware-wallet-sales-in-russia-more-than-double-as-new-crypto-rules-near"
+    },
+    {
+      "ts": 1786210263,
+      "detected": 1786210327302,
+      "src": "Decrypt",
+      "title": "比特币红队表示人工智能正在跨核心项目寻找关键漏洞",
+      "orig": "Bitcoin Red Team Says AI Is Finding Critical Exploits Across Core Projects",
+      "link": "https://decrypt.co/375169/bitcoin-red-team-ai-finding-critical-vulnerabilities"
+    },
     {
       "ts": 1786204857,
       "detected": 1786208166314,
@@ -376,30 +400,6 @@
       "title": "黑客利用 BNB 链通过虚假验证码传播恶意软件",
       "orig": "Hackers Use BNB Chain to Spread Malware Through Fake CAPTCHAs",
       "link": "https://decrypt.co/375133/hackers-use-bnb-chain-spread-malware-fake-captchas"
-    },
-    {
-      "ts": 1786120361,
-      "detected": 1786120446925,
-      "src": "CoinDesk",
-      "title": "Bybit起诉朝鲜和Lazarus Group，指控其价值15亿美元的黑客攻击，并确保资产冻结",
-      "orig": "Bybit sues North Korea and Lazarus Group over $1.5 billion hack, secures asset freeze",
-      "link": "https://www.coindesk.com/policy/2026/08/07/bybit-sues-north-korea-and-lazarus-group-over-usd1-5-billion-hack-secures-asset-freeze"
-    },
-    {
-      "ts": 1786119092,
-      "detected": 1786119188203,
-      "src": "BBC Business",
-      "title": "90秒停电如何给铁路通勤者带来混乱",
-      "orig": "How a 90-second power outage sparked chaos for rail commuters",
-      "link": "https://www.bbc.co.uk/news/articles/c3ekd5784k5o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786118832,
-      "detected": 1786119007863,
-      "src": "Decrypt",
-      "title": "乔布斯未能降低加息几率，比特币仍处于死亡十字",
-      "orig": "Bitcoin Still in Death Cross as Jobs Miss Cuts Rate-Hike Odds",
-      "link": "https://decrypt.co/375118/bitcoin-price-death-cross-jobs-miss-rate-hike-odds"
     }
   ]
 }

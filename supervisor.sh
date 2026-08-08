@@ -6,7 +6,7 @@ LOG="/tmp/supervisor.log"
 log() { echo "[$(date '+%H:%M:%S')] $1" >> "$LOG"; }
 
 # 保活列表
-PROCS="whale-monitor.js binance-fetcher.js jin10-scraper.js rss-fetcher.js monitor.js price-alert.js source-monitor.js"
+PROCS="whale-monitor.js binance-fetcher.js jin10-scraper.js monitor.js price-alert.js source-monitor.js"
 
 # server.js 单独管（需要传 cwd）
 check_server() {
@@ -52,7 +52,11 @@ while true; do
   for script in $PROCS; do
     if ! pgrep -f "node $script" > /dev/null 2>&1; then
       log "🔄 $script 挂了，重启..."
-      cd "$DIR" && nohup node "$script" > /dev/null 2>&1 &
+      if [ "$script" = "binance-fetcher.js" ]; then
+        cd "$DIR" && nohup node "$script" daemon > /dev/null 2>&1 &
+      else
+        cd "$DIR" && nohup node "$script" > /dev/null 2>&1 &
+      fi
       sleep 1
     fi
   done

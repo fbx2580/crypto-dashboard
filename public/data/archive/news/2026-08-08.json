@@ -1,9 +1,36 @@
 {
   "date": "2026-08-08",
   "type": "news",
-  "updated": 1786208158906,
-  "total": 88,
+  "updated": 1786211587762,
+  "total": 91,
   "records": [
+    {
+      "s": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
+      "t": "2026-08-08T17:38:31.000Z",
+      "ts": 1786210711,
+      "src": "U.Today",
+      "link": "https://u.today/110-billion-shiba-inu-netflow-signals-shifting-momentum",
+      "s_cn": "1100 亿只柴犬网络流量预示着势头正在转变",
+      "_ts": 1786211587757
+    },
+    {
+      "s": "Hardware wallet sales in Russia more than double as new crypto rules near",
+      "t": "2026-08-08T17:48:02.000Z",
+      "ts": 1786211282,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/08/hardware-wallet-sales-in-russia-more-than-double-as-new-crypto-rules-near",
+      "s_cn": "随着新的加密货币规则临近，俄罗斯的硬件钱包销量增长了一倍多",
+      "_ts": 1786211407612
+    },
+    {
+      "s": "Bitcoin Red Team Says AI Is Finding Critical Exploits Across Core Projects",
+      "t": "2026-08-08T17:31:03.000Z",
+      "ts": 1786210263,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375169/bitcoin-red-team-ai-finding-critical-vulnerabilities",
+      "s_cn": "比特币红队表示人工智能正在跨核心项目寻找关键漏洞",
+      "_ts": 1786210327296
+    },
     {
       "s": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
       "t": "2026-08-08T16:00:57.000Z",
