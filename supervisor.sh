@@ -22,6 +22,20 @@ check_server() {
   fi
 }
 
+# quant-server 数据中心保活
+check_quant() {
+  if ! pgrep -f "node quant-server.js" > /dev/null 2>&1; then
+    log "🔄 quant-server.js 挂了，重启..."
+    cd "$DIR" && nohup node quant-server.js > /tmp/quant-3002.log 2>&1 &
+    sleep 2
+    if pgrep -f "node quant-server.js" > /dev/null 2>&1; then
+      log "✅ quant-server.js restarted"
+    else
+      log "❌ quant-server.js 重启失败"
+    fi
+  fi
+}
+
 # cloudflared 隧道保活
 check_tunnel() {
   if ! pgrep cloudflared > /dev/null 2>&1; then
@@ -45,6 +59,7 @@ while true; do
 
   # server.js
   check_server
+  check_quant
 
   # cloudflared 隧道
   check_tunnel

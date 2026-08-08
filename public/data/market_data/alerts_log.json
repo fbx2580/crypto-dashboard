@@ -1,6 +1,132 @@
 {
   "alerts": [
     {
+      "time": "2026-08-08T16:45:02.000Z",
+      "type": "recovery",
+      "level": "info",
+      "source": "whale",
+      "message": "鲸鱼转账 已恢复",
+      "errors": [],
+      "resolved": true
+    },
+    {
+      "time": "2026-08-08T16:40:01.136Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "market_snapshot",
+      "message": "市场快照: Binance正常",
+      "errors": [
+        "延迟206758s但诊断通过: Binance正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 390
+    },
+    {
+      "time": "2026-08-08T16:40:01.136Z",
+      "type": "staleness",
+      "level": "warn",
+      "source": "whale",
+      "message": "鲸鱼转账: Etherscan V2正常，但V1失败 (6分钟)",
+      "errors": [
+        "延迟378s但诊断通过: Etherscan V2正常，但V1失败"
+      ],
+      "fix": "切换whale-monitor到V2 API",
+      "resolved": true,
+      "resolvedAt": "2026-08-08T16:45:02.000Z",
+      "regressed": true
+    },
+    {
+      "time": "2026-08-08T16:30:01.813Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "alerts",
+      "message": "异动数据: Binance API正常",
+      "errors": [
+        "延迟523849s但诊断通过: Binance API正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 1521
+    },
+    {
+      "time": "2026-08-08T16:30:01.813Z",
+      "type": "confirmed_failure",
+      "level": "critical",
+      "source": "eth",
+      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
+      "errors": [
+        "Alchemy不可达: Request failed with status code 429",
+        "建议修复: 检查Alchemy API Key或网络"
+      ],
+      "fix": "检查Alchemy API Key或网络",
+      "resolved": false,
+      "consecutiveFailures": 306
+    },
+    {
+      "time": "2026-08-08T16:10:01.464Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "market_snapshot",
+      "message": "市场快照: Binance正常",
+      "errors": [
+        "延迟204958s但诊断通过: Binance正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 384
+    },
+    {
+      "time": "2026-08-08T16:05:01.972Z",
+      "type": "recovery",
+      "level": "info",
+      "source": "whale",
+      "message": "鲸鱼转账 已恢复",
+      "errors": [],
+      "resolved": true
+    },
+    {
+      "time": "2026-08-08T16:00:02.068Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "alerts",
+      "message": "异动数据: Binance API正常",
+      "errors": [
+        "延迟522049s但诊断通过: Binance API正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 1515
+    },
+    {
+      "time": "2026-08-08T16:00:02.068Z",
+      "type": "confirmed_failure",
+      "level": "critical",
+      "source": "eth",
+      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
+      "errors": [
+        "Alchemy不可达: Request failed with status code 429",
+        "建议修复: 检查Alchemy API Key或网络"
+      ],
+      "fix": "检查Alchemy API Key或网络",
+      "resolved": false,
+      "consecutiveFailures": 300
+    },
+    {
+      "time": "2026-08-08T16:00:02.068Z",
+      "type": "staleness",
+      "level": "warn",
+      "source": "whale",
+      "message": "鲸鱼转账: Etherscan V2正常，但V1失败 (7分钟)",
+      "errors": [
+        "延迟435s但诊断通过: Etherscan V2正常，但V1失败"
+      ],
+      "fix": "切换whale-monitor到V2 API",
+      "resolved": true,
+      "resolvedAt": "2026-08-08T16:05:01.972Z",
+      "regressed": true
+    },
+    {
       "time": "2026-08-08T15:40:01.331Z",
       "type": "confirmed_failure",
       "level": "warn",
@@ -63,8 +189,10 @@
         "延迟517549s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1500
+      "resolved": true,
+      "consecutiveFailures": 1500,
+      "resolvedAt": "2026-08-08T16:45:02.000Z",
+      "expired": true
     },
     {
       "time": "2026-08-08T14:45:01.553Z",
@@ -77,8 +205,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 285
+      "resolved": true,
+      "consecutiveFailures": 285,
+      "resolvedAt": "2026-08-08T16:45:02.000Z",
+      "expired": true
     },
     {
       "time": "2026-08-08T14:25:01.794Z",
@@ -90,8 +220,10 @@
         "延迟198659s但诊断通过: Binance正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 363
+      "resolved": true,
+      "consecutiveFailures": 363,
+      "resolvedAt": "2026-08-08T16:30:01.813Z",
+      "expired": true
     },
     {
       "time": "2026-08-08T14:00:02.156Z",
@@ -103,8 +235,10 @@
         "延迟514849s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1491
+      "resolved": true,
+      "consecutiveFailures": 1491,
+      "resolvedAt": "2026-08-08T16:00:02.068Z",
+      "expired": true
     },
     {
       "time": "2026-08-08T14:00:02.156Z",
@@ -117,8 +251,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 276
+      "resolved": true,
+      "consecutiveFailures": 276,
+      "resolvedAt": "2026-08-08T16:00:02.068Z",
+      "expired": true
     },
     {
       "time": "2026-08-08T13:55:01.371Z",
@@ -2877,158 +3013,8 @@
       "consecutiveFailures": 1185,
       "resolvedAt": "2026-08-07T14:30:01.250Z",
       "expired": true
-    },
-    {
-      "time": "2026-08-07T12:10:01.830Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟104159s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 48,
-      "resolvedAt": "2026-08-07T14:10:01.614Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T12:00:01.373Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟421248s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1179,
-      "resolvedAt": "2026-08-07T14:00:01.517Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T11:40:01.518Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟102358s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 42,
-      "resolvedAt": "2026-08-07T13:40:02.213Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T11:30:01.962Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟419449s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1173,
-      "resolvedAt": "2026-08-07T13:30:02.390Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T11:10:01.180Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟100558s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 36,
-      "resolvedAt": "2026-08-07T13:10:02.300Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T11:00:01.608Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟417649s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1167,
-      "resolvedAt": "2026-08-07T13:00:01.415Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T10:30:02.193Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟415849s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1161,
-      "resolvedAt": "2026-08-07T12:35:01.832Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T10:25:01.883Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟97859s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 27,
-      "resolvedAt": "2026-08-07T12:25:01.346Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T10:00:01.777Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟414049s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1155,
-      "resolvedAt": "2026-08-07T12:00:01.373Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-07T09:55:01.675Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟96058s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 21,
-      "resolvedAt": "2026-08-07T11:55:02.105Z",
-      "expired": true
     }
   ],
-  "updated": "2026-08-08T15:55:01.840Z",
+  "updated": "2026-08-08T16:55:01.875Z",
   "total": 200
 }

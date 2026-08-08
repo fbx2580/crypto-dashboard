@@ -1,6 +1,30 @@
 {
-  "updated": 1786204384167,
+  "updated": 1786208166316,
   "alerts": [
+    {
+      "ts": 1786204857,
+      "detected": 1786208166314,
+      "src": "U.Today",
+      "title": "XRP 对 BTC 的逆转：能否出现更大的反弹？",
+      "orig": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
+      "link": "https://u.today/xrp-u-turns-against-btc-can-a-bigger-rebound-follow"
+    },
+    {
+      "ts": 1786206782,
+      "detected": 1786206905689,
+      "src": "Decrypt",
+      "title": "参议院将在 9 月对加密货币法案进行投票，以保持《澄清法案》的活力",
+      "orig": "Senate Keeps Clarity Act Alive With Crypto Bill Vote Set for September",
+      "link": "https://decrypt.co/375174/senate-keeps-clarity-act-alive-with-crypto-bill-vote-set-for-september"
+    },
+    {
+      "ts": 1786206017,
+      "detected": 1786206727117,
+      "src": "CoinTelegraph",
+      "title": "美国现货比特币 ETF 创 4 月份以来最佳单周表现，资金流入达 10 亿美元",
+      "orig": "US spot Bitcoin ETFs post best week since April with $1B inflows",
+      "link": "https://cointelegraph.com/news/us-bitcoin-etfs-best-weekly-inflows-april-coldcard-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786203387,
       "detected": 1786204384166,
@@ -376,30 +400,6 @@
       "title": "乔布斯未能降低加息几率，比特币仍处于死亡十字",
       "orig": "Bitcoin Still in Death Cross as Jobs Miss Cuts Rate-Hike Odds",
       "link": "https://decrypt.co/375118/bitcoin-price-death-cross-jobs-miss-rate-hike-odds"
-    },
-    {
-      "ts": 1786118586,
-      "detected": 1786118827827,
-      "src": "Decrypt",
-      "title": "OpenAI 的第一款设备是一款售价 300 多美元的环形扬声器：报告",
-      "orig": "OpenAI's First Device Is a $300-Plus Doughnut-Shaped Speaker: Report",
-      "link": "https://decrypt.co/375117/openais-first-device-is-a-300-plus-doughnut-shaped-speaker-report"
-    },
-    {
-      "ts": 1786117764,
-      "detected": 1786117927185,
-      "src": "CNBC",
-      "title": "Rockstar Energy创始人增持Celsius股份，希望接任首席执行官",
-      "orig": "Rockstar Energy founder builds Celsius stake, wants to take over as CEO",
-      "link": "https://www.cnbc.com/2026/08/07/rockstar-energy-founder-celsius-stake-ceo.html"
-    },
-    {
-      "ts": 1786116455,
-      "detected": 1786116666732,
-      "src": "Decrypt",
-      "title": "自 2011 年以来一直处于休眠状态的比特币钱包转移了数百万比特币",
-      "orig": "Bitcoin Wallet Dormant Since 2011 Moves Millions in BTC",
-      "link": "https://decrypt.co/375114/bitcoin-wallet-dormant-since-2011-moves-millions-btc"
     }
   ]
 }

@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "s": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
+      "t": "2026-08-08T16:00:57.000Z",
+      "ts": 1786204857,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-u-turns-against-btc-can-a-bigger-rebound-follow",
+      "s_cn": "XRP 对 BTC 的逆转：能否出现更大的反弹？",
+      "_ts": 1786208158893
+    },
+    {
+      "s": "Senate Keeps Clarity Act Alive With Crypto Bill Vote Set for September",
+      "t": "2026-08-08T16:33:02.000Z",
+      "ts": 1786206782,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375174/senate-keeps-clarity-act-alive-with-crypto-bill-vote-set-for-september",
+      "s_cn": "参议院将在 9 月对加密货币法案进行投票，以保持《澄清法案》的活力",
+      "_ts": 1786206865145
+    },
+    {
+      "s": "US spot Bitcoin ETFs post best week since April with $1B inflows",
+      "t": "2026-08-08T16:20:17.000Z",
+      "ts": 1786206017,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/us-bitcoin-etfs-best-weekly-inflows-april-coldcard-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "美国现货比特币 ETF 创 4 月份以来最佳单周表现，资金流入达 10 亿美元",
+      "_ts": 1786206694330
+    },
+    {
       "s": "XRP Exchange Reserve Jumps Following Demotion to Top 6 Crypto Asset",
       "t": "2026-08-08T15:36:27.000Z",
       "ts": 1786203387,
@@ -4471,35 +4498,8 @@
       "link": "https://www.cnbc.com/2026/08/03/tech-millionaires-donor-advised-funds-tax-savings-giving.html",
       "s_cn": "越来越多的科技百万富翁正在使用捐赠者建议的资金来节税和捐赠",
       "_ts": 1785827617212
-    },
-    {
-      "s": "BlackRock Launches Tokenized Money Market Funds on Solana, Ethereum",
-      "t": "2026-08-03T19:17:37.000Z",
-      "ts": 1785784657,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374865/blackrock-tokenized-money-market-funds-solana-ethereum",
-      "s_cn": "贝莱德在 Solana 和以太坊上推出代币化货币市场基金",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "FalconX cuts 10% of workforce amid prolonged crypto market slump: Report",
-      "t": "2026-08-03T19:44:48.000Z",
-      "ts": 1785786288,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/falconx-workforce-reduction-amid-crypto-market-slump-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "报告称，由于加密货币市场长期低迷，FalconX 裁员 10%",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Legendary Trader Brandt on Bitcoin: Bull Market 'Not Urgent'",
-      "t": "2026-08-03T19:59:41.000Z",
-      "ts": 1785787181,
-      "src": "U.Today",
-      "link": "https://u.today/legendary-trader-brandt-on-bitcoin-bull-market-not-urgent",
-      "s_cn": "传奇交易员布兰特谈比特币：牛市“并不紧急”",
-      "_ts": 1785827617212
     }
   ],
-  "updated": 1786204794914,
+  "updated": 1786208400681,
   "sources": 6
 }

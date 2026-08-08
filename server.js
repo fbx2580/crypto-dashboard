@@ -24,7 +24,8 @@ app.use('/api/market', require('./modules/market'));
 app.use('/api/binance', require('./modules/binance'));
 app.use('/api/news', require('./modules/news'));
 app.use('/api/wallets', require('./modules/wallet'));
-app.use('/api/bd', require('./modules/bd'));
+// [REMOVED] CEO 安全决策 — 后门接口已停用 (2026-08-08)
+// app.use('/api/bd', require('./modules/bd'));
 app.use('/api/config', require('./modules/config'));
 app.use('/api/defi', require('./modules/defi'));
 app.use('/api/alpha-beta', require('./modules/alpha-beta'));

@@ -1,9 +1,36 @@
 {
   "date": "2026-08-08",
   "type": "news",
-  "updated": 1786204262232,
-  "total": 85,
+  "updated": 1786208158906,
+  "total": 88,
   "records": [
+    {
+      "s": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
+      "t": "2026-08-08T16:00:57.000Z",
+      "ts": 1786204857,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-u-turns-against-btc-can-a-bigger-rebound-follow",
+      "s_cn": "XRP 对 BTC 的逆转：能否出现更大的反弹？",
+      "_ts": 1786208158893
+    },
+    {
+      "s": "Senate Keeps Clarity Act Alive With Crypto Bill Vote Set for September",
+      "t": "2026-08-08T16:33:02.000Z",
+      "ts": 1786206782,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375174/senate-keeps-clarity-act-alive-with-crypto-bill-vote-set-for-september",
+      "s_cn": "参议院将在 9 月对加密货币法案进行投票，以保持《澄清法案》的活力",
+      "_ts": 1786206865145
+    },
+    {
+      "s": "US spot Bitcoin ETFs post best week since April with $1B inflows",
+      "t": "2026-08-08T16:20:17.000Z",
+      "ts": 1786206017,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/us-bitcoin-etfs-best-weekly-inflows-april-coldcard-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "美国现货比特币 ETF 创 4 月份以来最佳单周表现，资金流入达 10 亿美元",
+      "_ts": 1786206694330
+    },
     {
       "s": "XRP Exchange Reserve Jumps Following Demotion to Top 6 Crypto Asset",
       "t": "2026-08-08T15:36:27.000Z",
