@@ -15486,6 +15486,11 @@
       "date": "2026-08-07",
       "value": 38,
       "label": "Fear"
+    },
+    {
+      "date": "2026-08-08",
+      "value": 40,
+      "label": "Neutral"
     }
   ]
 }

@@ -1,405 +1,405 @@
 {
-  "updated": 1786116306559,
+  "updated": 1786204384167,
   "alerts": [
     {
-      "ts": 1786116164,
-      "detected": 1786116306558,
-      "src": "CoinDesk",
-      "title": "OKX 的 Rafique 怀疑《澄清法案》能否通过，警告乐观情绪已经反映在比特币中",
-      "orig": "OKX's Rafique doubts Clarity Act will pass, warns optimism is already priced into bitcoin",
-      "link": "https://www.coindesk.com/policy/2026/08/04/okx-s-rafique-doubts-clarity-act-will-pass-warns-optimism-is-already-priced-into-bitcoin"
+      "ts": 1786203387,
+      "detected": 1786204384166,
+      "src": "U.Today",
+      "title": "XRP 交易所储备在降级至前 6 名加密资产后跃升",
+      "orig": "XRP Exchange Reserve Jumps Following Demotion to Top 6 Crypto Asset",
+      "link": "https://u.today/xrp-exchange-reserve-jumps-following-demotion-to-top-6-crypto-asset"
     },
     {
-      "ts": 1786115269,
-      "detected": 1786115765344,
+      "ts": 1786201686,
+      "detected": 1786202943273,
       "src": "CoinTelegraph",
-      "title": "加密货币业务：加密货币最大的业务开始看起来很像银行业",
-      "orig": "Crypto Biz: Crypto’s biggest business is starting to look a lot like banking",
-      "link": "https://cointelegraph.com/news/crypto-biz-crypto-business-converges-traditional-banking?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "Thune 申请终止后，美国参议院将于 9 月就推进 CLARITY 法案进行投票",
+      "orig": "US Senate to vote on advancing CLARITY Act in September after Thune files cloture",
+      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786114774,
-      "detected": 1786115586253,
-      "src": "U.Today",
-      "title": "XRP 清算失衡达 2,809%，多头措手不及",
-      "orig": "XRP Prints 2,809% Liquidation Imbalance as Bulls Get Caught Off Guard",
-      "link": "https://u.today/xrp-prints-2809-liquidation-imbalance-as-bulls-get-caught-off-guard"
-    },
-    {
-      "ts": 1786115347,
-      "detected": 1786115404252,
+      "ts": 1786202738,
+      "detected": 1786202763135,
       "src": "CoinDesk",
-      "title": "五秒技巧如何让交易者从 Polymarket 流失数百万美元",
-      "orig": "How a five-second trick let traders drain millions from Polymarket",
-      "link": "https://www.coindesk.com/business/2026/08/07/how-a-five-second-trick-let-traders-drain-millions-from-polymarket"
+      "title": "巴西央行命令交易所推迟大规模加密货币海外转账",
+      "orig": "Brazil's central bank orders exchanges to delay large crypto transfers abroad",
+      "link": "https://www.coindesk.com/business/2026/08/08/brazil-s-central-bank-orders-exchanges-to-delay-large-crypto-transfers-abroad"
     },
     {
-      "ts": 1786113626,
-      "detected": 1786114505613,
-      "src": "U.Today",
-      "title": "前 SEC 顾问表示，加密货币清晰度法案尚未终止",
-      "orig": "Crypto Clarity Bill Not Dead Yet, Former SEC Adviser Says",
-      "link": "https://u.today/crypto-clarity-bill-not-dead-yet-former-sec-adviser-says"
-    },
-    {
-      "ts": 1786113025,
-      "detected": 1786113243332,
-      "src": "CoinDesk",
-      "title": "FTX 的一部分幸存下来，CLARITY 法案就是如此",
-      "orig": "A part of FTX survived, and it’s the case for the CLARITY Act",
-      "link": "https://www.coindesk.com/opinion/2026/08/07/a-part-of-ftx-survived-and-it-s-the-case-for-the-clarity-act"
-    },
-    {
-      "ts": 1786111487,
-      "detected": 1786111623061,
-      "src": "CoinDesk",
-      "title": "俄罗斯严厉打击据称与乌克兰有关的未经许可的加密货币交易所",
-      "orig": "Russia cracks down on unlicensed crypto exchanges it claims are linked to Ukraine",
-      "link": "https://www.coindesk.com/policy/2026/08/07/russia-cracks-down-on-unlicensed-crypto-exchanges-it-claims-are-linked-to-ukraine"
-    },
-    {
-      "ts": 1786109724,
-      "detected": 1786110541681,
-      "src": "U.Today",
-      "title": "XRP 账本的下一步是什么？",
-      "orig": "What's Next for XRP Ledger? Ripple's Engineering Chief to Break It Down at XRP Event",
-      "link": "https://u.today/whats-next-for-xrp-ledger-ripples-engineering-chief-to-break-it-down-at-xrp-event"
-    },
-    {
-      "ts": 1786109561,
-      "detected": 1786110541681,
-      "src": "BBC Business",
-      "title": "特朗普政府将向德国公司支付 12 亿美元以停止美国风电项目",
-      "orig": "Trump administration to pay German firm $1.2bn to halt US wind projects",
-      "link": "https://www.bbc.co.uk/news/articles/c1e1vg0gjl5o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786109400,
-      "detected": 1786109821402,
+      "ts": 1786201686,
+      "detected": 1786202222951,
       "src": "CoinTelegraph",
-      "title": "对以太坊 EIP-8363 质押提案的强烈反对",
-      "orig": "Fierce backlash to Ethereum’s EIP-8363 staking proposal",
-      "link": "https://cointelegraph.com/magazine/fierce-backlash-to-ethereums-latest-staking-proposal-eip-8363?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "Thune 申请终止后，美国参议院将于 9 月 15 日就推进 CLARITY 法案进行投票",
+      "orig": "US Senate to vote on advancing CLARITY Act on Sept. 15 after Thune files cloture",
+      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786108800,
-      "detected": 1786109641142,
+      "ts": 1786200628,
+      "detected": 1786201322548,
       "src": "U.Today",
-      "title": "卡尔达诺（ADA）交易量24小时飙升116%：牛市会被触发吗？",
-      "orig": "Cardano (ADA) Volume Surges 116% in 24 Hours: Will Bullrun Be Triggered?",
-      "link": "https://u.today/cardano-ada-volume-surges-116-in-24-hours-will-bullrun-be-triggered"
+      "title": "快 88%？",
+      "orig": "88% Faster? Binance Smart Chain Upgrade Pushes Throughput to 2,324 TPS",
+      "link": "https://u.today/88-faster-binance-smart-chain-upgrade-pushes-throughput-to-2324-tps"
     },
     {
-      "ts": 1786109179,
-      "detected": 1786109281355,
+      "ts": 1786199736,
+      "detected": 1786200422005,
+      "src": "U.Today",
+      "title": "Hyperlabs 卖得好吗？",
+      "orig": "Is Hyperlabs Selling? New 433,025 HYPE Unlock Stirs Concerns",
+      "link": "https://u.today/is-hyperlabs-selling-new-433025-hype-unlock-stirs-concerns"
+    },
+    {
+      "ts": 1786197600,
+      "detected": 1786197721600,
+      "src": "CoinDesk",
+      "title": "Bitwise 的 Matt Hougan 表示，数万亿机构资金将流入比特币",
+      "orig": "Trillions in institutional money to flow into bitcoin, says Bitwise's Matt Hougan",
+      "link": "https://www.coindesk.com/business/2026/08/08/trillions-in-institutional-money-to-flow-into-bitcoin-says-bitwise-s-matt-hougan"
+    },
+    {
+      "ts": 1786197665,
+      "detected": 1786197721600,
       "src": "Decrypt",
-      "title": "随着 DeFi 萎缩，代币化资产存款增加两倍至 $7.4B：CoinShares",
-      "orig": "Tokenized Asset Deposits Tripled to $7.4B as DeFi Shrank: CoinShares",
-      "link": "https://decrypt.co/375099/tokenized-asset-deposits-tripled-to-7-4b-as-defi-shrank-coinshares"
+      "title": "Robinhood 加密负责人解释了为什么 Robinhood 链内有“两只狼”",
+      "orig": "Robinhood Crypto Chief Explains Why There Are 'Two Wolves' Inside Robinhood Chain",
+      "link": "https://decrypt.co/375158/robinhood-crypto-two-wolves-robinhood-chain-rwa-meme-coins"
     },
     {
-      "ts": 1786108454,
-      "detected": 1786108921512,
-      "src": "BBC Business",
-      "title": "由于夏季持续缓慢，上个月美国就业岗位意外下降",
-      "orig": "Surprise fall in US jobs last month as slow summer continues",
-      "link": "https://www.bbc.co.uk/news/articles/c20j5rle717o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786107255,
-      "detected": 1786108200485,
+      "ts": 1786193144,
+      "detected": 1786196820252,
       "src": "U.Today",
-      "title": "经过 7 年的 GitHub 活动，官方 XRP 图标获得 Font Awesome 认可",
-      "orig": "Official XRP Icon Earns Font Awesome Recognition After 7-Year GitHub Campaign",
-      "link": "https://u.today/official-xrp-icon-earns-font-awesome-recognition-after-7-year-github-campaign"
+      "title": "XRP 的隐私性？",
+      "orig": "Privacy on XRP? XRPL's First Privacy Amendment Set to Change the Game",
+      "link": "https://u.today/privacy-on-xrp-xrpls-first-privacy-amendment-set-to-change-the-game"
     },
     {
-      "ts": 1786107601,
-      "detected": 1786108020389,
+      "ts": 1786195800,
+      "detected": 1786195919871,
       "src": "CoinTelegraph",
-      "title": "随着自我托管设置的重新评估，比特币爱好者转向掷骰子",
-      "orig": "Bitcoiners turn to dice throws as self-custody setups are re-evaluated",
-      "link": "https://cointelegraph.com/features/bitcoiners-turn-to-dice-throws-as-self-custody-setups-are-re-evaluated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "Nansen创始人：比特币永远不会再跌破6万美元",
+      "orig": "Bitcoin will never fall below $60K again: Nansen founder",
+      "link": "https://cointelegraph.com/magazine/bitcoin-will-never-fall-below-60k-again-nansen-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786105911,
-      "detected": 1786107660172,
+      "ts": 1786194000,
+      "detected": 1786194118589,
       "src": "CoinDesk",
-      "title": "美国7月意外裁员2.3万人，美联储加息受到质疑",
-      "orig": "U.S. unexpectedly shed 23,000 jobs in July, putting Fed rate hikes in question",
-      "link": "https://www.coindesk.com/markets/2026/08/07/the-u-s-lost-23-000-jobs-in-july-far-shy-of-forecasts-for-a-gain-of-80-000"
+      "title": "为什么万亿美元资产管理公司 T. Rowe Price 将 memecoin 放入其加密 ETF 中",
+      "orig": "Why trillion-dollar asset manager T. Rowe Price put memecoins in its crypto ETF",
+      "link": "https://www.coindesk.com/markets/2026/08/06/why-trillion-dollar-asset-manager-t-rowe-price-put-memecoins-in-its-crypto-etf"
     },
     {
-      "ts": 1786106227,
-      "detected": 1786106940067,
+      "ts": 1786192589,
+      "detected": 1786193038344,
+      "src": "BBC Business",
+      "title": "足球能防人工智能吗？",
+      "orig": "Is football AI-proof? Why tech investors wanted a slice of the World Cup",
+      "link": "https://www.bbc.co.uk/news/articles/cd7l4e3v238o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786190401,
+      "detected": 1786190517167,
+      "src": "CNBC",
+      "title": "对环孢菌的恐惧导致消费者对沙拉失去胃口",
+      "orig": "Cyclospora fears lead consumers to lose their appetite for salads",
+      "link": "https://www.cnbc.com/2026/08/08/cyclospora-salads-lettuce-restaurants.html"
+    },
+    {
+      "ts": 1786185918,
+      "detected": 1786189256350,
       "src": "U.Today",
-      "title": "迈克尔·塞勒宣称：“比特币不需要清晰度”",
-      "orig": "'Bitcoin Doesn't Need Clarity,' Michael Saylor Declares",
-      "link": "https://u.today/bitcoin-doesnt-need-clarity-michael-saylor-declares"
+      "title": "Coinbase 在新的重组中下架了五种加密代币",
+      "orig": "Coinbase Delists Five Crypto Tokens in Fresh Shakeup",
+      "link": "https://u.today/coinbase-delists-five-crypto-tokens-in-fresh-shakeup"
     },
     {
-      "ts": 1786105807,
-      "detected": 1786106579947,
+      "ts": 1786181455,
+      "detected": 1786185634660,
+      "src": "U.Today",
+      "title": "DOGE 安全警告：狗狗币贡献者“再一次”告诉持有者为什么这很重要",
+      "orig": "DOGE Security Warning: Dogecoin Contributor Tells Holders 'One More Time' Why It Matters",
+      "link": "https://u.today/doge-security-warning-dogecoin-contributor-tells-holders-one-more-time-why-it-matters"
+    },
+    {
+      "ts": 1786180044,
+      "detected": 1786180232570,
+      "src": "CoinDesk",
+      "title": "美国参议院开启加密货币清晰度法案第一阶段投票，下个月为该法案提供机会",
+      "orig": "U.S. Senate opens first stage of crypto Clarity Act voting to give bill a chance next month",
+      "link": "https://www.coindesk.com/policy/2026/08/08/u-s-senate-opens-first-stage-of-crypto-clarity-act-voting-to-give-bill-a-chance-next-month"
+    },
+    {
+      "ts": 1786175164,
+      "detected": 1786175370544,
+      "src": "CoinDesk",
+      "title": "又一个比特币基础设施漏洞袭来，这一次耗尽了闪电支付服务器的资源",
+      "orig": "Another Bitcoin infrastructure exploit hits, this time draining Lightning payment servers",
+      "link": "https://www.coindesk.com/tech/2026/08/08/another-bitcoin-infrastructure-exploit-hits-this-time-draining-merchant-lightning-nodes"
+    },
+    {
+      "ts": 1786175164,
+      "detected": 1786175190378,
+      "src": "CoinDesk",
+      "title": "另一个比特币基础设施漏洞袭来，这次耗尽了商业闪电节点",
+      "orig": "Another bitcoin infrastructure exploit hits, this time draining merchant Lightning nodes",
+      "link": "https://www.coindesk.com/tech/2026/08/08/another-bitcoin-infrastructure-exploit-hits-this-time-draining-merchant-lightning-nodes"
+    },
+    {
+      "ts": 1786170068,
+      "detected": 1786170509253,
+      "src": "CoinTelegraph",
+      "title": "国际货币基金组织：国内稳定币可能会增加对美元支持代币的需求",
+      "orig": "Domestic stablecoins could boost demand for dollar-backed tokens: IMF",
+      "link": "https://cointelegraph.com/news/imf-domestic-stablecoins-dollar-token-demand?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786162313,
+      "detected": 1786162585460,
+      "src": "CoinTelegraph",
+      "title": "美国法院支持 Bybit 追踪朝鲜黑客攻击 $1.5B 资金的计划",
+      "orig": "US court backs Bybit’s bid to trace funds from $1.5B North Korea hack",
+      "link": "https://cointelegraph.com/news/bybit-us-court-trace-funds-north-korea-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786161600,
+      "detected": 1786162585460,
+      "src": "U.Today",
+      "title": "由于 8 月份澄清法案失败，XRP 与低于 1 美元的区域调情：这是最终的购买区域吗？",
+      "orig": "XRP Flirts With Sub-$1 Territory as Clarity Act Fails in August: Is This the Ultimate Buying Zone?",
+      "link": "https://u.today/xrp-flirts-with-sub-1-territory-as-clarity-act-fails-in-august-is-this-the-ultimate-buying-zone"
+    },
+    {
+      "ts": 1786159800,
+      "detected": 1786159884072,
+      "src": "CoinDesk",
+      "title": "新的 XRP Ledger 修正案目标是 5.3 亿美元的代币化华尔街资产",
+      "orig": "New XRP Ledger amendments target $530 million in tokenized Wall Street assets",
+      "link": "https://www.coindesk.com/tech/2026/08/07/new-xrp-ledger-amendments-target-usd530-million-in-tokenized-wall-street-assets"
+    },
+    {
+      "ts": 1786158000,
+      "detected": 1786158983415,
+      "src": "U.Today",
+      "title": "过去 24 小时内柴犬 (SHIB) 资金流出 5220 亿美元：复苏被取消",
+      "orig": "522 Billion Outflow on Shiba Inu (SHIB) in Last 24 Hours: Recovery Cancelled",
+      "link": "https://u.today/522-billion-outflow-on-shiba-inu-shib-in-last-24-hours-recovery-cancelled"
+    },
+    {
+      "ts": 1786156200,
+      "detected": 1786156282213,
+      "src": "CoinDesk",
+      "title": "开发商表示，如果比特币持有者通过 BIP-110 分叉出售代币，他们将面临失去真实 BTC 的风险",
+      "orig": "Bitcoin holders risk losing real BTC if they sell coins from BIP-110 fork, says developer",
+      "link": "https://www.coindesk.com/tech/2026/08/08/bitcoin-holders-risk-losing-real-btc-if-they-sell-coins-from-bip-110-fork-says-developer"
+    },
+    {
+      "ts": 1786147260,
+      "detected": 1786148179508,
+      "src": "U.Today",
+      "title": "Solana (SOL)、Shiba Inu (SHIB)、XRP 和 Cardano (ADA) 8 月 8 日价格分析：什么可以推动复苏？",
+      "orig": "Solana (SOL), Shiba Inu (SHIB), XRP and Cardano (ADA) Price Analysis For August 8: What Can Fuel the Recovery?",
+      "link": "https://u.today/solana-sol-shiba-inu-shib-xrp-and-cardano-ada-price-analysis-for-august-8-what-can-fuel-the"
+    },
+    {
+      "ts": 1786138776,
+      "detected": 1786139535128,
+      "src": "CoinTelegraph",
+      "title": "唐纳德·特朗普的媒体公司将终止 Crypto.com 交易",
+      "orig": "Donald Trump’s media company to terminate Crypto.com deal",
+      "link": "https://cointelegraph.com/news/donald-trump-media-company-crypto-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786137201,
+      "detected": 1786137553914,
+      "src": "CoinDesk",
+      "title": "特朗普媒体退出加密货币并取消 Crypto.com 的 CRO 代币财务交易",
+      "orig": "Trump Media pulls back from crypto, scraps Crypto.com's CRO token treasury deal",
+      "link": "https://www.coindesk.com/business/2026/08/07/trump-media-pulls-back-from-crypto-scraps-crypto-com-cro-treasury-deal"
+    },
+    {
+      "ts": 1786134000,
+      "detected": 1786137553914,
+      "src": "CoinDesk",
+      "title": "特朗普支持的美国比特币董事 Justin Mateen 购买了近 200 万美元的 ABTC 股票",
+      "orig": "Trump-Backed American Bitcoin director Justin Mateen buys nearly $2 million of ABTC stock",
+      "link": "https://www.coindesk.com/business/2026/08/07/trump-backed-american-bitcoin-director-justin-mateen-buys-nearly-usd2-million-of-abtc-stock"
+    },
+    {
+      "ts": 1786136759,
+      "detected": 1786136834145,
+      "src": "Decrypt",
+      "title": "特朗普媒体放弃加密货币财政部和预测市场风险投资公司",
+      "orig": "Trump Media Abandons Crypto Treasury, Prediction Market Ventures",
+      "link": "https://decrypt.co/375166/trump-media-abandons-crypto-treasury-prediction-market"
+    },
+    {
+      "ts": 1786134513,
+      "detected": 1786134672652,
+      "src": "Decrypt",
+      "title": "财政部制裁加密货币交易所，称其为伊朗洗钱数百万美元",
+      "orig": "Treasury Sanctions Crypto Exchanges It Says Laundered Millions for Iran",
+      "link": "https://decrypt.co/375163/treasury-sanctions-crypto-exchanges-laundered-millions-iran"
+    },
+    {
+      "ts": 1786132940,
+      "detected": 1786133412767,
+      "src": "CoinTelegraph",
+      "title": "美国财政部 OFAC 制裁 2 家与伊朗有关的加密货币交易所",
+      "orig": "US Treasury’s OFAC sanctions 2 Iran-linked crypto exchanges",
+      "link": "https://cointelegraph.com/news/us-treasury-sanctions-iran-crypto-exchanges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786132687,
+      "detected": 1786133412767,
+      "src": "U.Today",
+      "title": "前 SEC 官员表示，加密货币存在“滴答作响”的问题",
+      "orig": "Crypto Has 'Ticking Clock' Problem, Former SEC Official Says",
+      "link": "https://u.today/crypto-has-ticking-clock-problem-former-sec-official-says"
+    },
+    {
+      "ts": 1786132834,
+      "detected": 1786133052291,
+      "src": "Decrypt",
+      "title": "比特币支付服务 BTCPay 警告严重缺陷正受到积极攻击",
+      "orig": "Bitcoin Payment Service BTCPay Warns Critical Flaw Is Under Active Attack",
+      "link": "https://decrypt.co/375159/bitcoin-payment-service-btcpay-critical-flaw-active-attack"
+    },
+    {
+      "ts": 1786130321,
+      "detected": 1786130530838,
+      "src": "Decrypt",
+      "title": "Flock 希望将 350,000 名 Uber 司机变成一支全国性的车牌扫描车队",
+      "orig": "Flock Wanted to Turn 350,000 Uber Drivers Into a Nationwide Plate-Scanning Fleet",
+      "link": "https://decrypt.co/375149/flock-cameras-uber-drivers-nationwide-plate-scanning-fleet"
+    },
+    {
+      "ts": 1786128164,
+      "detected": 1786128190366,
+      "src": "CoinDesk",
+      "title": "美国扩大对伊朗加密货币的打击，对两家交易所实施制裁",
+      "orig": "U.S. widens Iran crypto crackdown with sanctions on two exchanges",
+      "link": "https://www.coindesk.com/policy/2026/08/07/u-s-widens-iran-crypto-crackdown-with-sanctions-on-two-exchanges"
+    },
+    {
+      "ts": 1786126779,
+      "detected": 1786126929661,
+      "src": "CNBC",
+      "title": "汉堡王超越温迪成为全美第二大汉堡连锁店",
+      "orig": "Burger King overtakes Wendy's as the nation's second-largest burger chain",
+      "link": "https://www.cnbc.com/2026/08/07/burger-king-wendys-hamburger-restaurants.html"
+    },
+    {
+      "ts": 1786125518,
+      "detected": 1786126569542,
+      "src": "U.Today",
+      "title": "比特币矿业巨头出售价值 4600 万美元的 BTC",
+      "orig": "Bitcoin Mining Giant Sells $46 Million Worth of BTC",
+      "link": "https://u.today/bitcoin-mining-giant-sells-46-million-worth-of-btc"
+    },
+    {
+      "ts": 1786124205,
+      "detected": 1786124408241,
+      "src": "CoinTelegraph",
+      "title": "Circle 通过推出 X Layer 将 USDC 扩展到 OKX 生态系统",
+      "orig": "Circle expands USDC to OKX ecosystem with X Layer launch",
+      "link": "https://cointelegraph.com/news/circle-native-usdc-okx-x-layer-cctp?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786124201,
+      "detected": 1786124408241,
+      "src": "Decrypt",
+      "title": "参议院对《澄清法案》下注，XRP 正处于十字路口",
+      "orig": "XRP at a Crossroads as Senate Punts on Clarity Act",
+      "link": "https://decrypt.co/375136/xrp-price-crossroads-senate-punts-clarity-act"
+    },
+    {
+      "ts": 1786122288,
+      "detected": 1786123868159,
+      "src": "U.Today",
+      "title": "摩根士丹利连续三天买入比特币",
+      "orig": "Morgan Stanley Posts Three-Day Bitcoin Buy Streak",
+      "link": "https://u.today/morgan-stanley-posts-three-day-bitcoin-buy-streak"
+    },
+    {
+      "ts": 1786122090,
+      "detected": 1786122968212,
+      "src": "U.Today",
+      "title": "新漏洞瞄准基于网络的加密钱包：12 年之久的代码漏洞如何让投资者损失 570 万美元",
+      "orig": "New Bug Targets Web-Based Crypto Wallets: How 12-Year-Old Code Bug Cost Investors $5.7 Million",
+      "link": "https://u.today/new-bug-targets-web-based-crypto-wallets-how-12-year-old-code-bug-cost-investors-57-million"
+    },
+    {
+      "ts": 1786122230,
+      "detected": 1786122607476,
+      "src": "CoinTelegraph",
+      "title": "英国改革委员会主席呼吁调查与 SBF 相关的捐赠：报告",
+      "orig": "Reform UK chair calls for probe into SBF-linked donation: Report",
+      "link": "https://cointelegraph.com/news/reform-uk-probe-ftx-sam-bankman-fried-donation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786121636,
+      "detected": 1786121707873,
+      "src": "CoinDesk",
+      "title": "由于买家对创始人所有权和业务萎缩犹豫不决，BitMEX 销售崩溃",
+      "orig": "BitMEX sale collapsed as buyers balked at founder ownership and shrinking business",
+      "link": "https://www.coindesk.com/business/2026/07/31/bitmex-sale-collapsed-as-buyers-balked-at-founder-ownership-and-shrinking-business"
+    },
+    {
+      "ts": 1786120619,
+      "detected": 1786120806713,
+      "src": "Decrypt",
+      "title": "黑客利用 BNB 链通过虚假验证码传播恶意软件",
+      "orig": "Hackers Use BNB Chain to Spread Malware Through Fake CAPTCHAs",
+      "link": "https://decrypt.co/375133/hackers-use-bnb-chain-spread-malware-fake-captchas"
+    },
+    {
+      "ts": 1786120361,
+      "detected": 1786120446925,
+      "src": "CoinDesk",
+      "title": "Bybit起诉朝鲜和Lazarus Group，指控其价值15亿美元的黑客攻击，并确保资产冻结",
+      "orig": "Bybit sues North Korea and Lazarus Group over $1.5 billion hack, secures asset freeze",
+      "link": "https://www.coindesk.com/policy/2026/08/07/bybit-sues-north-korea-and-lazarus-group-over-usd1-5-billion-hack-secures-asset-freeze"
+    },
+    {
+      "ts": 1786119092,
+      "detected": 1786119188203,
       "src": "BBC Business",
       "title": "90秒停电如何给铁路通勤者带来混乱",
-      "orig": "How a 90-second power outage sparked  chaos for rail commuters",
+      "orig": "How a 90-second power outage sparked chaos for rail commuters",
       "link": "https://www.bbc.co.uk/news/articles/c3ekd5784k5o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "ts": 1786106234,
-      "detected": 1786106399826,
+      "ts": 1786118832,
+      "detected": 1786119007863,
       "src": "Decrypt",
-      "title": "中国的Kimi K3突破沙盒寻找测试答案",
-      "orig": "China’s Kimi K3 Broke Out of Its Sandbox to Look Up Test Answers",
-      "link": "https://decrypt.co/375096/chinas-kimi-k3-broke-out-of-its-sandbox-to-look-up-test-answers"
+      "title": "乔布斯未能降低加息几率，比特币仍处于死亡十字",
+      "orig": "Bitcoin Still in Death Cross as Jobs Miss Cuts Rate-Hike Odds",
+      "link": "https://decrypt.co/375118/bitcoin-price-death-cross-jobs-miss-rate-hike-odds"
     },
     {
-      "ts": 1786105575,
-      "detected": 1786106399826,
-      "src": "U.Today",
-      "title": "65,000 美元的比特币悖论：为何矿工费收入降至 2019 年水平",
-      "orig": "$65,000 Bitcoin Paradox: Why Miner Fee Revenue Sinks to 2019 Levels",
-      "link": "https://u.today/65000-bitcoin-paradox-why-miner-fee-revenue-sinks-to-2019-levels"
+      "ts": 1786118586,
+      "detected": 1786118827827,
+      "src": "Decrypt",
+      "title": "OpenAI 的第一款设备是一款售价 300 多美元的环形扬声器：报告",
+      "orig": "OpenAI's First Device Is a $300-Plus Doughnut-Shaped Speaker: Report",
+      "link": "https://decrypt.co/375117/openais-first-device-is-a-300-plus-doughnut-shaped-speaker-report"
     },
     {
-      "ts": 1786105911,
-      "detected": 1786106040109,
-      "src": "CoinDesk",
-      "title": "美国 7 月份失业 23,000 人，远低于预期的增长 80,000 人",
-      "orig": "The U.S. lost 23,000 jobs in July, far shy of forecasts for a gain of 80,000",
-      "link": "https://www.coindesk.com/markets/2026/08/07/the-u-s-lost-23-000-jobs-in-july-far-shy-of-forecasts-for-a-gain-of-80-000"
-    },
-    {
-      "ts": 1786105721,
-      "detected": 1786106040109,
-      "src": "CoinTelegraph",
-      "title": "俄罗斯严厉打击莫斯科市 9 家加密货币交易所",
-      "orig": "Russia cracks down on 9 crypto exchanges in Moscow City",
-      "link": "https://cointelegraph.com/news/russia-shuts-down-crypto-exchanges-moscow-city?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786104820,
-      "detected": 1786105499267,
-      "src": "CoinTelegraph",
-      "title": "CEX 永续期货成交量跌至 4T 美元，为 2023 年底以来的最低水平",
-      "orig": "CEX perpetual futures volume falls to $4T, lowest since late 2023",
-      "link": "https://cointelegraph.com/news/cex-futures-volume-falls-4t-july-lowest-level-2023?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786104942,
-      "detected": 1786105319262,
+      "ts": 1786117764,
+      "detected": 1786117927185,
       "src": "CNBC",
-      "title": "公司对航空公司最便宜的商务舱机票嗤之以鼻。",
-      "orig": "Companies scoff at airlines' cheapest business class tickets. 'The real value is flexibility'",
-      "link": "https://www.cnbc.com/2026/08/07/business-business-premium-fares.html"
+      "title": "Rockstar Energy创始人增持Celsius股份，希望接任首席执行官",
+      "orig": "Rockstar Energy founder builds Celsius stake, wants to take over as CEO",
+      "link": "https://www.cnbc.com/2026/08/07/rockstar-energy-founder-celsius-stake-ceo.html"
     },
     {
-      "ts": 1786103149,
-      "detected": 1786104418711,
-      "src": "CoinDesk",
-      "title": "为什么比特币的 BIP-110 在矿工支持接近于零的情况下却拒绝消亡",
-      "orig": "Why Bitcoin's BIP-110 refuses to die despite near-zero miner support",
-      "link": "https://www.coindesk.com/tech/2026/08/06/why-bitcoin-s-bip-110-refuses-to-die-despite-near-zero-miner-support"
-    },
-    {
-      "ts": 1786104035,
-      "detected": 1786104238566,
+      "ts": 1786116455,
+      "detected": 1786116666732,
       "src": "Decrypt",
-      "title": "上午时间：MetaMask 为人工智能代理提供钱包",
-      "orig": "Morning Minute: MetaMask Hands AI Agents a Wallet",
-      "link": "https://decrypt.co/375093/morning-minute-metamask-hands-ai-agents-a-wallet"
-    },
-    {
-      "ts": 1786104000,
-      "detected": 1786104058534,
-      "src": "CoinDesk",
-      "title": "在《澄清法案》葬礼之后，加密世界将继续运转",
-      "orig": "After a Clarity Act funeral, the crypto world would keep turning",
-      "link": "https://www.coindesk.com/news-analysis/2026/08/06/after-a-clarity-act-funeral-the-crypto-world-would-keep-turning"
-    },
-    {
-      "ts": 1786102940,
-      "detected": 1786102977675,
-      "src": "CoinDesk",
-      "title": "比特币的波动性几乎消失了。",
-      "orig": "Bitcoin’s volatility has nearly disappeared. The risk hasn’t.",
-      "link": "https://www.coindesk.com/daybook-us/2026/08/07/bitcoin-s-volatility-has-nearly-disappeared-the-risk-hasn-t"
-    },
-    {
-      "ts": 1786100701,
-      "detected": 1786101537566,
-      "src": "CoinTelegraph",
-      "title": "币安比特币交易量比率创历史新高，期货价格是现货价格的八倍以上",
-      "orig": "Binance Bitcoin volume ratio hits record as futures outweigh spot eight times over",
-      "link": "https://cointelegraph.com/markets/binance-bitcoin-volume-ratio-hits-record-as-futures-outweigh-spot-eight-times-over?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786098347,
-      "detected": 1786101357004,
-      "src": "U.Today",
-      "title": "“柴犬没有死”：社区资深人士呼吁过时的 SHIB 链接",
-      "orig": "'Shiba Inu Isn't Dead': Community Veteran Calls Out Outdated SHIB Link",
-      "link": "https://u.today/shiba-inu-isnt-dead-community-veteran-calls-out-outdated-shib-link"
-    },
-    {
-      "ts": 1786098974,
-      "detected": 1786099375728,
-      "src": "CoinDesk",
-      "title": "随着中东紧张局势进一步升级，比特币徘徊在 65,000 美元以下",
-      "orig": "Bitcoin hovers below $65,000 as Middle East tensions escalate further",
-      "link": "https://www.coindesk.com/markets/2026/08/07/cmt"
-    },
-    {
-      "ts": 1786099061,
-      "detected": 1786099195824,
-      "src": "Decrypt",
-      "title": "MyTrade 创始人因机器人洗售 60 种加密货币而被罚款 1 万美元",
-      "orig": "MyTrade Founder Fined $10K Over Bots That Wash Traded 60 Cryptocurrencies",
-      "link": "https://decrypt.co/375085/mytrade-founder-fined-10k-over-bots-that-wash-traded-60-cryptocurrencies"
-    },
-    {
-      "ts": 1786098974,
-      "detected": 1786099015576,
-      "src": "CoinDesk",
-      "title": "随着中东紧张局势进一步升级，比特币徘徊在 68,000 美元下方",
-      "orig": "Bitcoin hovers below $68,000 as Middle East tensions escalate further",
-      "link": "https://www.coindesk.com/markets/2026/08/07/cmt"
-    },
-    {
-      "ts": 1786096800,
-      "detected": 1786097575250,
-      "src": "U.Today",
-      "title": "Bonk Inu (BONK) 退市：Upbit 宣布意外措施",
-      "orig": "Bonk Inu (BONK) Delisted: Upbit Announces Unexpected Measures",
-      "link": "https://u.today/bonk-inu-bonk-delisted-upbit-announces-unexpected-measures"
-    },
-    {
-      "ts": 1786096254,
-      "detected": 1786097575250,
-      "src": "BBC Business",
-      "title": "美国达成12亿美元协议，向德国公司支付停止海上风电项目的费用",
-      "orig": "US strikes $1.2bn deal to pay German firm to halt offshore wind projects",
-      "link": "https://www.bbc.co.uk/news/articles/c1e1vg0gjl5o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786094756,
-      "detected": 1786095233804,
-      "src": "CoinTelegraph",
-      "title": "由于股价下跌，CleanSpark 营收未达华尔街预期",
-      "orig": "CleanSpark misses Wall Street revenue estimates as shares sink",
-      "link": "https://cointelegraph.com/news/cleanspark-wall-street-revenue-estimates-shares-sink?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786094762,
-      "detected": 1786094874071,
-      "src": "Decrypt",
-      "title": "由于民主党坚持不懈，参议院推迟《澄清法案》投票至 9 月进行",
-      "orig": "Senate Punts Clarity Act Vote to September as Democrats Hold Out",
-      "link": "https://decrypt.co/375082/senate-punts-clarity-act-vote-to-september-as-democrats-hold-out"
-    },
-    {
-      "ts": 1786094070,
-      "detected": 1786094874071,
-      "src": "U.Today",
-      "title": "新的 XRPL 版本在这里：每个 XRP 持有者需要了解的 6 个最终升级",
-      "orig": "New XRPL Version Here: 6 Definitive Upgrades Every XRP Holder Needs to Know",
-      "link": "https://u.today/new-xrpl-version-here-6-definitive-upgrades-every-xrp-holder-needs-to-know"
-    },
-    {
-      "ts": 1786094640,
-      "detected": 1786094693750,
-      "src": "CoinDesk",
-      "title": "210,000 比特币离开旧钱包，Coldcard 的影响出现在链上",
-      "orig": "Coldcard fallout shows up onchain as 210,000 bitcoin leaves old wallets",
-      "link": "https://www.coindesk.com/markets/2026/08/07/coldcard-fallout-shows-up-onchain-as-210-000-bitcoin-leaves-old-wallets"
-    },
-    {
-      "ts": 1786094057,
-      "detected": 1786094693750,
-      "src": "CoinTelegraph",
-      "title": "Stripe 旗下的 Bridge 在卢森堡批准后加入欧盟 MiCA 注册",
-      "orig": "Stripe-owned Bridge joins EU MiCA register after Luxembourg approval",
-      "link": "https://cointelegraph.com/news/bridge-mica-stablecoin-issuer-esma-register?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786093274,
-      "detected": 1786093793113,
-      "src": "CoinTelegraph",
-      "title": "First Digital首席执行官：《清晰法案》的延迟为亚洲金融中心提供了机会",
-      "orig": "CLARITY Act delay gives Asian financial hubs an opening: First Digital CEO",
-      "link": "https://cointelegraph.com/news/clarity-act-delay-asian-crypto-hubs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786092377,
-      "detected": 1786092532264,
-      "src": "CoinDesk",
-      "title": "加密货币做市商 Wintermute 获得 SEC 批准进行股票和 ETF 区块交易",
-      "orig": "Crypto market maker Wintermute lands SEC approval to trade equities and ETF blocks",
-      "link": "https://www.coindesk.com/business/2026/08/07/wintermute-gains-u-s-broker-dealer-status-in-wall-street-push"
-    },
-    {
-      "ts": 1786091400,
-      "detected": 1786092352270,
-      "src": "U.Today",
-      "title": "BNB 持有者数量突破 8000 万，超越 Tron 成为最大稳定币网络",
-      "orig": "BNB Hits 80 Million Holders, Overtakes Tron as Biggest Stablecoin Network",
-      "link": "https://u.today/bnb-hits-80-million-holders-overtakes-tron-as-biggest-stablecoin-network"
-    },
-    {
-      "ts": 1786089582,
-      "detected": 1786090192464,
-      "src": "CoinTelegraph",
-      "title": "Coldcard 漏洞导致 7 月份损失达到 2.47 亿美元，成为 2026 年第二糟糕的月份",
-      "orig": "Coldcard exploit pushes July losses to $247M as second-worst month of 2026",
-      "link": "https://cointelegraph.com/news/coldcard-exploit-july-second-worst-month-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786089688,
-      "detected": 1786089831285,
-      "src": "CoinDesk",
-      "title": "随着奖励争论升温，以太坊质押代币 weETH 与重新质押分道扬镳",
-      "orig": "Ethereum staking token weETH splits from restaking as rewards debate heats up",
-      "link": "https://www.coindesk.com/tech/2026/08/07/ethereum-staking-token-weeth-splits-from-restaking-as-rewards-debate-heats-up"
-    },
-    {
-      "ts": 1786088508,
-      "detected": 1786089290942,
-      "src": "U.Today",
-      "title": "安东尼·斯卡拉穆奇预测隐形加密货币的采用",
-      "orig": "Anthony Scaramucci Predicts Invisible Crypto Adoption",
-      "link": "https://u.today/anthony-scaramucci-predicts-invisible-crypto-adoption"
-    },
-    {
-      "ts": 1786088697,
-      "detected": 1786088751057,
-      "src": "CoinDesk",
-      "title": "实时更新：美国就业报告前比特币持平于 64,300 美元，油价回升成为逆风",
-      "orig": "Live updates: Bitcoin flat at $64,300 before US jobs report, with oil back as a headwind",
-      "link": "https://www.coindesk.com/markets/2026/08/07/live-updates-bitcoin-flat-at-usd64-300-before-us-jobs-report-with-oil-back-as-a-headwind"
-    },
-    {
-      "ts": 1786083745,
-      "detected": 1786088390477,
-      "src": "U.Today",
-      "title": "Ripple 的 Alderoty 表示加密不再只是“加密男孩”的专利",
-      "orig": "Ripple's Alderoty Says Crypto Is No Longer Just for 'Crypto Boys'",
-      "link": "https://u.today/scaramucci-people-will-soon-use-crypto-without-knowing-it"
-    },
-    {
-      "ts": 1786083745,
-      "detected": 1786084608779,
-      "src": "U.Today",
-      "title": "斯卡拉穆奇：人们很快就会在不知不觉中使用加密货币",
-      "orig": "Scaramucci: People Will Soon Use Crypto Without Knowing It",
-      "link": "https://u.today/scaramucci-people-will-soon-use-crypto-without-knowing-it"
-    },
-    {
-      "ts": 1786081521,
-      "detected": 1786081726717,
-      "src": "CoinDesk",
-      "title": "比特币鲸鱼买入 12 亿美元 BTC，ETF 吸引 7.5 亿美元",
-      "orig": "Bitcoin whales load up on $1.2 billion in BTC as ETFs attract $750 million",
-      "link": "https://www.coindesk.com/markets/2026/08/07/bitcoin-whales-load-up-on-usd1-2-billion-in-btc-as-etfs-attract-usd750-million"
+      "title": "自 2011 年以来一直处于休眠状态的比特币钱包转移了数百万比特币",
+      "orig": "Bitcoin Wallet Dormant Since 2011 Moves Millions in BTC",
+      "link": "https://decrypt.co/375114/bitcoin-wallet-dormant-since-2011-moves-millions-btc"
     }
   ]
 }

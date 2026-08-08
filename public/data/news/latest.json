@@ -1,6 +1,483 @@
 {
   "items": [
     {
+      "s": "XRP Exchange Reserve Jumps Following Demotion to Top 6 Crypto Asset",
+      "t": "2026-08-08T15:36:27.000Z",
+      "ts": 1786203387,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-exchange-reserve-jumps-following-demotion-to-top-6-crypto-asset",
+      "s_cn": "XRP 交易所储备在降级至前 6 名加密资产后跃升",
+      "_ts": 1786204262221
+    },
+    {
+      "s": "US Senate to vote on advancing CLARITY Act in September after Thune files cloture",
+      "t": "2026-08-08T15:08:06.000Z",
+      "ts": 1786201686,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Thune 申请终止后，美国参议院将于 9 月就推进 CLARITY 法案进行投票",
+      "_ts": 1786202795628
+    },
+    {
+      "s": "Brazil's central bank orders exchanges to delay large crypto transfers abroad",
+      "t": "2026-08-08T15:25:38.000Z",
+      "ts": 1786202738,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/08/brazil-s-central-bank-orders-exchanges-to-delay-large-crypto-transfers-abroad",
+      "s_cn": "巴西央行命令交易所推迟大规模加密货币海外转账",
+      "_ts": 1786202758750
+    },
+    {
+      "s": "US Senate to vote on advancing CLARITY Act on Sept. 15 after Thune files cloture",
+      "t": "2026-08-08T15:08:06.000Z",
+      "ts": 1786201686,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Thune 申请终止后，美国参议院将于 9 月 15 日就推进 CLARITY 法案进行投票",
+      "_ts": 1786202189535
+    },
+    {
+      "s": "88% Faster? Binance Smart Chain Upgrade Pushes Throughput to 2,324 TPS",
+      "t": "2026-08-08T14:50:28.000Z",
+      "ts": 1786200628,
+      "src": "U.Today",
+      "link": "https://u.today/88-faster-binance-smart-chain-upgrade-pushes-throughput-to-2324-tps",
+      "s_cn": "快 88%？",
+      "_ts": 1786201257796
+    },
+    {
+      "s": "Is Hyperlabs Selling? New 433,025 HYPE Unlock Stirs Concerns",
+      "t": "2026-08-08T14:35:36.000Z",
+      "ts": 1786199736,
+      "src": "U.Today",
+      "link": "https://u.today/is-hyperlabs-selling-new-433025-hype-unlock-stirs-concerns",
+      "s_cn": "Hyperlabs 卖得好吗？",
+      "_ts": 1786200349807
+    },
+    {
+      "s": "Robinhood Crypto Chief Explains Why There Are 'Two Wolves' Inside Robinhood Chain",
+      "t": "2026-08-08T14:01:05.000Z",
+      "ts": 1786197665,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375158/robinhood-crypto-two-wolves-robinhood-chain-rwa-meme-coins",
+      "s_cn": "Robinhood 加密负责人解释了为什么 Robinhood 链内有“两只狼”",
+      "_ts": 1786197721392
+    },
+    {
+      "s": "Trillions in institutional money to flow into bitcoin, says Bitwise's Matt Hougan",
+      "t": "2026-08-08T14:00:00.000Z",
+      "ts": 1786197600,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/08/trillions-in-institutional-money-to-flow-into-bitcoin-says-bitwise-s-matt-hougan",
+      "s_cn": "Bitwise 的 Matt Hougan 表示，数万亿机构资金将流入比特币",
+      "_ts": 1786197648744
+    },
+    {
+      "s": "Privacy on XRP? XRPL's First Privacy Amendment Set to Change the Game",
+      "t": "2026-08-08T12:45:44.000Z",
+      "ts": 1786193144,
+      "src": "U.Today",
+      "link": "https://u.today/privacy-on-xrp-xrpls-first-privacy-amendment-set-to-change-the-game",
+      "s_cn": "XRP 的隐私性？",
+      "_ts": 1786196741404
+    },
+    {
+      "s": "Bitcoin will never fall below $60K again: Nansen founder",
+      "t": "2026-08-08T13:30:00.000Z",
+      "ts": 1786195800,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/magazine/bitcoin-will-never-fall-below-60k-again-nansen-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Nansen创始人：比特币永远不会再跌破6万美元",
+      "_ts": 1786195882143
+    },
+    {
+      "s": "Why trillion-dollar asset manager T. Rowe Price put memecoins in its crypto ETF",
+      "t": "2026-08-08T13:00:00.000Z",
+      "ts": 1786194000,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/06/why-trillion-dollar-asset-manager-t-rowe-price-put-memecoins-in-its-crypto-etf",
+      "s_cn": "为什么万亿美元资产管理公司 T. Rowe Price 将 memecoin 放入其加密 ETF 中",
+      "_ts": 1786194040652
+    },
+    {
+      "s": "Is football AI-proof? Why tech investors wanted a slice of the World Cup",
+      "t": "2026-08-08T12:36:29.000Z",
+      "ts": 1786192589,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cd7l4e3v238o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "足球能防人工智能吗？",
+      "_ts": 1786192915256
+    },
+    {
+      "s": "Cyclospora fears lead consumers to lose their appetite for salads",
+      "t": "2026-08-08T12:00:01.000Z",
+      "ts": 1786190401,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/08/cyclospora-salads-lettuce-restaurants.html",
+      "s_cn": "对环孢菌的恐惧导致消费者对沙拉失去胃口",
+      "_ts": 1786190435897
+    },
+    {
+      "s": "Coinbase Delists Five Crypto Tokens in Fresh Shakeup",
+      "t": "2026-08-08T10:45:18.000Z",
+      "ts": 1786185918,
+      "src": "U.Today",
+      "link": "https://u.today/coinbase-delists-five-crypto-tokens-in-fresh-shakeup",
+      "s_cn": "Coinbase 在新的重组中下架了五种加密代币",
+      "_ts": 1786189213925
+    },
+    {
+      "s": "DOGE Security Warning: Dogecoin Contributor Tells Holders 'One More Time' Why It Matters",
+      "t": "2026-08-08T09:30:55.000Z",
+      "ts": 1786181455,
+      "src": "U.Today",
+      "link": "https://u.today/doge-security-warning-dogecoin-contributor-tells-holders-one-more-time-why-it-matters",
+      "s_cn": "DOGE 安全警告：狗狗币贡献者“再一次”告诉持有者为什么这很重要",
+      "_ts": 1786185634649
+    },
+    {
+      "s": "U.S. Senate opens first stage of crypto Clarity Act voting to give bill a chance next month",
+      "t": "2026-08-08T09:07:24.000Z",
+      "ts": 1786180044,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/08/u-s-senate-opens-first-stage-of-crypto-clarity-act-voting-to-give-bill-a-chance-next-month",
+      "s_cn": "美国参议院开启加密货币清晰度法案第一阶段投票，下个月为该法案提供机会",
+      "_ts": 1786180232558
+    },
+    {
+      "s": "Another Bitcoin infrastructure exploit hits, this time draining Lightning payment servers",
+      "t": "2026-08-08T07:46:04.000Z",
+      "ts": 1786175164,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/08/another-bitcoin-infrastructure-exploit-hits-this-time-draining-merchant-lightning-nodes",
+      "s_cn": "又一个比特币基础设施漏洞袭来，这一次耗尽了闪电支付服务器的资源",
+      "_ts": 1786175370531
+    },
+    {
+      "s": "Another bitcoin infrastructure exploit hits, this time draining merchant Lightning nodes",
+      "t": "2026-08-08T07:46:04.000Z",
+      "ts": 1786175164,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/08/another-bitcoin-infrastructure-exploit-hits-this-time-draining-merchant-lightning-nodes",
+      "s_cn": "另一个比特币基础设施漏洞袭来，这次耗尽了商业闪电节点",
+      "_ts": 1786175190362
+    },
+    {
+      "s": "Domestic stablecoins could boost demand for dollar-backed tokens: IMF",
+      "t": "2026-08-08T06:21:08.000Z",
+      "ts": 1786170068,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/imf-domestic-stablecoins-dollar-token-demand?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "国际货币基金组织：国内稳定币可能会增加对美元支持代币的需求",
+      "_ts": 1786170509243
+    },
+    {
+      "s": "XRP Flirts With Sub-$1 Territory as Clarity Act Fails in August: Is This the Ultimate Buying Zone?",
+      "t": "2026-08-08T04:00:00.000Z",
+      "ts": 1786161600,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-flirts-with-sub-1-territory-as-clarity-act-fails-in-august-is-this-the-ultimate-buying-zone",
+      "s_cn": "由于 8 月份澄清法案失败，XRP 与低于 1 美元的区域调情：这是最终的购买区域吗？",
+      "_ts": 1786162585451
+    },
+    {
+      "s": "US court backs Bybit’s bid to trace funds from $1.5B North Korea hack",
+      "t": "2026-08-08T04:11:53.000Z",
+      "ts": 1786162313,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bybit-us-court-trace-funds-north-korea-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "美国法院支持 Bybit 追踪朝鲜黑客攻击 $1.5B 资金的计划",
+      "_ts": 1786162585451
+    },
+    {
+      "s": "New XRP Ledger amendments target $530 million in tokenized Wall Street assets",
+      "t": "2026-08-08T03:30:00.000Z",
+      "ts": 1786159800,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/07/new-xrp-ledger-amendments-target-usd530-million-in-tokenized-wall-street-assets",
+      "s_cn": "新的 XRP Ledger 修正案目标是 5.3 亿美元的代币化华尔街资产",
+      "_ts": 1786159884062
+    },
+    {
+      "s": "522 Billion Outflow on Shiba Inu (SHIB) in Last 24 Hours: Recovery Cancelled",
+      "t": "2026-08-08T03:00:00.000Z",
+      "ts": 1786158000,
+      "src": "U.Today",
+      "link": "https://u.today/522-billion-outflow-on-shiba-inu-shib-in-last-24-hours-recovery-cancelled",
+      "s_cn": "过去 24 小时内柴犬 (SHIB) 资金流出 5220 亿美元：复苏被取消",
+      "_ts": 1786158983403
+    },
+    {
+      "s": "Bitcoin holders risk losing real BTC if they sell coins from BIP-110 fork, says developer",
+      "t": "2026-08-08T02:30:00.000Z",
+      "ts": 1786156200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/08/bitcoin-holders-risk-losing-real-btc-if-they-sell-coins-from-bip-110-fork-says-developer",
+      "s_cn": "开发商表示，如果比特币持有者通过 BIP-110 分叉出售代币，他们将面临失去真实 BTC 的风险",
+      "_ts": 1786156282197
+    },
+    {
+      "s": "Solana (SOL), Shiba Inu (SHIB), XRP and Cardano (ADA) Price Analysis For August 8: What Can Fuel the Recovery?",
+      "t": "2026-08-08T00:01:00.000Z",
+      "ts": 1786147260,
+      "src": "U.Today",
+      "link": "https://u.today/solana-sol-shiba-inu-shib-xrp-and-cardano-ada-price-analysis-for-august-8-what-can-fuel-the",
+      "s_cn": "Solana (SOL)、Shiba Inu (SHIB)、XRP 和 Cardano (ADA) 8 月 8 日价格分析：什么可以推动复苏？",
+      "_ts": 1786148179497
+    },
+    {
+      "s": "Donald Trump’s media company to terminate Crypto.com deal",
+      "t": "2026-08-07T21:39:36.000Z",
+      "ts": 1786138776,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/donald-trump-media-company-crypto-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "唐纳德·特朗普的媒体公司将终止 Crypto.com 交易",
+      "_ts": 1786139535113
+    },
+    {
+      "s": "Trump-Backed American Bitcoin director Justin Mateen buys nearly $2 million of ABTC stock",
+      "t": "2026-08-07T20:20:00.000Z",
+      "ts": 1786134000,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/07/trump-backed-american-bitcoin-director-justin-mateen-buys-nearly-usd2-million-of-abtc-stock",
+      "s_cn": "特朗普支持的美国比特币董事 Justin Mateen 购买了近 200 万美元的 ABTC 股票",
+      "_ts": 1786137553902
+    },
+    {
+      "s": "Trump Media pulls back from crypto, scraps Crypto.com's CRO token treasury deal",
+      "t": "2026-08-07T21:13:21.000Z",
+      "ts": 1786137201,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/07/trump-media-pulls-back-from-crypto-scraps-crypto-com-cro-treasury-deal",
+      "s_cn": "特朗普媒体退出加密货币并取消 Crypto.com 的 CRO 代币财务交易",
+      "_ts": 1786137553902
+    },
+    {
+      "s": "Trump Media Abandons Crypto Treasury, Prediction Market Ventures",
+      "t": "2026-08-07T21:05:59.000Z",
+      "ts": 1786136759,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375166/trump-media-abandons-crypto-treasury-prediction-market",
+      "s_cn": "特朗普媒体放弃加密货币财政部和预测市场风险投资公司",
+      "_ts": 1786136834129
+    },
+    {
+      "s": "Treasury Sanctions Crypto Exchanges It Says Laundered Millions for Iran",
+      "t": "2026-08-07T20:28:33.000Z",
+      "ts": 1786134513,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375163/treasury-sanctions-crypto-exchanges-laundered-millions-iran",
+      "s_cn": "财政部制裁加密货币交易所，称其为伊朗洗钱数百万美元",
+      "_ts": 1786134672641
+    },
+    {
+      "s": "Crypto Has 'Ticking Clock' Problem, Former SEC Official Says",
+      "t": "2026-08-07T19:58:07.000Z",
+      "ts": 1786132687,
+      "src": "U.Today",
+      "link": "https://u.today/crypto-has-ticking-clock-problem-former-sec-official-says",
+      "s_cn": "前 SEC 官员表示，加密货币存在“滴答作响”的问题",
+      "_ts": 1786133412754
+    },
+    {
+      "s": "US Treasury’s OFAC sanctions 2 Iran-linked crypto exchanges",
+      "t": "2026-08-07T20:02:20.000Z",
+      "ts": 1786132940,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/us-treasury-sanctions-iran-crypto-exchanges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "美国财政部 OFAC 制裁 2 家与伊朗有关的加密货币交易所",
+      "_ts": 1786133412754
+    },
+    {
+      "s": "Bitcoin Payment Service BTCPay Warns Critical Flaw Is Under Active Attack",
+      "t": "2026-08-07T20:00:34.000Z",
+      "ts": 1786132834,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375159/bitcoin-payment-service-btcpay-critical-flaw-active-attack",
+      "s_cn": "比特币支付服务 BTCPay 警告严重缺陷正受到积极攻击",
+      "_ts": 1786133052280
+    },
+    {
+      "s": "Flock Wanted to Turn 350,000 Uber Drivers Into a Nationwide Plate-Scanning Fleet",
+      "t": "2026-08-07T19:18:41.000Z",
+      "ts": 1786130321,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375149/flock-cameras-uber-drivers-nationwide-plate-scanning-fleet",
+      "s_cn": "Flock 希望将 350,000 名 Uber 司机变成一支全国性的车牌扫描车队",
+      "_ts": 1786130530821
+    },
+    {
+      "s": "Goodwin considers selling part of defence business",
+      "t": "2026-08-07T15:22:51.000Z",
+      "ts": 1786116171,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c20dgpl0z4jo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "古德温考虑出售部分国防业务",
+      "_ts": 1786128190355
+    },
+    {
+      "s": "U.S. widens Iran crypto crackdown with sanctions on two exchanges",
+      "t": "2026-08-07T18:42:44.000Z",
+      "ts": 1786128164,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/07/u-s-widens-iran-crypto-crackdown-with-sanctions-on-two-exchanges",
+      "s_cn": "美国扩大对伊朗加密货币的打击，对两家交易所实施制裁",
+      "_ts": 1786128190355
+    },
+    {
+      "s": "Burger King overtakes Wendy's as the nation's second-largest burger chain",
+      "t": "2026-08-07T18:19:39.000Z",
+      "ts": 1786126779,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/07/burger-king-wendys-hamburger-restaurants.html",
+      "s_cn": "汉堡王超越温迪成为全美第二大汉堡连锁店",
+      "_ts": 1786126929651
+    },
+    {
+      "s": "Bitcoin Mining Giant Sells $46 Million Worth of BTC",
+      "t": "2026-08-07T17:58:38.000Z",
+      "ts": 1786125518,
+      "src": "U.Today",
+      "link": "https://u.today/bitcoin-mining-giant-sells-46-million-worth-of-btc",
+      "s_cn": "比特币矿业巨头出售价值 4600 万美元的 BTC",
+      "_ts": 1786126569530
+    },
+    {
+      "s": "XRP at a Crossroads as Senate Punts on Clarity Act",
+      "t": "2026-08-07T17:36:41.000Z",
+      "ts": 1786124201,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375136/xrp-price-crossroads-senate-punts-clarity-act",
+      "s_cn": "参议院对《澄清法案》下注，XRP 正处于十字路口",
+      "_ts": 1786124408226
+    },
+    {
+      "s": "Circle expands USDC to OKX ecosystem with X Layer launch",
+      "t": "2026-08-07T17:36:45.000Z",
+      "ts": 1786124205,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/circle-native-usdc-okx-x-layer-cctp?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Circle 通过推出 X Layer 将 USDC 扩展到 OKX 生态系统",
+      "_ts": 1786124408226
+    },
+    {
+      "s": "Morgan Stanley Posts Three-Day Bitcoin Buy Streak",
+      "t": "2026-08-07T17:04:48.000Z",
+      "ts": 1786122288,
+      "src": "U.Today",
+      "link": "https://u.today/morgan-stanley-posts-three-day-bitcoin-buy-streak",
+      "s_cn": "摩根士丹利连续三天买入比特币",
+      "_ts": 1786123868147
+    },
+    {
+      "s": "New Bug Targets Web-Based Crypto Wallets: How 12-Year-Old Code Bug Cost Investors $5.7 Million",
+      "t": "2026-08-07T17:01:30.000Z",
+      "ts": 1786122090,
+      "src": "U.Today",
+      "link": "https://u.today/new-bug-targets-web-based-crypto-wallets-how-12-year-old-code-bug-cost-investors-57-million",
+      "s_cn": "新漏洞瞄准基于网络的加密钱包：12 年之久的代码漏洞如何让投资者损失 570 万美元",
+      "_ts": 1786122968202
+    },
+    {
+      "s": "Reform UK chair calls for probe into SBF-linked donation: Report",
+      "t": "2026-08-07T17:03:50.000Z",
+      "ts": 1786122230,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/reform-uk-probe-ftx-sam-bankman-fried-donation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "英国改革委员会主席呼吁调查与 SBF 相关的捐赠：报告",
+      "_ts": 1786122607464
+    },
+    {
+      "s": "BitMEX sale collapsed as buyers balked at founder ownership and shrinking business",
+      "t": "2026-08-07T16:53:56.000Z",
+      "ts": 1786121636,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/07/31/bitmex-sale-collapsed-as-buyers-balked-at-founder-ownership-and-shrinking-business",
+      "s_cn": "由于买家对创始人所有权和业务萎缩犹豫不决，BitMEX 销售崩溃",
+      "_ts": 1786121707857
+    },
+    {
+      "s": "Hackers Use BNB Chain to Spread Malware Through Fake CAPTCHAs",
+      "t": "2026-08-07T16:36:59.000Z",
+      "ts": 1786120619,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375133/hackers-use-bnb-chain-spread-malware-fake-captchas",
+      "s_cn": "黑客利用 BNB 链通过虚假验证码传播恶意软件",
+      "_ts": 1786120806697
+    },
+    {
+      "s": "Bybit sues North Korea and Lazarus Group over $1.5 billion hack, secures asset freeze",
+      "t": "2026-08-07T16:32:41.000Z",
+      "ts": 1786120361,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/07/bybit-sues-north-korea-and-lazarus-group-over-usd1-5-billion-hack-secures-asset-freeze",
+      "s_cn": "Bybit起诉朝鲜和Lazarus Group，指控其价值15亿美元的黑客攻击，并确保资产冻结",
+      "_ts": 1786120446900
+    },
+    {
+      "s": "How a 90-second power outage sparked chaos for rail commuters",
+      "t": "2026-08-07T16:11:32.000Z",
+      "ts": 1786119092,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c3ekd5784k5o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "90秒停电如何给铁路通勤者带来混乱",
+      "_ts": 1786119188187
+    },
+    {
+      "s": "Bitcoin Still in Death Cross as Jobs Miss Cuts Rate-Hike Odds",
+      "t": "2026-08-07T16:07:12.000Z",
+      "ts": 1786118832,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375118/bitcoin-price-death-cross-jobs-miss-rate-hike-odds",
+      "s_cn": "乔布斯未能降低加息几率，比特币仍处于死亡十字",
+      "_ts": 1786119007847
+    },
+    {
+      "s": "OpenAI's First Device Is a $300-Plus Doughnut-Shaped Speaker: Report",
+      "t": "2026-08-07T16:03:06.000Z",
+      "ts": 1786118586,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375117/openais-first-device-is-a-300-plus-doughnut-shaped-speaker-report",
+      "s_cn": "OpenAI 的第一款设备是一款售价 300 多美元的环形扬声器：报告",
+      "_ts": 1786118827815
+    },
+    {
+      "s": "How 90-second power outage sparked chaos for rail commuters",
+      "t": "2026-08-07T12:30:07.000Z",
+      "ts": 1786105807,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c3ekd5784k5o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "90秒停电如何给铁路通勤者带来混乱",
+      "_ts": 1786118107322
+    },
+    {
+      "s": "Rockstar Energy founder builds Celsius stake, wants to take over as CEO",
+      "t": "2026-08-07T15:49:24.000Z",
+      "ts": 1786117764,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/07/rockstar-energy-founder-celsius-stake-ceo.html",
+      "s_cn": "Rockstar Energy创始人增持Celsius股份，希望接任首席执行官",
+      "_ts": 1786117927173
+    },
+    {
+      "s": "Bitcoin price tags $65.3K August high as low US jobs numbers cool Fed rate bets",
+      "t": "2026-08-07T15:23:15.000Z",
+      "ts": 1786116195,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-price-tags-653k-august-high-as-low-us-jobs-numbers-cool-fed-rate-bets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "由于美国低就业数据冷却了美联储加息押注，比特币价格在 8 月份创下 6.53 万美元高位",
+      "_ts": 1786116666721
+    },
+    {
+      "s": "Bitcoin Wallet Dormant Since 2011 Moves Millions in BTC",
+      "t": "2026-08-07T15:27:35.000Z",
+      "ts": 1786116455,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375114/bitcoin-wallet-dormant-since-2011-moves-millions-btc",
+      "s_cn": "自 2011 年以来一直处于休眠状态的比特币钱包转移了数百万比特币",
+      "_ts": 1786116666721
+    },
+    {
       "s": "OKX's Rafique doubts Clarity Act will pass, warns optimism is already priced into bitcoin",
       "t": "2026-08-07T15:22:44.000Z",
       "ts": 1786116164,
@@ -4021,485 +4498,8 @@
       "link": "https://u.today/legendary-trader-brandt-on-bitcoin-bull-market-not-urgent",
       "s_cn": "传奇交易员布兰特谈比特币：牛市“并不紧急”",
       "_ts": 1785827617212
-    },
-    {
-      "s": "FAA clears smallest Boeing 737 Max to fly after years of delays",
-      "t": "2026-08-03T20:09:19.000Z",
-      "ts": 1785787759,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/faa-boeing-737-max-certification.html",
-      "s_cn": "延误多年后，美国联邦航空管理局 (FAA) 批准最小的波音 737 Max 复飞",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Bessent’s top crypto adviser Tyler Williams exits US Treasury: Report",
-      "t": "2026-08-03T20:29:47.000Z",
-      "ts": 1785788987,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/bessent-top-crypto-adviser-tyler-williams-leaves-us-treasury-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Bessent 的顶级加密货币顾问泰勒·威廉姆斯 (Tyler Williams) 退出美国财政部：报告",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "What Is an Air-Gapped Bitcoin Wallet? Why the Coldcard Exploit Changes the Conversation About Offline Security",
-      "t": "2026-08-03T20:39:33.000Z",
-      "ts": 1785789573,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374868/what-is-air-gapped-bitcoin-wallet-coldcard-exploit-security",
-      "s_cn": "什么是气隙比特币钱包？",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Former FBI Agent Charged With Stealing Nearly $1 Million in Crypto and Using ChatGPT for Investment Advice",
-      "t": "2026-08-03T21:17:06.000Z",
-      "ts": 1785791826,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374871/former-fbi-agent-charged-stealing-crypto-using-chatgpt-advice",
-      "s_cn": "前 FBI 特工被控盗窃近 100 万美元的加密货币并利用 ChatGPT 提供投资建议",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Larry Berg named next Major League Soccer commissioner",
-      "t": "2026-08-03T22:10:13.000Z",
-      "ts": 1785795013,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/larry-berg-major-league-soccer-commissioner.html",
-      "s_cn": "拉里·伯格被任命为美国职业足球大联盟下一任专员",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "U.S. FBI intelligence agent arrested in connection with theft of $1 million in crypto",
-      "t": "2026-08-03T22:17:59.000Z",
-      "ts": 1785795479,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/03/u-s-fbi-intelligence-agent-arrested-in-connection-with-theft-of-usd1-million-in-crypto",
-      "s_cn": "美国 FBI 情报特工因盗窃 100 万美元加密货币被捕",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Marmot Researchers Turn to OnlyFans for Funding—And There Are Meme Coins Too",
-      "t": "2026-08-03T22:29:02.000Z",
-      "ts": 1785796142,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374874/marmot-researchers-onlyfans-memecoins-solana-onlymarms",
-      "s_cn": "Marmot 研究人员向 OnlyFans 寻求资助，而且还有 Meme 币",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Heatwaves are changing summer weddings - here's how to plan for one",
-      "t": "2026-08-03T23:20:15.000Z",
-      "ts": 1785799215,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cgr7qrdx4qwo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "热浪正在改变夏季婚礼 - 以下是如何规划一场婚礼",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Tokenomics: Why making AI pay is tricky",
-      "t": "2026-08-03T23:21:10.000Z",
-      "ts": 1785799270,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c872r52x7jgo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "代币经济学：为什么让人工智能付费很棘手",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Half-price rail travel extended to 18-year-olds",
-      "t": "2026-08-03T23:34:13.000Z",
-      "ts": 1785800053,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cy0jyln07r7o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "铁路旅行半价扩大到18岁",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Can Shiba Inu (SHIB) Break 100-Day Resistance? XRP Reaches Recovery Ceiling, Fears Around Bitcoin (BTC) Arise: Crypto Market Review",
-      "t": "2026-08-04T00:01:00.000Z",
-      "ts": 1785801660,
-      "src": "U.Today",
-      "link": "https://u.today/can-shiba-inu-shib-break-100-day-resistance-xrp-reaches-recovery-ceiling-fears-around-bitcoin-btc",
-      "s_cn": "柴犬 (SHIB) 能否突破 100 日阻力位？",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Boltz pauses service after wave of AI-assisted hacking attempts",
-      "t": "2026-08-04T00:03:47.000Z",
-      "ts": 1785801827,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/boltz-pauses-service-after-wave-of-ai-assisted-hacking-attempts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "在人工智能辅助黑客攻击浪潮过后，Boltz 暂停了服务",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Why is Trump Media selling early access to Trump's Truth Social posts?",
-      "t": "2026-08-04T00:17:48.000Z",
-      "ts": 1785802668,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/videos/c74g0q8eey9o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "为什么特朗普媒体出售对特朗普真相社交帖子的早期访问权？",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Caleb & Brown expands to UK, betting on untapped crypto demand",
-      "t": "2026-08-04T00:51:32.000Z",
-      "ts": 1785804692,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/caleb-brown-expands-to-uk-betting-on-untapped-crypto-demand?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Caleb & Brown 扩张至英国，押注未开发的加密货币需求",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Malaysia Blockchain Week’s OnlyFans scandal, lonely heart scammed for $3.3M: Asia Express",
-      "t": "2026-08-04T02:03:26.000Z",
-      "ts": 1785809006,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/magazine/hong-kong-lonely-heart-scammed-out-of-33m-in-crypto-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "马来西亚区块链周的 OnlyFans 丑闻，孤独的心被骗 330 万美元：亚洲快报",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Mastercard completes $1.8B BVNK acquisition in stablecoin push",
-      "t": "2026-08-04T02:58:51.000Z",
-      "ts": 1785812331,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/mastercard-completes-bvnk-acquisition-stablecoin-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "万事达卡完成 $1.8B BVNK 收购，推动稳定币发展",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Bitmine adds $19.6M in ETH, repurchases 4.5M shares",
-      "t": "2026-08-04T03:52:56.000Z",
-      "ts": 1785815576,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/bitmine-buys-10399-eth-repurchases-4-5-million-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Bitmine 增持 1960 万美元 ETH，回购 450 万股股票",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Coldcard Bitcoin theft tops $100M across 3 confirmed attack waves: Galaxy",
-      "t": "2026-08-04T04:47:13.000Z",
-      "ts": 1785818833,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/coldcard-bitcoin-theft-100-million-three-waves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Coldcard 比特币盗窃额在 3 次已确认的攻击浪潮中突破 1 亿美元：Galaxy",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "A bitcoin wallet dormant since 2013 moved $31 million, and it's not the only one",
-      "t": "2026-08-04T04:48:40.000Z",
-      "ts": 1785818920,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/a-bitcoin-wallet-dormant-since-2013-moved-usd31-million-and-it-s-not-the-only-one",
-      "s_cn": "一个自 2013 年以来一直处于休眠状态的比特币钱包转移了 3100 万美元，而且它并不是唯一一个",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Bitcoin nears $64,000 as traders look past Strategy's BTC sales and Coldcard sweeps",
-      "t": "2026-08-04T05:21:13.000Z",
-      "ts": 1785820873,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/bitcoin-nears-usd64-000-as-traders-look-past-the-fourth-coldcard-sweep",
-      "s_cn": "随着交易员回顾 Strategy 的 BTC 销售和 Coldcard 横扫，比特币接近 64,000 美元",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "A new Solana proposal aims to ramp up daily SOL Burns from $47,000 to $650,000",
-      "t": "2026-08-04T05:39:18.000Z",
-      "ts": 1785821958,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/tech/2026/08/04/a-new-solana-proposal-would-take-daily-sol-burns-from-usd47-000-to-usd650-000",
-      "s_cn": "Solana 的一项新提案旨在将每日 SOL 销毁额从 47,000 美元增加到 650,000 美元",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Early Uber Investor Urges Selling Bitcoin for Solana",
-      "t": "2026-08-04T05:42:02.000Z",
-      "ts": 1785822122,
-      "src": "U.Today",
-      "link": "https://u.today/early-uber-investor-urges-selling-bitcoin-for-solana",
-      "s_cn": "Uber 早期投资者敦促出售比特币换取 Solana",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Crypto firms still seeking frontier AI access; only select few have it",
-      "t": "2026-08-04T06:00:23.000Z",
-      "ts": 1785823223,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/few-crypto-firms-have-access-to-frontier-ai-as-cyber-threats-escalate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "加密货币公司仍在寻求前沿人工智能接入；",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "XRP holders can now borrow RLUSD on Ethereum through $280 million lending pool",
-      "t": "2026-08-04T06:12:20.000Z",
-      "ts": 1785823940,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/flare-s-wrapped-xrp-wins-approval-in-a-usd280-million-rlusd-lending-vault",
-      "s_cn": "XRP 持有者现在可以通过 2.8 亿美元的借贷池在以太坊上借入 RLUSD",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "US states sue to block Trump tariffs impacting dozens of countries",
-      "t": "2026-08-04T07:11:35.000Z",
-      "ts": 1785827495,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cy4kp8jd0ppo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "美国各州提起诉讼，要求阻止特朗普对数十个国家征收关税",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "BlackRock expands tokenized cash with new blockchain-based money market offerings",
-      "t": "2026-08-03T13:15:46.000Z",
-      "ts": 1785762946,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/blackrock-expands-tokenized-cash-with-new-blockchain-based-money-market-offerings",
-      "s_cn": "贝莱德通过基于区块链的新货币市场产品扩大代币化现金",
-      "_ts": 1785762986673
-    },
-    {
-      "s": "Morning Minute: The Coldcard Bitcoin Hack Nears $114 Million in Potential Losses",
-      "t": "2026-08-03T13:11:19.000Z",
-      "ts": 1785762679,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374830/morning-minute-the-coldcard-bitcoin-hack-nears-114-million-in-potential-losses",
-      "s_cn": "早间分钟：Coldcard 比特币黑客攻击造成的潜在损失接近 1.14 亿美元",
-      "_ts": 1785762703332
-    },
-    {
-      "s": "Are Americans ready to embrace tiny 'cars'? These companies think so",
-      "t": "2026-08-03T13:01:50.000Z",
-      "ts": 1785762110,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/electric-lsv-stellantis-fiat-toppolino.html",
-      "s_cn": "美国人准备好拥抱微型“汽车”了吗？",
-      "_ts": 1785762181176
-    },
-    {
-      "s": "Tom Lee's Bitmine bought more ether, added to stock buyback last week",
-      "t": "2026-08-03T12:53:21.000Z",
-      "ts": 1785761601,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/bitmine-bought-more-ether-added-to-stock-buyback-last-week",
-      "s_cn": "Tom Lee 的 Bitmine 购买了更多以太币，增加了上周的股票回购",
-      "_ts": 1785761624321
-    },
-    {
-      "s": "Strategy Sells $105M in Bitcoin as Dollar Reserve Hits $4B",
-      "t": "2026-08-03T12:44:29.000Z",
-      "ts": 1785761069,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374831/strategy-sells-105m-in-bitcoin-as-dollar-reserve-hits-4b",
-      "s_cn": "随着美元储备达到 4B 美元，Strategy 出售了 1.05 亿美元的比特币",
-      "_ts": 1785761146223
-    },
-    {
-      "s": "Strategy Sells $102 Million Worth of Bitcoin",
-      "t": "2026-08-03T12:26:39.000Z",
-      "ts": 1785759999,
-      "src": "U.Today",
-      "link": "https://u.today/strategy-sells-102-million-worth-of-bitcoin",
-      "s_cn": "Strategy 出售价值 1.02 亿美元的比特币",
-      "_ts": 1785760893271
-    },
-    {
-      "s": "Strategy sells 1,638 Bitcoin to fund dividends and STRC repurchases",
-      "t": "2026-08-03T12:27:07.000Z",
-      "ts": 1785760027,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/strategy-sells-bitcoin-dividend-strc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Strategy 出售 1,638 比特币以资助股息和 STRC 回购",
-      "_ts": 1785760875362
-    },
-    {
-      "s": "Bithumb sets 2028 IPO timetable as it overhauls internal controls",
-      "t": "2026-08-03T12:21:19.000Z",
-      "ts": 1785759679,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/bithumb-ipo-timetable-internal-controls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Bithumb 调整内部控制，设定 2028 年 IPO 时间表",
-      "_ts": 1785760275849
-    },
-    {
-      "s": "Strategy sold another $105 million of bitcoin last week, repurchased $81.2 million of STRC",
-      "t": "2026-08-03T12:17:10.000Z",
-      "ts": 1785759430,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/03/strategy-sold-another-usd105-million-of-bitcoin-last-week-repurchased-usd81-2-million-of-strc",
-      "s_cn": "Strategy上周又出售了1.05亿美元的比特币，回购了8120万美元的STRC",
-      "_ts": 1785759442991
-    },
-    {
-      "s": "251 Billion Shiba Inu (SHIB) Inflows: Are Investors Going Away?",
-      "t": "2026-08-03T11:15:00.000Z",
-      "ts": 1785755700,
-      "src": "U.Today",
-      "link": "https://u.today/251-billion-shiba-inu-shib-inflows-are-investors-going-away",
-      "s_cn": "2510 亿只柴犬 (SHIB) 流入：投资者会撤离吗？",
-      "_ts": 1785759390887
-    },
-    {
-      "s": "CLARITY Act failure could send crypto valuations lower: Bernstein",
-      "t": "2026-08-03T12:07:42.000Z",
-      "ts": 1785758862,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/clarity-act-failure-crypto-valuations-lower-bernstein?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "伯恩斯坦：澄清法案失败可能导致加密货币估值下降",
-      "_ts": 1785759374377
-    },
-    {
-      "s": "Live updates: Strategy sells more bitcoin; price falls to $62,400",
-      "t": "2026-08-03T10:29:23.000Z",
-      "ts": 1785752963,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/live-updates-traders-say-bitcoin-sell-off-from-usd65-000-points-to-thin-volume-not-panic-selling",
-      "s_cn": "实时更新：策略出售更多比特币；",
-      "_ts": 1785759081980
-    },
-    {
-      "s": "Bitget set to exit Japan, close all remaining positions by year-end",
-      "t": "2026-08-03T12:03:41.000Z",
-      "ts": 1785758621,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/03/bitget-set-to-exit-japan-close-all-remaining-positions-by-year-end",
-      "s_cn": "Bitget 将退出日本，年底前关闭所有剩余仓位",
-      "_ts": 1785758641318
-    },
-    {
-      "s": "Trumps’ American Bitcoin reports record BTC output, narrower Q2 loss",
-      "t": "2026-08-03T11:40:09.000Z",
-      "ts": 1785757209,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/trumps-american-bitcoin-output-narrower-q2-loss?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "特朗普的美国比特币报告比特币产量创历史新高，第二季度亏损收窄",
-      "_ts": 1785757868246
-    },
-    {
-      "s": "Bithumb now targets 2028 IPO after major internal restructuring",
-      "t": "2026-08-03T10:41:08.000Z",
-      "ts": 1785753668,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/bithumb-now-targets-2028-ip-after-major-internal-restructuring",
-      "s_cn": "经过重大内部重组后，Bithumb 现在的目标是 2028 年 IPO",
-      "_ts": 1785757803894
-    },
-    {
-      "s": "XRPL Gains Major Boost From Ripple Following Investments in ZILO and Licuido",
-      "t": "2026-08-03T11:30:06.000Z",
-      "ts": 1785756606,
-      "src": "U.Today",
-      "link": "https://u.today/xrpl-gains-major-boost-from-ripple-following-investments-in-zilo-and-licuido",
-      "s_cn": "投资 ZILO 和 Licuido 后，XRPL 从 Ripple 中获得重大提振",
-      "_ts": 1785757287027
-    },
-    {
-      "s": "Solo Bitcoin miner nets $200,000 as Coldcard hardware wallet drains rocks sentiment",
-      "t": "2026-08-03T11:18:31.000Z",
-      "ts": 1785755911,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/08/03/solo-bitcoin-miner-nets-usd200-000-as-coldcard-hardware-wallet-drains-rocks-sentiment",
-      "s_cn": "Coldcard 硬件钱包耗尽市场人气，比特币矿工单人净赚 20 万美元",
-      "_ts": 1785755931734
-    },
-    {
-      "s": "South Korean Exchange Bithumb Targets 2028 IPO",
-      "t": "2026-08-03T11:07:59.000Z",
-      "ts": 1785755279,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374823/south-korean-exchange-bithumb-targets-2028-ipo",
-      "s_cn": "韩国交易所 Bithumb 计划 2028 年 IPO",
-      "_ts": 1785755358146
-    },
-    {
-      "s": "Another Bitcoin Crash Call? Dogecoin Cofounder Responds With 'Sigh'",
-      "t": "2026-08-03T10:30:00.000Z",
-      "ts": 1785753000,
-      "src": "U.Today",
-      "link": "https://u.today/another-bitcoin-crash-call-dogecoin-cofounder-responds-with-sigh",
-      "s_cn": "又一个比特币崩溃电话？",
-      "_ts": 1785755183317
-    },
-    {
-      "s": "Ripple invests in Zilo and Licuido to assist tokenized capital markets push",
-      "t": "2026-08-03T10:58:36.000Z",
-      "ts": 1785754716,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/ripple-invests-zilo-licuido-tokenized-capital-markets-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Ripple投资Zilo和Licuido，助力代币化资本市场推进",
-      "_ts": 1785755164287
-    },
-    {
-      "s": "Bitcoin, ether decline as Coldcard exploit enters a fifth day",
-      "t": "2026-08-03T10:51:37.000Z",
-      "ts": 1785754297,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/03/bitcoin-ether-decline-as-coldcard-exploit-enters-a-fifth-day",
-      "s_cn": "Coldcard 漏洞利用进入第五天，比特币、以太币下跌",
-      "_ts": 1785754314229
-    },
-    {
-      "s": "Bithumb now targets 2028 IP after major internal restructuring",
-      "t": "2026-08-03T10:41:08.000Z",
-      "ts": 1785753668,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/bithumb-now-targets-2028-ip-after-major-internal-restructuring",
-      "s_cn": "经过重大内部重组后，Bithumb 现在的目标是 2028 年 IP",
-      "_ts": 1785753697288
-    },
-    {
-      "s": "Bitcoin may find bear market bottom in August: 10x Research",
-      "t": "2026-08-03T10:25:32.000Z",
-      "ts": 1785752732,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-find-bear-market-bottom-august-10x-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "10x Research：比特币可能在 8 月找到熊市底部",
-      "_ts": 1785753662057
-    },
-    {
-      "s": "Binance to Delist These Six Tokens",
-      "t": "2026-08-03T10:18:47.000Z",
-      "ts": 1785752327,
-      "src": "U.Today",
-      "link": "https://u.today/binance-to-delist-these-six-tokens",
-      "s_cn": "币安将下架这六种代币",
-      "_ts": 1785753080441
-    },
-    {
-      "s": "Live updates: Traders say bitcoin sell-off from $65,000 points to thin volume, not panic selling",
-      "t": "2026-08-03T10:29:23.000Z",
-      "ts": 1785752963,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/live-updates-traders-say-bitcoin-sell-off-from-usd65-000-points-to-thin-volume-not-panic-selling",
-      "s_cn": "实时更新：交易员称比特币从 65,000 美元跌至成交量清淡，而非恐慌性抛售",
-      "_ts": 1785752977463
-    },
-    {
-      "s": "Coldcard Losses Near $114M as Small Bitcoin Transfers Spike",
-      "t": "2026-08-03T10:15:37.000Z",
-      "ts": 1785752137,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374820/coldcard-losses-near-114m-as-small-bitcoin-transfers-spike",
-      "s_cn": "由于小额比特币转账激增，Coldcard 损失近 1.14 亿美元",
-      "_ts": 1785752160864
-    },
-    {
-      "s": "The bitcoin futures yield collapse: Once over 20%, now less than Treasury notes",
-      "t": "2026-08-03T10:13:50.000Z",
-      "ts": 1785752030,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/03/the-bitcoin-futures-yield-collapse-once-over-20-now-less-than-treasury-notes",
-      "s_cn": "比特币期货收益率暴跌：一度超过20%，现在低于国债",
-      "_ts": 1785752046331
-    },
-    {
-      "s": "Early Bitcoin Dev Explains Why Self-Custody Is Still Superior After $88 Million Coldcard Bug",
-      "t": "2026-08-03T09:50:05.000Z",
-      "ts": 1785750605,
-      "src": "U.Today",
-      "link": "https://u.today/early-bitcoin-dev-explains-why-self-custody-is-still-superior-after-88-million-coldcard-bug",
-      "s_cn": "早期比特币开发解释了为什么在 8800 万美元的 Coldcard 漏洞之后自我托管仍然优越",
-      "_ts": 1785751276405
     }
   ],
-  "updated": 1786116486808,
+  "updated": 1786204794914,
   "sources": 6
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": 1786114815030,
+  "timestamp": 1786203014994,
   "sources": {
     "reddit": {
       "posts": 25,
@@ -18,28 +18,28 @@
   "sentiment": [
     {
       "symbol": "BTC",
-      "redditHeat": 5,
-      "redditSent": 0.33,
+      "redditHeat": 4,
+      "redditSent": 1,
       "cgScore": 5,
-      "santimentScore": 0,
-      "composite": 0.499,
+      "santimentScore": 138.61532592773438,
+      "composite": 0.709,
       "redditNorm": 1,
       "cgNorm": 0.33,
-      "santimentNorm": 0
+      "santimentNorm": 0.7
     },
     {
       "symbol": "LINK",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 4,
-      "santimentScore": 211.44746907552084,
-      "composite": 0.381,
-      "redditNorm": 0,
-      "cgNorm": 0.27,
+      "redditHeat": 1,
+      "redditSent": -1,
+      "cgScore": 0,
+      "santimentScore": 197.5631306966146,
+      "composite": 0.4,
+      "redditNorm": 0.25,
+      "cgNorm": 0,
       "santimentNorm": 1
     },
     {
-      "symbol": "BICO",
+      "symbol": "PENGU",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 15,
@@ -50,7 +50,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "LIT",
+      "symbol": "TUT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 14,
@@ -61,7 +61,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "CASHCAT",
+      "symbol": "JIMOTHY",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 13,
@@ -72,7 +72,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PUMP",
+      "symbol": "STONKBROKER",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 12,
@@ -83,7 +83,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SOL",
+      "symbol": "PI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 11,
@@ -94,7 +94,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ONDO",
+      "symbol": "SOL",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 10,
@@ -105,7 +105,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ETHFI",
+      "symbol": "SUI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 9,
@@ -116,7 +116,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PENGU",
+      "symbol": "SLX",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 8,
@@ -127,18 +127,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "UNI",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 0,
-      "santimentScore": 107.87221272786458,
-      "composite": 0.153,
-      "redditNorm": 0,
-      "cgNorm": 0,
-      "santimentNorm": 0.51
-    },
-    {
-      "symbol": "ENA",
+      "symbol": "MON",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 7,
@@ -149,7 +138,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "KGEN",
+      "symbol": "ACE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 6,
@@ -165,24 +154,24 @@
       "redditSent": 1,
       "cgScore": 0,
       "santimentScore": 0,
-      "composite": 0.08,
-      "redditNorm": 0.2,
+      "composite": 0.1,
+      "redditNorm": 0.25,
       "cgNorm": 0,
       "santimentNorm": 0
     },
     {
-      "symbol": "BNB",
-      "redditHeat": 1,
+      "symbol": "ETH",
+      "redditHeat": 0,
       "redditSent": 0,
-      "cgScore": 0,
+      "cgScore": 4,
       "santimentScore": 0,
-      "composite": 0.08,
-      "redditNorm": 0.2,
-      "cgNorm": 0,
+      "composite": 0.081,
+      "redditNorm": 0,
+      "cgNorm": 0.27,
       "santimentNorm": 0
     },
     {
-      "symbol": "NEAR",
+      "symbol": "PEPE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 3,
@@ -193,7 +182,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "LAB",
+      "symbol": "RENDER",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 2,
@@ -204,7 +193,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "XPL",
+      "symbol": "ONDO",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 1,
@@ -218,12 +207,12 @@
   "redditRaw": [
     {
       "symbol": "BTC",
-      "mentions": 5,
+      "mentions": 4,
       "bullish": 2,
-      "bearish": 1,
-      "posts": 5,
-      "sentiment": 0.33,
-      "heat": 5
+      "bearish": 0,
+      "posts": 4,
+      "sentiment": 1,
+      "heat": 4
     },
     {
       "symbol": "ARB",
@@ -235,74 +224,74 @@
       "heat": 1
     },
     {
-      "symbol": "BNB",
+      "symbol": "LINK",
       "mentions": 1,
       "bullish": 0,
-      "bearish": 0,
+      "bearish": 1,
       "posts": 1,
-      "sentiment": 0,
+      "sentiment": -1,
       "heat": 1
     }
   ],
   "cgRaw": [
     {
-      "symbol": "BICO",
-      "name": "Biconomy",
-      "mcapRank": 426,
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "mcapRank": 108,
       "score": 0
     },
     {
-      "symbol": "LIT",
-      "name": "Lighter",
-      "mcapRank": 88,
+      "symbol": "TUT",
+      "name": "Tutorial",
+      "mcapRank": 390,
       "score": 1
     },
     {
-      "symbol": "CASHCAT",
-      "name": "Cash Cat",
-      "mcapRank": 266,
+      "symbol": "JIMOTHY",
+      "name": "Jimothy The Raccoon",
+      "mcapRank": 910,
       "score": 2
     },
     {
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "mcapRank": 70,
+      "symbol": "STONKBROKER",
+      "name": "StonkBroker",
+      "mcapRank": 463,
       "score": 3
+    },
+    {
+      "symbol": "PI",
+      "name": "Pi Network",
+      "mcapRank": 65,
+      "score": 4
     },
     {
       "symbol": "SOL",
       "name": "Solana",
       "mcapRank": 7,
-      "score": 4
-    },
-    {
-      "symbol": "ONDO",
-      "name": "Ondo",
-      "mcapRank": 43,
       "score": 5
     },
     {
-      "symbol": "ETHFI",
-      "name": "Ether.fi",
-      "mcapRank": 112,
+      "symbol": "SUI",
+      "name": "Sui",
+      "mcapRank": 30,
       "score": 6
     },
     {
-      "symbol": "PENGU",
-      "name": "Pudgy Penguins",
-      "mcapRank": 110,
+      "symbol": "SLX",
+      "name": "Solstice",
+      "mcapRank": 756,
       "score": 7
     },
     {
-      "symbol": "ENA",
-      "name": "Ethena",
-      "mcapRank": 68,
+      "symbol": "MON",
+      "name": "Monad",
+      "mcapRank": 140,
       "score": 8
     },
     {
-      "symbol": "KGEN",
-      "name": "KGeN",
-      "mcapRank": 514,
+      "symbol": "ACE",
+      "name": "Fusionist",
+      "mcapRank": 974,
       "score": 9
     },
     {
@@ -312,97 +301,97 @@
       "score": 10
     },
     {
-      "symbol": "LINK",
-      "name": "Chainlink",
-      "mcapRank": 19,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "mcapRank": 2,
       "score": 11
     },
     {
-      "symbol": "NEAR",
-      "name": "NEAR Protocol",
-      "mcapRank": 39,
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "mcapRank": 57,
       "score": 12
     },
     {
-      "symbol": "LAB",
-      "name": "LAB",
-      "mcapRank": 503,
+      "symbol": "RENDER",
+      "name": "Render",
+      "mcapRank": 86,
       "score": 13
     },
     {
-      "symbol": "XPL",
-      "name": "Plasma",
-      "mcapRank": 164,
+      "symbol": "ONDO",
+      "name": "Ondo",
+      "mcapRank": 43,
       "score": 14
     }
   ],
   "santimentRaw": [
     {
-      "word": "binanceexchange",
-      "score": 577.2266031901041
+      "word": "fex",
+      "score": 1213.220703125
+    },
+    {
+      "word": "jobs",
+      "score": 338.4296061197917
+    },
+    {
+      "word": "friday",
+      "score": 307.64345296223956
+    },
+    {
+      "word": "htz",
+      "score": 282.01003011067706
+    },
+    {
+      "word": "mindlabaug4",
+      "score": 265.65321858723956
+    },
+    {
+      "word": "enter",
+      "score": 255.35074869791666
+    },
+    {
+      "word": "hertz",
+      "score": 224.11185709635416
+    },
+    {
+      "word": "deals",
+      "score": 209.9138387044271
+    },
+    {
+      "word": "unemployment",
+      "score": 207.60176595052084
+    },
+    {
+      "word": "payrolls",
+      "score": 203.1714070638021
+    },
+    {
+      "word": "promo",
+      "score": 198.4195556640625
     },
     {
       "word": "link",
-      "score": 211.44746907552084
+      "score": 197.5631306966146
     },
     {
-      "word": "limits",
-      "score": 152.89983113606772
+      "word": "september",
+      "score": 182.5530802408854
     },
     {
-      "word": "coldcard",
-      "score": 149.65576171875
+      "word": "vip",
+      "score": 169.92376708984375
     },
     {
-      "word": "text",
-      "score": 148.60248819986978
-    },
-    {
-      "word": "elonbet",
-      "score": 147.50923665364584
-    },
-    {
-      "word": "thursday",
-      "score": 137.55357869466147
-    },
-    {
-      "word": "nikita",
-      "score": 135.22268676757812
-    },
-    {
-      "word": "drive",
-      "score": 132.40885416666666
-    },
-    {
-      "word": "grab",
-      "score": 128.23274739583334
-    },
-    {
-      "word": "stakers",
-      "score": 126.72939046223958
-    },
-    {
-      "word": "exposed",
-      "score": 119.08797200520833
-    },
-    {
-      "word": "insane",
-      "score": 111.92144775390625
-    },
-    {
-      "word": "uni",
-      "score": 107.87221272786458
-    },
-    {
-      "word": "banned",
-      "score": 105.1815694173177
+      "word": "casino",
+      "score": 162.74810791015625
     }
   ],
   "recentPosts": [
     {
-      "title": "Daily Crypto Discussion - August 6, 2026 (GMT+0)",
+      "title": "Daily Crypto Discussion - August 7, 2026 (GMT+0)",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T23:01:12+00:00",
+      "time": "2026-08-07T23:00:38+00:00",
       "coins": []
     },
     {
@@ -414,9 +403,131 @@
       ]
     },
     {
+      "title": "Crypto.com previously \"unburned\" 70B CRO to secure funding for a deal with the Trump family including a \"CRO Digital Asset Treasury\". The Trump family just walked away and CDC is trying to make it look like \"buying advertising\" is a \"Marketing Arrangement\" while CRO holders get nothing.",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T02:37:48+00:00",
+      "coins": []
+    },
+    {
+      "title": "Life savings lost due to Trezor phishing site",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T10:54:08+00:00",
+      "coins": []
+    },
+    {
+      "title": "Bybit takes North Korea and Lazarus Group to court over $1.5 billion hack",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T00:53:11+00:00",
+      "coins": []
+    },
+    {
+      "title": "Trump Media unwinds deals with Crypto.com",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-07T23:46:53+00:00",
+      "coins": []
+    },
+    {
+      "title": "Circle Renews Coinbase USDC Deal and Rules Out Dividends",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T13:11:16+00:00",
+      "coins": []
+    },
+    {
+      "title": "I though coldcard exploit was an exception, but it seems like a war bulletin",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T05:31:02+00:00",
+      "coins": []
+    },
+    {
+      "title": "Kraken Freezing Accounts and support is ghosting",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T12:33:28+00:00",
+      "coins": []
+    },
+    {
+      "title": "Skrill",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T10:59:30+00:00",
+      "coins": []
+    },
+    {
+      "title": "Tether: a $200 billion crypto company you can’t look inside",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-07T15:52:09+00:00",
+      "coins": []
+    },
+    {
+      "title": "Bitcoin's Block 961,632 Showdown: Civil War or Phantom Menace?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T08:34:49+00:00",
+      "coins": [
+        "BTC"
+      ]
+    },
+    {
+      "title": "Do you think what Trump did with his meme coins (rug pull) tainted cryptocurrency globally ?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-07T15:25:45+00:00",
+      "coins": []
+    },
+    {
+      "title": "Built an on chain confessional for bad trade takes and market regrets",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T11:08:48+00:00",
+      "coins": []
+    },
+    {
+      "title": "[ Removed by Reddit ]",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T10:57:02+00:00",
+      "coins": []
+    },
+    {
+      "title": "What's Michael Saylor's biggest contribution to Bitcoin?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T13:56:50+00:00",
+      "coins": [
+        "BTC"
+      ]
+    },
+    {
+      "title": "Generating electricity using bitcoin?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T13:40:01+00:00",
+      "coins": [
+        "BTC"
+      ]
+    },
+    {
       "title": "A tax official in France stole a list of everyone in the country who owns crypto and sold it. Now criminals are showing up at their front doors with zip ties.",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-07T04:22:09+00:00",
+      "coins": []
+    },
+    {
+      "title": "Discorddit - Community Chat Channel",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T12:00:12+00:00",
+      "coins": []
+    },
+    {
+      "title": "Japanese Yen Stablecoin Issuer JPYC Reaches ~JPY 6bn Total Series B Funding Following Extension Round",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-07T23:54:53+00:00",
+      "coins": []
+    },
+    {
+      "title": "Chainlink video demonstrating how their product works. This work is being done for the Central Bank of England",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-07T16:30:02+00:00",
+      "coins": [
+        "LINK"
+      ]
+    },
+    {
+      "title": "Telegram Admin Refuses to Transfer Ownership Without Payment",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T07:18:26+00:00",
       "coins": []
     },
     {
@@ -428,139 +539,15 @@
       ]
     },
     {
-      "title": "With the whole ColdCard fiasco, you should consider generating a new 24-word seed phrase of your own, manually, regardless of what hardware wallet you're using. (Alternate title: Finding your 24th word the right way)",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T05:20:16+00:00",
-      "coins": []
-    },
-    {
-      "title": "US Senate Pushes Clarity Act Vote to September",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T09:43:01+00:00",
-      "coins": []
-    },
-    {
       "title": "If you use a Cypher or Osmosis card, your spending dies tonight and unbacked wallets could go with it",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-07T14:47:58+00:00",
       "coins": []
     },
     {
-      "title": "It makes sense",
+      "title": "Nomura’s Laser Digital Partners with ZIGChain to Target USD 100m in Onchain Vaults",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T14:45:37+00:00",
-      "coins": []
-    },
-    {
-      "title": "There’s an interesting shift happening in how centralized exchanges are positioning themselves this year",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T09:57:58+00:00",
-      "coins": []
-    },
-    {
-      "title": "Friday Crypto Check-In: What’s on your radar?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T14:11:24+00:00",
-      "coins": []
-    },
-    {
-      "title": "GENERIC AI POST",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T23:49:02+00:00",
-      "coins": []
-    },
-    {
-      "title": "How the CLARITY Act Would Divide Crypto Oversight Between the SEC and CFTC",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T10:00:54+00:00",
-      "coins": []
-    },
-    {
-      "title": "Be aware of the expected august hard fork for eCash from Bitcoin",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T22:29:47+00:00",
-      "coins": [
-        "BTC"
-      ]
-    },
-    {
-      "title": "BNB Chain now ISO 27001 & 27701 Certified by BSI",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T09:47:09+00:00",
-      "coins": [
-        "BNB"
-      ]
-    },
-    {
-      "title": "This is a trip down memory lane, so glad i didnt mine this bullshit",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T11:41:22+00:00",
-      "coins": []
-    },
-    {
-      "title": "In 2011, a guy bought Domino's with 19.12 BTC to record a tutorial on how Bitcoin works",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T18:42:09+00:00",
-      "coins": [
-        "BTC"
-      ]
-    },
-    {
-      "title": "Reminder: Share your Bybit EU Year Recap and receive €20 in BTC",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T12:25:17+00:00",
-      "coins": [
-        "BTC"
-      ]
-    },
-    {
-      "title": "When the whole GC round trip from 24x but you exited at 2x",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T14:40:22+00:00",
-      "coins": []
-    },
-    {
-      "title": "The Clarity Act just missed its window before the August recess. Here's why September is a much smaller door than people think.",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T09:34:53+00:00",
-      "coins": []
-    },
-    {
-      "title": "Self-custody vs automation: I built an open wallet that puts an AI trading agent on-device, keys never leave the phone",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T20:49:19+00:00",
-      "coins": []
-    },
-    {
-      "title": "Easiest way to convert and then change exchange?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T16:26:59+00:00",
-      "coins": []
-    },
-    {
-      "title": "Whatever happens: Do not chase betas",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T10:13:25+00:00",
-      "coins": []
-    },
-    {
-      "title": "Coldcard hack could lift demand for regulated bitcoin products",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T04:56:56+00:00",
-      "coins": [
-        "BTC"
-      ]
-    },
-    {
-      "title": "Why Doesn't Paying With Crypto Feel Easy Yet?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T03:50:27+00:00",
-      "coins": []
-    },
-    {
-      "title": "Do you actually use crypto for everyday payments?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-06T13:29:44+00:00",
+      "time": "2026-08-07T23:52:41+00:00",
       "coins": []
     }
   ]
