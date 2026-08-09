@@ -1,6 +1,204 @@
 {
   "items": [
     {
+      "s": "Satoshi's Bitcoin Fortune Now Worth $71 Billion Amid Recent Selloff",
+      "t": "2026-08-09T15:15:03.000Z",
+      "ts": 1786288503,
+      "src": "U.Today",
+      "link": "https://u.today/satoshis-bitcoin-fortune-now-worth-71-billion-amid-recent-selloff",
+      "s_cn": "在最近的抛售中，中本聪的比特币财富现在价值 710 亿美元",
+      "_ts": 1786289384395
+    },
+    {
+      "s": "Ripple's Ex Chief Engineer Slams New XRP Ledger Expansion Plan as 'Really Bad Idea'",
+      "t": "2026-08-09T15:02:30.000Z",
+      "ts": 1786287750,
+      "src": "U.Today",
+      "link": "https://u.today/ripples-ex-chief-engineer-slams-new-xrp-ledger-expansion-plan-as-really-bad-idea",
+      "s_cn": "Ripple 前首席工程师抨击新的 XRP 账本扩展计划是“非常糟糕的主意”",
+      "_ts": 1786288485959
+    },
+    {
+      "s": "Hyperliquid’s RWA perps boom is eating into the revenue that backs HYPE",
+      "t": "2026-08-09T15:00:00.000Z",
+      "ts": 1786287600,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/09/hyperliquid-s-rwa-perps-boom-is-eating-into-the-revenue-that-backs-hype",
+      "s_cn": "Hyperliquid 的 RWA 永续收益繁荣正在侵蚀支持 HYPE 的收入",
+      "_ts": 1786287763681
+    },
+    {
+      "s": "Bitcoin investors pour $853 million into spot ETFs. BlackRock’s IBIT claims the bulk",
+      "t": "2026-08-09T14:19:35.000Z",
+      "ts": 1786285175,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/09/bitcoin-investors-pour-usd853-million-into-spot-etfs-blackrock-s-ibit-claims-the-bulk",
+      "s_cn": "比特币投资者向现货 ETF 投入了 8.53 亿美元。",
+      "_ts": 1786285242393
+    },
+    {
+      "s": "XRPL Amendment Retirement: Ripple Engineer Says Users Will Not Be Affected",
+      "t": "2026-08-09T13:55:59.000Z",
+      "ts": 1786283759,
+      "src": "U.Today",
+      "link": "https://u.today/xrpl-amendment-retirement-ripple-engineer-says-users-will-not-be-affected",
+      "s_cn": "XRPL修正案退役：Ripple工程师表示用户不会受到影响",
+      "_ts": 1786284882311
+    },
+    {
+      "s": "Strategy Ready to Buy Bitcoin? Saylor Drops Fresh 'Doing Business' Teaser",
+      "t": "2026-08-09T13:38:30.000Z",
+      "ts": 1786282710,
+      "src": "U.Today",
+      "link": "https://u.today/strategy-ready-to-buy-bitcoin-saylor-drops-fresh-doing-business-teaser",
+      "s_cn": "策略 准备好购买比特币了吗？",
+      "_ts": 1786283622358
+    },
+    {
+      "s": "Raw images, no filters: Why MySpace fans want it back as relaunch hinted",
+      "t": "2026-08-09T00:04:20.000Z",
+      "ts": 1786233860,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c4g64152v71o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "原始图像，无滤镜：为什么 MySpace 粉丝希望重新推出它",
+      "_ts": 1786282901554
+    },
+    {
+      "s": "XRP Already Meets Clarity Act Rules, Lawyer Says",
+      "t": "2026-08-09T13:00:07.000Z",
+      "ts": 1786280407,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-already-meets-clarity-act-rules-lawyer-says",
+      "s_cn": "律师称 XRP 已经符合澄清法案规则",
+      "_ts": 1786281281646
+    },
+    {
+      "s": "Crypto is going through a massive dot-com style shakeout as over 100 projects fold in 2026",
+      "t": "2026-08-09T13:00:00.000Z",
+      "ts": 1786280400,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/09/crypto-is-going-through-a-massive-dot-com-style-shakeout-as-over-100-projects-fold-in-2026",
+      "s_cn": "加密货币正在经历一场大规模的互联网式洗牌，2026 年将有超过 100 个项目倒闭",
+      "_ts": 1786280560449
+    },
+    {
+      "s": "Zcash (ZEC) Breaks 9-Year Trend vs. Bitcoin (BTC): Why the Old Rules of Crypto Market Are 'Dead'",
+      "t": "2026-08-09T12:13:15.000Z",
+      "ts": 1786277595,
+      "src": "U.Today",
+      "link": "https://u.today/zcash-zec-breaks-9-year-trend-vs-bitcoin-btc-why-the-old-rules-of-crypto-market-are-dead",
+      "s_cn": "Zcash (ZEC) 与比特币 (BTC) 相比打破了 9 年趋势：为什么加密市场的旧规则已“失效”",
+      "_ts": 1786278580068
+    },
+    {
+      "s": "XRP Ledger Loses 90% of Volume, But This Drop Is Not Critical",
+      "t": "2026-08-09T11:30:00.000Z",
+      "ts": 1786275000,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-ledger-loses-90-of-volume-but-this-drop-is-not-critical",
+      "s_cn": "XRP Ledger 交易量损失了 90%，但这种下降并不严重",
+      "_ts": 1786275878687
+    },
+    {
+      "s": "BIP-110 Bitcoin branch stalls after two blocks as gap widens",
+      "t": "2026-08-09T11:00:53.000Z",
+      "ts": 1786273253,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-bip-110-branch-stalls-miner-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "BIP-110 比特币分支在两个区块后因差距扩大而停滞",
+      "_ts": 1786273537633
+    },
+    {
+      "s": "11-Year-Old Ethereum ICO Whale Makes First Move in 7 Years",
+      "t": "2026-08-09T10:30:00.000Z",
+      "ts": 1786271400,
+      "src": "U.Today",
+      "link": "https://u.today/11-year-old-ethereum-ico-whale-makes-first-move-in-7-years",
+      "s_cn": "已有 11 年历史的以太坊 ICO 鲸鱼迈出了 7 年来的第一步",
+      "_ts": 1786272637437
+    },
+    {
+      "s": "Whales Pile Into XRP: 380 Million Coins Defend $1 Psychological Floor",
+      "t": "2026-08-09T10:10:30.000Z",
+      "ts": 1786270230,
+      "src": "U.Today",
+      "link": "https://u.today/whales-pile-into-xrp-380-million-coins-defend-1-psychological-floor",
+      "s_cn": "鲸鱼涌入 XRP：3.8 亿枚 XRP 捍卫 1 美元心理底线",
+      "_ts": 1786271016745
+    },
+    {
+      "s": "10,684,707 SHIB Burned With Shiba Inu Burn Rate Surge of 439%",
+      "t": "2026-08-09T09:45:33.000Z",
+      "ts": 1786268733,
+      "src": "U.Today",
+      "link": "https://u.today/10684707-shib-burned-with-shiba-inu-burn-rate-surge-of-439",
+      "s_cn": "10,684,707 只SHIB被烧毁，柴犬烧毁率飙升439%",
+      "_ts": 1786269576327
+    },
+    {
+      "s": "87.5 Trillion: New Reality for Shiba Inu (SHIB) Is Established",
+      "t": "2026-08-09T09:05:00.000Z",
+      "ts": 1786266300,
+      "src": "U.Today",
+      "link": "https://u.today/875-trillion-new-reality-for-shiba-inu-shib-is-established",
+      "s_cn": "87.5万亿：柴犬（SHIB）的新现实已经建立",
+      "_ts": 1786267055668
+    },
+    {
+      "s": "Brazil targets crypto fraud with up to 24-hour transfer hold",
+      "t": "2026-08-09T09:10:39.000Z",
+      "ts": 1786266639,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/brazil-targets-crypto-fraud-with-up-to-24-hour-transfer-hold?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "巴西针对加密货币欺诈采取长达 24 小时的转账冻结措施",
+      "_ts": 1786266874479
+    },
+    {
+      "s": "'This Can Only End in One Way': Bitcoin Volatility Falls to New 2026 Low",
+      "t": "2026-08-09T07:43:54.000Z",
+      "ts": 1786261434,
+      "src": "U.Today",
+      "link": "https://u.today/this-can-only-end-in-one-way-bitcoin-volatility-falls-to-new-2026-low",
+      "s_cn": "“这只能以一种方式结束”：比特币波动性降至 2026 年新低",
+      "_ts": 1786262372250
+    },
+    {
+      "s": "New Bitcoin Fork Already Deemed Failure",
+      "t": "2026-08-09T06:09:57.000Z",
+      "ts": 1786255797,
+      "src": "U.Today",
+      "link": "https://u.today/new-bitcoin-fork-already-deemed-failure",
+      "s_cn": "新的比特币分叉已被视为失败",
+      "_ts": 1786256609700
+    },
+    {
+      "s": "BTCPay restricts remote Lightning access after attackers steal funds",
+      "t": "2026-08-09T05:46:07.000Z",
+      "ts": 1786254367,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/btcpay-restricts-remote-lightning-access-after-attackers-steal-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "攻击者窃取资金后 BTCPay 限制远程闪电访问",
+      "_ts": 1786254808609
+    },
+    {
+      "s": "Controversial Bitcoin fork BIP-110 mines two blocks, then stops",
+      "t": "2026-08-09T05:08:20.000Z",
+      "ts": 1786252100,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/09/controversial-bitcoin-fork-bip-110-mines-two-blocks-then-stops",
+      "s_cn": "有争议的比特币分叉 BIP-110 开采了两个区块，然后停止",
+      "_ts": 1786252287658
+    },
+    {
+      "s": "XRP Highly Likely to Retest $1 This August: Kalshi",
+      "t": "2026-08-09T03:00:01.000Z",
+      "ts": 1786244401,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-highly-likely-to-retest-1-this-august-kalshi",
+      "s_cn": "XRP 很可能在今年 8 月重新测试 1 美元：Kalshi",
+      "_ts": 1786245263908
+    },
+    {
       "s": "Shiba Inu Indicator Confirms Key Signal, $0.000005 Incoming?",
       "t": "2026-08-09T00:05:01.000Z",
       "ts": 1786233901,
@@ -4300,206 +4498,8 @@
       "link": "https://u.today/ledger-cto-multisig-not-always-the-right-answer",
       "s_cn": "Ledger 首席技术官：多重签名并不总是正确的答案",
       "_ts": 1785831219546
-    },
-    {
-      "s": "XRP Risks Losing $1 Threshold Again: Will It Hold in Next 7 Days?",
-      "t": "2026-08-04T07:50:00.000Z",
-      "ts": 1785829800,
-      "src": "U.Today",
-      "link": "https://u.today/xrp-risks-losing-1-threshold-again-will-it-hold-in-next-7-days",
-      "s_cn": "XRP 面临再次失去 1 美元门槛的风险：未来 7 天内能否守住？",
-      "_ts": 1785830615134
-    },
-    {
-      "s": "Why Jim Cramer’s quantum panic isn’t rattling bitcoin as price holds steady around $64,000",
-      "t": "2026-08-04T07:53:18.000Z",
-      "ts": 1785829998,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/why-jim-cramer-s-quantum-panic-isn-t-rattling-bitcoin-as-price-holds-steady-around-usd64-000",
-      "s_cn": "为什么吉姆·克莱默（Jim Cramer）的量子恐慌并没有扰乱比特币，因为价格稳定在 64,000 美元左右",
-      "_ts": 1785830615134
-    },
-    {
-      "s": "Bhutan's GMC puts part of its bitcoin treasury to work after 10,000 BTC pledge",
-      "t": "2026-08-04T07:56:11.000Z",
-      "ts": 1785830171,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/bhutan-s-gmc-puts-part-of-its-bitcoin-treasury-to-work-after-10-000-btc-pledge",
-      "s_cn": "不丹 GMC 在承诺 10,000 枚比特币后启用部分比特币金库",
-      "_ts": 1785830385025
-    },
-    {
-      "s": "NY judge denies CFTC motion to halt enforcement action against Kalshi",
-      "t": "2026-08-04T07:49:22.000Z",
-      "ts": 1785829762,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/ny-judge-denies-cftc-motion-enforcement-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "纽约法官驳回 CFTC 停止对 Kalshi 采取执法行动的动议",
-      "_ts": 1785830045788
-    },
-    {
-      "s": "Could heatwaves make your food shop more expensive?",
-      "t": "2026-08-04T05:46:25.000Z",
-      "ts": 1785822385,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cp879d2n3yno?at_medium=RSS&at_campaign=rss",
-      "s_cn": "热浪会让你的食品店变得更贵吗？",
-      "_ts": 1785829283908
-    },
-    {
-      "s": "Nigeria sets crypto tax collection rules for digital asset platforms",
-      "t": "2026-08-04T07:25:32.000Z",
-      "ts": 1785828332,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/nigeria-crypto-tax-rules-digital-asset-platforms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "尼日利亚为数字资产平台制定加密货币征税规则",
-      "_ts": 1785828545072
-    },
-    {
-      "s": "Xbox Series X price hiked by £170 due to rising memory chip costs",
-      "t": "2026-08-03T11:18:10.000Z",
-      "ts": 1785755890,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/czjlvrd9e43o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "由于内存芯片成本上涨，Xbox Series X 价格上涨 170 英镑",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "184 Billion Bitcoin (BTC) Mystery: Why Self-Proclaimed Satoshi Craig Wright Is Digging Up 2010 History",
-      "t": "2026-08-03T13:20:45.000Z",
-      "ts": 1785763245,
-      "src": "U.Today",
-      "link": "https://u.today/184-billion-bitcoin-btc-mystery-why-self-proclaimed-satoshi-craig-wright-is-digging-up-2010-history",
-      "s_cn": "1840 亿比特币 (BTC) 之谜：为何自称中本聪的克雷格·怀特 (Satoshi Craig Wright) 正在挖掘 2010 年历史",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "99% Liquidation Imbalance: Cardano (ADA) Price Bounce Traps $1 Million in Short Positions",
-      "t": "2026-08-03T13:35:30.000Z",
-      "ts": 1785764130,
-      "src": "U.Today",
-      "link": "https://u.today/99-liquidation-imbalance-cardano-ada-price-bounce-traps-1-million-in-short-positions",
-      "s_cn": "99% 清算失衡：卡尔达诺 (ADA) 价格反弹导致 100 万美元空头头寸陷入困境",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Bernstein sees another leg lower for crypto markets if Clarity Act stalls",
-      "t": "2026-08-03T13:49:40.000Z",
-      "ts": 1785764980,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/03/bernstein-sees-another-leg-lower-for-crypto-markets-if-clarity-act-stalls",
-      "s_cn": "伯恩斯坦认为，如果《澄清法案》停滞不前，加密货币市场将再次走低",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "XRP Phishing Alert Issued: Why It Matters",
-      "t": "2026-08-03T13:55:02.000Z",
-      "ts": 1785765302,
-      "src": "U.Today",
-      "link": "https://u.today/xrp-phishing-alert-issued-why-it-matters",
-      "s_cn": "发布 XRP 网络钓鱼警报：为何重要",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Circle slides after Morgan Stanley downgrade, cut in price target",
-      "t": "2026-08-03T13:59:50.000Z",
-      "ts": 1785765590,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/03/circle-internet-slides-after-morgan-stanley-downgrade-cut-in-price-target",
-      "s_cn": "摩根士丹利下调评级并下调目标价后，Circle 股价下滑",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "U.S.-Japan intervention revives yen carry trade fears for bitcoin",
-      "t": "2026-08-03T14:46:08.000Z",
-      "ts": 1785768368,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/03/u-s-japan-intervention-revives-yen-carry-trade-fears-for-bitcoin",
-      "s_cn": "美日干预重燃日元套利交易对比特币的担忧",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "BlackRock Forced to Liquidate $122 Million in Bitcoin as Clients Cut 45% Losses",
-      "t": "2026-08-03T15:15:05.000Z",
-      "ts": 1785770105,
-      "src": "U.Today",
-      "link": "https://u.today/blackrock-forced-to-liquidate-122-million-in-bitcoin-as-clients-cut-45-losses",
-      "s_cn": "客户损失 45%，贝莱德被迫清算 1.22 亿美元比特币",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Trump-linked American Bitcoin president Matt Prusak departs for Giga Energy",
-      "t": "2026-08-03T15:24:45.000Z",
-      "ts": 1785770685,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/03/trump-linked-american-bitcoin-president-matt-prusak-departs-for-giga-energy",
-      "s_cn": "与特朗普有关联的美国比特币总裁马特·普鲁萨克 (Matt Prusak) 离职前往 Giga Energy",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Tom Lee’s Bitmine Buys More Ethereum, Adds to Stock Buyback",
-      "t": "2026-08-03T15:31:43.000Z",
-      "ts": 1785771103,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374836/tom-lee-bitmine-buys-more-ethereum-adds-stock-buyback",
-      "s_cn": "Tom Lee 的 Bitmine 购买更多以太坊，加大股票回购力度",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Worst Thing to Happen to Bitcoin Named by Canadian Billionaire",
-      "t": "2026-08-03T15:45:01.000Z",
-      "ts": 1785771901,
-      "src": "U.Today",
-      "link": "https://u.today/worst-thing-to-happen-to-bitcoin-named-by-canadian-billionaire",
-      "s_cn": "加拿大亿万富翁称比特币发生的最糟糕的事情",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Michael Saylor Tops Cash Reserves Again With $250 Million",
-      "t": "2026-08-03T15:45:22.000Z",
-      "ts": 1785771922,
-      "src": "U.Today",
-      "link": "https://u.today/michael-saylor-tops-cash-reserves-again-with-250-million",
-      "s_cn": "迈克尔·塞勒 (Michael Saylor) 现金储备达 2.5 亿美元，再次位居榜首",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "'Spider-Man: Brand New Day' beats out 'Avengers: Endgame' for highest domestic opening ever",
-      "t": "2026-08-03T15:46:27.000Z",
-      "ts": 1785771987,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/spider-man-brand-new-day-debut-360m-highest-domestic-opening-ever.html",
-      "s_cn": "《蜘蛛侠：全新一天》击败《复仇者联盟：终局之战》，创下国内首映票房最高纪录",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Threat to oil tankers in Middle East  worst since start of Iran war, analysts say",
-      "t": "2026-08-03T15:57:27.000Z",
-      "ts": 1785772647,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cjrv0dy2e90o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "分析人士称，中东油轮面临的威胁是伊朗战争爆发以来最严重的",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Mastercard Completes Acquisition of Ripple Partner BVNK: Stablecoin Market Is Key Reason Why",
-      "t": "2026-08-03T16:18:15.000Z",
-      "ts": 1785773895,
-      "src": "U.Today",
-      "link": "https://u.today/mastercard-completes-acquisition-of-ripple-partner-bvnk-stablecoin-market-is-key-reason-why",
-      "s_cn": "万事达卡完成对 Ripple 合作伙伴 BVNK 的收购：稳定币市场是关键原因",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Trump Family’s American Bitcoin Tops 8,000 BTC After Record Mining Quarter",
-      "t": "2026-08-03T16:29:15.000Z",
-      "ts": 1785774555,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374850/trump-american-bitcoin-8000-btc-record-mining-quarter",
-      "s_cn": "特朗普家族的美国比特币在创纪录的采矿季度后突破 8,000 BTC",
-      "_ts": 1785827617212
     }
   ],
-  "updated": 1786237160602,
+  "updated": 1786294787115,
   "sources": 6
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": 1786235414966,
+  "timestamp": 1786293015737,
   "sources": {
     "reddit": {
       "posts": 25,
@@ -19,7 +19,7 @@
     {
       "symbol": "BTC",
       "redditHeat": 1,
-      "redditSent": 0,
+      "redditSent": -1,
       "cgScore": 0,
       "santimentScore": 167.65088907877603,
       "composite": 0.7,
@@ -28,14 +28,14 @@
       "santimentNorm": 1
     },
     {
-      "symbol": "LINK",
+      "symbol": "ETH",
       "redditHeat": 1,
-      "redditSent": -1,
-      "cgScore": 3,
+      "redditSent": 0,
+      "cgScore": 2,
       "santimentScore": 0,
-      "composite": 0.46,
+      "composite": 0.439,
       "redditNorm": 1,
-      "cgNorm": 0.2,
+      "cgNorm": 0.13,
       "santimentNorm": 0
     },
     {
@@ -50,7 +50,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ETH",
+      "symbol": "RUNE",
       "redditHeat": 1,
       "redditSent": 0,
       "cgScore": 0,
@@ -59,6 +59,17 @@
       "redditNorm": 1,
       "cgNorm": 0,
       "santimentNorm": 0
+    },
+    {
+      "symbol": "SOL",
+      "redditHeat": 0,
+      "redditSent": 0,
+      "cgScore": 10,
+      "santimentScore": 80.90611775716145,
+      "composite": 0.345,
+      "redditNorm": 0,
+      "cgNorm": 0.67,
+      "santimentNorm": 0.48
     },
     {
       "symbol": "PENGU",
@@ -72,7 +83,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TUT",
+      "symbol": "CASHCAT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 14,
@@ -83,7 +94,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "STONKBROKER",
+      "symbol": "TUT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 13,
@@ -94,7 +105,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "FWA",
+      "symbol": "PUMP",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 12,
@@ -105,7 +116,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PUMP",
+      "symbol": "TAO",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 11,
@@ -116,18 +127,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "XRP",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 10,
-      "santimentScore": 0,
-      "composite": 0.201,
-      "redditNorm": 0,
-      "cgNorm": 0.67,
-      "santimentNorm": 0
-    },
-    {
-      "symbol": "PEPE",
+      "symbol": "PONS",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 9,
@@ -138,7 +138,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ACE",
+      "symbol": "STONKBROKER",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 8,
@@ -149,18 +149,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SOL",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 0,
-      "santimentScore": 80.90611775716145,
-      "composite": 0.144,
-      "redditNorm": 0,
-      "cgNorm": 0,
-      "santimentNorm": 0.48
-    },
-    {
-      "symbol": "CASHCAT",
+      "symbol": "SUI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 7,
@@ -171,7 +160,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "INJ",
+      "symbol": "AAVE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 6,
@@ -182,7 +171,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "BICO",
+      "symbol": "PLUME",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 5,
@@ -193,7 +182,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TAO",
+      "symbol": "KAS",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 4,
@@ -204,18 +193,18 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ONDO",
+      "symbol": "XMR",
       "redditHeat": 0,
       "redditSent": 0,
-      "cgScore": 2,
+      "cgScore": 3,
       "santimentScore": 0,
-      "composite": 0.039,
+      "composite": 0.06,
       "redditNorm": 0,
-      "cgNorm": 0.13,
+      "cgNorm": 0.2,
       "santimentNorm": 0
     },
     {
-      "symbol": "LIT",
+      "symbol": "CVX",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 1,
@@ -237,6 +226,24 @@
       "heat": 1
     },
     {
+      "symbol": "BTC",
+      "mentions": 1,
+      "bullish": 0,
+      "bearish": 1,
+      "posts": 1,
+      "sentiment": -1,
+      "heat": 1
+    },
+    {
+      "symbol": "RUNE",
+      "mentions": 1,
+      "bullish": 0,
+      "bearish": 0,
+      "posts": 1,
+      "sentiment": 0,
+      "heat": 1
+    },
+    {
       "symbol": "ETH",
       "mentions": 1,
       "bullish": 0,
@@ -244,115 +251,97 @@
       "posts": 1,
       "sentiment": 0,
       "heat": 1
-    },
-    {
-      "symbol": "BTC",
-      "mentions": 1,
-      "bullish": 0,
-      "bearish": 0,
-      "posts": 1,
-      "sentiment": 0,
-      "heat": 1
-    },
-    {
-      "symbol": "LINK",
-      "mentions": 1,
-      "bullish": 0,
-      "bearish": 1,
-      "posts": 1,
-      "sentiment": -1,
-      "heat": 1
     }
   ],
   "cgRaw": [
     {
       "symbol": "PENGU",
       "name": "Pudgy Penguins",
-      "mcapRank": 108,
+      "mcapRank": 106,
       "score": 0
-    },
-    {
-      "symbol": "TUT",
-      "name": "Tutorial",
-      "mcapRank": 296,
-      "score": 1
-    },
-    {
-      "symbol": "STONKBROKER",
-      "name": "StonkBroker",
-      "mcapRank": 438,
-      "score": 2
-    },
-    {
-      "symbol": "FWA",
-      "name": "Fake World Assets",
-      "mcapRank": 788,
-      "score": 3
-    },
-    {
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "mcapRank": 68,
-      "score": 4
-    },
-    {
-      "symbol": "XRP",
-      "name": "XRP",
-      "mcapRank": 6,
-      "score": 5
-    },
-    {
-      "symbol": "PEPE",
-      "name": "Pepe",
-      "mcapRank": 58,
-      "score": 6
-    },
-    {
-      "symbol": "ACE",
-      "name": "Fusionist",
-      "mcapRank": 908,
-      "score": 7
     },
     {
       "symbol": "CASHCAT",
       "name": "Cash Cat",
-      "mcapRank": 233,
-      "score": 8
+      "mcapRank": 219,
+      "score": 1
     },
     {
-      "symbol": "INJ",
-      "name": "Injective",
-      "mcapRank": 103,
-      "score": 9
+      "symbol": "TUT",
+      "name": "Tutorial",
+      "mcapRank": 240,
+      "score": 2
     },
     {
-      "symbol": "BICO",
-      "name": "Biconomy",
-      "mcapRank": 345,
-      "score": 10
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "mcapRank": 64,
+      "score": 3
     },
     {
       "symbol": "TAO",
       "name": "Bittensor",
-      "mcapRank": 39,
+      "mcapRank": 40,
+      "score": 4
+    },
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "mcapRank": 7,
+      "score": 5
+    },
+    {
+      "symbol": "PONS",
+      "name": "Pons",
+      "mcapRank": 707,
+      "score": 6
+    },
+    {
+      "symbol": "STONKBROKER",
+      "name": "StonkBroker",
+      "mcapRank": 456,
+      "score": 7
+    },
+    {
+      "symbol": "SUI",
+      "name": "Sui",
+      "mcapRank": 30,
+      "score": 8
+    },
+    {
+      "symbol": "AAVE",
+      "name": "Aave",
+      "mcapRank": 51,
+      "score": 9
+    },
+    {
+      "symbol": "PLUME",
+      "name": "Plume",
+      "mcapRank": 312,
+      "score": 10
+    },
+    {
+      "symbol": "KAS",
+      "name": "Kaspa",
+      "mcapRank": 80,
       "score": 11
     },
     {
-      "symbol": "LINK",
-      "name": "Chainlink",
-      "mcapRank": 18,
+      "symbol": "XMR",
+      "name": "Monero",
+      "mcapRank": 15,
       "score": 12
     },
     {
-      "symbol": "ONDO",
-      "name": "Ondo",
-      "mcapRank": 42,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "mcapRank": 2,
       "score": 13
     },
     {
-      "symbol": "LIT",
-      "name": "Lighter",
-      "mcapRank": 89,
+      "symbol": "CVX",
+      "name": "Convex Finance",
+      "mcapRank": 183,
       "score": 14
     }
   ],
@@ -434,15 +423,79 @@
       ]
     },
     {
-      "title": "Life savings lost due to Trezor phishing site",
+      "title": "Controversial Bitcoin fork BIP-110 mines two blocks, then stops",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T10:54:08+00:00",
+      "time": "2026-08-09T11:05:52+00:00",
+      "coins": [
+        "BTC"
+      ]
+    },
+    {
+      "title": "Done with Pi network",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T14:21:33+00:00",
       "coins": []
     },
     {
-      "title": "Pig butchering did 7.2B USD in reported US losses in 2025. The interesting part is the payment rail design: mule IBANs, card on-ramps, and exchange accounts opened in the victim's own name",
+      "title": "Is this a sign ??",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T17:41:13+00:00",
+      "time": "2026-08-09T10:34:56+00:00",
+      "coins": []
+    },
+    {
+      "title": "Pretty sure Kraken is insolvent",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T00:41:08+00:00",
+      "coins": []
+    },
+    {
+      "title": "What's the difference between Chainflip vs Thorchain?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T13:58:22+00:00",
+      "coins": [
+        "RUNE"
+      ]
+    },
+    {
+      "title": "The DOJ's deal with the Devil, an update",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T15:03:03+00:00",
+      "coins": []
+    },
+    {
+      "title": "📈 Bybit EU — Weekly Roundup (Mon August 3rd - Sun August 9th)",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T15:47:39+00:00",
+      "coins": []
+    },
+    {
+      "title": "What is currently something you recommend buying, and you can pay with crypto?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T12:25:35+00:00",
+      "coins": []
+    },
+    {
+      "title": "Do crypto rates change after signup?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T14:02:45+00:00",
+      "coins": []
+    },
+    {
+      "title": "What Play to Earn games survived from the 2021/22 era, other than Sorare?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T16:28:56+00:00",
+      "coins": []
+    },
+    {
+      "title": "📰 AI-curated Daily Crypto Digest - August 9",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T16:20:02+00:00",
+      "coins": []
+    },
+    {
+      "title": "Life savings lost due to Trezor phishing site",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T10:54:08+00:00",
       "coins": []
     },
     {
@@ -454,15 +507,27 @@
       ]
     },
     {
-      "title": "Crypto.com previously \"unburned\" 70B CRO to secure funding for a deal with the Trump family including a \"CRO Digital Asset Treasury\". The Trump family just walked away and CDC is trying to make it look like \"buying advertising\" is a \"Marketing Arrangement\" while CRO holders get nothing.",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T02:37:48+00:00",
-      "coins": []
-    },
-    {
       "title": "BIP 110 final. What are your thoughts?",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-08T20:33:04+00:00",
+      "coins": []
+    },
+    {
+      "title": "Realistically, what is the ETA on WazirX’s locked 34% INR balance? (Spoiler: It’s not 20 years, but it’s a long wait)",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T02:55:02+00:00",
+      "coins": []
+    },
+    {
+      "title": "Pig butchering did 7.2B USD in reported US losses in 2025. The interesting part is the payment rail design: mule IBANs, card on-ramps, and exchange accounts opened in the victim's own name",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T17:41:13+00:00",
+      "coins": []
+    },
+    {
+      "title": "Crypto.com previously \"unburned\" 70B CRO to secure funding for a deal with the Trump family including a \"CRO Digital Asset Treasury\". The Trump family just walked away and CDC is trying to make it look like \"buying advertising\" is a \"Marketing Arrangement\" while CRO holders get nothing.",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T02:37:48+00:00",
       "coins": []
     },
     {
@@ -472,15 +537,15 @@
       "coins": []
     },
     {
-      "title": "Bybit takes North Korea and Lazarus Group to court over $1.5 billion hack",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T00:53:11+00:00",
-      "coins": []
-    },
-    {
       "title": "Circle Renews Coinbase USDC Deal and Rules Out Dividends",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-08T13:11:16+00:00",
+      "coins": []
+    },
+    {
+      "title": "Bybit takes North Korea and Lazarus Group to court over $1.5 billion hack",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-08T00:53:11+00:00",
       "coins": []
     },
     {
@@ -490,91 +555,15 @@
       "coins": []
     },
     {
-      "title": "your seed phrase can be safe while old wallet permissions quietly stay live",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T15:35:12+00:00",
-      "coins": []
-    },
-    {
       "title": "I though coldcard exploit was an exception, but it seems like a war bulletin",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-08T05:31:02+00:00",
       "coins": []
     },
     {
-      "title": "Stripe Crypto Onramp for an Exchange",
+      "title": "What can I do nothing",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T16:29:07+00:00",
-      "coins": []
-    },
-    {
-      "title": "Skrill",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T10:59:30+00:00",
-      "coins": []
-    },
-    {
-      "title": "Built an on chain confessional for bad trade takes and market regrets",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T11:08:48+00:00",
-      "coins": []
-    },
-    {
-      "title": "Tether: a $200 billion crypto company you can’t look inside",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T15:52:09+00:00",
-      "coins": []
-    },
-    {
-      "title": "Roll dice to generate seed phrase with Ledger?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T16:45:30+00:00",
-      "coins": []
-    },
-    {
-      "title": "Do you think what Trump did with his meme coins (rug pull) tainted cryptocurrency globally ?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T15:25:45+00:00",
-      "coins": []
-    },
-    {
-      "title": "[ Removed by Reddit ]",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T10:57:02+00:00",
-      "coins": []
-    },
-    {
-      "title": "Bitcoin's Block 961,632 Showdown: Civil War or Phantom Menace?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T08:34:49+00:00",
-      "coins": [
-        "BTC"
-      ]
-    },
-    {
-      "title": "A tax official in France stole a list of everyone in the country who owns crypto and sold it. Now criminals are showing up at their front doors with zip ties.",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T04:22:09+00:00",
-      "coins": []
-    },
-    {
-      "title": "Japanese Yen Stablecoin Issuer JPYC Reaches ~JPY 6bn Total Series B Funding Following Extension Round",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T23:54:53+00:00",
-      "coins": []
-    },
-    {
-      "title": "Chainlink video demonstrating how their product works. This work is being done for the Central Bank of England",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-07T16:30:02+00:00",
-      "coins": [
-        "LINK"
-      ]
-    },
-    {
-      "title": "Discorddit - Community Chat Channel",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-08T12:00:12+00:00",
+      "time": "2026-08-09T11:26:07+00:00",
       "coins": []
     }
   ]
