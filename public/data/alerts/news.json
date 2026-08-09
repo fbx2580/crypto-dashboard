@@ -1,6 +1,30 @@
 {
-  "updated": 1786211587764,
+  "updated": 1786234639213,
   "alerts": [
+    {
+      "ts": 1786233901,
+      "detected": 1786234639213,
+      "src": "U.Today",
+      "title": "Shiba Inu 指标确认关键信号，$0.000005 即将到来？",
+      "orig": "Shiba Inu Indicator Confirms Key Signal, $0.000005 Incoming?",
+      "link": "https://u.today/shiba-inu-indicator-confirms-key-signal-0000005-incoming"
+    },
+    {
+      "ts": 1786223828,
+      "detected": 1786224553941,
+      "src": "CoinTelegraph",
+      "title": "比特币 BIP-110 进入强制信号，矿工支持率低于 3%",
+      "orig": "Bitcoin’s BIP-110 enters mandatory signaling with miner support below 3%",
+      "link": "https://cointelegraph.com/news/bitcoin-bip-110-mandatory-signaling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786219607,
+      "detected": 1786219691241,
+      "src": "CoinDesk",
+      "title": "随着有争议的 BIP-110 软分叉尝试开始，比特币触及区块 961,632",
+      "orig": "Bitcoin hits block 961,632 as the controversial BIP-110 soft fork attempt begins",
+      "link": "https://www.coindesk.com/tech/2026/08/07/frame-bitcoin-s-bip-110-enters-mandatory-signaling-with-less-than-3-miner-support"
+    },
     {
       "ts": 1786210711,
       "detected": 1786211587764,
@@ -376,30 +400,6 @@
       "title": "新漏洞瞄准基于网络的加密钱包：12 年之久的代码漏洞如何让投资者损失 570 万美元",
       "orig": "New Bug Targets Web-Based Crypto Wallets: How 12-Year-Old Code Bug Cost Investors $5.7 Million",
       "link": "https://u.today/new-bug-targets-web-based-crypto-wallets-how-12-year-old-code-bug-cost-investors-57-million"
-    },
-    {
-      "ts": 1786122230,
-      "detected": 1786122607476,
-      "src": "CoinTelegraph",
-      "title": "英国改革委员会主席呼吁调查与 SBF 相关的捐赠：报告",
-      "orig": "Reform UK chair calls for probe into SBF-linked donation: Report",
-      "link": "https://cointelegraph.com/news/reform-uk-probe-ftx-sam-bankman-fried-donation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786121636,
-      "detected": 1786121707873,
-      "src": "CoinDesk",
-      "title": "由于买家对创始人所有权和业务萎缩犹豫不决，BitMEX 销售崩溃",
-      "orig": "BitMEX sale collapsed as buyers balked at founder ownership and shrinking business",
-      "link": "https://www.coindesk.com/business/2026/07/31/bitmex-sale-collapsed-as-buyers-balked-at-founder-ownership-and-shrinking-business"
-    },
-    {
-      "ts": 1786120619,
-      "detected": 1786120806713,
-      "src": "Decrypt",
-      "title": "黑客利用 BNB 链通过虚假验证码传播恶意软件",
-      "orig": "Hackers Use BNB Chain to Spread Malware Through Fake CAPTCHAs",
-      "link": "https://decrypt.co/375133/hackers-use-bnb-chain-spread-malware-fake-captchas"
     }
   ]
 }

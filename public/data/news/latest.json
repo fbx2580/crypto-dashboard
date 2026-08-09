@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "s": "Shiba Inu Indicator Confirms Key Signal, $0.000005 Incoming?",
+      "t": "2026-08-09T00:05:01.000Z",
+      "ts": 1786233901,
+      "src": "U.Today",
+      "link": "https://u.today/shiba-inu-indicator-confirms-key-signal-0000005-incoming",
+      "s_cn": "Shiba Inu 指标确认关键信号，$0.000005 即将到来？",
+      "_ts": 1786234639208
+    },
+    {
+      "s": "Bitcoin’s BIP-110 enters mandatory signaling with miner support below 3%",
+      "t": "2026-08-08T21:17:08.000Z",
+      "ts": 1786223828,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-bip-110-mandatory-signaling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "比特币 BIP-110 进入强制信号，矿工支持率低于 3%",
+      "_ts": 1786224553936
+    },
+    {
+      "s": "Bitcoin hits block 961,632 as the controversial BIP-110 soft fork attempt begins",
+      "t": "2026-08-08T20:06:47.000Z",
+      "ts": 1786219607,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/07/frame-bitcoin-s-bip-110-enters-mandatory-signaling-with-less-than-3-miner-support",
+      "s_cn": "随着有争议的 BIP-110 软分叉尝试开始，比特币触及区块 961,632",
+      "_ts": 1786219691234
+    },
+    {
       "s": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
       "t": "2026-08-08T17:38:31.000Z",
       "ts": 1786210711,
@@ -4471,35 +4498,8 @@
       "link": "https://decrypt.co/374850/trump-american-bitcoin-8000-btc-record-mining-quarter",
       "s_cn": "特朗普家族的美国比特币在创纪录的采矿季度后突破 8,000 BTC",
       "_ts": 1785827617212
-    },
-    {
-      "s": "Visa to buy cybersecurity firm BioCatch for $2.4 billion amid surge in AI-powered scams",
-      "t": "2026-08-03T16:44:25.000Z",
-      "ts": 1785775465,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/03/visa-buys-biocatch-fraud-detection.html",
-      "s_cn": "由于人工智能诈骗激增，Visa 将以 24 亿美元收购网络安全公司 BioCatch",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Solo Bitcoin Miner Hits Jackpot, Scoring $200K BTC Reward",
-      "t": "2026-08-03T17:12:08.000Z",
-      "ts": 1785777128,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374859/solo-bitcoin-miner-hits-jackpot-scoring-200k-btc-reward",
-      "s_cn": "独立比特币矿工中大奖，获得 20 万美元 BTC 奖励",
-      "_ts": 1785827617212
-    },
-    {
-      "s": "Crypto Privacy Tools Serve ‘Essential Protective Functions’: Report by ChangeNOW, CoinRabbit",
-      "t": "2026-08-03T17:31:03.000Z",
-      "ts": 1785778263,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374838/crypto-privacy-tools-serve-essential-protective-functions-report-by-changenow-coinrabbit",
-      "s_cn": "加密隐私工具提供“基本保护功能”：ChangeNOW、CoinRabbit 的报告",
-      "_ts": 1785827617212
     }
   ],
-  "updated": 1786211948098,
+  "updated": 1786237160602,
   "sources": 6
 }

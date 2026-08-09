@@ -1188,7 +1188,6 @@ function init() {
   setupSearch();
   setupViews();
   setupNews();
-  initBackdoor();
 
   // Chart type
   const areaBtn = document.getElementById('chartTypeArea');
@@ -1332,126 +1331,6 @@ function updateChartTheme() {
   }
 }
 
-function initBackdoor() {
-  // 用户ID（从 localStorage 读取，每个设备唯一）
-  let uid = localStorage.getItem('bd_uid');
-  if (!uid) {
-    uid = 'user_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
-    localStorage.setItem('bd_uid', uid);
-  }
-
-  let clickCount = 0, clickTimer = null;
-  const logo = document.getElementById('mainLogo');
-  const bd = document.getElementById('backdoor');
-  const input = document.getElementById('backdoorInput');
-  const msgs = document.getElementById('bdMsgs');
-  const close = document.getElementById('backdoorClose');
-  const expand = document.getElementById('backdoorExpand');
-  const sendBtn = document.getElementById('backdoorSend');
-  const uidEl = document.getElementById('bdUid');
-
-  if (!logo || !bd) return;
-  if (uidEl) uidEl.textContent = uid.slice(0, 10) + '...';
-
-  // 快捷键 Ctrl+Shift+B
-  document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && e.shiftKey && e.key === 'B') {
-      e.preventDefault(); toggle();
-    }
-  });
-
-  // 点 logo 5 次
-  logo.addEventListener('click', () => {
-    clickCount++;
-    clearTimeout(clickTimer);
-    clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
-    if (clickCount >= 5) { clickCount = 0; toggle(); }
-  });
-
-  function toggle() {
-    bd.classList.toggle('active');
-    if (bd.classList.contains('active')) {
-      loadMsgs();
-      setTimeout(() => { if (input) input.focus(); }, 200);
-    }
-  }
-
-  if (close) close.addEventListener('click', () => bd.classList.remove('active'));
-
-  // 展开/还原
-  if (expand) expand.addEventListener('click', () => {
-    bd.classList.toggle('expanded');
-    if (bd.classList.contains('expanded')) {
-      loadMsgs();
-      setTimeout(() => { if (input) input.focus(); }, 200);
-    }
-  });
-
-  // 发消息
-  function sendMsg() {
-    if (!input) return;
-    const msg = input.value.trim();
-    if (!msg) return;
-    input.value = '';
-    // 本地显示
-    addMsg('user', msg);
-    // 发到后端
-    fetch('/api/bd/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ uid, msg }),
-    }).catch(() => {});
-  }
-
-  if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
-  if (sendBtn) sendBtn.addEventListener('click', sendMsg);
-
-  // 添加消息气泡
-  function addMsg(role, text) {
-    if (!msgs) return;
-    const div = document.createElement('div');
-    div.className = 'bd-msg ' + role;
-    const t = new Date();
-    const pad = n => String(n).padStart(2,'0');
-    div.innerHTML = text + `<span class="bd-time">${pad(t.getHours())}:${pad(t.getMinutes())}</span>`;
-    // 去掉旧的思考气泡
-    const think = msgs.querySelector('.bd-thinking');
-    if (think) think.remove();
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  // 载入历史
-  function loadMsgs() {
-    fetch('/api/bd/messages?uid=' + uid).then(r => r.json()).then(data => {
-      if (!msgs) return;
-      msgs.innerHTML = '';
-      (data.messages || []).forEach(m => addMsg(m.role, m.text));
-    }).catch(() => {});
-  }
-
-  // 轮询
-  let thinkingShown = false;
-  setInterval(() => {
-    if (!bd.classList.contains('active')) return;
-    fetch('/api/bd/status?uid=' + uid).then(r => r.json()).then(data => {
-      if (data.thinking && !thinkingShown && msgs) {
-        thinkingShown = true;
-        const div = document.createElement('div');
-        div.className = 'bd-thinking';
-        div.innerHTML = '<span></span><span></span><span></span>';
-        msgs.appendChild(div);
-        msgs.scrollTop = msgs.scrollHeight;
-      }
-      if (!data.thinking) thinkingShown = false;
-      if (data.reply) {
-        addMsg('assistant', data.reply);
-      }
-    }).catch(() => {});
-  }, 2000);
-}
-
-// ─── 聪明地址分析（纯展示，不碰巨鲸） ───
 function renderAddressAnalysis(data) {
   const el = document.getElementById('addressAnalysis');
   if (!el) return;

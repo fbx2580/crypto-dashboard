@@ -1,9 +1,27 @@
 {
   "date": "2026-08-08",
   "type": "news",
-  "updated": 1786211587762,
-  "total": 91,
+  "updated": 1786224553940,
+  "total": 93,
   "records": [
+    {
+      "s": "Bitcoin’s BIP-110 enters mandatory signaling with miner support below 3%",
+      "t": "2026-08-08T21:17:08.000Z",
+      "ts": 1786223828,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-bip-110-mandatory-signaling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "比特币 BIP-110 进入强制信号，矿工支持率低于 3%",
+      "_ts": 1786224553936
+    },
+    {
+      "s": "Bitcoin hits block 961,632 as the controversial BIP-110 soft fork attempt begins",
+      "t": "2026-08-08T20:06:47.000Z",
+      "ts": 1786219607,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/07/frame-bitcoin-s-bip-110-enters-mandatory-signaling-with-less-than-3-miner-support",
+      "s_cn": "随着有争议的 BIP-110 软分叉尝试开始，比特币触及区块 961,632",
+      "_ts": 1786219691234
+    },
     {
       "s": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
       "t": "2026-08-08T17:38:31.000Z",

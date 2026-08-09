@@ -1,0 +1,328 @@
+{
+  "date": "2026-08-09",
+  "type": "whale",
+  "updated": 1786236933572,
+  "total": 32,
+  "records": [
+    {
+      "c": "USDC",
+      "val": 3000000,
+      "hash": "0x344b065cba95afad59cdee7033b37e4859f51b24c5e58a157cd13d97585d8bd1",
+      "ts": 1786236911,
+      "from": "0xdb7d1a5710d7aea0981cbd5371d61c15fe581c04",
+      "to": "0xa26148ae51fa8e787df319c04137602cc018b521",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "ETH",
+      "val": 1463,
+      "hash": "0xf3a7042f94e549a68c677a34ffbd6281a714d710d949818ac49c2b59702d8d8f",
+      "ts": 1786236779,
+      "from": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
+      "to": "0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 123738894.46,
+      "hash": "0x83c6311969d77d69f41bda6f9e57cfba82b5098f57a7ddb79a11bf73dbd138cc",
+      "ts": 1786236743,
+      "from": "0x4b47d7291664beb43e03588e2698e10ba2cd21b3",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 111365005.01,
+      "hash": "0x26f56ed49f3dc72a4582607ece30550023e7cbe3150c80111ecf2d373cd026d7",
+      "ts": 1786236719,
+      "from": "0xd226997439ecfbeff8e110c8c78c8a7eefd19f89",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 2000000,
+      "hash": "0x627397fdc25d36e38b24b5288167df853103bdfb62bb28e08d962426be324cb1",
+      "ts": 1786236539,
+      "from": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
+      "to": "0xdb7d1a5710d7aea0981cbd5371d61c15fe581c04",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 4000000,
+      "hash": "0xc13abacd3e3c1958ab55cc7f01502b5239bb155048822986c594fef27b04e306",
+      "ts": 1786236479,
+      "from": "0x909a0029366d6266eed38491faf17e626b1ffce0",
+      "to": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 4000000,
+      "hash": "0x8518c244d61c42724a5b9ba1aa1ba376d1397c4f68bf6c9e6c622be3977ab0a4",
+      "ts": 1786236467,
+      "from": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+      "to": "0x909a0029366d6266eed38491faf17e626b1ffce0",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDT",
+      "val": 1556787.45,
+      "hash": "0xd6a5ee6d67bf5e5524738e74b55d78d9f6e119aa5db44ab2296c8af888ebfce8",
+      "ts": 1786236467,
+      "from": "0xed0c6079229e2d407672a117c22b62064f4a4312",
+      "to": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 3000000,
+      "hash": "0x89965f8e1e87ab17fc43ea83c20de830dd656c2d55eb6447c0542446f692008a",
+      "ts": 1786236011,
+      "from": "0x909a0029366d6266eed38491faf17e626b1ffce0",
+      "to": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDT",
+      "val": 5000000,
+      "hash": "0xd1c053cc6f67ec03bf5e1c664055a0e164d43d3ad12aa470e321235a9a8091da",
+      "ts": 1786236023,
+      "from": "0x9be5b8a7314552fa47feb1355cd5b4adc7bb7516",
+      "to": "0xd3c328aa846f384fec199a0fd2eea4b3d4d5bc01",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 3000000,
+      "hash": "0x2fc50d51ee5b65c8775df22d19f12080be6023808242027175c17d87635010a2",
+      "ts": 1786235987,
+      "from": "0x974caa59e49682cda0ad2bbe82983419a2ecc400",
+      "to": "0x909a0029366d6266eed38491faf17e626b1ffce0",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "ETH",
+      "val": 964,
+      "hash": "0x18608778c5edafdf9ba1e5a80e45e1a6313b46a6a0bd5cdf8e37d734c3863fde",
+      "ts": 1786235927,
+      "from": "0x7aa61a1e070dfb7b9bbf8117f345bfecd3233e18",
+      "to": "0x9be5b8a7314552fa47feb1355cd5b4adc7bb7516",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDT",
+      "val": 36993183.98,
+      "hash": "0xb5d36fcaeeb84942d74432f0c852bce8280f17c851badad14fee5ed426711962",
+      "ts": 1786235891,
+      "from": "0x4b47d7291664beb43e03588e2698e10ba2cd21b3",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDT",
+      "val": 36993183.98,
+      "hash": "0x6355397eb25e82517bf834e1a4a62c68f8f91d09f7a93927a95c91a844e8a993",
+      "ts": 1786235891,
+      "from": "0x4b47d7291664beb43e03588e2698e10ba2cd21b3",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDT",
+      "val": 4014099.59,
+      "hash": "0xc4d105b401807785ac41dac128caabcde25983fc1815100190e04f13118cc405",
+      "ts": 1786235807,
+      "from": "0x7aa61a1e070dfb7b9bbf8117f345bfecd3233e18",
+      "to": "0x9be5b8a7314552fa47feb1355cd5b4adc7bb7516",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 122477162.23,
+      "hash": "0xb7d1ea20416fafc982219102517a3832f33ae8e82879b1e387fe3cb1ebdc88d5",
+      "ts": 1786235747,
+      "from": "0x547b5ad9f71ac50efd8755bc144767ac1768fc3d",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 123714305.28,
+      "hash": "0x2e2217a3f8b0cbc67d1d7f4cf692273b9b27a09a5da88c3095bf5fb102970da4",
+      "ts": 1786235447,
+      "from": "0x4b47d7291664beb43e03588e2698e10ba2cd21b3",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 123714305.28,
+      "hash": "0x24978c5145107f97181f27c506d8f9cd1bc8d286ef99cd0ea66d6c97938a429a",
+      "ts": 1786235435,
+      "from": "0x4b47d7291664beb43e03588e2698e10ba2cd21b3",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 2391710,
+      "hash": "0xbc9c853b6191ae953f5350291b38f20b2cc38dee4282af2e5e1d85149c03ef53",
+      "ts": 1786234967,
+      "from": "0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4",
+      "to": "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 2000000,
+      "hash": "0x29d50744ddd4496709446ecac740df759c201d2adbfe02d00067274262c814bd",
+      "ts": 1786234655,
+      "from": "0x97cad54bebe7029a7361024ad9f4a6846653ec9c",
+      "to": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "BTC",
+      "val": 47.07124,
+      "hash": "60a40b87a38a25bb7a550464294e0290c07463a1bc063f1ed6dfe453af7c4d1d",
+      "ts": 1786234602,
+      "from": "bc1p0jj3rnmwzw9tpm48zdptesx5dhxzqkm7qs3yu9t4hpu84hdfjz9sudzv3s",
+      "to": "18aNHN85xvVGeCnK7e237i5DQ9vsxPn21D",
+      "exFrom": "",
+      "exTo": ""
+    },
+    {
+      "c": "USDC",
+      "val": 2000000,
+      "hash": "0x47ccc3c5a726935903cb48c944b0b034247ce4c868ad6a9b3056737d0179438c",
+      "ts": 1786234343,
+      "from": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+      "to": "0x97cad54bebe7029a7361024ad9f4a6846653ec9c",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 2391710,
+      "hash": "0xd268eca00365bd6d2d75d14ff1e2ee4e52913aa5debc694d6971d109742e9cc7",
+      "ts": 1786234343,
+      "from": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+      "to": "0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 300000000,
+      "hash": "0x29abf134fb2dcf5be4f3d77274a87429d82d9596ddec9d733f1eccd2dc599ed4",
+      "ts": 1786234319,
+      "from": "0xa188eec8f81263234da3622a406892f3d630f98c",
+      "to": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 174527700.7,
+      "hash": "0x7c697d2fab951444e6428cc3c20cd9894bdf1dad3e38fee271d7593c335a23c4",
+      "ts": 1786234187,
+      "from": "0x56957e411ea83a0b4a0689c1fb0d1e5ea0d20149",
+      "to": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 122462157.89,
+      "hash": "0xa2c87eaa882332485caf2a4b0d7e3c6df37fd0f72a3dab0fd01f0feb49b94ba5",
+      "ts": 1786234031,
+      "from": "0x547b5ad9f71ac50efd8755bc144767ac1768fc3d",
+      "to": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 6099995.01,
+      "hash": "0xb7897c6c7350e08f6d9c8b614822352476d3e2a8d2dca03b901a086c209ad370",
+      "ts": 1786234043,
+      "from": "0x3e55d70ad00e0a1d6aca921b574d5a7c8cd0ef0f",
+      "to": "0x100ae042ef0ea159ecc3513e9a378ff21f3829ba",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 174527700.7,
+      "hash": "0xb10ff7fc4a519f16dab2cbb675a298e63b0e35b663ecbd5317e063eaf45e9672",
+      "ts": 1786234019,
+      "from": "0x31173ed183e5a9450c3671018ec4d770c8a8bf18",
+      "to": "0x56957e411ea83a0b4a0689c1fb0d1e5ea0d20149",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 300000000,
+      "hash": "0xe6db9759f2b171ebae15ae1a86b49c78a09b9a320e108829a60e02a75d93b637",
+      "ts": 1786234007,
+      "from": "0x31173ed183e5a9450c3671018ec4d770c8a8bf18",
+      "to": "0x688cc76d3b009d805ab6b4d0a1cbd228131b5cbf",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 6099995.01,
+      "hash": "0xe2a1ad07536734545f46c9aa1474066850f53ea31ecc6d9fdc611d98f3bef001",
+      "ts": 1786233971,
+      "from": "0x1009d8f1a84dcefee3a2b26d48a6f68e812e22ec",
+      "to": "0x3e55d70ad00e0a1d6aca921b574d5a7c8cd0ef0f",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 474527700.7,
+      "hash": "0x932eb9c54ad5e31698473f68035db1053cf1e2916aad2403cb579164ca18159c",
+      "ts": 1786233779,
+      "from": "0xf1edbf98dda764ec51de3776371f0f7d6f6156a8",
+      "to": "0x31173ed183e5a9450c3671018ec4d770c8a8bf18",
+      "exFrom": null,
+      "exTo": null
+    },
+    {
+      "c": "USDC",
+      "val": 2493424.33,
+      "hash": "0xbf49198adf19def6a34dcaad76973e77f6edc0fdeecc93c5b3f7d3e30b35df0c",
+      "ts": 1786233671,
+      "from": "0x05ff6964d21e5dae3b1010d5ae0465b3c450f381",
+      "to": "0x2744dfd9898f0babbc570cc594bbbc84b487a22b",
+      "exFrom": null,
+      "exTo": null
+    }
+  ]
+}

@@ -48,40 +48,6 @@
   --orange: #bd561d;
 }
 
-/* 白色主题 — 后门AI样式覆盖 */
-[data-theme="white"] .backdoor {
-  border-color: var(--border);
-  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
-  background: var(--bg);
-}
-[data-theme="white"] .backdoor-header {
-  border-bottom-color: var(--border);
-}
-[data-theme="white"] .bd-msg.user {
-  background: var(--accent);
-  color: #ffffff;
-}
-[data-theme="white"] .bd-msg.assistant {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-}
-[data-theme="white"] .backdoor-input-line {
-  border-top-color: var(--border);
-}
-[data-theme="white"] .backdoor-input {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--text);
-}
-[data-theme="white"] .backdoor-input::placeholder {
-  color: var(--text-dim);
-}
-[data-theme="white"] .backdoor-send {
-  border-color: var(--border);
-  color: var(--accent);
-}
-
 html, body {
   font-family: var(--font);
   background: var(--bg);
@@ -637,57 +603,6 @@ html, body {
 }
 .whale-new { animation: whale-pop 0.3s ease-out; }
 
-/* ─── 聊天后门 ─── */
-.backdoor {
-  position: fixed; bottom: 20px; right: 20px;
-  width: 380px; max-width: 90vw;
-  background: var(--bg); border: 1px solid #003300;
-  border-radius: var(--radius-sm); z-index: 99998; display: none;
-  box-shadow: 0 0 20px rgba(0,255,68,0.1);
-}
-.backdoor.active { display: flex; flex-direction: column; }
-.backdoor-header {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 10px; background: var(--surface);
-  border-bottom: 1px solid #003300;
-  font-size: 12px; font-family: 'Courier New', monospace;
-  color: var(--accent); font-weight: 700;
-}
-.backdoor-close { cursor: pointer; color: var(--text-dim); font-size: 14px; margin-left: 4px; }
-.backdoor-close:hover { color: var(--red); }
-
-.backdoor-msgs {
-  height: 280px; overflow-y: auto; padding: 10px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.bd-msg { max-width: 85%; padding: 6px 10px; font-size: 12px; line-height: 1.5; word-break: break-word; }
-.bd-msg.user {
-  align-self: flex-end; background: #003300; color: var(--accent);
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) var(--radius-sm);
-}
-.bd-msg.assistant {
-  align-self: flex-start; background: #111; color: var(--text);
-  border: 1px solid #003300;
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) var(--radius-sm);
-}
-
-.backdoor-input-line {
-  display: flex; align-items: center;
-  padding: 6px 10px; border-top: 1px solid #003300; background: var(--surface);
-}
-.backdoor-input {
-  flex: 1; background: transparent; border: 1px solid #003300;
-  border-radius: var(--radius-sm); color: var(--text);
-  font-family: 'Courier New', monospace; font-size: 12px;
-  padding: 6px 8px; outline: none; caret-color: var(--accent);
-}
-.backdoor-send {
-  background: transparent; border: 1px solid #003300;
-  color: var(--accent); font-size: 14px; cursor: pointer;
-  padding: 6px 10px; margin-left: 6px;
-  border-radius: var(--radius-sm); font-family: 'Courier New', monospace;
-}
-
 /* ─── Scrollbar 统一样式 ─── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
@@ -746,12 +661,6 @@ input:focus, select:focus { border-color: var(--accent); }
   .jin10-head { padding: 5px 6px; font-size: 11px; }
   .jin10-time { font-size: 10px; min-width: 30px; }
 
-  /* 后门 */
-  .backdoor { width: 100%; max-width: 100vw; right: 0; bottom: 0; border-radius: var(--radius) var(--radius) 0 0; left: 0; }
-  .backdoor-msgs { height: 200px; }
-  .backdoor-input { font-size: 11px; padding: 8px; }
-  .backdoor-send { padding: 8px 12px; }
-
   /* 指标环 */
   .indicator-ring { width: 44px; height: 44px; }
   .indicator-bar { width: 100%; justify-content: center; }
@@ -763,7 +672,6 @@ input:focus, select:focus { border-color: var(--accent); }
   .mo-value { font-size: 12px; }
   .chart-container { height: 200px; }
   .tab { font-size: 10px; padding: 5px 6px; min-width: 48px; }
-  .backdoor-msgs { height: 160px; }
 }
 
 /* ─── 聚合样式修复 ─── */
