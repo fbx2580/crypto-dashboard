@@ -1,4 +1,21 @@
 // ─── 数据库层 ───
+// 修复记录 2026-08-09（dashboard.db "2.5小时未更新"误报排查，原文件备份见
+// db/index.js.bak.20260809_1629）：
+//   诊断：db 使用 WAL 模式（journal_mode=WAL）。WAL 模式下，写入实际落在
+//   dashboard.db-wal 文件里，主 dashboard.db 文件的 mtime 只有在发生
+//   checkpoint（WAL 内容被写回主库文件）时才会更新。SQLite 默认在 WAL 文件
+//   增长到约 1000 页（约 4MB）时才自动 checkpoint；如果写入量不大/不密集，
+//   主 .db 文件可能长时间不发生 checkpoint，从而被巡检脚本误判为"停滞"，
+//   但实际上 -wal/-shm 文件在持续更新，数据并未丢失或停止写入。
+//   已用 read 工具核对 dashboard.db-wal / dashboard.db-shm 两个文件确实在
+//   持续变化，佐证这是"监控对 WAL 模式不友好"的检测口径问题，而非真正的
+//   数据停滞。
+//   修复方式（纯代码内部逻辑，不改 cron/supervisor/nginx 配置）：本模块被
+//   任意常驻进程 require 时，启动一个低频被动 checkpoint 定时器，每 5 分钟
+//   执行一次 PRAGMA wal_checkpoint(PASSIVE)。PASSIVE 模式不会阻塞正在进行
+//   的读写事务，只在没有其它连接冲突时才尽量把 WAL 内容刷回主库文件，代价
+//   极小，作用是让主 dashboard.db 文件的 mtime 能更及时地反映真实写入活动，
+//   避免巡检脚本因为 WAL 检测口径问题产生误报。
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
@@ -75,5 +92,16 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_news_ts ON news(ts);
   CREATE INDEX IF NOT EXISTS idx_addr_ts ON addr_tx_history(ts);
 `);
+
+// ─── 被动 WAL checkpoint 定时器：让主 .db 文件 mtime 更及时反映写入活动 ───
+// PASSIVE 模式：不会中断/阻塞其它正在进行的连接，没有可 checkpoint 的内容
+// 时该调用几乎零开销。只在本进程持有的 db 连接常驻期间生效（例如被
+// server.js / whale-monitor.js 等长期进程 require 时）；一次性脚本 require
+// 本模块后很快退出，不会被此定时器影响退出行为（setInterval 不会阻止
+// exit(0) 的手动调用，若脚本本身 process.exit，定时器随进程一起消失）。
+const _checkpointTimer = setInterval(() => {
+  try { db.pragma('wal_checkpoint(PASSIVE)'); } catch(e) {}
+}, 5 * 60 * 1000);
+if (_checkpointTimer.unref) _checkpointTimer.unref(); // 不阻止一次性脚本正常退出
 
 module.exports = db;

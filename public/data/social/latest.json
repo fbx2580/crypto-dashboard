@@ -1,5 +1,5 @@
 {
-  "timestamp": 1786293015737,
+  "timestamp": 1786296614521,
   "sources": {
     "reddit": {
       "posts": 25,
@@ -20,22 +20,22 @@
       "symbol": "BTC",
       "redditHeat": 1,
       "redditSent": -1,
-      "cgScore": 0,
+      "cgScore": 9,
       "santimentScore": 167.65088907877603,
-      "composite": 0.7,
+      "composite": 0.88,
       "redditNorm": 1,
-      "cgNorm": 0,
+      "cgNorm": 0.6,
       "santimentNorm": 1
     },
     {
       "symbol": "ETH",
       "redditHeat": 1,
       "redditSent": 0,
-      "cgScore": 2,
+      "cgScore": 7,
       "santimentScore": 0,
-      "composite": 0.439,
+      "composite": 0.541,
       "redditNorm": 1,
-      "cgNorm": 0.13,
+      "cgNorm": 0.47,
       "santimentNorm": 0
     },
     {
@@ -61,17 +61,6 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SOL",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 10,
-      "santimentScore": 80.90611775716145,
-      "composite": 0.345,
-      "redditNorm": 0,
-      "cgNorm": 0.67,
-      "santimentNorm": 0.48
-    },
-    {
       "symbol": "PENGU",
       "redditHeat": 0,
       "redditSent": 0,
@@ -83,7 +72,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "CASHCAT",
+      "symbol": "PUMP",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 14,
@@ -94,7 +83,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TUT",
+      "symbol": "STONKBROKER",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 13,
@@ -105,7 +94,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PUMP",
+      "symbol": "BICO",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 12,
@@ -116,7 +105,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TAO",
+      "symbol": "CASHCAT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 11,
@@ -127,18 +116,29 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PONS",
+      "symbol": "SUI",
       "redditHeat": 0,
       "redditSent": 0,
-      "cgScore": 9,
+      "cgScore": 10,
       "santimentScore": 0,
-      "composite": 0.18,
+      "composite": 0.201,
       "redditNorm": 0,
-      "cgNorm": 0.6,
+      "cgNorm": 0.67,
       "santimentNorm": 0
     },
     {
-      "symbol": "STONKBROKER",
+      "symbol": "SOL",
+      "redditHeat": 0,
+      "redditSent": 0,
+      "cgScore": 2,
+      "santimentScore": 80.90611775716145,
+      "composite": 0.183,
+      "redditNorm": 0,
+      "cgNorm": 0.13,
+      "santimentNorm": 0.48
+    },
+    {
+      "symbol": "MUBARAK",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 8,
@@ -149,18 +149,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SUI",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 7,
-      "santimentScore": 0,
-      "composite": 0.141,
-      "redditNorm": 0,
-      "cgNorm": 0.47,
-      "santimentNorm": 0
-    },
-    {
-      "symbol": "AAVE",
+      "symbol": "TAO",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 6,
@@ -171,7 +160,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PLUME",
+      "symbol": "PONS",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 5,
@@ -182,7 +171,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "KAS",
+      "symbol": "LAB",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 4,
@@ -193,7 +182,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "XMR",
+      "symbol": "AAVE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 3,
@@ -204,7 +193,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "CVX",
+      "symbol": "CRV",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 1,
@@ -261,87 +250,87 @@
       "score": 0
     },
     {
-      "symbol": "CASHCAT",
-      "name": "Cash Cat",
-      "mcapRank": 219,
-      "score": 1
-    },
-    {
-      "symbol": "TUT",
-      "name": "Tutorial",
-      "mcapRank": 240,
-      "score": 2
-    },
-    {
       "symbol": "PUMP",
       "name": "Pump.fun",
       "mcapRank": 64,
-      "score": 3
-    },
-    {
-      "symbol": "TAO",
-      "name": "Bittensor",
-      "mcapRank": 40,
-      "score": 4
-    },
-    {
-      "symbol": "SOL",
-      "name": "Solana",
-      "mcapRank": 7,
-      "score": 5
-    },
-    {
-      "symbol": "PONS",
-      "name": "Pons",
-      "mcapRank": 707,
-      "score": 6
+      "score": 1
     },
     {
       "symbol": "STONKBROKER",
       "name": "StonkBroker",
-      "mcapRank": 456,
-      "score": 7
+      "mcapRank": 469,
+      "score": 2
+    },
+    {
+      "symbol": "BICO",
+      "name": "Biconomy",
+      "mcapRank": 495,
+      "score": 3
+    },
+    {
+      "symbol": "CASHCAT",
+      "name": "Cash Cat",
+      "mcapRank": 216,
+      "score": 4
     },
     {
       "symbol": "SUI",
       "name": "Sui",
       "mcapRank": 30,
-      "score": 8
+      "score": 5
     },
     {
-      "symbol": "AAVE",
-      "name": "Aave",
-      "mcapRank": 51,
-      "score": 9
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "mcapRank": 1,
+      "score": 6
     },
     {
-      "symbol": "PLUME",
-      "name": "Plume",
-      "mcapRank": 312,
-      "score": 10
-    },
-    {
-      "symbol": "KAS",
-      "name": "Kaspa",
-      "mcapRank": 80,
-      "score": 11
-    },
-    {
-      "symbol": "XMR",
-      "name": "Monero",
-      "mcapRank": 15,
-      "score": 12
+      "symbol": "MUBARAK",
+      "name": "Mubarak",
+      "mcapRank": 714,
+      "score": 7
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
       "mcapRank": 2,
+      "score": 8
+    },
+    {
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "mcapRank": 41,
+      "score": 9
+    },
+    {
+      "symbol": "PONS",
+      "name": "Pons",
+      "mcapRank": 721,
+      "score": 10
+    },
+    {
+      "symbol": "LAB",
+      "name": "LAB",
+      "mcapRank": 516,
+      "score": 11
+    },
+    {
+      "symbol": "AAVE",
+      "name": "Aave",
+      "mcapRank": 51,
+      "score": 12
+    },
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "mcapRank": 7,
       "score": 13
     },
     {
-      "symbol": "CVX",
-      "name": "Convex Finance",
-      "mcapRank": 183,
+      "symbol": "CRV",
+      "name": "Curve DAO",
+      "mcapRank": 113,
       "score": 14
     }
   ],
@@ -463,9 +452,9 @@
       "coins": []
     },
     {
-      "title": "📈 Bybit EU — Weekly Roundup (Mon August 3rd - Sun August 9th)",
+      "title": "What Play to Earn games survived from the 2021/22 era, other than Sorare?",
       "subreddit": "CryptoCurrency",
-      "time": "2026-08-09T15:47:39+00:00",
+      "time": "2026-08-09T16:28:56+00:00",
       "coins": []
     },
     {
@@ -475,21 +464,15 @@
       "coins": []
     },
     {
+      "title": "📈 Bybit EU — Weekly Roundup (Mon August 3rd - Sun August 9th)",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T15:47:39+00:00",
+      "coins": []
+    },
+    {
       "title": "Do crypto rates change after signup?",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-09T14:02:45+00:00",
-      "coins": []
-    },
-    {
-      "title": "What Play to Earn games survived from the 2021/22 era, other than Sorare?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-09T16:28:56+00:00",
-      "coins": []
-    },
-    {
-      "title": "📰 AI-curated Daily Crypto Digest - August 9",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-09T16:20:02+00:00",
       "coins": []
     },
     {
@@ -513,15 +496,15 @@
       "coins": []
     },
     {
-      "title": "Realistically, what is the ETA on WazirX’s locked 34% INR balance? (Spoiler: It’s not 20 years, but it’s a long wait)",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-09T02:55:02+00:00",
-      "coins": []
-    },
-    {
       "title": "Pig butchering did 7.2B USD in reported US losses in 2025. The interesting part is the payment rail design: mule IBANs, card on-ramps, and exchange accounts opened in the victim's own name",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-08T17:41:13+00:00",
+      "coins": []
+    },
+    {
+      "title": "Realistically, what is the ETA on WazirX’s locked 34% INR balance? (Spoiler: It’s not 20 years, but it’s a long wait)",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T02:55:02+00:00",
       "coins": []
     },
     {
@@ -534,6 +517,12 @@
       "title": "Help with first time crypto",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-08T17:46:30+00:00",
+      "coins": []
+    },
+    {
+      "title": "📰 AI-curated Daily Crypto Digest - August 9",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-09T16:20:02+00:00",
       "coins": []
     },
     {
