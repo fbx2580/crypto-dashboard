@@ -1,9 +1,45 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786379193954,
-  "total": 137,
+  "updated": 1786384349694,
+  "total": 141,
   "records": [
+    {
+      "s": "Brazil's $319B Crypto Market Faces October Licensing Deadline: CertiK",
+      "t": "2026-08-10T17:51:04.000Z",
+      "ts": 1786384264,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375249/brazils-319b-crypto-market-faces-october-licensing-deadline-certik",
+      "s_cn": "巴西 319B 美元的加密货币市场面临 10 月份的许可截止日期：CertiK",
+      "_ts": 1786384349684
+    },
+    {
+      "s": "Bitcoin Rally Fades—Where Does Price Go Next?",
+      "t": "2026-08-10T17:18:49.000Z",
+      "ts": 1786382329,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375238/bitcoin-rally-stalls-price-next-prediction-market",
+      "s_cn": "比特币涨势消退——价格下一步走向何方？",
+      "_ts": 1786382415330
+    },
+    {
+      "s": "‘Disappointing’ — crypto advocates react to delay in CLARITY vote",
+      "t": "2026-08-10T17:08:34.000Z",
+      "ts": 1786381714,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/clarity-act-vote-disappointing-crypto-advocates-delay?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "“令人失望”——加密货币倡导者对 CLARITY 投票延迟的反应",
+      "_ts": 1786382142092
+    },
+    {
+      "s": "UK’s FCA to regulate tokenized gold to preserve London’s place as the top hub for bullion",
+      "t": "2026-08-10T11:38:33.000Z",
+      "ts": 1786361913,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/why-the-uk-financial-watchdog-is-drafting-new-rules-for-tokenized-gold",
+      "s_cn": "英国FCA将对代币化黄金进行监管，以维护伦敦作为黄金顶级中心的地位",
+      "_ts": 1786381876760
+    },
     {
       "s": "Web3 Is Building Financial Freedom Only for People Who Can Afford Mistakes",
       "t": "2026-08-10T16:25:28.000Z",

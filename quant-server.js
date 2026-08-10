@@ -1,377 +1,378 @@
-#!/usr/bin/env node
 /**
- * Quant Data Center — 精简版
- * 只保留数据中心相关的 API
+ * quant-server.js — Agent monitoring dashboard server
+ * Phase 3: +ROI auto-scoring system
+ *
+ * Serves:
+ *   GET /api/agent/list  — existing (Phase 1)
+ *   GET /api/agent/tasks  — enriched with calls field (Phase 2)
+ *   GET /api/agent/roi    — ROI scoring + ranking (Phase 3)
+ *   GET /agent             — static dashboard HTML
  */
-const express = require('express');
-const cors = require('cors');
+
+const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 const readline = require('readline');
-const app = express();
 
-app.use(cors());
-app.use(express.static(path.join(__dirname, 'public-quant')));
-app.use(express.json());
+const PORT = process.env.PORT || 3002;
+const AGENTS_DIR = '/root/.openclaw/agents';
 
-const DATA_DIR = path.join(__dirname, 'public', 'data');
-const CACHE_DIR = path.join(DATA_DIR, 'klines_cache');
-const MKT_DIR = path.join(DATA_DIR, 'market_data');
-const AGENT_SESSIONS_FILE = '/root/.openclaw/state/agent-sessions.jsonl';
-
-function avg(arr) { return arr.length ? arr.reduce((s,v)=>s+v,0)/arr.length : 0; }
-
-// ═══ 数据源状态 ═══
-app.get('/api/status', (req, res) => {
-  const checks = [
-    { name: 'Binance FAPI', ok: fs.existsSync(path.join(CACHE_DIR, 'BTC.json')) },
-    { name: 'K线缓存', ok: fs.existsSync(CACHE_DIR) && fs.readdirSync(CACHE_DIR).filter(f=>f.endsWith('.json')).length > 200 },
-    { name: '新闻 RSS', ok: fs.existsSync(path.join(DATA_DIR, 'news', 'latest.json')) },
-    { name: '市场快照', ok: fs.existsSync(path.join(MKT_DIR, 'latest.json')) },
-    { name: '金十快讯', ok: fs.existsSync(path.join(DATA_DIR, 'news', 'jin10.json')) },
-  ];
-  res.json({ checks });
-});
-
-// ═══ 数据中心 ═══
-app.get('/api/datacenter', (req, res) => {
-  const stats = { sources: [], coverage: {}, storage: {}, fields: {} };
-
-  stats.sources = [
-    { name: 'Binance FAPI', ok: true, lastSync: '1秒(实时)', volume: '528合约+K线' },
-    { name: 'CoinGecko', ok: fs.existsSync(path.join(MKT_DIR, 'latest.json')), lastSync: '1秒(实时)', volume: 'BTC.D/总市值' },
-    { name: 'K线缓存', ok: fs.existsSync(CACHE_DIR), lastSync: '1秒(实时)', volume: (fs.existsSync(CACHE_DIR)?fs.readdirSync(CACHE_DIR).filter(f=>f.endsWith('.json')).length:0)+' 币' },
-    { name: '新闻 RSS', ok: fs.existsSync(path.join(DATA_DIR, 'news', 'latest.json')), lastSync: '1秒(实时)', volume: 'RSS聚合' },
-    { name: '金十快讯', ok: fs.existsSync(path.join(DATA_DIR, 'news', 'jin10.json')), lastSync: '1秒(实时)', volume: '497条' },
-    { name: '鲸鱼监控', ok: fs.existsSync(path.join(DATA_DIR, 'whale', 'transfers.json')), lastSync: '1秒(实时)', volume: 'ETH链' },
-    { name: 'ETH追踪', ok: fs.existsSync(path.join(DATA_DIR, 'analysis', 'eth_whales.json')), lastSync: '1秒(实时)', volume: 'ETH大户' },
-  ];
-
-  const cacheFiles = fs.existsSync(CACHE_DIR) ? fs.readdirSync(CACHE_DIR).filter(f=>f.endsWith('.json')) : [];
-  stats.coverage = {
-    kline: { cached: cacheFiles.length, target: 528, pct: (cacheFiles.length/528*100).toFixed(0)+'%', missing: 528 - cacheFiles.length },
-    periods: ['1d'],
+// ── CORS headers ──────────────────────────────────────────────
+function corsHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
   };
-
-  const dirs = ['klines_cache','market_data','news','alerts','whale','wallets','binance','analysis','bd'];
-  stats.storage = dirs.map(d => {
-    const p = path.join(DATA_DIR, d);
-    if(!fs.existsSync(p)) return { dir: d, files: 0, size: '0MB', updated: '—' };
-    try {
-      const files = fs.readdirSync(p,{recursive:true}).filter(f=>fs.statSync(path.join(p,f)).isFile());
-      const size = files.reduce((s,f)=>s+(fs.statSync(path.join(p,f)).size||0),0);
-      const newest = files.length ? files.reduce((a,f)=>Math.max(a,fs.statSync(path.join(p,f)).mtimeMs),0) : 0;
-      return { dir: d, files: files.length, size: (size/1024/1024).toFixed(1)+'MB', updated: newest ? new Date(newest).toISOString().slice(0,16) : '—' };
-    } catch(e) { return { dir: d, files: 0, size: '0MB', updated: '—' }; }
-  });
-
-  stats.fields = {
-    btc: ['price','change24h','ma200','volatility','ret7d','ret30d','athDistance','source','updatedAt'],
-    coin: ['symbol','price','change24h','volume24h','fundingRate'],
-    news: ['time','title','source'],
-    alerts: ['symbol','change','level','time'],
-    whale: ['chain','value','hash','ts','from','to'],
-  };
-
-  res.json(stats);
-});
-
-// ═══ 数据质量 ═══
-app.get('/api/data-quality', (req, res) => {
-  try {
-    const f = path.join(MKT_DIR, 'data_quality.json');
-    if (!fs.existsSync(f)) return res.json({ overall_score: 0, status: 'no_data', checks: {} });
-    const q = JSON.parse(fs.readFileSync(f, 'utf8'));
-    // 追加告警记录
-    try {
-      const af = path.join(MKT_DIR, 'alerts_log.json');
-      if (fs.existsSync(af)) q.alerts = JSON.parse(fs.readFileSync(af, 'utf8')).alerts || [];
-    } catch(e) {}
-    res.json(q);
-  } catch(e) { res.json({ error: e.message }); }
-});
-
-// ═══ [Phase 0 新增] Agent 数据采集层 · 辅助函数 ═══
-// 读取 agent-sessions.jsonl 全量记录（文件不存在时返回空数组，不抛错）
-function readAgentSessions() {
-  if (!fs.existsSync(AGENT_SESSIONS_FILE)) return [];
-  try {
-    const lines = fs.readFileSync(AGENT_SESSIONS_FILE, 'utf8').split('\n').filter(Boolean);
-    const rows = [];
-    for (const line of lines) {
-      try { rows.push(JSON.parse(line)); } catch(e) { /* 忽略坏行 */ }
-    }
-    return rows;
-  } catch(e) { return []; }
 }
 
-// ═══ [Phase 2 新增] 统计 session JSONL 中的 toolCall 次数 ═══
-// 从 /root/.openclaw/agents/{agent}/sessions/{session_id}.jsonl 读取
-// 统计 message.role === "toolResult" 的行数
-// 保护：文件不存在返回 0，超时 3s 自动跳过
-function countCalls(agent, sessionId) {
+// ── Session list via openclaw CLI ──────────────────────────────
+function fetchSessionsList() {
+  try {
+    const raw = execSync('openclaw sessions list --json --limit 500', {
+      timeout: 8000,
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    if (!raw || raw.trim().length === 0) {
+      console.error('[fetchSessionsList] CLI returned empty output');
+      return [];
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.sessions || !Array.isArray(parsed.sessions)) {
+      console.error('[fetchSessionsList] CLI returned non-object or missing sessions array:', typeof parsed);
+      return [];
+    }
+    return (parsed.sessions || []).filter(s => s.totalTokens != null || s.status === 'running');
+  } catch (e) {
+    console.error('[fetchSessionsList] CLI failed:', e.message);
+    return [];
+  }
+}
+
+// ── Analyze transcript: count calls + detect code output ──────
+// Returns { calls: number, hasCodeOutput: boolean }
+function analyzeTranscript(transcriptPath) {
   return new Promise((resolve) => {
-    if (!agent || !sessionId) return resolve(0);
-    const filepath = path.join('/root/.openclaw/agents', agent, 'sessions', sessionId + '.jsonl');
-    if (!fs.existsSync(filepath)) return resolve(0);
+    if (!transcriptPath || !fs.existsSync(transcriptPath)) {
+      return resolve({ calls: 0, hasCodeOutput: false });
+    }
+    let calls = 0;
+    let hasCodeOutput = false;
+    const stream = fs.createReadStream(transcriptPath, { encoding: 'utf-8' });
+    const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
 
-    let count = 0;
-    let resolved = false;
-    const done = (n) => { if (!resolved) { resolved = true; resolve(n); } };
+    const timeout = setTimeout(() => {
+      rl.close();
+      stream.destroy();
+      resolve({ calls, hasCodeOutput });
+    }, 4000);
 
-    try {
-      const stream = fs.createReadStream(filepath, { encoding: 'utf-8' });
-      const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
-
-      const timer = setTimeout(() => {
-        rl.close();
-        stream.destroy();
-        done(count);
-      }, 3000);
-
-      rl.on('line', (line) => {
-        if (resolved) return;
-        try {
-          const obj = JSON.parse(line);
-          if (obj.type === 'message' && obj.message && obj.message.role === 'toolResult') {
-            count++;
+    rl.on('line', (line) => {
+      try {
+        const obj = JSON.parse(line);
+        // Count tool results (each = one executed tool call)
+        if (obj.type === 'message' && obj.message && obj.message.role === 'toolResult') {
+          calls++;
+        }
+        // Detect code output: assistant messages containing write/edit toolUse
+        if (!hasCodeOutput && obj.type === 'message' && obj.message && obj.message.role === 'assistant') {
+          const content = obj.message.content;
+          if (Array.isArray(content)) {
+            for (const block of content) {
+              if (block.type === 'toolUse' && block.name &&
+                  (block.name.includes('write') || block.name.includes('edit'))) {
+                hasCodeOutput = true;
+                break;
+              }
+            }
           }
-        } catch (_) { /* 跳过格式异常的行 */ }
-      });
+        }
+      } catch (_) { /* skip malformed lines */ }
+    });
 
-      rl.on('close', () => { clearTimeout(timer); done(count); });
-      rl.on('error', () => { clearTimeout(timer); done(count); });
-    } catch (_) { done(0); }
+    rl.on('close', () => {
+      clearTimeout(timeout);
+      resolve({ calls, hasCodeOutput });
+    });
+
+    rl.on('error', () => {
+      clearTimeout(timeout);
+      resolve({ calls, hasCodeOutput });
+    });
   });
 }
 
-// ═══ [Phase 0 新增] Agent 总览 ═══
-app.get('/api/agent/overview', (req, res) => {
-  try {
-    const rows = readAgentSessions();
-    const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
+// ── Count tool calls (backward compat, uses analyzeTranscript) ─
+function countCalls(transcriptPath) {
+  return analyzeTranscript(transcriptPath).then(r => r.calls);
+}
 
-    const todayRows = rows.filter(r => {
-      const ts = r.started_at || r.ended_at || r.collected_at;
-      if (!ts) return false;
-      return new Date(ts).toISOString().slice(0, 10) === todayStr;
-    });
+// ── ROI Scoring Engine ────────────────────────────────────────
+// 评分规则（CEO 已批）
+//   基础分: done=5 / failed=2 / timeout/dead=1
+//   加分: 有代码产出(write/edit) +2 / 快(<2min) +1
+//   扣分: calls>50 -1
+//   上限 10, 下限 0
+//   ROI = value_score / max(cost, 0.01)
+function computeScore(status, estimatedCostUsd, runtimeMs, calls, hasCodeOutput) {
+  let score = 0;
 
-    const totalCount = todayRows.length;
-    const totalCostUsd = todayRows.reduce((s, r) => s + (Number(r.estimated_cost_usd) || 0), 0);
-    const runningCount = todayRows.filter(r => r.status === 'running').length;
-    const errorCount = todayRows.filter(r => r.status === 'failed' || r.status === 'error' || r.error_reason).length;
+  // Base score by status
+  if (status === 'done') score = 5;
+  else if (status === 'failed' || status === 'error') score = 2;
+  else score = 1; // running, timeout, dead, or unknown
 
-    res.json({
-      date: todayStr,
-      total_count: totalCount,
-      total_cost_usd: Number(totalCostUsd.toFixed(6)),
-      running_count: runningCount,
-      error_count: errorCount,
-      source_rows: rows.length,
-      updated_at: Date.now(),
-    });
-  } catch(e) { res.json({ error: e.message }); }
-});
+  // Bonus: code output detected
+  if (hasCodeOutput) score += 2;
 
-// ═══ [Phase 0 新增] Agent 列表（最新50条 + 按 agent 分组聚合） ═══
-app.get('/api/agent/list', (req, res) => {
-  try {
-    const rows = readAgentSessions();
+  // Bonus: fast execution (<2 minutes)
+  if (runtimeMs != null && runtimeMs > 0 && runtimeMs < 120000) score += 1;
 
-    // 最新 50 条（按 started_at/ended_at 倒序）
-    const sorted = [...rows].sort((a, b) => {
-      const ta = a.ended_at || a.started_at || a.collected_at || 0;
-      const tb = b.ended_at || b.started_at || b.collected_at || 0;
-      return tb - ta;
-    });
-    const latest50 = sorted.slice(0, 50);
+  // Penalty: excessive tool calls
+  if (calls > 50) score -= 1;
 
-    // 按 agent 分组聚合
-    const groupMap = {};
-    for (const r of rows) {
-      const key = r.agent || 'unknown';
-      if (!groupMap[key]) {
-        groupMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0 };
-      }
-      groupMap[key].count += 1;
-      groupMap[key].total_cost_usd += Number(r.estimated_cost_usd) || 0;
-      if (r.status === 'failed' || r.status === 'error' || r.error_reason) groupMap[key].error_count += 1;
+  // Cap to [0, 10]
+  score = Math.max(0, Math.min(10, score));
+
+  // ROI = value_score / max(cost, 0.01)
+  const cost = Math.max(estimatedCostUsd || 0, 0.01);
+  const roi = parseFloat((score / cost).toFixed(2));
+
+  return { value_score: score, roi };
+}
+
+// ── Build /api/agent/list response (Phase 1) ───────────────────
+function buildListResponse(sessions) {
+  const latest = sessions.map(s => ({
+    session_id: s.sessionId || null,
+    session_key: s.key || null,
+    agent: s.agentId || null,
+    model: s.model || null,
+    total_tokens: s.totalTokens ?? null,
+    estimated_cost_usd: s.estimatedCostUsd ?? null,
+    status: s.status || null,
+    started_at: s.startedAt || null,
+    ended_at: s.endedAt || null,
+    runtime_ms: s.runtimeMs ?? null,
+    task_name: null,
+    has_output: false,
+    error_reason: null,
+    parent_session_key: s.parentSessionKey || null,
+    collected_at: Date.now(),
+  }));
+
+  // Build groups by agent
+  const agentMap = {};
+  for (const s of sessions) {
+    const key = s.agentId || 'unknown';
+    if (!agentMap[key]) {
+      agentMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0 };
     }
-    const groups = Object.values(groupMap).map(g => ({
-      ...g,
-      total_cost_usd: Number(g.total_cost_usd.toFixed(6)),
-    }));
-
-    res.json({ latest: latest50, groups, updated_at: Date.now() });
-  } catch(e) { res.json({ error: e.message }); }
-});
-
-// ═══ [Phase 2 新增] Agent Tasks — enriched with calls 字段 ═══
-app.get('/api/agent/tasks', async (req, res) => {
-  try {
-    const rows = readAgentSessions();
-
-    // 最新 50 条
-    const sorted = [...rows].sort((a, b) => {
-      const ta = a.ended_at || a.started_at || a.collected_at || 0;
-      const tb = b.ended_at || b.started_at || b.collected_at || 0;
-      return tb - ta;
-    });
-    const latest50 = sorted.slice(0, 50);
-
-    // 并发读取每个 session 的 JSONL 统计 calls（带保护）
-    const enriched = await Promise.all(
-      latest50.map(async (r) => {
-        const calls = await countCalls(r.agent, r.session_id);
-        return {
-          session_id: r.session_id || null,
-          session_key: r.session_key || null,
-          agent: r.agent || null,
-          model: r.model || null,
-          total_tokens: r.total_tokens ?? null,
-          estimated_cost_usd: r.estimated_cost_usd ?? null,
-          status: r.status || null,
-          started_at: r.started_at || null,
-          ended_at: r.ended_at || null,
-          runtime_ms: r.runtime_ms ?? null,
-          calls,                                     // ← Phase 2 新增
-          task_name: r.task_name || null,
-          has_output: r.has_output || false,
-          error_reason: r.error_reason || null,
-          parent_session_key: r.parent_session_key || null,
-          collected_at: r.collected_at || null,
-        };
-      })
-    );
-
-    // 按 agent 分组聚合（含 calls 合计）
-    const groupMap = {};
-    for (const r of rows) {
-      const key = r.agent || 'unknown';
-      if (!groupMap[key]) {
-        groupMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0, total_calls: 0 };
-      }
-      groupMap[key].count += 1;
-      groupMap[key].total_cost_usd += Number(r.estimated_cost_usd) || 0;
-      if (r.status === 'failed' || r.status === 'error' || r.error_reason) groupMap[key].error_count += 1;
-    }
-    // 补 calls 合计
-    for (const item of enriched) {
-      const key = item.agent || 'unknown';
-      if (groupMap[key]) groupMap[key].total_calls += (item.calls || 0);
-    }
-    const groups = Object.values(groupMap).map(g => ({
-      ...g,
-      total_cost_usd: Number(g.total_cost_usd.toFixed(6)),
-    }));
-
-    res.json({ latest: enriched, groups, updated_at: Date.now() });
-  } catch(e) { res.json({ error: e.message }); }
-});
-
-// ═══ [Phase 0 新增] Agent 监控独立页面 ═══
-app.get('/agent', (req, res) => {
-  const file = path.join(__dirname, 'agent.html');
-  try {
-    const html = fs.readFileSync(file, 'utf8');
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.send(html);
-  } catch(e) {
-    res.status(500).json({error: e.message, file});
+    agentMap[key].count++;
+    if (s.estimatedCostUsd) agentMap[key].total_cost_usd += s.estimatedCostUsd;
+    if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
   }
-});
+  const groups = Object.values(agentMap);
 
-app.listen(3002, '0.0.0.0', () => {
-  console.log('🗄 Data Center — Port 3002');
-});
-
-// ═══ 实时监控 ═══
-app.get('/api/monitor', (req, res) => {
-  const { execSync } = require('child_process');
-
-  // 1. 进程检查
-  const procs = [
-    { name: 'rt-daemon', pid: 0, status: 'dead', uptime: '' },
-    { name: 'jin10-scraper', pid: 0, status: 'dead', uptime: '' },
-    { name: 'supervisor', pid: 0, status: 'dead', uptime: '' },
-    { name: 'quant-server', pid: 0, status: 'dead', uptime: '' },
-  ];
-  for (const p of procs) {
-    try {
-      const out = execSync(`pgrep -f '${p.name}' | head -1`, { encoding: 'utf8', timeout: 3000 }).trim();
-      if (out) {
-        p.pid = parseInt(out);
-        p.status = 'alive';
-        try {
-          const etime = execSync(`ps -p ${p.pid} -o etime=`, { encoding: 'utf8', timeout: 2000 }).trim();
-          p.uptime = etime;
-        } catch(e) {}
-      }
-    } catch(e) {}
-  }
-
-  // 2. 数据新鲜度（每个数据文件的上次更新时间和延迟）
-  const freshness = [];
-  const checkFresh = (name, filepath, maxDelaySec) => {
-    const fp = path.join(DATA_DIR, filepath);
-    if (!fs.existsSync(fp)) return { name, status: 'missing', delay: null, updated: null };
-    try {
-      const st = fs.statSync(fp);
-      const now = Date.now();
-      const delay = Math.round((now - st.mtimeMs) / 1000);
-      const status = delay < maxDelaySec ? 'fresh' : delay < maxDelaySec * 3 ? 'stale' : 'dead';
-      return { name, status, delay, updated: new Date(st.mtimeMs).toISOString() };
-    } catch(e) { return { name, status: 'error', delay: null, updated: null }; }
+  return {
+    latest,
+    groups,
+    updated_at: Date.now(),
   };
-  freshness.push(checkFresh('金十快讯', 'news/jin10.json', 30));
-  freshness.push(checkFresh('RSS新闻', 'news/latest.json', 30));
-  freshness.push(checkFresh('鲸鱼转账', 'whale/transfers.json', 60));
-  freshness.push(checkFresh('ETH大户', 'analysis/eth_whales.json', 30));
-  freshness.push(checkFresh('市场快照', 'market_data/latest.json', 3600));
-  freshness.push(checkFresh('数据质量', 'market_data/data_quality.json', 600));
-  freshness.push(checkFresh('告警日志', 'market_data/alerts_log.json', 600));
+}
 
-  // 3. 归档统计
-  let archiveStats = {};
-  try { archiveStats = require('./archive-manager').stats(); } catch(e) {}
-
-  // 4. 实际数据量（读文件计数）
-  const volumes = {};
-  try { const d=JSON.parse(fs.readFileSync(path.join(DATA_DIR,'news','jin10.json'),'utf8')); volumes.jin10=(d.items||[]).length; } catch(e) {}
-  try { const d=JSON.parse(fs.readFileSync(path.join(DATA_DIR,'news','latest.json'),'utf8')); volumes.rss=(d.items||[]).length; } catch(e) {}
-  try { const d=JSON.parse(fs.readFileSync(path.join(DATA_DIR,'whale','transfers.json'),'utf8')); volumes.whale=(d.transfers||[]).length; } catch(e) {}
-  try { const d=JSON.parse(fs.readFileSync(path.join(DATA_DIR,'analysis','eth_whales.json'),'utf8')); volumes.eth=(d.whales||[]).length; } catch(e) {}
-
-  // P2: 归档存量
-  const archVolumes = {};
-  for (const [type, info] of Object.entries(archiveStats)) {
-    archVolumes[type] = info.total;
-  }
-  // P0: SQLite数据库统计
-  let dbStats = {};
-  try { dbStats = require('./data-store').dbStats(); } catch(e) {}
-
-  // 5. 市场快照
-  let marketSnapshot = null;
-  try {
-    const mktFile = path.join(DATA_DIR, 'market_data', 'latest.json');
-    if (fs.existsSync(mktFile)) {
-      const raw = JSON.parse(fs.readFileSync(mktFile, 'utf8'));
-      const st = fs.statSync(mktFile);
-      marketSnapshot = {
-        date: raw.date || raw.today,
-        updated: st.mtime.toISOString(),
-        btc: raw.btc ? { price: raw.btc.price, change24h: raw.btc.change24h, ma200: raw.btc.ma200 } : null,
-        eth: raw.eth ? { price: raw.eth.price, change24h: raw.eth.change24h, ethbtc: raw.eth.ethBtc } : null,
-        btcDominance: raw.coingecko?.btcDominance,
-        totalMarketCap: raw.coingecko?.totalMarketCap,
-        fundingAvg: raw.funding?.avgFunding,
-        traditional: raw.traditional ? Object.keys(raw.traditional).reduce((o,k) => { o[k]={price:raw.traditional[k].price,changePct:raw.traditional[k].changePct}; return o; },{}) : null
+// ── Build /api/agent/tasks response (Phase 2) ──────────────────
+async function buildTasksResponse(sessions) {
+  const enriched = await Promise.all(
+    sessions.map(async (s) => {
+      const calls = await countCalls(s.transcriptPath);
+      return {
+        session_id: s.sessionId || null,
+        session_key: s.key || null,
+        agent: s.agentId || null,
+        model: s.model || null,
+        total_tokens: s.totalTokens ?? null,
+        estimated_cost_usd: s.estimatedCostUsd ?? null,
+        status: s.status || null,
+        started_at: s.startedAt || null,
+        ended_at: s.endedAt || null,
+        runtime_ms: s.runtimeMs ?? null,
+        calls,
+        task_name: null,
+        has_output: false,
+        error_reason: null,
+        parent_session_key: s.parentSessionKey || null,
+        collected_at: Date.now(),
       };
-    }
-  } catch(e) {}
+    })
+  );
 
-  res.json({ procs, freshness, archive: archiveStats, volumes, archVolumes, dbStats, marketSnapshot, timestamp: Date.now() });
+  // Groups
+  const agentMap = {};
+  for (const s of sessions) {
+    const key = s.agentId || 'unknown';
+    if (!agentMap[key]) {
+      agentMap[key] = { agent: key, count: 0, total_cost_usd: 0, total_calls: 0, error_count: 0 };
+    }
+    agentMap[key].count++;
+    if (s.estimatedCostUsd) agentMap[key].total_cost_usd += s.estimatedCostUsd;
+    if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
+  }
+  for (const item of enriched) {
+    const key = item.agent || 'unknown';
+    if (agentMap[key]) agentMap[key].total_calls += (item.calls || 0);
+  }
+  const groups = Object.values(agentMap);
+
+  return {
+    latest: enriched,
+    groups,
+    updated_at: Date.now(),
+  };
+}
+
+// ── Build /api/agent/roi response (Phase 3) ────────────────────
+async function buildRoiResponse(sessions) {
+  const scored = await Promise.all(
+    sessions.map(async (s) => {
+      const { calls, hasCodeOutput } = await analyzeTranscript(s.transcriptPath);
+      const { value_score, roi } = computeScore(
+        s.status,
+        s.estimatedCostUsd,
+        s.runtimeMs,
+        calls,
+        hasCodeOutput
+      );
+      return {
+        session_id: s.sessionId || null,
+        session_key: s.key || null,
+        agent: s.agentId || null,
+        model: s.model || null,
+        total_tokens: s.totalTokens ?? null,
+        estimated_cost_usd: s.estimatedCostUsd ?? null,
+        status: s.status || null,
+        started_at: s.startedAt || null,
+        ended_at: s.endedAt || null,
+        runtime_ms: s.runtimeMs ?? null,
+        calls,
+        has_code_output: hasCodeOutput,
+        value_score,
+        roi,
+        task_name: null,
+        error_reason: null,
+        parent_session_key: s.parentSessionKey || null,
+        collected_at: Date.now(),
+      };
+    })
+  );
+
+  // ── Agent ranking by avg ROI ──
+  const agentMap = {};
+  for (const item of scored) {
+    const agent = item.agent || 'unknown';
+    if (!agentMap[agent]) {
+      agentMap[agent] = { agent, total_score: 0, total_roi: 0, task_count: 0 };
+    }
+    agentMap[agent].total_score += item.value_score;
+    agentMap[agent].total_roi += item.roi;
+    agentMap[agent].task_count++;
+  }
+
+  const ranking = Object.values(agentMap)
+    .map(a => ({
+      agent: a.agent,
+      avg_roi: parseFloat((a.total_roi / a.task_count).toFixed(2)),
+      avg_score: parseFloat((a.total_score / a.task_count).toFixed(1)),
+      task_count: a.task_count,
+    }))
+    .sort((a, b) => b.avg_roi - a.avg_roi);
+
+  return {
+    tasks: scored,
+    ranking,
+    updated_at: Date.now(),
+  };
+}
+
+// ── HTTP Server ────────────────────────────────────────────────
+const server = http.createServer(async (req, res) => {
+  // Handle CORS preflight
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, corsHeaders());
+    return res.end();
+  }
+
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+  const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
+
+  // ── /api/agent/list ──
+  if (req.method === 'GET' && url.pathname === '/api/agent/list') {
+    try {
+      const sessions = fetchSessionsList();
+      const data = buildListResponse(sessions);
+      res.writeHead(200, headers);
+      res.end(JSON.stringify(data, null, 2));
+    } catch (err) {
+      res.writeHead(500, headers);
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // ── /api/agent/tasks (Phase 2) ──
+  if (req.method === 'GET' && url.pathname === '/api/agent/tasks') {
+    try {
+      const sessions = fetchSessionsList();
+      const data = await buildTasksResponse(sessions);
+      res.writeHead(200, headers);
+      res.end(JSON.stringify(data, null, 2));
+    } catch (err) {
+      res.writeHead(500, headers);
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // ── /api/agent/roi (Phase 3) ──
+  if (req.method === 'GET' && url.pathname === '/api/agent/roi') {
+    try {
+      const sessions = fetchSessionsList();
+      const data = await buildRoiResponse(sessions);
+      res.writeHead(200, headers);
+      res.end(JSON.stringify(data, null, 2));
+    } catch (err) {
+      res.writeHead(500, headers);
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // ── /agent ── serve agent.html
+  if (req.method === 'GET' && url.pathname === '/agent') {
+    try {
+      const htmlPath = path.join(__dirname, 'agent.html');
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
+      res.end(html);
+    } catch (err) {
+      res.writeHead(404, headers);
+      res.end(JSON.stringify({ error: 'agent.html not found' }));
+    }
+    return;
+  }
+
+  // ── 404 ──
+  res.writeHead(404, headers);
+  res.end(JSON.stringify({ error: 'not found' }));
+});
+
+server.listen(PORT, () => {
+  console.log(`[quant-server] listening on :${PORT}`);
+  console.log(`[quant-server] endpoints:`);
+  console.log(`  GET /api/agent/list`);
+  console.log(`  GET /api/agent/tasks`);
+  console.log(`  GET /api/agent/roi    (Phase 3)`);
+  console.log(`  GET /agent`);
 });
