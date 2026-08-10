@@ -75,6 +75,17 @@ async function fetchAndSaveKlines(symbol, interval = '1h', limit = 100) {
     const merged = mergeCandles(existing, candles);
     fs.writeFileSync(filePath, JSON.stringify(merged));
 
+    // ─── FIX: 同时写入 API 端点读取的路径 ───
+    // API 路由: GET /api/binance/klines/:symbol/:interval
+    // 读: DATA_DIR/{symbol}/{interval}/latest.json (DATA_DIR = public/data/binance)
+    // fetcher 原写: DATA_DIR/perps/{symbol}/{interval}/{date}.json
+    // 路径不匹配导致永远返回 []
+    const apiDir = path.join(DATA_DIR, symbol, interval);
+    if (!fs.existsSync(apiDir)) fs.mkdirSync(apiDir, { recursive: true });
+    const latestPath = path.join(apiDir, 'latest.json');
+    // 返回最近 limit 条（按时间排），供前端 API 读取
+    fs.writeFileSync(latestPath, JSON.stringify(merged.slice(-limit)));
+
     return candles;
   } catch (err) {
     console.error(`  ✗ ${symbol} ${interval}: ${err.message}`);
@@ -272,15 +283,15 @@ if (require.main === module) {
     // 持续采集模式
     console.log('📡 Binance 持续采集启动');
     const CACHE_DIR = path.join(DATA_DIR, '..', 'binance');
-    // 快循环：每 30 秒拉一次 ticker（仅大看板需要）
     let _rateLimitUntil = 0;
+
+    // 快循环：每 30 秒拉一次 ticker（仅大看板需要）
     async function fastLoop() {
       if (Date.now() < _rateLimitUntil) {
         setTimeout(fastLoop, 10000);
         return;
       }
       try {
-        // 只拉 ticker/24hr（全量，权重 40）→ 30秒一次 = 80/分钟，远低于 1200 限额
         const tickers = await getAllPerpTickers();
         if (tickers && tickers.length > 100) {
           const usdtTickers = tickers.filter(t => t.symbol.endsWith('USDT'));
@@ -309,8 +320,47 @@ if (require.main === module) {
       }
       setTimeout(fastLoop, 30000);
     }
-    // 慢循环已禁用（资金费率/持仓量/K线均无用）
+
+    // ─── FIX: 慢循环恢复 — 每 5 分钟抓一次主流币 K 线 ───
+    // 之前被注释为"慢循环已禁用（资金费率/持仓量/K线均无用）"
+    // 实际 K 线数据是前端图表的核心数据源，必须开启
+    const KLINE_INTERVALS = ['1h'];  // 核心：1小时 K 线，权重 1 * 5 pairs = 5，每 5 分钟一次 = 1/分钟
+    let slowLoopRunning = false;
+    async function slowLoop() {
+      if (slowLoopRunning) return;
+      slowLoopRunning = true;
+      try {
+        const start = Date.now();
+        let fetched = 0;
+        for (const interval of KLINE_INTERVALS) {
+          for (const pair of MAJOR_PAIRS) {
+            try {
+              const candles = await fetchAndSaveKlines(pair, interval, 50);
+              if (candles.length > 0) {
+                fetched++;
+                const last = candles[candles.length - 1];
+                console.log(`[binance] 📊 ${pair} ${interval}: $${last.close} (${candles.length} candles)`);
+              }
+            } catch(e) {
+              console.error(`[binance] kline err ${pair} ${interval}:`, e.message);
+            }
+            // 节流：逐个请求间隔 1 秒防限频
+            await new Promise(r => setTimeout(r, 1000));
+          }
+        }
+        const elapsed = ((Date.now() - start) / 1000).toFixed(1);
+        console.log(`[binance] 📊 kline 慢循环完成: ${fetched}/${MAJOR_PAIRS.length * KLINE_INTERVALS.length} pairs in ${elapsed}s`);
+      } catch(e) {
+        console.error('[binance] ✗ slow:', e.message);
+      }
+      slowLoopRunning = false;
+      // 每 5 分钟跑一次
+      setTimeout(slowLoop, 300000);
+    }
+
     fastLoop();
+    // 延迟 30 秒启动慢循环（避免启动时和快循环撞车）
+    setTimeout(slowLoop, 30000);
   } else {
     fetchAll(process.argv[3] || '1h', parseInt(process.argv[4]) || 50)
       .catch(console.error);

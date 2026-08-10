@@ -1,9 +1,36 @@
 {
   "date": "2026-08-09",
   "type": "news",
-  "updated": 1786289384400,
-  "total": 83,
+  "updated": 1786304692431,
+  "total": 86,
   "records": [
+    {
+      "s": "Top Economist: Bitcoin Not Safe Haven",
+      "t": "2026-08-09T19:28:34.000Z",
+      "ts": 1786303714,
+      "src": "U.Today",
+      "link": "https://u.today/top-economist-bitcoin-not-safe-haven",
+      "s_cn": "顶级经济学家：比特币不是避风港",
+      "_ts": 1786304692426
+    },
+    {
+      "s": "Bitcoin 'Anti-Spam' Fork Sputters to a Halt After Mining Just Two Blocks",
+      "t": "2026-08-09T19:33:09.000Z",
+      "ts": 1786303989,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375177/bitcoin-anti-spam-fork-splutters-halt-mining-just-two-blocks",
+      "s_cn": "比特币“反垃圾邮件”分叉在仅开采两个区块后就停止了",
+      "_ts": 1786304151577
+    },
+    {
+      "s": "Is Clarity's delay a blessing in disguise?: State of Crypto",
+      "t": "2026-08-09T18:30:00.000Z",
+      "ts": 1786300200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/09/is-clarity-s-delay-a-blessing-in-disguise-state-of-crypto",
+      "s_cn": "Clarity 的延迟是因祸得福吗？：加密状态",
+      "_ts": 1786300369449
+    },
     {
       "s": "Satoshi's Bitcoin Fortune Now Worth $71 Billion Amid Recent Selloff",
       "t": "2026-08-09T15:15:03.000Z",

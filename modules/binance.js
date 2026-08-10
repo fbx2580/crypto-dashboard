@@ -34,6 +34,20 @@ function sortMajors(tickers) {
   return [btc, eth, ...rest].filter(Boolean);
 }
 
+// ─── 从 perps 目录聚合 K 线数据（兜底方案） ───
+function getKlinesFromPerps(symbol, interval) {
+  const dir = path.join(DATA_DIR, 'perps', symbol, interval);
+  if (!fs.existsSync(dir)) return null;
+  const files = fs.readdirSync(dir).sort();
+  if (files.length === 0) return null;
+  const all = [];
+  for (const file of files) {
+    const fp = path.join(dir, file);
+    if (fs.existsSync(fp)) all.push(...JSON.parse(fs.readFileSync(fp, 'utf8')));
+  }
+  return all.sort((a, b) => a.time - b.time);
+}
+
 // BTC 实时价
 router.get('/price/btc', (req, res) => {
   const snapshot = getLatestSnapshot();
@@ -106,13 +120,27 @@ router.get('/signals', async (req, res) => {
   return res.json({ timestamp: Date.now(), fetchedAt: null, majors: [], altcoins: [] });
 });
 
-// K线
+// ─── FIXED: K线端点 — 从 latest.json 读取（由 binance-fetcher daemon 写入），
+// 降级到 perps/ 目录聚合数据 ───
 router.get('/klines/:symbol/:interval', (req, res) => {
   const { symbol, interval } = req.params;
-  const file = path.join(DATA_DIR, symbol, interval, 'latest.json');
+
+  // 1) 优先读 latest.json（binance-fetcher daemon 写入的快捷文件）
+  const latestFile = path.join(DATA_DIR, symbol, interval, 'latest.json');
   try {
-    if (fs.existsSync(file)) return res.json(JSON.parse(fs.readFileSync(file, 'utf8')));
-  } catch(e) {}
+    if (fs.existsSync(latestFile)) {
+      const data = JSON.parse(fs.readFileSync(latestFile, 'utf8'));
+      if (Array.isArray(data) && data.length > 0) return res.json(data);
+    }
+  } catch(e) {
+    console.error('[binance-api] latest.json read error:', e.message);
+  }
+
+  // 2) 降级：从 perps/ 目录聚合（兜底）
+  const perpsData = getKlinesFromPerps(symbol, interval);
+  if (perpsData && perpsData.length > 0) return res.json(perpsData);
+
+  // 3) 都为空
   res.json([]);
 });
 
