@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "s": "BIP-110 ends with a whimper, CLARITY vote punted: Hodler’s Digest, Aug. 9",
+      "t": "2026-08-10T00:32:21.000Z",
+      "ts": 1786321941,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/magazine/bip-110-dies-with-a-whimper-clarity-vote-punted-hodlers-digest-aug-9?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "BIP-110 以一声呜咽结束，CLARITY 投票失败：霍德勒文摘，8 月 9 日",
+      "_ts": 1786337087165
+    },
+    {
+      "s": "Bitcoin tops $65,000 with US inflation data due this week",
+      "t": "2026-08-10T04:39:37.000Z",
+      "ts": 1786336777,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week",
+      "s_cn": "美国通胀数据本周公布，比特币突破 65,000 美元",
+      "_ts": 1786336797772
+    },
+    {
+      "s": "Australia orders Cryptolink Bitcoin ATMs offline over ‘basic reporting’ failures",
+      "t": "2026-08-10T04:32:36.000Z",
+      "ts": 1786336356,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/australia-orders-cryptolink-bitcoin-atms-offline-over-basic-reporting-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "澳大利亚因“基本报告”失败而下令 Cryptolink 比特币 ATM 机下线",
+      "_ts": 1786336786914
+    },
+    {
+      "s": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
+      "t": "2026-08-10T04:26:01.000Z",
+      "ts": 1786335961,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money",
+      "s_cn": "尽管 ETF 不断吸引投资者资金，但 XRP 在加密货币反弹中仍落后",
+      "_ts": 1786335988382
+    },
+    {
       "s": "Crypto’s first quantum attack will look like unexplained breach: Quantus founder",
       "t": "2026-08-10T03:34:53.000Z",
       "ts": 1786332893,
@@ -4462,44 +4498,8 @@
       "link": "https://u.today/cardano-ada-adds-33-in-volume-over-last-24-hours-securing-recovery-foundation",
       "s_cn": "卡尔达诺 (ADA) 交易量在过去 24 小时内增加了 33%，确保了复苏基础",
       "_ts": 1785838725688
-    },
-    {
-      "s": "BP's $5.7bn profit highest since 2022 as Iran war pushes up oil price",
-      "t": "2026-08-04T10:07:05.000Z",
-      "ts": 1785838025,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cg5l11m02j3o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "伊朗战争推高油价 BP利润创2022年以来最高57亿美元",
-      "_ts": 1785838059937
-    },
-    {
-      "s": "BlackRock debuts tokenized access to $311 billion of money market funds in Europe",
-      "t": "2026-08-04T10:03:24.000Z",
-      "ts": 1785837804,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/04/blackrock-debuts-tokenized-access-to-usd311-billion-of-money-market-funds-in-europe",
-      "s_cn": "贝莱德首次在欧洲推出 3110 亿美元货币市场基金的代币化访问",
-      "_ts": 1785837830146
-    },
-    {
-      "s": "Strategy’s STRC retakes $90 after 24% rebound from June closing low",
-      "t": "2026-08-04T09:42:36.000Z",
-      "ts": 1785836556,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/markets/strategy-strc-stock-above-90-june-recovery?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Strategy 的 STRC 从 6 月收盘低点反弹 24% 后重拾 90 美元",
-      "_ts": 1785837261090
-    },
-    {
-      "s": "First U.S. spot bitcoin ETF to close as inflows dwindle, investors chase AI returns",
-      "t": "2026-08-04T09:54:02.000Z",
-      "ts": 1785837242,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/04/first-u-s-spot-bitcoin-etf-to-close-as-inflows-dwindle-investors-chase-ai-returns",
-      "s_cn": "随着资金流入减少，美国首个现货比特币 ETF 关闭，投资者追逐人工智能回报",
-      "_ts": 1785837261090
     }
   ],
-  "updated": 1786334400049,
+  "updated": 1786338000332,
   "sources": 6
 }

@@ -1,6 +1,30 @@
 {
-  "updated": 1786334226111,
+  "updated": 1786336927482,
   "alerts": [
+    {
+      "ts": 1786336356,
+      "detected": 1786336927481,
+      "src": "CoinTelegraph",
+      "title": "澳大利亚因“基本报告”失败而下令 Cryptolink 比特币 ATM 机下线",
+      "orig": "Australia orders Cryptolink Bitcoin ATMs offline over ‘basic reporting’ failures",
+      "link": "https://cointelegraph.com/news/australia-orders-cryptolink-bitcoin-atms-offline-over-basic-reporting-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786336777,
+      "detected": 1786336927481,
+      "src": "CoinDesk",
+      "title": "美国通胀数据本周公布，比特币突破 65,000 美元",
+      "orig": "Bitcoin tops $65,000 with US inflation data due this week",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week"
+    },
+    {
+      "ts": 1786335961,
+      "detected": 1786336027161,
+      "src": "CoinDesk",
+      "title": "尽管 ETF 不断吸引投资者资金，但 XRP 在加密货币反弹中仍落后",
+      "orig": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
+      "link": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money"
+    },
     {
       "ts": 1786332893,
       "detected": 1786334226111,
@@ -376,30 +400,6 @@
       "title": "Robinhood 加密负责人解释了为什么 Robinhood 链内有“两只狼”",
       "orig": "Robinhood Crypto Chief Explains Why There Are 'Two Wolves' Inside Robinhood Chain",
       "link": "https://decrypt.co/375158/robinhood-crypto-two-wolves-robinhood-chain-rwa-meme-coins"
-    },
-    {
-      "ts": 1786193144,
-      "detected": 1786196820252,
-      "src": "U.Today",
-      "title": "XRP 的隐私性？",
-      "orig": "Privacy on XRP? XRPL's First Privacy Amendment Set to Change the Game",
-      "link": "https://u.today/privacy-on-xrp-xrpls-first-privacy-amendment-set-to-change-the-game"
-    },
-    {
-      "ts": 1786195800,
-      "detected": 1786195919871,
-      "src": "CoinTelegraph",
-      "title": "Nansen创始人：比特币永远不会再跌破6万美元",
-      "orig": "Bitcoin will never fall below $60K again: Nansen founder",
-      "link": "https://cointelegraph.com/magazine/bitcoin-will-never-fall-below-60k-again-nansen-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786194000,
-      "detected": 1786194118589,
-      "src": "CoinDesk",
-      "title": "为什么万亿美元资产管理公司 T. Rowe Price 将 memecoin 放入其加密 ETF 中",
-      "orig": "Why trillion-dollar asset manager T. Rowe Price put memecoins in its crypto ETF",
-      "link": "https://www.coindesk.com/markets/2026/08/06/why-trillion-dollar-asset-manager-t-rowe-price-put-memecoins-in-its-crypto-etf"
     }
   ]
 }

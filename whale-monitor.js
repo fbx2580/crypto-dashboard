@@ -1,3 +1,8 @@
+// whale-monitor.js — 鲸鱼大额转账监控（bounded one-shot，适配 rt-daemon.js 30s spawn 调度）
+// 修复记录 2026-08-10:
+//   - 移除内部 setInterval 常驻循环，改为 one-shot 全链扫描→落盘→exit(0)
+//   - Etherscan API 调用加入指数退避重试（3次，429/网络错误）
+//   - 与 rt-daemon.js whaleLoop 30s 间隔对齐，月 API 调用量在 Etherscan 免费配额内
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
@@ -20,13 +25,41 @@ function getEx(addr) {
 
 const ETHERSCAN_V2 = 'https://api.etherscan.io/v2/api';
 
+// ─── 指数退避 HTTP GET 重试（Etherscan 429 / 网络错误）───
+// 对齐 eth-monitor.js call() 模式：最多 3 次重试，1s→2s→4s + jitter
+async function fetchWithRetry(url, options = {}, maxRetries = 3) {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const r = await axios.get(url, { ...options, timeout: options.timeout || 10000 });
+      return r;
+    } catch (e) {
+      const status = e.response?.status;
+      const is429 = status === 429;
+      const isNetErr = !e.response && (
+        e.code === 'ECONNABORTED' || e.code === 'ETIMEDOUT' ||
+        e.code === 'ECONNRESET' || e.code === 'ENOTFOUND'
+      );
+
+      if (attempt < maxRetries && (is429 || isNetErr)) {
+        const baseMs = is429 ? 1000 : 500;
+        const wait = Math.pow(2, attempt) * baseMs + Math.random() * baseMs;
+        const reason = is429 ? '429 限流' : (e.code || '网络错误');
+        console.log(`[whale] ⚠ ${reason} → ${Math.round(wait)}ms 后退避 (${attempt+1}/${maxRetries})`);
+        await new Promise(r => setTimeout(r, wait));
+        continue;
+      }
+      throw e;
+    }
+  }
+}
+
 // ─── USDT/USDC 转账（Etherscan V2 tokentx）───
 async function fetchTokenTxs(contract, decimals, minVal, chain) {
   const txs = [];
   if (!ETHERSCAN_KEY) return txs;
   try {
     const url = ETHERSCAN_V2 + '?chainid=1&module=account&action=tokentx&contractaddress=' + contract + '&sort=desc&apikey=' + ETHERSCAN_KEY;
-    const r = await axios.get(url, {timeout:10000});
+    const r = await fetchWithRetry(url, { timeout: 10000 });
     if (r.data && r.data.status === '1' && r.data.result) {
       for (const tx of r.data.result) {
         const val = parseFloat(tx.value) / Math.pow(10, decimals);
@@ -35,7 +68,9 @@ async function fetchTokenTxs(contract, decimals, minVal, chain) {
         }
       }
     }
-  } catch(e) {}
+  } catch(e) {
+    console.error('[whale] fetchTokenTxs', chain, '失败:', e.message?.slice(0,60)||e);
+  }
   return txs;
 }
 
@@ -44,7 +79,7 @@ async function scanEthBlock() {
   if (!ETHERSCAN_KEY) return [];
   const txs = [];
   try {
-    const r = await axios.get(ETHERSCAN_V2 + '?chainid=1&module=proxy&action=eth_getBlockByNumber&tag=latest&boolean=true&apikey=' + ETHERSCAN_KEY, {timeout:8000});
+    const r = await fetchWithRetry(ETHERSCAN_V2 + '?chainid=1&module=proxy&action=eth_getBlockByNumber&tag=latest&boolean=true&apikey=' + ETHERSCAN_KEY, { timeout: 8000 });
     if (!r.data || !r.data.result) return txs;
     const block = r.data.result;
     let ts = parseInt(block.timestamp, 16);
@@ -59,14 +94,14 @@ async function scanEthBlock() {
   return txs;
 }
 
-// ─── BTC 最新区块大额转账（mempool.space，用块哈希查） ───
+// ─── BTC 最新区块大额转账（mempool.space，用块哈希查）───
 async function scanBtcBlock() {
   const txs = [];
   try {
-    const h = await axios.get('https://mempool.space/api/blocks/tip/height', {timeout:5000});
-    const blk = await axios.get('https://mempool.space/api/block-height/' + parseInt(h.data), {timeout:8000});
+    const h = await fetchWithRetry('https://mempool.space/api/blocks/tip/height', { timeout: 5000 });
+    const blk = await fetchWithRetry('https://mempool.space/api/block-height/' + parseInt(h.data), { timeout: 8000 });
     const hash = blk.data.trim();
-    const txRes = await axios.get('https://mempool.space/api/block/' + hash + '/txs', {timeout:10000});
+    const txRes = await fetchWithRetry('https://mempool.space/api/block/' + hash + '/txs', { timeout: 10000 });
     const blockTxs = txRes.data || [];
     
     for (const tx of blockTxs.slice(0, 100)) {
@@ -86,6 +121,7 @@ async function scanBtcBlock() {
 
 // ─── 缓存写入（增量追加，500 上限）───
 function updateCache(fresh) {
+  if (!fresh.length) return;
   let old = [];
   try { old = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')).transfers || []; } catch(e) {}
   const seen = new Set(old.map(t => t.hash));
@@ -111,35 +147,37 @@ function updateCache(fresh) {
   } catch(e) {}
 }
 
-// ─── 启动 ───
+// ─── 启动（bounded one-shot：全链扫描→落盘→exit，由 rt-daemon.js 30s 调度）───
 if (require.main === module) {
-  console.log('[whale] 🐋 启动 (轮询: 1s=ETH  2s=USDT  3s=USDC  4s=BTC)');
+  const START_TS = Date.now();
+  console.log('[whale] 🐋 one-shot 全链扫描启动');
 
-  const TASKS = [
-    async () => { const t = await scanEthBlock(); if (t.length) { updateCache(t); console.log('[whale] ✅ ETH:', t.length); } },
-    async () => { const t = await fetchTokenTxs('0xdAC17F958D2ee523a2206206994597C13D831ec7', 6, 1500000, "USDT"); if (t.length) { updateCache(t); console.log('[whale] ✅ USDT:', t.length); } },
-    async () => { const t = await fetchTokenTxs('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 6, 1500000, "USDC"); if (t.length) { updateCache(t); console.log('[whale] ✅ USDC:', t.length); } },
-    async () => { const t = await scanBtcBlock(); if (t.length) { updateCache(t); console.log('[whale] ✅ BTC:', t.length); } },
-  ];
-  const LABELS = ['🔵 ETH', '🟡 USDT', '🟢 USDC', '🟠 BTC'];
-
-  let idx = 0;
-  setInterval(() => {
-    const i = idx;
-    idx = (i + 1) % TASKS.length;
-    console.log('[whale] 📡', LABELS[i]);
-    TASKS[i]().catch(() => {});
-  }, 5000);
-
-  // 首次全量加载
   (async () => {
-    console.log('[whale] 🔍 首次全量扫描...');
-    const res = await Promise.allSettled([scanEthBlock(), fetchTokenTxs('0xdAC17F958D2ee523a2206206994597C13D831ec7', 6, 1500000, "USDT"), fetchTokenTxs('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 6, 1500000, "USDC"), scanBtcBlock()]);
+    const res = await Promise.allSettled([
+      scanEthBlock(),
+      fetchTokenTxs('0xdAC17F958D2ee523a2206206994597C13D831ec7', 6, 1500000, "USDT"),
+      fetchTokenTxs('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 6, 1500000, "USDC"),
+      scanBtcBlock(),
+    ]);
     const fresh = [];
     for (const r of res) { if (r.status === 'fulfilled') fresh.push(...r.value); }
-    if (fresh.length) updateCache(fresh);
-    console.log('[whale] ✅ 首次全量完成,', fresh.length, '条新');
-  })();
+    if (fresh.length) {
+      updateCache(fresh);
+      const labels = ['ETH', 'USDT', 'USDC', 'BTC'];
+      const counts = [];
+      for (let i = 0; i < 4; i++) {
+        const r = res[i];
+        if (r.status === 'fulfilled') counts.push(`${labels[i]}:${r.value.length}`);
+      }
+      console.log('[whale] ✅ one-shot 完成:', counts.join(' '), `(用时${Date.now()-START_TS}ms)`);
+    } else {
+      console.log('[whale] ⏳ one-shot 完成: 无新转账 (用时', Date.now()-START_TS, 'ms)');
+    }
+    process.exit(0);
+  })().catch(e => {
+    console.error('[whale] ❌ 致命错误:', e.message?.slice(0, 100) || e);
+    process.exit(1);
+  });
 }
 
 module.exports = { scanAll: async () => {} };

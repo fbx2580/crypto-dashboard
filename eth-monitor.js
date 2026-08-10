@@ -5,6 +5,7 @@
 // eth_whales.json 停滞的根因。现改为：进程内维护 7 秒软截止时间，各扫描循环随时
 // 检查剩余时间，一旦不足就提前收尾并保存已完成的部分，正常 exit(0)。
 // 原备份见 eth-monitor.js.bak.20260809_1629
+// 修复记录 2026-08-10: call() 加入指数退避重试(429/网络错误)，Alchemy 免费配额友好
 const A = 'https://eth-mainnet.g.alchemy.com/v2/alch_E3kX4fkHDTYOIEWORr0nd';
 const ax = require('axios');
 const fs = require('fs');
@@ -23,9 +24,38 @@ function rateLimit() {
   return Promise.resolve();
 }
 
-// call() 超时从原来的 15000ms 降到 5000ms：配合 rt-daemon 8s 硬 SIGKILL，
-// 避免单次请求挂起吃掉整个软截止预算，让循环有机会尽快判断"没时间了"提前退出。
-async function call(m,p) { await rateLimit(); const r = await ax.post(A,{jsonrpc:'2.0',id:1,method:m,params:p},{timeout:5000}); return r.data.result; }
+// call() — 指数退避重试：429 或网络瞬断时自动退避，最多 3 次重试
+// 避免单次 429 直接抛出被外层 catch(e){} 吞掉 → 数据空洞
+async function call(m, p) {
+  const maxRetries = 3;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    await rateLimit();
+    try {
+      const r = await ax.post(A, {
+        jsonrpc: '2.0', id: 1, method: m, params: p
+      }, { timeout: 5000 });
+      return r.data.result;
+    } catch (e) {
+      const status = e.response?.status;
+      const is429 = status === 429;
+      const isNetErr = !e.response && (
+        e.code === 'ECONNABORTED' || e.code === 'ETIMEDOUT' ||
+        e.code === 'ECONNRESET' || e.code === 'ENOTFOUND'
+      );
+
+      if (attempt < maxRetries && (is429 || isNetErr)) {
+        // 指数退避: 1s, 2s, 4s + jitter
+        const baseMs = is429 ? 1000 : 500;
+        const wait = Math.pow(2, attempt) * baseMs + Math.random() * baseMs;
+        const reason = is429 ? `429 限流` : e.code;
+        console.log(`[eth] ⚠ ${reason} → ${Math.round(wait)}ms 后退避 (${attempt+1}/${maxRetries})`);
+        await new Promise(r => setTimeout(r, wait));
+        continue;
+      }
+      throw e;
+    }
+  }
+}
 
 // ─── 软截止时间：给 rt-daemon 的 8000ms SIGKILL 留 1s 余量 ───
 const START_TS = Date.now();
@@ -81,7 +111,12 @@ async function scanNew() {
           });
           known.add(addr); added++;
           console.log(`[eth] 新增 ${addr.slice(0,12)}.. ${b.toFixed(0)}ETH`);
-        } catch(e) {}
+        } catch(e) {
+          // 只有非时间预算的异常才打印（退避重试失败的 429/网络错误）
+          if (timeLeft() > 500) {
+            console.error(`[eth] 扫描地址失败: ${e.message?.slice(0,60) || e}`);
+          }
+        }
       }
     }
   }
@@ -120,7 +155,11 @@ async function checkBalance(fullScan, maxCount) {
         w.lastBalanceChange = now;
         changed++;
       }
-    } catch(e) {}
+    } catch(e) {
+      if (timeLeft() > 400) {
+        console.error(`[eth] 余额查询失败 ${addr.slice(0,12)}..: ${e.message?.slice(0,60) || e}`);
+      }
+    }
   }
   if (changed) {
     fs.writeFileSync(FILE, JSON.stringify(data,null,2));

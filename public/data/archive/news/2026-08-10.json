@@ -1,9 +1,45 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786334110591,
-  "total": 66,
+  "updated": 1786337087171,
+  "total": 70,
   "records": [
+    {
+      "s": "BIP-110 ends with a whimper, CLARITY vote punted: Hodler’s Digest, Aug. 9",
+      "t": "2026-08-10T00:32:21.000Z",
+      "ts": 1786321941,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/magazine/bip-110-dies-with-a-whimper-clarity-vote-punted-hodlers-digest-aug-9?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "BIP-110 以一声呜咽结束，CLARITY 投票失败：霍德勒文摘，8 月 9 日",
+      "_ts": 1786337087165
+    },
+    {
+      "s": "Bitcoin tops $65,000 with US inflation data due this week",
+      "t": "2026-08-10T04:39:37.000Z",
+      "ts": 1786336777,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week",
+      "s_cn": "美国通胀数据本周公布，比特币突破 65,000 美元",
+      "_ts": 1786336797772
+    },
+    {
+      "s": "Australia orders Cryptolink Bitcoin ATMs offline over ‘basic reporting’ failures",
+      "t": "2026-08-10T04:32:36.000Z",
+      "ts": 1786336356,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/australia-orders-cryptolink-bitcoin-atms-offline-over-basic-reporting-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "澳大利亚因“基本报告”失败而下令 Cryptolink 比特币 ATM 机下线",
+      "_ts": 1786336786914
+    },
+    {
+      "s": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
+      "t": "2026-08-10T04:26:01.000Z",
+      "ts": 1786335961,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money",
+      "s_cn": "尽管 ETF 不断吸引投资者资金，但 XRP 在加密货币反弹中仍落后",
+      "_ts": 1786335988382
+    },
     {
       "s": "Crypto’s first quantum attack will look like unexplained breach: Quantus founder",
       "t": "2026-08-10T03:34:53.000Z",
