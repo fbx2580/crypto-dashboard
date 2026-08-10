@@ -1,6 +1,94 @@
 {
-  "updated": 1786373307482,
+  "updated": 1786379250222,
   "alerts": [
+    {
+      "ts": 1786379128,
+      "detected": 1786379250221,
+      "src": "Decrypt",
+      "title": "Web3 只为那些能够承担错误的人建立财务自由",
+      "orig": "Web3 Is Building Financial Freedom Only for People Who Can Afford Mistakes",
+      "link": "https://decrypt.co/375226/web3-is-building-financial-freedom-only-for-people-who-can-afford-mistakes"
+    },
+    {
+      "ts": 1786378498,
+      "detected": 1786378888695,
+      "src": "CoinTelegraph",
+      "title": "霍尔木兹海峡令人失望，油价飙升 5%，比特币价格下滑抹去了周末涨幅",
+      "orig": "Bitcoin price slip wipes weekend gains as oil surge hits 5% on Hormuz disappointment",
+      "link": "https://cointelegraph.com/markets/bitcoin-wipes-weekend-gains-as-oil-nears-5-surge-on-hormuz-disappointment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786374633,
+      "detected": 1786378531164,
+      "src": "BBC Business",
+      "title": "沙门氏菌爆发后泰勒农场召回墨西哥辣椒产品",
+      "orig": "Taylor Farms recalls jalapeno products after salmonella outbreak",
+      "link": "https://www.bbc.co.uk/news/articles/cgljd9p6027o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786378280,
+      "detected": 1786378350589,
+      "src": "Decrypt",
+      "title": "加密货币市场等待明朗，XRP 价格走弱",
+      "orig": "XRP Price Weakens as Crypto Market Awaits Clarity",
+      "link": "https://decrypt.co/375214/xrp-price-weakens-crypto-market-awaits-clarity"
+    },
+    {
+      "ts": 1786377546,
+      "detected": 1786377989837,
+      "src": "CoinTelegraph",
+      "title": "贝莱德推出两只加拿大 ETF，其中一只将 3% 分配给比特币",
+      "orig": "BlackRock launches two Canada ETFs, with one allocating 3% to Bitcoin",
+      "link": "https://cointelegraph.com/news/blackrock-launches-two-canada-etfs-with-one-allocating-3-to-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786377390,
+      "detected": 1786377450119,
+      "src": "Decrypt",
+      "title": "黑客从两个区块链的加密货币交易所盗取 800 万美元",
+      "orig": "Hackers Drain $8 Million From Crypto Exchange Across Two Blockchains",
+      "link": "https://decrypt.co/375213/hackers-drain-8-million-from-crypto-platform-coinsbuy"
+    },
+    {
+      "ts": 1786375799,
+      "detected": 1786376549396,
+      "src": "U.Today",
+      "title": "Robinhood 的 RWA 转账量飙升 3,201%",
+      "orig": "Robinhood's RWA Transfer Volume Soars 3,201%",
+      "link": "https://u.today/robinhoods-rwa-transfer-volume-soars-3201"
+    },
+    {
+      "ts": 1786375770,
+      "detected": 1786376549396,
+      "src": "U.Today",
+      "title": "以太坊的下一个时代：Vitalik Buterin 通过新路线图瞄准量子安全、人工智能和一流隐私",
+      "orig": "Ethereum's Next Era: Vitalik Buterin Targets Quantum Safety, AI, and First-Class Privacy With New Roadmap",
+      "link": "https://u.today/ethereums-next-era-vitalik-buterin-targets-quantum-safety-ai-and-first-class-privacy-with-new"
+    },
+    {
+      "ts": 1786374134,
+      "detected": 1786374387142,
+      "src": "CoinDesk",
+      "title": "Grayscale 悄悄放弃了 Cardano、Polkadot 和 Hedera ETF 计划",
+      "orig": "Grayscale quietly drops Cardano, Polkadot and Hedera ETF plans",
+      "link": "https://www.coindesk.com/business/2026/08/10/grayscale-quietly-drops-cardano-polkadot-and-hedera-etf-plans"
+    },
+    {
+      "ts": 1786374204,
+      "detected": 1786374387142,
+      "src": "CNBC",
+      "title": "随着安全问题的加剧，美国卫生与公众服务部采取措施加强对食品成分的监管",
+      "orig": "HHS moves to tighten oversight of food ingredients as safety concerns mount",
+      "link": "https://www.cnbc.com/2026/08/10/hhs-makes-announcements-on-gras-ultraprocessed-food.html"
+    },
+    {
+      "ts": 1786374187,
+      "detected": 1786374208260,
+      "src": "Decrypt",
+      "title": "OpenAI 称其下一代人工智能模型 Astra 可能太危险，暂停开发",
+      "orig": "OpenAI Says Its Next AI Model Astra May Be Too Dangerous, Pauses Development",
+      "link": "https://decrypt.co/375210/openai-pause-astra-ai-model-critical-cyber-capabilities"
+    },
     {
       "ts": 1786372455,
       "detected": 1786373307482,
@@ -312,94 +400,6 @@
       "title": "Bybit 起诉朝鲜 1.5B 美元黑客攻击，赢得资产冻结令",
       "orig": "Bybit Sues North Korea Over $1.5B Hack, Wins Order Freezing Assets",
       "link": "https://decrypt.co/375180/bybit-sues-north-korea-over-1-5b-hack-wins-order-freezing-assets"
-    },
-    {
-      "ts": 1786352274,
-      "detected": 1786352595462,
-      "src": "BBC Business",
-      "title": "泰晤士水务公司向财务主管支付了 100 万英镑的签约费",
-      "orig": "Thames Water gave finance boss a £1m signing-on fee",
-      "link": "https://www.bbc.co.uk/news/articles/c9d841yexe0o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786352224,
-      "detected": 1786352415007,
-      "src": "CoinDesk",
-      "title": "美国消费者物价指数 (CPI) 通胀、证券化、Gemini 等盈利报告：未来加密货币周",
-      "orig": "U.S. CPI inflation, Securitize, Gemini among earnings reports: Crypto Week Ahead",
-      "link": "https://www.coindesk.com/markets/2026/08/10/u-s-cpi-inflation-securitize-gemini-among-earnings-reports-crypto-week-ahead"
-    },
-    {
-      "ts": 1786350000,
-      "detected": 1786350976805,
-      "src": "U.Today",
-      "title": "柴犬 (SHIB) 飙升：价格有望突破 0.000005 美元",
-      "orig": "Shiba Inu (SHIB) Spikes Up: Price Looks to Get Above $0.000005",
-      "link": "https://u.today/shiba-inu-shib-spikes-up-price-looks-to-get-above-0000005"
-    },
-    {
-      "ts": 1786348320,
-      "detected": 1786348634952,
-      "src": "CoinDesk",
-      "title": "稳定币公司 BVNK 被万事达卡收购 $1.8B 的历程",
-      "orig": "Inside stablecoin firm BVNK’s journey to a $1.8B acquisition by Mastercard",
-      "link": "https://www.coindesk.com/business/2026/08/10/inside-stablecoin-firm-bvnk-s-journey-to-a-usd1-8b-acquisition-by-mastercard"
-    },
-    {
-      "ts": 1786346745,
-      "detected": 1786347375008,
-      "src": "CoinTelegraph",
-      "title": "英国监管机构将准备代币化黄金框架：报告",
-      "orig": "UK regulators to prepare tokenized gold framework: Report",
-      "link": "https://cointelegraph.com/news/uk-regulators-tokenized-gold-framework-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786345200,
-      "detected": 1786345393772,
-      "src": "CoinDesk",
-      "title": "Robinhood 通过人工智能驱动的一体化应用程序将加密货币交易引入英国",
-      "orig": "Robinhood brings crypto trading to UK in AI-powered all-in-one app",
-      "link": "https://www.coindesk.com/business/2026/08/07/robinhood-introduces-no-fee-crypto-trading-in-the-uk-with-ai-assistance"
-    },
-    {
-      "ts": 1786345010,
-      "detected": 1786345033844,
-      "src": "CoinDesk",
-      "title": "实时更新：即使参议院将《澄清法案》押注到秋季，比特币仍突破 65,000 美元",
-      "orig": "Live updates: BTC above $65,000 even as the Senate punts the CLARITY Act to the fall",
-      "link": "https://www.coindesk.com/markets/2026/08/10/live-updates-btc-above-usd65-000-even-as-the-senate-punts-the-clarity-act-to-the-fall"
-    },
-    {
-      "ts": 1786343117,
-      "detected": 1786343593100,
-      "src": "CoinDesk",
-      "title": "该比特币矿工拒绝了 BIP-110，尽管通过支持它的矿池进行挖矿",
-      "orig": "This bitcoin miner rejected BIP-110 despite mining through a pool that supported it",
-      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it"
-    },
-    {
-      "ts": 1786343117,
-      "detected": 1786343230844,
-      "src": "CoinDesk",
-      "title": "尽管通过支持 BIP-110 的矿池进行挖矿，比特币矿工仍拒绝 BIP-110",
-      "orig": "Bitcoin miner rejects BIP-110 despite mining through a pool that supported it",
-      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it"
-    },
-    {
-      "ts": 1786340381,
-      "detected": 1786341429511,
-      "src": "U.Today",
-      "title": "资深交易员布兰特对比特币的下一步走势持悲观态度",
-      "orig": "Veteran Trader Brandt Leans Bearish on Bitcoin's Next Move",
-      "link": "https://u.today/veteran-trader-brandt-leans-bearish-on-bitcoins-next-move"
-    },
-    {
-      "ts": 1786338032,
-      "detected": 1786340529714,
-      "src": "BBC Business",
-      "title": "科技领导者表示人工智能意味着更少的工作——他们的员工表示他们每周工作长达 90 小时",
-      "orig": "Tech leaders say AI means less work - their staff say they work up to 90 hours a week",
-      "link": "https://www.bbc.co.uk/news/articles/cvgx4yd1gl2o?at_medium=RSS&at_campaign=rss"
     }
   ]
 }

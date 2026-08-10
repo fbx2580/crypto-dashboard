@@ -7,6 +7,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const readline = require('readline');
 const app = express();
 
 app.use(cors());
@@ -104,6 +105,46 @@ function readAgentSessions() {
   } catch(e) { return []; }
 }
 
+// ═══ [Phase 2 新增] 统计 session JSONL 中的 toolCall 次数 ═══
+// 从 /root/.openclaw/agents/{agent}/sessions/{session_id}.jsonl 读取
+// 统计 message.role === "toolResult" 的行数
+// 保护：文件不存在返回 0，超时 3s 自动跳过
+function countCalls(agent, sessionId) {
+  return new Promise((resolve) => {
+    if (!agent || !sessionId) return resolve(0);
+    const filepath = path.join('/root/.openclaw/agents', agent, 'sessions', sessionId + '.jsonl');
+    if (!fs.existsSync(filepath)) return resolve(0);
+
+    let count = 0;
+    let resolved = false;
+    const done = (n) => { if (!resolved) { resolved = true; resolve(n); } };
+
+    try {
+      const stream = fs.createReadStream(filepath, { encoding: 'utf-8' });
+      const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
+
+      const timer = setTimeout(() => {
+        rl.close();
+        stream.destroy();
+        done(count);
+      }, 3000);
+
+      rl.on('line', (line) => {
+        if (resolved) return;
+        try {
+          const obj = JSON.parse(line);
+          if (obj.type === 'message' && obj.message && obj.message.role === 'toolResult') {
+            count++;
+          }
+        } catch (_) { /* 跳过格式异常的行 */ }
+      });
+
+      rl.on('close', () => { clearTimeout(timer); done(count); });
+      rl.on('error', () => { clearTimeout(timer); done(count); });
+    } catch (_) { done(0); }
+  });
+}
+
 // ═══ [Phase 0 新增] Agent 总览 ═══
 app.get('/api/agent/overview', (req, res) => {
   try {
@@ -164,6 +205,69 @@ app.get('/api/agent/list', (req, res) => {
     }));
 
     res.json({ latest: latest50, groups, updated_at: Date.now() });
+  } catch(e) { res.json({ error: e.message }); }
+});
+
+// ═══ [Phase 2 新增] Agent Tasks — enriched with calls 字段 ═══
+app.get('/api/agent/tasks', async (req, res) => {
+  try {
+    const rows = readAgentSessions();
+
+    // 最新 50 条
+    const sorted = [...rows].sort((a, b) => {
+      const ta = a.ended_at || a.started_at || a.collected_at || 0;
+      const tb = b.ended_at || b.started_at || b.collected_at || 0;
+      return tb - ta;
+    });
+    const latest50 = sorted.slice(0, 50);
+
+    // 并发读取每个 session 的 JSONL 统计 calls（带保护）
+    const enriched = await Promise.all(
+      latest50.map(async (r) => {
+        const calls = await countCalls(r.agent, r.session_id);
+        return {
+          session_id: r.session_id || null,
+          session_key: r.session_key || null,
+          agent: r.agent || null,
+          model: r.model || null,
+          total_tokens: r.total_tokens ?? null,
+          estimated_cost_usd: r.estimated_cost_usd ?? null,
+          status: r.status || null,
+          started_at: r.started_at || null,
+          ended_at: r.ended_at || null,
+          runtime_ms: r.runtime_ms ?? null,
+          calls,                                     // ← Phase 2 新增
+          task_name: r.task_name || null,
+          has_output: r.has_output || false,
+          error_reason: r.error_reason || null,
+          parent_session_key: r.parent_session_key || null,
+          collected_at: r.collected_at || null,
+        };
+      })
+    );
+
+    // 按 agent 分组聚合（含 calls 合计）
+    const groupMap = {};
+    for (const r of rows) {
+      const key = r.agent || 'unknown';
+      if (!groupMap[key]) {
+        groupMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0, total_calls: 0 };
+      }
+      groupMap[key].count += 1;
+      groupMap[key].total_cost_usd += Number(r.estimated_cost_usd) || 0;
+      if (r.status === 'failed' || r.status === 'error' || r.error_reason) groupMap[key].error_count += 1;
+    }
+    // 补 calls 合计
+    for (const item of enriched) {
+      const key = item.agent || 'unknown';
+      if (groupMap[key]) groupMap[key].total_calls += (item.calls || 0);
+    }
+    const groups = Object.values(groupMap).map(g => ({
+      ...g,
+      total_cost_usd: Number(g.total_cost_usd.toFixed(6)),
+    }));
+
+    res.json({ latest: enriched, groups, updated_at: Date.now() });
   } catch(e) { res.json({ error: e.message }); }
 });
 

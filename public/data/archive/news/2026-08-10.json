@@ -1,9 +1,108 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786373135852,
-  "total": 126,
+  "updated": 1786379193954,
+  "total": 137,
   "records": [
+    {
+      "s": "Web3 Is Building Financial Freedom Only for People Who Can Afford Mistakes",
+      "t": "2026-08-10T16:25:28.000Z",
+      "ts": 1786379128,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375226/web3-is-building-financial-freedom-only-for-people-who-can-afford-mistakes",
+      "s_cn": "Web3 只为那些能够承担错误的人建立财务自由",
+      "_ts": 1786379193945
+    },
+    {
+      "s": "Bitcoin price slip wipes weekend gains as oil surge hits 5% on Hormuz disappointment",
+      "t": "2026-08-10T16:14:58.000Z",
+      "ts": 1786378498,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-wipes-weekend-gains-as-oil-nears-5-surge-on-hormuz-disappointment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "霍尔木兹海峡令人失望，油价飙升 5%，比特币价格下滑抹去了周末涨幅",
+      "_ts": 1786378839349
+    },
+    {
+      "s": "Taylor Farms recalls jalapeno products after salmonella outbreak",
+      "t": "2026-08-10T15:10:33.000Z",
+      "ts": 1786374633,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cgljd9p6027o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "沙门氏菌爆发后泰勒农场召回墨西哥辣椒产品",
+      "_ts": 1786378425128
+    },
+    {
+      "s": "XRP Price Weakens as Crypto Market Awaits Clarity",
+      "t": "2026-08-10T16:11:20.000Z",
+      "ts": 1786378280,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375214/xrp-price-weakens-crypto-market-awaits-clarity",
+      "s_cn": "加密货币市场等待明朗，XRP 价格走弱",
+      "_ts": 1786378338460
+    },
+    {
+      "s": "BlackRock launches two Canada ETFs, with one allocating 3% to Bitcoin",
+      "t": "2026-08-10T15:59:06.000Z",
+      "ts": 1786377546,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/blackrock-launches-two-canada-etfs-with-one-allocating-3-to-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "贝莱德推出两只加拿大 ETF，其中一只将 3% 分配给比特币",
+      "_ts": 1786377938137
+    },
+    {
+      "s": "Hackers Drain $8 Million From Crypto Exchange Across Two Blockchains",
+      "t": "2026-08-10T15:56:30.000Z",
+      "ts": 1786377390,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375213/hackers-drain-8-million-from-crypto-platform-coinsbuy",
+      "s_cn": "黑客从两个区块链的加密货币交易所盗取 800 万美元",
+      "_ts": 1786377429663
+    },
+    {
+      "s": "Ethereum's Next Era: Vitalik Buterin Targets Quantum Safety, AI, and First-Class Privacy With New Roadmap",
+      "t": "2026-08-10T15:29:30.000Z",
+      "ts": 1786375770,
+      "src": "U.Today",
+      "link": "https://u.today/ethereums-next-era-vitalik-buterin-targets-quantum-safety-ai-and-first-class-privacy-with-new",
+      "s_cn": "以太坊的下一个时代：Vitalik Buterin 通过新路线图瞄准量子安全、人工智能和一流隐私",
+      "_ts": 1786376438162
+    },
+    {
+      "s": "Robinhood's RWA Transfer Volume Soars 3,201%",
+      "t": "2026-08-10T15:29:59.000Z",
+      "ts": 1786375799,
+      "src": "U.Today",
+      "link": "https://u.today/robinhoods-rwa-transfer-volume-soars-3201",
+      "s_cn": "Robinhood 的 RWA 转账量飙升 3,201%",
+      "_ts": 1786376438162
+    },
+    {
+      "s": "HHS moves to tighten oversight of food ingredients as safety concerns mount",
+      "t": "2026-08-10T15:03:24.000Z",
+      "ts": 1786374204,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/hhs-makes-announcements-on-gras-ultraprocessed-food.html",
+      "s_cn": "随着安全问题的加剧，美国卫生与公众服务部采取措施加强对食品成分的监管",
+      "_ts": 1786374372418
+    },
+    {
+      "s": "Grayscale quietly drops Cardano, Polkadot and Hedera ETF plans",
+      "t": "2026-08-10T15:02:14.000Z",
+      "ts": 1786374134,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/grayscale-quietly-drops-cardano-polkadot-and-hedera-etf-plans",
+      "s_cn": "Grayscale 悄悄放弃了 Cardano、Polkadot 和 Hedera ETF 计划",
+      "_ts": 1786374367798
+    },
+    {
+      "s": "OpenAI Says Its Next AI Model Astra May Be Too Dangerous, Pauses Development",
+      "t": "2026-08-10T15:03:07.000Z",
+      "ts": 1786374187,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375210/openai-pause-astra-ai-model-critical-cyber-capabilities",
+      "s_cn": "OpenAI 称其下一代人工智能模型 Astra 可能太危险，暂停开发",
+      "_ts": 1786374208254
+    },
     {
       "s": "7,975% Profit on Move: Post-Satoshi Era Whale Shifts Dormant Bitcoin (BTC) to New Wallet Standard",
       "t": "2026-08-10T14:34:15.000Z",

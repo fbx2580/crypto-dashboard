@@ -78,6 +78,7 @@ td.num { text-align: right; }
 td.cost { text-align: right; color: var(--yellow); font-variant-numeric: tabular-nums; }
 td.tokens { text-align: right; color: var(--blue); font-variant-numeric: tabular-nums; }
 td.pct { text-align: right; }
+td.calls { text-align: right; color: var(--cyan); font-variant-numeric: tabular-nums; }
 
 /* 占比条 */
 .pct-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--yellow); vertical-align: middle; margin-right: 4px; }
@@ -93,6 +94,28 @@ td.pct { text-align: right; }
   background: rgba(248, 113, 113, 0.15); color: var(--red);
 }
 
+/* ── Phase 2: 行展开 ── */
+.session-row { cursor: pointer; transition: background .12s; }
+.session-row:hover { background: rgba(96, 165, 250, 0.05); }
+.expand-icon { display: inline-block; transition: transform .2s; font-size: 9px; margin-right: 2px; color: var(--muted); }
+.session-row.open .expand-icon { transform: rotate(90deg); }
+.detail-row { display: none; }
+.detail-row.open { display: table-row; }
+.detail-row td {
+  padding: 10px 14px;
+  background: #0a0f18;
+  border-bottom: 2px solid var(--cyan);
+  font-size: 10px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px 16px;
+  color: var(--muted);
+}
+.detail-grid strong { color: var(--text); display: block; margin-bottom: 1px; font-weight: 500; }
+.detail-grid span { color: var(--text); word-break: break-all; }
+
 /* ── 加载 / 空 / 错误 ── */
 .loading, .empty, .error-msg { text-align: center; padding: 20px; color: var(--muted); }
 .error-msg { color: var(--red); }
@@ -102,6 +125,7 @@ td.pct { text-align: right; }
   .overview { grid-template-columns: repeat(2, 1fr); }
   table { font-size: 10px; }
   th, td { padding: 4px 5px; }
+  .detail-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
   .overview { grid-template-columns: 1fr; }
@@ -200,24 +224,26 @@ td.pct { text-align: right; }
     </div>
   </div>
 
-  <!-- ═══ 最近会话 ═══ -->
+  <!-- ═══ 最近会话（Phase 2: +Calls 列 + 展开详情） ═══ -->
   <div class="card">
     <h3>📋 最近会话</h3>
     <div style="overflow-x:auto;">
       <table>
         <thead>
           <tr>
+            <th></th>
             <th>Agent</th>
             <th>模型</th>
             <th>状态</th>
             <th>Token</th>
-            <th>成本 (USD)</th>
+            <th>成本</th>
             <th>耗时</th>
+            <th class="num">Calls</th>
             <th>最后活跃</th>
           </tr>
         </thead>
         <tbody id="tbl-body">
-          <tr><td colspan="7" class="loading">加载中...</td></tr>
+          <tr><td colspan="9" class="loading">加载中...</td></tr>
         </tbody>
       </table>
     </div>
@@ -226,12 +252,16 @@ td.pct { text-align: right; }
 </div>
 
 <script>
+// ── 缓存最新 session 数据供展开使用 ──
+let sessionCache = [];
+
 async function tick() {
   const t0 = performance.now();
   try {
-    const [overview, list] = await Promise.all([
+    const [overview, list, tasks] = await Promise.all([
       fetch('/api/agent/overview').then(r => r.json()),
       fetch('/api/agent/list').then(r => r.json()),
+      fetch('/api/agent/tasks').then(r => r.json()).catch(() => null),
     ]);
     const ms = Math.round(performance.now() - t0);
     document.getElementById('clock').textContent =
@@ -248,17 +278,24 @@ async function tick() {
     const groups = list.groups || [];
     const latest = list.latest || [];
 
-    // ── ① 成本排行：按 total_cost_usd 降序 ──
+    // ── ① 成本排行 ──
     renderCostRanking(groups);
 
-    // ── ② 模型排行：按 model 聚合 latest[]，计算占比 ──
+    // ── ② 模型排行 ──
     renderModelRanking(latest);
 
-    // ── ③ Agent 聚合统计：合并 groups + latest ──
+    // ── ③ Agent 聚合统计 ──
     renderAgentAgg(groups, latest);
 
-    // ── ④ 最近会话表格 ──
-    renderRecentSessions(latest);
+    // ── ④ 最近会话（Phase 2: 用 /api/agent/tasks 数据，含 calls）──
+    if (tasks && tasks.latest) {
+      sessionCache = tasks.latest;
+      renderRecentSessions(tasks.latest);
+    } else {
+      // 降级到 /api/agent/list（无 calls）
+      sessionCache = latest;
+      renderRecentSessionsLegacy(latest);
+    }
 
   } catch (e) {
     setError(e);
@@ -291,7 +328,6 @@ function renderModelRanking(latest) {
     el.innerHTML = '<tr><td colspan="5" class="empty">暂无数据</td></tr>';
     return;
   }
-  // 按 model 分组聚合
   const modelMap = {};
   for (const r of latest) {
     const m = r.model || 'unknown';
@@ -323,7 +359,6 @@ function renderModelRanking(latest) {
 function renderAgentAgg(groups, latest) {
   const el = document.getElementById('agent-agg-tbody');
 
-  // 从 latest 按 agent 聚合 token + 状态 + 模型
   const latestByAgent = {};
   for (const r of latest) {
     const a = r.agent || '?';
@@ -335,7 +370,6 @@ function renderAgentAgg(groups, latest) {
     latestByAgent[a].statuses.push(r.status);
   }
 
-  // 从 groups 拿到聚合成本和任务数
   const agentMap = {};
   for (const g of groups) {
     const a = g.agent;
@@ -346,12 +380,10 @@ function renderAgentAgg(groups, latest) {
       count: g.count ?? 0,
       model: [...la.models].join(', ') || '—',
       tokens: la.totalTokens,
-      // 取最常见的 status，优先 running > failed/error/timeout > done
       status: bestStatus(la.statuses),
     };
   }
 
-  // 补上 groups 里没有但 latest 里有的 agent
   for (const a of Object.keys(latestByAgent)) {
     if (agentMap[a]) continue;
     const la = latestByAgent[a];
@@ -401,10 +433,112 @@ function bestStatus(statuses) {
   return best;
 }
 
-/* ───── ④ 最近会话表格 ───── */
+/* ───── Phase 2: 行展开详情 ───── */
+function toggleDetail(idx) {
+  const rowEl = document.getElementById('srow-' + idx);
+  const detailEl = document.getElementById('sdet-' + idx);
+  if (!rowEl || !detailEl) return;
+
+  if (detailEl.classList.contains('open')) {
+    // 折叠
+    detailEl.classList.remove('open');
+    rowEl.classList.remove('open');
+  } else {
+    // 关闭其他已展开行
+    document.querySelectorAll('.detail-row.open').forEach(el => {
+      el.classList.remove('open');
+    });
+    document.querySelectorAll('.session-row.open').forEach(el => {
+      el.classList.remove('open');
+    });
+    // 展开当前行
+    detailEl.classList.add('open');
+    rowEl.classList.add('open');
+    // 懒填充详情内容
+    if (!detailEl.dataset.loaded) {
+      const s = sessionCache[idx];
+      if (s) {
+        detailEl.querySelector('td').innerHTML = buildDetailHtml(s);
+        detailEl.dataset.loaded = '1';
+      }
+    }
+  }
+}
+
+function buildDetailHtml(s) {
+  const fmtTs = (ts) => ts ? new Date(ts).toLocaleString('zh-CN') : '—';
+  const fmtTok = (v) => v != null ? v.toLocaleString() : '—';
+  const fmtCost = (v) => v != null ? '$' + Number(v).toFixed(6) : '—';
+  const fmtMs = (v) => {
+    if (v == null) return '—';
+    if (v < 1000) return v + 'ms';
+    if (v < 60000) return (v / 1000).toFixed(1) + 's';
+    return (v / 60000).toFixed(1) + 'm';
+  };
+  return `<div class="detail-grid">
+    <div><strong>Session ID</strong><span>${esc(s.session_id || '—')}</span></div>
+    <div><strong>模型全名</strong><span>${esc(s.model || '—')}</span></div>
+    <div><strong>状态</strong><span class="badge ${({done:'done',running:'running',failed:'failed',error:'error',timeout:'failed'})[s.status]||''}">${esc(s.status||'—')}</span></div>
+    <div><strong>Token 合计</strong><span>${fmtTok(s.total_tokens)}</span></div>
+    <div><strong>成本 (USD)</strong><span>${fmtCost(s.estimated_cost_usd)}</span></div>
+    <div><strong>API Calls</strong><span>${s.calls != null ? s.calls : '—'}</span></div>
+    <div><strong>开始时间</strong><span>${fmtTs(s.started_at)}</span></div>
+    <div><strong>结束时间</strong><span>${fmtTs(s.ended_at)}</span></div>
+    <div><strong>运行耗时</strong><span>${fmtMs(s.runtime_ms)}</span></div>
+    <div style="grid-column:1/-1"><strong>Session Key</strong><span style="font-size:9px">${esc(s.session_key || '—')}</span></div>
+  </div>`;
+}
+
+/* ───── ④ 最近会话（Phase 2: 含 calls + 展开） ───── */
 function renderRecentSessions(rows) {
   if (rows.length) {
-    document.getElementById('tbl-body').innerHTML = rows.map(r => {
+    document.getElementById('tbl-body').innerHTML = rows.map((r, i) => {
+      const status = r.status || 'unknown';
+      const badgeCls = { done: 'badge done', running: 'badge running',
+        failed: 'badge failed', error: 'badge error', timeout: 'badge failed' }[status]
+        || 'badge';
+      const cost = r.estimated_cost_usd != null
+        ? '$' + Number(r.estimated_cost_usd).toFixed(4) : '—';
+      const tokens = r.total_tokens != null
+        ? (r.total_tokens >= 1000 ? (r.total_tokens / 1000).toFixed(1) + 'k'
+          : String(r.total_tokens))
+        : '—';
+      const runtime = r.runtime_ms != null
+        ? r.runtime_ms >= 60000
+          ? (r.runtime_ms / 60000).toFixed(1) + 'm'
+          : (r.runtime_ms / 1000).toFixed(0) + 's'
+        : '—';
+      const calls = r.calls != null ? String(r.calls) : '—';
+      const lastActive = r.ended_at || r.started_at || r.collected_at;
+      const lastStr = lastActive
+        ? new Date(lastActive).toLocaleString('zh-CN', {
+            month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          })
+        : '—';
+      return `<tr class="session-row" id="srow-${i}" onclick="toggleDetail(${i})">
+        <td><span class="expand-icon">▶</span></td>
+        <td style="color:var(--cyan)">${esc(r.agent || '?')}</td>
+        <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model || '?')}</td>
+        <td><span class="${badgeCls}">${status}</span></td>
+        <td>${tokens}</td>
+        <td>${cost}</td>
+        <td>${runtime}</td>
+        <td class="calls">${calls}</td>
+        <td>${lastStr}</td>
+      </tr>
+      <tr class="detail-row" id="sdet-${i}"><td colspan="9"></td></tr>`;
+    }).join('');
+  } else {
+    document.getElementById('tbl-body').innerHTML =
+      '<tr><td colspan="9" class="empty">暂无数据</td></tr>';
+  }
+}
+
+/* 降级：无 calls 数据时用 /api/agent/list */
+function renderRecentSessionsLegacy(rows) {
+  if (rows.length) {
+    document.getElementById('tbl-body').innerHTML = rows.map((r, i) => {
       const status = r.status || 'unknown';
       const badgeCls = { done: 'badge done', running: 'badge running',
         failed: 'badge failed', error: 'badge error', timeout: 'badge failed' }[status]
@@ -427,19 +561,22 @@ function renderRecentSessions(rows) {
             hour: '2-digit', minute: '2-digit', second: '2-digit'
           })
         : '—';
-      return `<tr>
+      return `<tr class="session-row" id="srow-${i}" onclick="toggleDetail(${i})">
+        <td><span class="expand-icon">▶</span></td>
         <td style="color:var(--cyan)">${esc(r.agent || '?')}</td>
-        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model || '?')}</td>
+        <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model || '?')}</td>
         <td><span class="${badgeCls}">${status}</span></td>
         <td>${tokens}</td>
         <td>${cost}</td>
         <td>${runtime}</td>
+        <td class="calls">—</td>
         <td>${lastStr}</td>
-      </tr>`;
+      </tr>
+      <tr class="detail-row" id="sdet-${i}"><td colspan="9"></td></tr>`;
     }).join('');
   } else {
     document.getElementById('tbl-body').innerHTML =
-      '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+      '<tr><td colspan="9" class="empty">暂无数据</td></tr>';
   }
 }
 
@@ -449,11 +586,10 @@ function setError(e) {
   document.getElementById('ov-running').textContent = '—';
   document.getElementById('ov-errors').textContent = '—';
   document.getElementById('ov-cost').textContent = '—';
-  const em = `<div class="error-msg">⚠️ API 不可达：${esc(e.message)}</div>`;
   const empty1 = '<tr><td colspan="4" class="error-msg">⚠️ 加载失败</td></tr>';
   const empty2 = '<tr><td colspan="5" class="error-msg">⚠️ 加载失败</td></tr>';
   const empty3 = '<tr><td colspan="6" class="error-msg">⚠️ 加载失败</td></tr>';
-  const empty4 = '<tr><td colspan="7" class="error-msg">⚠️ 加载失败</td></tr>';
+  const empty4 = '<tr><td colspan="9" class="error-msg">⚠️ 加载失败</td></tr>';
   document.getElementById('cost-tbody').innerHTML = empty1;
   document.getElementById('model-tbody').innerHTML = empty2;
   document.getElementById('agent-agg-tbody').innerHTML = empty3;
