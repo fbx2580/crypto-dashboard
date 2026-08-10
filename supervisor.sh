@@ -5,8 +5,8 @@ LOG="/tmp/supervisor.log"
 
 log() { echo "[$(date '+%H:%M:%S')] $1" >> "$LOG"; }
 
-# 保活列表
-PROCS="whale-monitor.js binance-fetcher.js jin10-scraper.js monitor.js price-alert.js source-monitor.js"
+# 保活列表（2026-08-10 developer: 新增 rt-daemon.js，它是 eth-monitor.js/rss-fetcher.js/whale-monitor.js 的调度 daemon）
+PROCS="rt-daemon.js whale-monitor.js binance-fetcher.js jin10-scraper.js monitor.js price-alert.js source-monitor.js"
 
 # server.js 单独管（需要传 cwd）
 check_server() {

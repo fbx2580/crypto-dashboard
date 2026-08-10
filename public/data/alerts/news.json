@@ -1,6 +1,22 @@
 {
-  "updated": 1786322700645,
+  "updated": 1786334226111,
   "alerts": [
+    {
+      "ts": 1786332893,
+      "detected": 1786334226111,
+      "src": "CoinTelegraph",
+      "title": "Quantus 创始人：加密货币的首次量子攻击看起来像是无法解释的漏洞",
+      "orig": "Crypto’s first quantum attack will look like unexplained breach: Quantus founder",
+      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786332893,
+      "detected": 1786333325557,
+      "src": "CoinTelegraph",
+      "title": "Quantus 创始人：加密货币的第一次量子攻击看起来像是一次无法解释的破坏",
+      "orig": "Crypto’s first quantum attack will look like an unexplained breach: Quantus founder",
+      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786321941,
       "detected": 1786322700645,
@@ -384,22 +400,6 @@
       "title": "为什么万亿美元资产管理公司 T. Rowe Price 将 memecoin 放入其加密 ETF 中",
       "orig": "Why trillion-dollar asset manager T. Rowe Price put memecoins in its crypto ETF",
       "link": "https://www.coindesk.com/markets/2026/08/06/why-trillion-dollar-asset-manager-t-rowe-price-put-memecoins-in-its-crypto-etf"
-    },
-    {
-      "ts": 1786192589,
-      "detected": 1786193038344,
-      "src": "BBC Business",
-      "title": "足球能防人工智能吗？",
-      "orig": "Is football AI-proof? Why tech investors wanted a slice of the World Cup",
-      "link": "https://www.bbc.co.uk/news/articles/cd7l4e3v238o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786190401,
-      "detected": 1786190517167,
-      "src": "CNBC",
-      "title": "对环孢菌的恐惧导致消费者对沙拉失去胃口",
-      "orig": "Cyclospora fears lead consumers to lose their appetite for salads",
-      "link": "https://www.cnbc.com/2026/08/08/cyclospora-salads-lettuce-restaurants.html"
     }
   ]
 }

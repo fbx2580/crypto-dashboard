@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "s": "Crypto’s first quantum attack will look like unexplained breach: Quantus founder",
+      "t": "2026-08-10T03:34:53.000Z",
+      "ts": 1786332893,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Quantus 创始人：加密货币的首次量子攻击看起来像是无法解释的漏洞",
+      "_ts": 1786334110585
+    },
+    {
+      "s": "Crypto’s first quantum attack will look like an unexplained breach: Quantus founder",
+      "t": "2026-08-10T03:34:53.000Z",
+      "ts": 1786332893,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Quantus 创始人：加密货币的第一次量子攻击看起来像是一次无法解释的破坏",
+      "_ts": 1786333325551
+    },
+    {
       "s": "BIP-110 dies with a whimper, CLARITY vote punted: Hodler’s Digest, Aug. 9",
       "t": "2026-08-10T00:32:21.000Z",
       "ts": 1786321941,
@@ -4480,26 +4498,8 @@
       "link": "https://www.coindesk.com/business/2026/08/04/first-u-s-spot-bitcoin-etf-to-close-as-inflows-dwindle-investors-chase-ai-returns",
       "s_cn": "随着资金流入减少，美国首个现货比特币 ETF 关闭，投资者追逐人工智能回报",
       "_ts": 1785837261090
-    },
-    {
-      "s": "Ripple President Longs Breaks Down Why New Investments Are Response to Bank Pivot Toward XRP Ledger",
-      "t": "2026-08-04T08:46:05.000Z",
-      "ts": 1785833165,
-      "src": "U.Today",
-      "link": "https://u.today/ripple-president-longs-breaks-down-why-new-investments-are-response-to-bank-pivot-toward-xrp-ledger",
-      "s_cn": "Ripple 总裁多头剖析为何新投资是对银行转向 XRP Ledger 的回应",
-      "_ts": 1785836922709
-    },
-    {
-      "s": "Five Convicted of Imprisoning Crypto Millionaires in London 'Torture' Ordeal",
-      "t": "2026-08-04T09:46:24.000Z",
-      "ts": 1785836784,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374889/five-convicted-of-imprisoning-crypto-millionaires-in-london-torture-ordeal",
-      "s_cn": "五名因在伦敦遭受“酷刑”折磨而监禁加密货币百万富翁的人被定罪",
-      "_ts": 1785836849035
     }
   ],
-  "updated": 1786330624384,
+  "updated": 1786334400049,
   "sources": 6
 }
