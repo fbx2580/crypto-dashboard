@@ -167,6 +167,18 @@ app.get('/api/agent/list', (req, res) => {
   } catch(e) { res.json({ error: e.message }); }
 });
 
+// ═══ [Phase 0 新增] Agent 监控独立页面 ═══
+app.get('/agent', (req, res) => {
+  const file = path.join(__dirname, 'agent.html');
+  try {
+    const html = fs.readFileSync(file, 'utf8');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(html);
+  } catch(e) {
+    res.status(500).json({error: e.message, file});
+  }
+});
+
 app.listen(3002, '0.0.0.0', () => {
   console.log('🗄 Data Center — Port 3002');
 });

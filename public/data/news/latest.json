@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "s": "7,975% Profit on Move: Post-Satoshi Era Whale Shifts Dormant Bitcoin (BTC) to New Wallet Standard",
+      "t": "2026-08-10T14:34:15.000Z",
+      "ts": 1786372455,
+      "src": "U.Today",
+      "link": "https://u.today/7975-profit-on-move-post-satoshi-era-whale-shifts-dormant-bitcoin-btc-to-new-wallet-standard",
+      "s_cn": "7,975% 的利润转移：后中本时代时代鲸鱼将休眠的比特币 (BTC) 转移到新的钱包标准",
+      "_ts": 1786373135845
+    },
+    {
+      "s": "Solana lending giant Jupiter now lets the same dollar earn twice",
+      "t": "2026-08-10T14:30:00.000Z",
+      "ts": 1786372200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/solana-lending-giant-jupiter-now-lets-the-same-dollar-earn-twice",
+      "s_cn": "Solana 贷款巨头 Jupiter 现在让同样的美元赚取两倍的收入",
+      "_ts": 1786372234578
+    },
+    {
+      "s": "Tom Lee's Bitmine Buys $14M in Ethereum as Cash Falls to $104M",
+      "t": "2026-08-10T14:12:12.000Z",
+      "ts": 1786371132,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375201/tom-lees-bitmine-buys-14m-in-ethereum-as-cash-falls-to-104m",
+      "s_cn": "Tom Lee 的 Bitmine 购买了 1400 万美元的以太坊，现金跌至 1.04 亿美元",
+      "_ts": 1786371181783
+    },
+    {
       "s": "Consortium advances talks for stake in Liverpool",
       "t": "2026-08-10T13:16:51.000Z",
       "ts": 1786367811,
@@ -4471,35 +4498,8 @@
       "link": "https://u.today/coinbase-optimistic-about-clarity-passage-despite-plunging-odds",
       "s_cn": "尽管赔率暴跌，Coinbase 对清晰的通道持乐观态度",
       "_ts": 1785863677771
-    },
-    {
-      "s": "Hashdex to Shut Down Bitcoin ETF After Struggling to Gain Assets",
-      "t": "2026-08-04T16:43:46.000Z",
-      "ts": 1785861826,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374903/hashdex-shut-down-bitcoin-etf",
-      "s_cn": "Hashdex 在努力获取资产后将关闭比特币 ETF",
-      "_ts": 1785861857992
-    },
-    {
-      "s": "Clarity Act sits idle over Trump ethics question as Warren asks SEC to investigate him",
-      "t": "2026-08-04T16:21:59.000Z",
-      "ts": 1785860519,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/04/clarity-act-sits-idle-over-trump-ethics-question-as-warren-asks-sec-to-investigate-him",
-      "s_cn": "当沃伦要求美国证券交易委员会调查他时，《澄清法案》在特朗普道德问题上闲置",
-      "_ts": 1785860549958
-    },
-    {
-      "s": "Hyperliquid Scores New $4 Billion All-Time High in Real-World Asset Trading",
-      "t": "2026-08-04T15:54:15.000Z",
-      "ts": 1785858855,
-      "src": "U.Today",
-      "link": "https://u.today/hyperliquid-scores-new-4-billion-all-time-high-in-real-world-asset-trading",
-      "s_cn": "Hyperliquid 在现实世界资产交易中创下 40 亿美元的历史新高",
-      "_ts": 1785859469365
     }
   ],
-  "updated": 1786370401452,
+  "updated": 1786373998245,
   "sources": 6
 }

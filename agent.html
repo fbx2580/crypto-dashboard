@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 监控</title>
+<style>
+:root {
+  --bg: #0a0f18; --card: #111827; --border: #1e293b; --text: #e2e8f0;
+  --muted: #64748b; --blue: #60a5fa; --green: #4ade80; --red: #f87171;
+  --yellow: #fbbf24; --cyan: #22d3ee;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--text);
+  padding: 10px; font-size: 12px;
+}
+.w { max-width: 1400px; margin: 0 auto; }
+
+/* ── 顶栏 ── */
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+}
+.top h1 { font-size: 15px; color: var(--cyan); }
+.top .live { font-size: 10px; color: var(--muted); }
+.top .dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); margin-right: 4px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ── 总览卡片 ── */
+.overview {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;
+}
+.ocard {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; text-align: center;
+}
+.ocard .val { font-size: 26px; font-weight: bold; }
+.ocard .lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.ocard .val.total { color: var(--blue); }
+.ocard .val.running { color: var(--green); }
+.ocard .val.error { color: var(--red); }
+.ocard .val.cost { color: var(--yellow); }
+
+/* ── 两栏布局 ── */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+}
+@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── 表格区 ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; margin-bottom: 8px;
+}
+.card h3 {
+  font-size: 11px; color: var(--muted); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+table {
+  width: 100%; border-collapse: collapse; font-size: 11px;
+}
+th, td {
+  padding: 6px 8px; text-align: left;
+  border-bottom: 1px solid #1a2235;
+}
+th { color: var(--muted); font-weight: 600; font-size: 10px; }
+tr:hover { background: rgba(255, 255, 255, 0.02); }
+td.rank { text-align: center; width: 40px; color: var(--muted); }
+td.rank.top { color: var(--yellow); font-weight: bold; }
+td.num { text-align: right; }
+td.cost { text-align: right; color: var(--yellow); font-variant-numeric: tabular-nums; }
+td.tokens { text-align: right; color: var(--blue); font-variant-numeric: tabular-nums; }
+td.pct { text-align: right; }
+
+/* 占比条 */
+.pct-bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--yellow); vertical-align: middle; margin-right: 4px; }
+
+/* 状态标签 */
+.badge {
+  display: inline-block; padding: 2px 7px; border-radius: 10px;
+  font-size: 10px; font-weight: 600;
+}
+.badge.done { background: rgba(74, 222, 128, 0.15); color: var(--green); }
+.badge.running { background: rgba(96, 165, 250, 0.15); color: var(--blue); }
+.badge.failed, .badge.error, .badge.timeout {
+  background: rgba(248, 113, 113, 0.15); color: var(--red);
+}
+
+/* ── 加载 / 空 / 错误 ── */
+.loading, .empty, .error-msg { text-align: center; padding: 20px; color: var(--muted); }
+.error-msg { color: var(--red); }
+
+/* ── 响应式 ── */
+@media (max-width: 768px) {
+  .overview { grid-template-columns: repeat(2, 1fr); }
+  table { font-size: 10px; }
+  th, td { padding: 4px 5px; }
+}
+@media (max-width: 480px) {
+  .overview { grid-template-columns: 1fr; }
+  .top { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+  <!-- ═══ 顶栏 ═══ -->
+  <div class="top">
+    <h1>🤖 Agent 监控</h1>
+    <div class="live">
+      <span class="dot"></span>5s 自刷新 · <span id="clock">--</span>
+    </div>
+  </div>
+
+  <!-- ═══ 总览卡片 ═══ -->
+  <div class="overview">
+    <div class="ocard">
+      <div class="val total" id="ov-total">--</div>
+      <div class="lbl">今日总任务</div>
+    </div>
+    <div class="ocard">
+      <div class="val running" id="ov-running">--</div>
+      <div class="lbl">运行中</div>
+    </div>
+    <div class="ocard">
+      <div class="val error" id="ov-errors">--</div>
+      <div class="lbl">异常</div>
+    </div>
+    <div class="ocard">
+      <div class="val cost" id="ov-cost">--</div>
+      <div class="lbl">今日总成本 (USD)</div>
+    </div>
+  </div>
+
+  <!-- ═══ 两栏：成本排行 + 模型排行 ═══ -->
+  <div class="two-col">
+
+    <!-- ── 成本排行 ── -->
+    <div class="card">
+      <h3>💰 Agent 成本排行</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Agent</th><th class="num">任务数</th><th class="num">成本 (USD)</th>
+            </tr>
+          </thead>
+          <tbody id="cost-tbody">
+            <tr><td colspan="4" class="loading">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── 模型排行 ── -->
+    <div class="card">
+      <h3>🧠 模型排行</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>模型</th><th class="num">会话数</th><th class="num">成本 (USD)</th><th class="num">占比</th>
+            </tr>
+          </thead>
+          <tbody id="model-tbody">
+            <tr><td colspan="5" class="loading">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Agent 聚合统计 ═══ -->
+  <div class="card">
+    <h3>📊 Agent 聚合统计</h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>模型</th>
+            <th class="num">今日成本</th>
+            <th class="num">任务数</th>
+            <th class="num">Token 合计</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="agent-agg-tbody">
+          <tr><td colspan="6" class="loading">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 最近会话 ═══ -->
+  <div class="card">
+    <h3>📋 最近会话</h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>模型</th>
+            <th>状态</th>
+            <th>Token</th>
+            <th>成本 (USD)</th>
+            <th>耗时</th>
+            <th>最后活跃</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body">
+          <tr><td colspan="7" class="loading">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function tick() {
+  const t0 = performance.now();
+  try {
+    const [overview, list] = await Promise.all([
+      fetch('/api/agent/overview').then(r => r.json()),
+      fetch('/api/agent/list').then(r => r.json()),
+    ]);
+    const ms = Math.round(performance.now() - t0);
+    document.getElementById('clock').textContent =
+      new Date().toLocaleTimeString() + ` (${ms}ms)`;
+
+    // ── 总览卡片 ──
+    if (overview.error) throw new Error(overview.error);
+    document.getElementById('ov-total').textContent = overview.total_count ?? 0;
+    document.getElementById('ov-running').textContent = overview.running_count ?? 0;
+    document.getElementById('ov-errors').textContent = overview.error_count ?? 0;
+    document.getElementById('ov-cost').textContent =
+      '$' + (overview.total_cost_usd ?? 0).toFixed(4);
+
+    const groups = list.groups || [];
+    const latest = list.latest || [];
+
+    // ── ① 成本排行：按 total_cost_usd 降序 ──
+    renderCostRanking(groups);
+
+    // ── ② 模型排行：按 model 聚合 latest[]，计算占比 ──
+    renderModelRanking(latest);
+
+    // ── ③ Agent 聚合统计：合并 groups + latest ──
+    renderAgentAgg(groups, latest);
+
+    // ── ④ 最近会话表格 ──
+    renderRecentSessions(latest);
+
+  } catch (e) {
+    setError(e);
+  }
+}
+
+/* ───── ① 成本排行 ───── */
+function renderCostRanking(groups) {
+  const sorted = [...groups].sort((a, b) => (b.total_cost_usd || 0) - (a.total_cost_usd || 0));
+  const el = document.getElementById('cost-tbody');
+  if (!sorted.length) {
+    el.innerHTML = '<tr><td colspan="4" class="empty">暂无数据</td></tr>';
+    return;
+  }
+  el.innerHTML = sorted.map((g, i) => {
+    const cls = i < 3 ? 'rank top' : 'rank';
+    return `<tr>
+      <td class="${cls}">${i + 1}</td>
+      <td style="color:var(--cyan)">${esc(g.agent)}</td>
+      <td class="num">${g.count ?? 0}</td>
+      <td class="cost">\$${(g.total_cost_usd ?? 0).toFixed(4)}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ───── ② 模型排行 ───── */
+function renderModelRanking(latest) {
+  const el = document.getElementById('model-tbody');
+  if (!latest.length) {
+    el.innerHTML = '<tr><td colspan="5" class="empty">暂无数据</td></tr>';
+    return;
+  }
+  // 按 model 分组聚合
+  const modelMap = {};
+  for (const r of latest) {
+    const m = r.model || 'unknown';
+    if (!modelMap[m]) modelMap[m] = { model: m, count: 0, totalCost: 0 };
+    modelMap[m].count++;
+    modelMap[m].totalCost += Number(r.estimated_cost_usd) || 0;
+  }
+  const models = Object.values(modelMap).sort((a, b) => b.totalCost - a.totalCost);
+  const grandTotal = models.reduce((s, m) => s + m.totalCost, 0);
+
+  el.innerHTML = models.map((m, i) => {
+    const pct = grandTotal > 0 ? (m.totalCost / grandTotal * 100) : 0;
+    const barW = Math.max(1, Math.round(pct));
+    const cls = i < 3 ? 'rank top' : 'rank';
+    return `<tr>
+      <td class="${cls}">${i + 1}</td>
+      <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(m.model)}">${esc(m.model)}</td>
+      <td class="num">${m.count}</td>
+      <td class="cost">\$${m.totalCost.toFixed(4)}</td>
+      <td class="pct">
+        <span class="pct-bar" style="width:${barW}px"></span>
+        ${pct.toFixed(1)}%
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ───── ③ Agent 聚合统计 ───── */
+function renderAgentAgg(groups, latest) {
+  const el = document.getElementById('agent-agg-tbody');
+
+  // 从 latest 按 agent 聚合 token + 状态 + 模型
+  const latestByAgent = {};
+  for (const r of latest) {
+    const a = r.agent || '?';
+    if (!latestByAgent[a]) {
+      latestByAgent[a] = { models: new Set(), totalTokens: 0, statuses: [] };
+    }
+    latestByAgent[a].models.add(r.model || '?');
+    latestByAgent[a].totalTokens += Number(r.total_tokens) || 0;
+    latestByAgent[a].statuses.push(r.status);
+  }
+
+  // 从 groups 拿到聚合成本和任务数
+  const agentMap = {};
+  for (const g of groups) {
+    const a = g.agent;
+    const la = latestByAgent[a] || { models: new Set(), totalTokens: 0, statuses: [] };
+    agentMap[a] = {
+      agent: a,
+      cost: g.total_cost_usd ?? 0,
+      count: g.count ?? 0,
+      model: [...la.models].join(', ') || '—',
+      tokens: la.totalTokens,
+      // 取最常见的 status，优先 running > failed/error/timeout > done
+      status: bestStatus(la.statuses),
+    };
+  }
+
+  // 补上 groups 里没有但 latest 里有的 agent
+  for (const a of Object.keys(latestByAgent)) {
+    if (agentMap[a]) continue;
+    const la = latestByAgent[a];
+    agentMap[a] = {
+      agent: a,
+      cost: 0,
+      count: la.statuses.length,
+      model: [...la.models].join(', ') || '—',
+      tokens: la.totalTokens,
+      status: bestStatus(la.statuses),
+    };
+  }
+
+  const rows = Object.values(agentMap).sort((a, b) => b.cost - a.cost);
+
+  if (!rows.length) {
+    el.innerHTML = '<tr><td colspan="6" class="empty">暂无数据</td></tr>';
+    return;
+  }
+
+  el.innerHTML = rows.map(r => {
+    const badgeCls = { done: 'badge done', running: 'badge running',
+      failed: 'badge failed', error: 'badge error', timeout: 'badge failed' }[r.status]
+      || 'badge';
+    const tokens = r.tokens >= 1000
+      ? (r.tokens / 1000).toFixed(1) + 'k'
+      : String(r.tokens || 0);
+    return `<tr>
+      <td style="color:var(--cyan)">${esc(r.agent)}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model)}</td>
+      <td class="cost">\$${r.cost.toFixed(4)}</td>
+      <td class="num">${r.count}</td>
+      <td class="tokens">${tokens}</td>
+      <td><span class="${badgeCls}">${r.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function bestStatus(statuses) {
+  if (!statuses.length) return 'unknown';
+  const prio = { running: 4, failed: 3, error: 3, timeout: 3, done: 1 };
+  let best = statuses[0], bestP = prio[best] || 0;
+  for (const s of statuses) {
+    const p = prio[s] || 0;
+    if (p > bestP) { best = s; bestP = p; }
+  }
+  return best;
+}
+
+/* ───── ④ 最近会话表格 ───── */
+function renderRecentSessions(rows) {
+  if (rows.length) {
+    document.getElementById('tbl-body').innerHTML = rows.map(r => {
+      const status = r.status || 'unknown';
+      const badgeCls = { done: 'badge done', running: 'badge running',
+        failed: 'badge failed', error: 'badge error', timeout: 'badge failed' }[status]
+        || 'badge';
+      const cost = r.estimated_cost_usd != null
+        ? '$' + Number(r.estimated_cost_usd).toFixed(4) : '—';
+      const tokens = r.total_tokens != null
+        ? (r.total_tokens >= 1000 ? (r.total_tokens / 1000).toFixed(1) + 'k'
+          : String(r.total_tokens))
+        : '—';
+      const runtime = r.runtime_ms != null
+        ? r.runtime_ms >= 60000
+          ? (r.runtime_ms / 60000).toFixed(1) + 'm'
+          : (r.runtime_ms / 1000).toFixed(0) + 's'
+        : '—';
+      const lastActive = r.ended_at || r.started_at || r.collected_at;
+      const lastStr = lastActive
+        ? new Date(lastActive).toLocaleString('zh-CN', {
+            month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          })
+        : '—';
+      return `<tr>
+        <td style="color:var(--cyan)">${esc(r.agent || '?')}</td>
+        <td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.model || '?')}</td>
+        <td><span class="${badgeCls}">${status}</span></td>
+        <td>${tokens}</td>
+        <td>${cost}</td>
+        <td>${runtime}</td>
+        <td>${lastStr}</td>
+      </tr>`;
+    }).join('');
+  } else {
+    document.getElementById('tbl-body').innerHTML =
+      '<tr><td colspan="7" class="empty">暂无数据</td></tr>';
+  }
+}
+
+/* ───── 错误处理 ───── */
+function setError(e) {
+  document.getElementById('ov-total').textContent = '—';
+  document.getElementById('ov-running').textContent = '—';
+  document.getElementById('ov-errors').textContent = '—';
+  document.getElementById('ov-cost').textContent = '—';
+  const em = `<div class="error-msg">⚠️ API 不可达：${esc(e.message)}</div>`;
+  const empty1 = '<tr><td colspan="4" class="error-msg">⚠️ 加载失败</td></tr>';
+  const empty2 = '<tr><td colspan="5" class="error-msg">⚠️ 加载失败</td></tr>';
+  const empty3 = '<tr><td colspan="6" class="error-msg">⚠️ 加载失败</td></tr>';
+  const empty4 = '<tr><td colspan="7" class="error-msg">⚠️ 加载失败</td></tr>';
+  document.getElementById('cost-tbody').innerHTML = empty1;
+  document.getElementById('model-tbody').innerHTML = empty2;
+  document.getElementById('agent-agg-tbody').innerHTML = empty3;
+  document.getElementById('tbl-body').innerHTML = empty4;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

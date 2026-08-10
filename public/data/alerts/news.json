@@ -1,6 +1,38 @@
 {
-  "updated": 1786370064124,
+  "updated": 1786373307482,
   "alerts": [
+    {
+      "ts": 1786372455,
+      "detected": 1786373307482,
+      "src": "U.Today",
+      "title": "7,975% 的利润转移：后中本时代时代鲸鱼将休眠的比特币 (BTC) 转移到新的钱包标准",
+      "orig": "7,975% Profit on Move: Post-Satoshi Era Whale Shifts Dormant Bitcoin (BTC) to New Wallet Standard",
+      "link": "https://u.today/7975-profit-on-move-post-satoshi-era-whale-shifts-dormant-bitcoin-btc-to-new-wallet-standard"
+    },
+    {
+      "ts": 1786372200,
+      "detected": 1786372407304,
+      "src": "CoinDesk",
+      "title": "Solana 贷款巨头 Jupiter 现在让同样的美元赚取两倍的收入",
+      "orig": "Solana lending giant Jupiter now lets the same dollar earn twice",
+      "link": "https://www.coindesk.com/markets/2026/08/10/solana-lending-giant-jupiter-now-lets-the-same-dollar-earn-twice"
+    },
+    {
+      "ts": 1786371132,
+      "detected": 1786371326848,
+      "src": "Decrypt",
+      "title": "Tom Lee 的 Bitmine 购买了 1400 万美元的以太坊，现金跌至 1.04 亿美元",
+      "orig": "Tom Lee's Bitmine Buys $14M in Ethereum as Cash Falls to $104M",
+      "link": "https://decrypt.co/375201/tom-lees-bitmine-buys-14m-in-ethereum-as-cash-falls-to-104m"
+    },
+    {
+      "ts": 1786367811,
+      "detected": 1786370424726,
+      "src": "BBC Business",
+      "title": "财团推进利物浦股份谈判",
+      "orig": "Consortium advances talks for stake in Liverpool",
+      "link": "https://www.bbc.co.uk/sport/football/articles/cgljd4kny9eo?at_medium=RSS&at_campaign=rss"
+    },
     {
       "ts": 1786369851,
       "detected": 1786370064123,
@@ -368,38 +400,6 @@
       "title": "科技领导者表示人工智能意味着更少的工作——他们的员工表示他们每周工作长达 90 小时",
       "orig": "Tech leaders say AI means less work - their staff say they work up to 90 hours a week",
       "link": "https://www.bbc.co.uk/news/articles/cvgx4yd1gl2o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786339107,
-      "detected": 1786339808736,
-      "src": "CoinTelegraph",
-      "title": "比特币红队创始人转向中国人工智能：“这绝对让我感到沮丧”",
-      "orig": "Bitcoin Red Team founder turns to Chinese AI: ‘It absolutely guts me’",
-      "link": "https://cointelegraph.com/news/bitcoin-red-team-founder-turns-to-chinese-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786336356,
-      "detected": 1786336927481,
-      "src": "CoinTelegraph",
-      "title": "澳大利亚因“基本报告”失败而下令 Cryptolink 比特币 ATM 机下线",
-      "orig": "Australia orders Cryptolink Bitcoin ATMs offline over ‘basic reporting’ failures",
-      "link": "https://cointelegraph.com/news/australia-orders-cryptolink-bitcoin-atms-offline-over-basic-reporting-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786336777,
-      "detected": 1786336927481,
-      "src": "CoinDesk",
-      "title": "美国通胀数据本周公布，比特币突破 65,000 美元",
-      "orig": "Bitcoin tops $65,000 with US inflation data due this week",
-      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week"
-    },
-    {
-      "ts": 1786335961,
-      "detected": 1786336027161,
-      "src": "CoinDesk",
-      "title": "尽管 ETF 不断吸引投资者资金，但 XRP 在加密货币反弹中仍落后",
-      "orig": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
-      "link": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money"
     }
   ]
 }

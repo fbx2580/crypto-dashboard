@@ -1,9 +1,36 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786370380467,
-  "total": 123,
+  "updated": 1786373135852,
+  "total": 126,
   "records": [
+    {
+      "s": "7,975% Profit on Move: Post-Satoshi Era Whale Shifts Dormant Bitcoin (BTC) to New Wallet Standard",
+      "t": "2026-08-10T14:34:15.000Z",
+      "ts": 1786372455,
+      "src": "U.Today",
+      "link": "https://u.today/7975-profit-on-move-post-satoshi-era-whale-shifts-dormant-bitcoin-btc-to-new-wallet-standard",
+      "s_cn": "7,975% 的利润转移：后中本时代时代鲸鱼将休眠的比特币 (BTC) 转移到新的钱包标准",
+      "_ts": 1786373135845
+    },
+    {
+      "s": "Solana lending giant Jupiter now lets the same dollar earn twice",
+      "t": "2026-08-10T14:30:00.000Z",
+      "ts": 1786372200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/solana-lending-giant-jupiter-now-lets-the-same-dollar-earn-twice",
+      "s_cn": "Solana 贷款巨头 Jupiter 现在让同样的美元赚取两倍的收入",
+      "_ts": 1786372234578
+    },
+    {
+      "s": "Tom Lee's Bitmine Buys $14M in Ethereum as Cash Falls to $104M",
+      "t": "2026-08-10T14:12:12.000Z",
+      "ts": 1786371132,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375201/tom-lees-bitmine-buys-14m-in-ethereum-as-cash-falls-to-104m",
+      "s_cn": "Tom Lee 的 Bitmine 购买了 1400 万美元的以太坊，现金跌至 1.04 亿美元",
+      "_ts": 1786371181783
+    },
     {
       "s": "Consortium advances talks for stake in Liverpool",
       "t": "2026-08-10T13:16:51.000Z",
