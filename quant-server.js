@@ -16,6 +16,7 @@ app.use(express.json());
 const DATA_DIR = path.join(__dirname, 'public', 'data');
 const CACHE_DIR = path.join(DATA_DIR, 'klines_cache');
 const MKT_DIR = path.join(DATA_DIR, 'market_data');
+const AGENT_SESSIONS_FILE = '/root/.openclaw/state/agent-sessions.jsonl';
 
 function avg(arr) { return arr.length ? arr.reduce((s,v)=>s+v,0)/arr.length : 0; }
 
@@ -86,6 +87,83 @@ app.get('/api/data-quality', (req, res) => {
       if (fs.existsSync(af)) q.alerts = JSON.parse(fs.readFileSync(af, 'utf8')).alerts || [];
     } catch(e) {}
     res.json(q);
+  } catch(e) { res.json({ error: e.message }); }
+});
+
+// ═══ [Phase 0 新增] Agent 数据采集层 · 辅助函数 ═══
+// 读取 agent-sessions.jsonl 全量记录（文件不存在时返回空数组，不抛错）
+function readAgentSessions() {
+  if (!fs.existsSync(AGENT_SESSIONS_FILE)) return [];
+  try {
+    const lines = fs.readFileSync(AGENT_SESSIONS_FILE, 'utf8').split('\n').filter(Boolean);
+    const rows = [];
+    for (const line of lines) {
+      try { rows.push(JSON.parse(line)); } catch(e) { /* 忽略坏行 */ }
+    }
+    return rows;
+  } catch(e) { return []; }
+}
+
+// ═══ [Phase 0 新增] Agent 总览 ═══
+app.get('/api/agent/overview', (req, res) => {
+  try {
+    const rows = readAgentSessions();
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+
+    const todayRows = rows.filter(r => {
+      const ts = r.started_at || r.ended_at || r.collected_at;
+      if (!ts) return false;
+      return new Date(ts).toISOString().slice(0, 10) === todayStr;
+    });
+
+    const totalCount = todayRows.length;
+    const totalCostUsd = todayRows.reduce((s, r) => s + (Number(r.estimated_cost_usd) || 0), 0);
+    const runningCount = todayRows.filter(r => r.status === 'running').length;
+    const errorCount = todayRows.filter(r => r.status === 'failed' || r.status === 'error' || r.error_reason).length;
+
+    res.json({
+      date: todayStr,
+      total_count: totalCount,
+      total_cost_usd: Number(totalCostUsd.toFixed(6)),
+      running_count: runningCount,
+      error_count: errorCount,
+      source_rows: rows.length,
+      updated_at: Date.now(),
+    });
+  } catch(e) { res.json({ error: e.message }); }
+});
+
+// ═══ [Phase 0 新增] Agent 列表（最新50条 + 按 agent 分组聚合） ═══
+app.get('/api/agent/list', (req, res) => {
+  try {
+    const rows = readAgentSessions();
+
+    // 最新 50 条（按 started_at/ended_at 倒序）
+    const sorted = [...rows].sort((a, b) => {
+      const ta = a.ended_at || a.started_at || a.collected_at || 0;
+      const tb = b.ended_at || b.started_at || b.collected_at || 0;
+      return tb - ta;
+    });
+    const latest50 = sorted.slice(0, 50);
+
+    // 按 agent 分组聚合
+    const groupMap = {};
+    for (const r of rows) {
+      const key = r.agent || 'unknown';
+      if (!groupMap[key]) {
+        groupMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0 };
+      }
+      groupMap[key].count += 1;
+      groupMap[key].total_cost_usd += Number(r.estimated_cost_usd) || 0;
+      if (r.status === 'failed' || r.status === 'error' || r.error_reason) groupMap[key].error_count += 1;
+    }
+    const groups = Object.values(groupMap).map(g => ({
+      ...g,
+      total_cost_usd: Number(g.total_cost_usd.toFixed(6)),
+    }));
+
+    res.json({ latest: latest50, groups, updated_at: Date.now() });
   } catch(e) { res.json({ error: e.message }); }
 });
 

@@ -1,6 +1,190 @@
 {
-  "updated": 1786359439111,
+  "updated": 1786370064124,
   "alerts": [
+    {
+      "ts": 1786369851,
+      "detected": 1786370064123,
+      "src": "CoinDesk",
+      "title": "随着 Tom Lee 的公司将资本转向股票回购，Bitmine 的 ETH 购买放缓",
+      "orig": "Bitmine’s ETH buying slows as Tom Lee's firm shifts capital to share buybacks",
+      "link": "https://www.coindesk.com/business/2026/08/10/bitmine-s-eth-buying-slows-as-tom-lee-s-firm-shifts-capital-to-share-buybacks"
+    },
+    {
+      "ts": 1786368612,
+      "detected": 1786369709382,
+      "src": "U.Today",
+      "title": "仅 1 美元消失：SHIB 销毁再次为死钱包提供资金",
+      "orig": "Only $1 Gone: SHIB Burn Feeds Dead Wallet Again",
+      "link": "https://u.today/only-1-gone-shib-burn-feeds-dead-wallet-again"
+    },
+    {
+      "ts": 1786368396,
+      "detected": 1786368984203,
+      "src": "CoinDesk",
+      "title": "Solana 通过 Solstice Finance 获得其首个 Strategy STRC 产品",
+      "orig": "Solana gets its first Strategy STRC product through Solstice Finance",
+      "link": "https://www.coindesk.com/business/2026/08/10/solstice-rolls-out-strategy-s-strc-preferred-stock-income-to-solana"
+    },
+    {
+      "ts": 1786367700,
+      "detected": 1786368443415,
+      "src": "U.Today",
+      "title": "新专家预测比特币将迎来“爆炸性”突破；",
+      "orig": "Bitcoin Primed for 'Explosive' Breakout in New Expert Forecast; Ex-Meta Exec Sparks Buzz Over New XRP Startup; Mining Titan MARA Secures $1.63 Billion Cash-Out — Morning Crypto Report",
+      "link": "https://u.today/bitcoin-primed-for-explosive-breakout-in-new-expert-forecast-ex-meta-exec-sparks-buzz-over-new-xrp"
+    },
+    {
+      "ts": 1786367262,
+      "detected": 1786367723735,
+      "src": "CoinTelegraph",
+      "title": "Bitdeer 第二季度比特币挖矿产出增加近五倍",
+      "orig": "Bitdeer increased Bitcoin mining output by nearly fivefold in Q2",
+      "link": "https://cointelegraph.com/news/bitdeer-bitcoin-mining-output-fivefold-q2?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786365749,
+      "detected": 1786366642562,
+      "src": "U.Today",
+      "title": "Strategy 宣布销售九位数比特币",
+      "orig": "Strategy Announces Nine-Digit Bitcoin Sale",
+      "link": "https://u.today/strategy-announces-nine-digit-bitcoin-sale"
+    },
+    {
+      "ts": 1786366307,
+      "detected": 1786366462466,
+      "src": "CNBC",
+      "title": "波音公司股权、电动飞机子公司交易后，Archer 股价飙升",
+      "orig": "Archer shares surge after Boeing stake, electric aircraft subsidiary deal",
+      "link": "https://www.cnbc.com/2026/08/10/boeing-evtol-archer-stake.html"
+    },
+    {
+      "ts": 1786365392,
+      "detected": 1786365922171,
+      "src": "CoinTelegraph",
+      "title": "策略将 1,690 BTC 转化为 1.086 亿美元的 STRC 回购",
+      "orig": "Strategy turns 1,690 BTC into $108.6M STRC buyback",
+      "link": "https://cointelegraph.com/markets/strategy-sells-1690-btc-buy-back-108-6-million-strc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786365139,
+      "detected": 1786365381858,
+      "src": "Decrypt",
+      "title": "早间分钟：比特币 ETF 迎来五月以来最大资金流入",
+      "orig": "Morning Minute: Bitcoin ETFs See Biggest Inflows Since May",
+      "link": "https://decrypt.co/375194/morning-minute-bitcoin-etfs-see-biggest-inflows-since-may"
+    },
+    {
+      "ts": 1786364688,
+      "detected": 1786364841658,
+      "src": "Decrypt",
+      "title": "随着美元储备突破 $4.6B，Strategy 出售了 1.09 亿美元的比特币",
+      "orig": "Strategy Sells $109M in Bitcoin as Dollar Reserve Tops $4.6B",
+      "link": "https://decrypt.co/375196/strategy-sells-109m-in-bitcoin-as-dollar-reserve-tops-4-6b"
+    },
+    {
+      "ts": 1786363660,
+      "detected": 1786364481761,
+      "src": "U.Today",
+      "title": "币安交易者数量超过超流动性投资者 4,750%",
+      "orig": "Binance Traders Overtake Hyperliquid Investors by 4,750%",
+      "link": "https://u.today/binance-traders-overtake-hyperliquid-investors-by-4750"
+    },
+    {
+      "ts": 1786364097,
+      "detected": 1786364301503,
+      "src": "Decrypt",
+      "title": "随着加息押注逐渐消退，比特币 ETF 在五天内吸金 8.54 亿美元",
+      "orig": "Bitcoin ETFs Draw $854M Over Five Days as Rate-Hike Bets Fade",
+      "link": "https://decrypt.co/375192/bitcoin-etfs-draw-854m-over-five-days-as-rate-hike-bets-fade"
+    },
+    {
+      "ts": 1786361979,
+      "detected": 1786364121198,
+      "src": "CoinTelegraph",
+      "title": "渣打银行：代币化 RWA 飙升至 4T 美元，到 2030 年底，LINK 可能会升至 200 美元",
+      "orig": "Tokenized RWA surge to $4T may push LINK to $200 by end-2030: Standard Chartered",
+      "link": "https://cointelegraph.com/news/tokenized-rwa-4t-push-link-200-standard-chartered?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786363766,
+      "detected": 1786363941008,
+      "src": "CoinDesk",
+      "title": "Strategy 出售 1,690 枚比特币，从 MSTR 股票筹集 6.53 亿美元",
+      "orig": "Strategy sells 1,690 bitcoin, raises $653 million from MSTR shares",
+      "link": "https://www.coindesk.com/markets/2026/08/10/strategy-sells-1-690-bitcoin-raises-usd653-million-from-mstr-shares"
+    },
+    {
+      "ts": 1786363201,
+      "detected": 1786363221271,
+      "src": "CNBC",
+      "title": "波音出售 eVTOL 子公司并入股 Archer",
+      "orig": "Boeing sells eVTOL subsidiaries, takes stake in Archer",
+      "link": "https://www.cnbc.com/2026/08/10/boeing-evtol-archer-stake.html"
+    },
+    {
+      "ts": 1786359268,
+      "detected": 1786363041058,
+      "src": "BBC Business",
+      "title": "停水迫使切斯顿主题公园关闭",
+      "orig": "Water outage forces Chessington theme park to close",
+      "link": "https://www.bbc.co.uk/news/articles/c3ekx90jww9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786361979,
+      "detected": 1786362320341,
+      "src": "CoinTelegraph",
+      "title": "渣打银行：代币化 RWA 飙升至 4T 美元，到 2030 年底可能会将 LINK 推至 200 美元",
+      "orig": "Tokenized RWA surge to $4T may push LINK to $200 by end 2030: Standard Chartered",
+      "link": "https://cointelegraph.com/news/tokenized-rwa-4t-push-link-200-standard-chartered?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786361984,
+      "detected": 1786362140062,
+      "src": "CoinDesk",
+      "title": "加密货币交易所 Coinsbuy 在两个区块链协调攻击中损失 800 万美元",
+      "orig": "Crypto exchange Coinsbuy loses $8 million in coordinated two-blockchain attack",
+      "link": "https://www.coindesk.com/business/2026/08/10/crypto-exchange-coinsbuy-loses-usd8-million-in-coordinated-two-blockchain-attack"
+    },
+    {
+      "ts": 1786361913,
+      "detected": 1786361960045,
+      "src": "CoinDesk",
+      "title": "为什么英国金融监管机构正在起草代币化黄金的新规则",
+      "orig": "Why the UK financial watchdog is drafting new rules for tokenized gold",
+      "link": "https://www.coindesk.com/business/2026/08/10/why-the-uk-financial-watchdog-is-drafting-new-rules-for-tokenized-gold"
+    },
+    {
+      "ts": 1786361489,
+      "detected": 1786361599956,
+      "src": "CoinDesk",
+      "title": "比特币的 BIP-110 事件是最纯粹形式的自由市场资本主义",
+      "orig": "Bitcoin's BIP-110 episode is free-market capitalism in purest form",
+      "link": "https://www.coindesk.com/daybook-us/2026/08/10/bitcoin-s-bip-110-episode-is-free-market-capitalism-in-purest-form"
+    },
+    {
+      "ts": 1786360179,
+      "detected": 1786360879505,
+      "src": "U.Today",
+      "title": "柴犬接近 10 万亿 SHIB 门槛，期货活动突然逆转",
+      "orig": "Shiba Inu Nears 10 Trillion SHIB Threshold as Futures Activity Sees Sudden Reversal",
+      "link": "https://u.today/shiba-inu-nears-10-trillion-shib-threshold-as-futures-activity-sees-sudden-reversal"
+    },
+    {
+      "ts": 1786360420,
+      "detected": 1786360879505,
+      "src": "CoinTelegraph",
+      "title": "市场因美联储加息暂停而转向消费物价指数：本周比特币需要了解的五件事",
+      "orig": "Markets flip for Fed rate-hike pause into CPI: Five things to know in Bitcoin this week",
+      "link": "https://cointelegraph.com/markets/markets-drop-september-rate-hike-bet-into-cpi-five-things-to-know-in-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786359601,
+      "detected": 1786359619242,
+      "src": "CNBC",
+      "title": "由于关税打击低价模式，Shein 面临生存威胁，将新的重点放在服务上",
+      "orig": "Shein faces existential threat as tariffs hit low-price model, putting new focus on services",
+      "link": "https://www.cnbc.com/2026/08/10/shein-ipo-tariffs.html"
+    },
     {
       "ts": 1786358444,
       "detected": 1786359439111,
@@ -216,190 +400,6 @@
       "title": "尽管 ETF 不断吸引投资者资金，但 XRP 在加密货币反弹中仍落后",
       "orig": "XRP is getting left behind in the crypto bounce even as ETFs keep attracting investor money",
       "link": "https://www.coindesk.com/markets/2026/08/10/xrp-is-getting-left-behind-in-the-crypto-bounce-even-as-etfs-keep-attracting-investor-money"
-    },
-    {
-      "ts": 1786332893,
-      "detected": 1786334226111,
-      "src": "CoinTelegraph",
-      "title": "Quantus 创始人：加密货币的首次量子攻击看起来像是无法解释的漏洞",
-      "orig": "Crypto’s first quantum attack will look like unexplained breach: Quantus founder",
-      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786332893,
-      "detected": 1786333325557,
-      "src": "CoinTelegraph",
-      "title": "Quantus 创始人：加密货币的第一次量子攻击看起来像是一次无法解释的破坏",
-      "orig": "Crypto’s first quantum attack will look like an unexplained breach: Quantus founder",
-      "link": "https://cointelegraph.com/news/cryptos-first-quantum-attack-look-like-ordinary-key-theft-quantus-founder?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786321941,
-      "detected": 1786322700645,
-      "src": "CoinTelegraph",
-      "title": "BIP-110 呜咽而死，CLARITY 投票被搁置：霍德勒文摘，8 月 9 日",
-      "orig": "BIP-110 dies with a whimper, CLARITY vote punted: Hodler’s Digest, Aug. 9",
-      "link": "https://cointelegraph.com/magazine/bip-110-dies-with-a-whimper-clarity-vote-punted-hodlers-digest-aug-9?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786321894,
-      "detected": 1786322520180,
-      "src": "CoinTelegraph",
-      "title": "美国前国防部长称《清晰法案》为“国家安全法案”",
-      "orig": "Ex-US defense secretary calls CLARITY Act a ‘national security bill’",
-      "link": "https://cointelegraph.com/news/ex-us-defense-secretary-calls-clarity-act-a-national-security-bill?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786320060,
-      "detected": 1786320899223,
-      "src": "U.Today",
-      "title": "Shiba Inu (SHIB)、Solana (SOL)、Hyperliquid (HYPE) 和 Binance Coin (BNB) 8 月 10 日价格分析：多头能否建立控制权？",
-      "orig": "Shiba Inu (SHIB), Solana (SOL), Hyperliquid (HYPE) and Binance Coin (BNB) Price Analysis for August 10: Can Bulls Establish Control?",
-      "link": "https://u.today/shiba-inu-shib-solana-sol-hyperliquid-hype-and-binance-coin-bnb-price-analysis-for-august-10-can"
-    },
-    {
-      "ts": 1786319250,
-      "detected": 1786320539117,
-      "src": "BBC Business",
-      "title": "您可能会错过 150 英镑的能源账单折扣 - 以下是查看方法",
-      "orig": "You could be missing out on £150 off your energy bill - here's how to check",
-      "link": "https://www.bbc.co.uk/news/articles/czjlk8wx771o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786303714,
-      "detected": 1786304692432,
-      "src": "U.Today",
-      "title": "顶级经济学家：比特币不是避风港",
-      "orig": "Top Economist: Bitcoin Not Safe Haven",
-      "link": "https://u.today/top-economist-bitcoin-not-safe-haven"
-    },
-    {
-      "ts": 1786303989,
-      "detected": 1786304151582,
-      "src": "Decrypt",
-      "title": "比特币“反垃圾邮件”分叉在仅开采两个区块后就停止了",
-      "orig": "Bitcoin 'Anti-Spam' Fork Sputters to a Halt After Mining Just Two Blocks",
-      "link": "https://decrypt.co/375177/bitcoin-anti-spam-fork-splutters-halt-mining-just-two-blocks"
-    },
-    {
-      "ts": 1786300200,
-      "detected": 1786300369454,
-      "src": "CoinDesk",
-      "title": "Clarity 的延迟是因祸得福吗？：加密状态",
-      "orig": "Is Clarity's delay a blessing in disguise?: State of Crypto",
-      "link": "https://www.coindesk.com/policy/2026/08/09/is-clarity-s-delay-a-blessing-in-disguise-state-of-crypto"
-    },
-    {
-      "ts": 1786288503,
-      "detected": 1786289384401,
-      "src": "U.Today",
-      "title": "在最近的抛售中，中本聪的比特币财富现在价值 710 亿美元",
-      "orig": "Satoshi's Bitcoin Fortune Now Worth $71 Billion Amid Recent Selloff",
-      "link": "https://u.today/satoshis-bitcoin-fortune-now-worth-71-billion-amid-recent-selloff"
-    },
-    {
-      "ts": 1786287750,
-      "detected": 1786288485966,
-      "src": "U.Today",
-      "title": "Ripple 前首席工程师抨击新的 XRP 账本扩展计划是“非常糟糕的主意”",
-      "orig": "Ripple's Ex Chief Engineer Slams New XRP Ledger Expansion Plan as 'Really Bad Idea'",
-      "link": "https://u.today/ripples-ex-chief-engineer-slams-new-xrp-ledger-expansion-plan-as-really-bad-idea"
-    },
-    {
-      "ts": 1786287600,
-      "detected": 1786287763687,
-      "src": "CoinDesk",
-      "title": "Hyperliquid 的 RWA 永续收益繁荣正在侵蚀支持 HYPE 的收入",
-      "orig": "Hyperliquid’s RWA perps boom is eating into the revenue that backs HYPE",
-      "link": "https://www.coindesk.com/business/2026/08/09/hyperliquid-s-rwa-perps-boom-is-eating-into-the-revenue-that-backs-hype"
-    },
-    {
-      "ts": 1786285175,
-      "detected": 1786285242398,
-      "src": "CoinDesk",
-      "title": "比特币投资者向现货 ETF 投入了 8.53 亿美元。",
-      "orig": "Bitcoin investors pour $853 million into spot ETFs. BlackRock’s IBIT claims the bulk",
-      "link": "https://www.coindesk.com/markets/2026/08/09/bitcoin-investors-pour-usd853-million-into-spot-etfs-blackrock-s-ibit-claims-the-bulk"
-    },
-    {
-      "ts": 1786283759,
-      "detected": 1786284882315,
-      "src": "U.Today",
-      "title": "XRPL修正案退役：Ripple工程师表示用户不会受到影响",
-      "orig": "XRPL Amendment Retirement: Ripple Engineer Says Users Will Not Be Affected",
-      "link": "https://u.today/xrpl-amendment-retirement-ripple-engineer-says-users-will-not-be-affected"
-    },
-    {
-      "ts": 1786282710,
-      "detected": 1786283622363,
-      "src": "U.Today",
-      "title": "策略 准备好购买比特币了吗？",
-      "orig": "Strategy Ready to Buy Bitcoin? Saylor Drops Fresh 'Doing Business' Teaser",
-      "link": "https://u.today/strategy-ready-to-buy-bitcoin-saylor-drops-fresh-doing-business-teaser"
-    },
-    {
-      "ts": 1786280407,
-      "detected": 1786281281654,
-      "src": "U.Today",
-      "title": "律师称 XRP 已经符合澄清法案规则",
-      "orig": "XRP Already Meets Clarity Act Rules, Lawyer Says",
-      "link": "https://u.today/xrp-already-meets-clarity-act-rules-lawyer-says"
-    },
-    {
-      "ts": 1786280400,
-      "detected": 1786280560454,
-      "src": "CoinDesk",
-      "title": "加密货币正在经历一场大规模的互联网式洗牌，2026 年将有超过 100 个项目倒闭",
-      "orig": "Crypto is going through a massive dot-com style shakeout as over 100 projects fold in 2026",
-      "link": "https://www.coindesk.com/business/2026/08/09/crypto-is-going-through-a-massive-dot-com-style-shakeout-as-over-100-projects-fold-in-2026"
-    },
-    {
-      "ts": 1786277595,
-      "detected": 1786278580072,
-      "src": "U.Today",
-      "title": "Zcash (ZEC) 与比特币 (BTC) 相比打破了 9 年趋势：为什么加密市场的旧规则已“失效”",
-      "orig": "Zcash (ZEC) Breaks 9-Year Trend vs. Bitcoin (BTC): Why the Old Rules of Crypto Market Are 'Dead'",
-      "link": "https://u.today/zcash-zec-breaks-9-year-trend-vs-bitcoin-btc-why-the-old-rules-of-crypto-market-are-dead"
-    },
-    {
-      "ts": 1786275000,
-      "detected": 1786275878693,
-      "src": "U.Today",
-      "title": "XRP Ledger 交易量损失了 90%，但这种下降并不严重",
-      "orig": "XRP Ledger Loses 90% of Volume, But This Drop Is Not Critical",
-      "link": "https://u.today/xrp-ledger-loses-90-of-volume-but-this-drop-is-not-critical"
-    },
-    {
-      "ts": 1786273253,
-      "detected": 1786273537639,
-      "src": "CoinTelegraph",
-      "title": "BIP-110 比特币分支在两个区块后因差距扩大而停滞",
-      "orig": "BIP-110 Bitcoin branch stalls after two blocks as gap widens",
-      "link": "https://cointelegraph.com/news/bitcoin-bip-110-branch-stalls-miner-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786271400,
-      "detected": 1786272637443,
-      "src": "U.Today",
-      "title": "已有 11 年历史的以太坊 ICO 鲸鱼迈出了 7 年来的第一步",
-      "orig": "11-Year-Old Ethereum ICO Whale Makes First Move in 7 Years",
-      "link": "https://u.today/11-year-old-ethereum-ico-whale-makes-first-move-in-7-years"
-    },
-    {
-      "ts": 1786270230,
-      "detected": 1786271016752,
-      "src": "U.Today",
-      "title": "鲸鱼涌入 XRP：3.8 亿枚 XRP 捍卫 1 美元心理底线",
-      "orig": "Whales Pile Into XRP: 380 Million Coins Defend $1 Psychological Floor",
-      "link": "https://u.today/whales-pile-into-xrp-380-million-coins-defend-1-psychological-floor"
-    },
-    {
-      "ts": 1786268733,
-      "detected": 1786269576334,
-      "src": "U.Today",
-      "title": "10,684,707 只SHIB被烧毁，柴犬烧毁率飙升439%",
-      "orig": "10,684,707 SHIB Burned With Shiba Inu Burn Rate Surge of 439%",
-      "link": "https://u.today/10684707-shib-burned-with-shiba-inu-burn-rate-surge-of-439"
     }
   ]
 }

@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+/**
+ * collect-agent-sessions.js
+ * ------------------------------------------------------------
+ * Phase 0 · Agent 数据采集层
+ *
+ * 做什么：
+ *   1. 通过 `openclaw sessions --all-agents --json --limit all` 拉取
+ *      当前 Gateway 已知的全部会话（内部数据源，等价于 sessions_list）。
+ *   2. 对每条 session 抽取统一字段，写一行 JSON 到
+ *      /root/.openclaw/state/agent-sessions.jsonl（追加型，不覆盖）。
+ *   3. 用 `session_id + ended_at` 做去重键，避免同一条数据重复落盘。
+ *   4. 不做历史回填——只采集"本次运行时刻"能看到的会话快照。
+ *
+ * 运行方式（本次未配 cron，运维接手）：
+ *   node collect-agent-sessions.js
+ *
+ * 依赖：Node 内置模块 only（fs / path / child_process），不引入第三方包。
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+const STATE_DIR = '/root/.openclaw/state';
+const OUT_FILE = path.join(STATE_DIR, 'agent-sessions.jsonl');
+
+// ─────────────────────────────────────────────────────────
+// 1. 拉取会话列表（内部数据源）
+// ─────────────────────────────────────────────────────────
+function fetchSessions() {
+  let raw;
+  try {
+    raw = execSync('openclaw sessions --all-agents --json --limit all', {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024, // 32MB，防止大量会话时截断
+      timeout: 30000,
+    });
+  } catch (e) {
+    throw new Error(`调用 openclaw sessions 失败: ${e.message}`);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (e) {
+    throw new Error(`解析 openclaw sessions 输出失败: ${e.message}`);
+  }
+  return Array.isArray(parsed.sessions) ? parsed.sessions : [];
+}
+
+// ─────────────────────────────────────────────────────────
+// 2. 从 transcript 里解析任务名 / 是否有产出 / 失败原因
+//    （尽量轻量，读不到就返回 null，不让采集脚本因单条会话异常整体挂掉）
+// ─────────────────────────────────────────────────────────
+const OUTPUT_TOOL_NAMES = new Set(['write', 'exec', 'sh', 'bash', 'run_command']);
+
+function readTranscriptSummary(transcriptPath) {
+  const summary = { taskName: null, hasOutput: false, errorReason: null };
+  if (!transcriptPath || !fs.existsSync(transcriptPath)) return summary;
+
+  let lines;
+  try {
+    lines = fs.readFileSync(transcriptPath, 'utf8').split('\n').filter(Boolean);
+  } catch (e) {
+    return summary;
+  }
+
+  for (const line of lines) {
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch (e) {
+      continue;
+    }
+
+    // 首条 user 消息 → 当作任务名（截断避免行过长）
+    if (!summary.taskName && entry.role === 'user' && typeof entry.content === 'string') {
+      summary.taskName = entry.content.slice(0, 120);
+    }
+    if (!summary.taskName && entry.role === 'user' && Array.isArray(entry.content)) {
+      const textPart = entry.content.find((c) => c && c.type === 'text' && c.text);
+      if (textPart) summary.taskName = textPart.text.slice(0, 120);
+    }
+
+    // 扫描 write / exec 类工具调用 → 判定"有产出"
+    if (!summary.hasOutput && Array.isArray(entry.content)) {
+      const toolCall = entry.content.find(
+        (c) => c && c.type === 'toolCall' && OUTPUT_TOOL_NAMES.has((c.name || '').toLowerCase())
+      );
+      if (toolCall) summary.hasOutput = true;
+    }
+
+    // 记录最后一条包含 error 信息的内容，作为失败原因
+    if (entry.error || entry.stopReason === 'error') {
+      summary.errorReason = (entry.error && (entry.error.message || String(entry.error))) || 'error';
+    }
+  }
+
+  return summary;
+}
+
+// ─────────────────────────────────────────────────────────
+// 3. 加载已写入的去重键集合（session_id + ended_at）
+// ─────────────────────────────────────────────────────────
+function loadExistingKeys() {
+  const keys = new Set();
+  if (!fs.existsSync(OUT_FILE)) return keys;
+  try {
+    const lines = fs.readFileSync(OUT_FILE, 'utf8').split('\n').filter(Boolean);
+    for (const line of lines) {
+      try {
+        const row = JSON.parse(line);
+        keys.add(`${row.session_id}|${row.ended_at}`);
+      } catch (e) {
+        // 忽略坏行
+      }
+    }
+  } catch (e) {
+    console.error('[collect-agent-sessions] 读取已有 jsonl 失败：', e.message);
+  }
+  return keys;
+}
+
+// ─────────────────────────────────────────────────────────
+// 4. 主流程
+// ─────────────────────────────────────────────────────────
+function main() {
+  if (!fs.existsSync(STATE_DIR)) {
+    fs.mkdirSync(STATE_DIR, { recursive: true });
+  }
+
+  const sessions = fetchSessions();
+  const existingKeys = loadExistingKeys();
+
+  const rows = [];
+  for (const s of sessions) {
+    const sessionId = s.sessionId || null;
+    const endedAt = s.endedAt != null ? s.endedAt : null;
+    const dedupeKey = `${sessionId}|${endedAt}`;
+    if (existingKeys.has(dedupeKey)) continue;
+
+    const transcriptSummary = readTranscriptSummary(s.transcriptPath);
+
+    const row = {
+      session_id: sessionId,
+      session_key: s.key || null,
+      agent: s.agentId || null,
+      model: s.model || null,
+      tokens_in: s.inputTokens != null ? s.inputTokens : null,
+      tokens_out: s.outputTokens != null ? s.outputTokens : null,
+      total_tokens: s.totalTokens != null ? s.totalTokens : null,
+      estimated_cost_usd: s.estimatedCostUsd != null ? s.estimatedCostUsd : null,
+      status: s.status || (s.abortedLastRun ? 'aborted' : null),
+      started_at: s.startedAt != null ? s.startedAt : null,
+      ended_at: endedAt,
+      runtime_ms: s.runtimeMs != null ? s.runtimeMs : null,
+      task_name: transcriptSummary.taskName,
+      has_output: transcriptSummary.hasOutput,
+      error_reason: transcriptSummary.errorReason,
+      parent_session_key: s.parentSessionKey || null,
+      collected_at: Date.now(),
+    };
+
+    rows.push(row);
+    existingKeys.add(dedupeKey);
+  }
+
+  if (rows.length === 0) {
+    console.log('[collect-agent-sessions] 无新增会话，跳过写入。');
+    return;
+  }
+
+  const lines = rows.map((r) => JSON.stringify(r)).join('\n') + '\n';
+  fs.appendFileSync(OUT_FILE, lines, 'utf8');
+  console.log(`[collect-agent-sessions] 写入 ${rows.length} 条新记录 → ${OUT_FILE}`);
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error('[collect-agent-sessions] 采集失败：', e.message);
+    process.exitCode = 1;
+  }
+}
+
+module.exports = { fetchSessions, readTranscriptSummary, loadExistingKeys };
