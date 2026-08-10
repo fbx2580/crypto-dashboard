@@ -1,6 +1,231 @@
 {
   "items": [
     {
+      "s": "Cardano Holds $0.2 Line Despite ETF Rejection: What's Next for ADA?",
+      "t": "2026-08-10T10:40:44.000Z",
+      "ts": 1786358444,
+      "src": "U.Today",
+      "link": "https://u.today/cardano-holds-02-line-despite-etf-rejection-whats-next-for-ada",
+      "s_cn": "尽管 ETF 被拒绝，卡尔达诺仍维持 0.2 美元的线：ADA 的下一步是什么？",
+      "_ts": 1786359312693
+    },
+    {
+      "s": "Bitcoin steadies above $65,000 as Iran-Oman deal talk eases Hormuz concerns, lifts risk assets",
+      "t": "2026-08-10T10:45:43.000Z",
+      "ts": 1786358743,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-steadies-above-usd65-000-as-iran-oman-deal-talk-eases-hormuz-concerns-lifts-risk-assets",
+      "s_cn": "伊朗-阿曼协议谈判缓解了霍尔木兹海峡的担忧，提振了风险资产，比特币稳定在 65,000 美元以上",
+      "_ts": 1786358771037
+    },
+    {
+      "s": "'You could smell someone' who worked at Raleigh",
+      "t": "2026-08-10T05:10:15.000Z",
+      "ts": 1786338615,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cx2kgwrv6gvo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“你可以闻到有人在罗利工作的味道”",
+      "_ts": 1786358321816
+    },
+    {
+      "s": "H100 becomes Europe’s No. 2 Bitcoin treasury after 2,455 BTC deal",
+      "t": "2026-08-10T10:14:30.000Z",
+      "ts": 1786356870,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/sweden-h100-bitcoin-treasury-btc-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "H100 交易 2,455 比特币后成为欧洲第二大比特币金库",
+      "_ts": 1786357512288
+    },
+    {
+      "s": "Bitcoin (BTC) Is Back in 2018-2019",
+      "t": "2026-08-10T10:15:00.000Z",
+      "ts": 1786356900,
+      "src": "U.Today",
+      "link": "https://u.today/bitcoin-btc-is-back-in-2018-2019",
+      "s_cn": "比特币 (BTC) 于 2018-2019 年回归",
+      "_ts": 1786357508461
+    },
+    {
+      "s": "Standard Chartered Sees $4T Tokenization Driving Chainlink to $200 by 2030",
+      "t": "2026-08-10T10:19:06.000Z",
+      "ts": 1786357146,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375189/standard-chartered-sees-4t-tokenization-driving-chainlink-to-200-by-2030",
+      "s_cn": "渣打银行预计到 2030 年，4T 美元的代币化将推动 Chainlink 达到 200 美元",
+      "_ts": 1786357201090
+    },
+    {
+      "s": "Bitcoin volatility is in meltdown, but downside protection still commands a premium",
+      "t": "2026-08-10T10:13:58.000Z",
+      "ts": 1786356838,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-volatility-is-in-meltdown-but-downside-protection-still-commands-a-premium",
+      "s_cn": "比特币波动性正在崩溃，但下行保护仍然需要溢价",
+      "_ts": 1786356854839
+    },
+    {
+      "s": "Ban on 'subscription traps' brought forward by three months",
+      "t": "2026-08-10T09:57:54.000Z",
+      "ts": 1786355874,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“订阅陷阱”禁令提前三个月",
+      "_ts": 1786356308452
+    },
+    {
+      "s": "Burnham brings forward ban on 'subscription traps' by three months",
+      "t": "2026-08-10T09:57:54.000Z",
+      "ts": 1786355874,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "伯纳姆将“订阅陷阱”禁令提前三个月",
+      "_ts": 1786355903042
+    },
+    {
+      "s": "Crypto Whale Opens $14.3M XMR Long on Hyperliquid",
+      "t": "2026-08-10T09:09:50.000Z",
+      "ts": 1786352990,
+      "src": "U.Today",
+      "link": "https://u.today/crypto-whale-opens-143m-xmr-long-on-hyperliquid",
+      "s_cn": "Crypto Whale 在 Hyperliquid 上建仓 1,430 万美元 XMR 多头",
+      "_ts": 1786353606236
+    },
+    {
+      "s": "Ripple Mints $10 Million RLUSD While XRP Whales Start Moving Funds",
+      "t": "2026-08-10T08:56:30.000Z",
+      "ts": 1786352190,
+      "src": "U.Today",
+      "link": "https://u.today/ripple-mints-10-million-rlusd-while-xrp-whales-start-moving-funds",
+      "s_cn": "Ripple 铸造 1000 万美元 RLUSD，而 XRP 鲸鱼开始转移资金",
+      "_ts": 1786353002540
+    },
+    {
+      "s": "A rare CME shift: Hedge funds abandon structural shorts to bet on a bitcoin rally",
+      "t": "2026-08-10T09:09:32.000Z",
+      "ts": 1786352972,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/a-rare-cme-shift-hedge-funds-abandon-structural-shorts-to-bet-on-a-bitcoin-rally",
+      "s_cn": "CME 罕见转变：对冲基金放弃结构性空头，押注比特币反弹",
+      "_ts": 1786353002540
+    },
+    {
+      "s": "Bybit Sues North Korea Over $1.5B Hack, Wins Order Freezing Assets",
+      "t": "2026-08-10T09:04:00.000Z",
+      "ts": 1786352640,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375180/bybit-sues-north-korea-over-1-5b-hack-wins-order-freezing-assets",
+      "s_cn": "Bybit 起诉朝鲜 1.5B 美元黑客攻击，赢得资产冻结令",
+      "_ts": 1786352699712
+    },
+    {
+      "s": "Thames Water gave finance boss a £1m signing-on fee",
+      "t": "2026-08-10T08:57:54.000Z",
+      "ts": 1786352274,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c9d841yexe0o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "泰晤士水务公司向财务主管支付了 100 万英镑的签约费",
+      "_ts": 1786352467120
+    },
+    {
+      "s": "U.S. CPI inflation, Securitize, Gemini among earnings reports: Crypto Week Ahead",
+      "t": "2026-08-10T08:57:04.000Z",
+      "ts": 1786352224,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/u-s-cpi-inflation-securitize-gemini-among-earnings-reports-crypto-week-ahead",
+      "s_cn": "美国消费者物价指数 (CPI) 通胀、证券化、Gemini 等盈利报告：未来加密货币周",
+      "_ts": 1786352242835
+    },
+    {
+      "s": "Shiba Inu (SHIB) Spikes Up: Price Looks to Get Above $0.000005",
+      "t": "2026-08-10T08:20:00.000Z",
+      "ts": 1786350000,
+      "src": "U.Today",
+      "link": "https://u.today/shiba-inu-shib-spikes-up-price-looks-to-get-above-0000005",
+      "s_cn": "柴犬 (SHIB) 飙升：价格有望突破 0.000005 美元",
+      "_ts": 1786350902289
+    },
+    {
+      "s": "Inside stablecoin firm BVNK’s journey to a $1.8B acquisition by Mastercard",
+      "t": "2026-08-10T07:52:00.000Z",
+      "ts": 1786348320,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/inside-stablecoin-firm-bvnk-s-journey-to-a-usd1-8b-acquisition-by-mastercard",
+      "s_cn": "稳定币公司 BVNK 被万事达卡收购 $1.8B 的历程",
+      "_ts": 1786348499113
+    },
+    {
+      "s": "UK regulators to prepare tokenized gold framework: Report",
+      "t": "2026-08-10T07:25:45.000Z",
+      "ts": 1786346745,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/uk-regulators-tokenized-gold-framework-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "英国监管机构将准备代币化黄金框架：报告",
+      "_ts": 1786347302447
+    },
+    {
+      "s": "Bitcoin tops $65,000 with U.S. inflation data due this week",
+      "t": "2026-08-10T04:39:37.000Z",
+      "ts": 1786336777,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week",
+      "s_cn": "美国通胀数据本周公布，比特币突破 65,000 美元",
+      "_ts": 1786346745995
+    },
+    {
+      "s": "Robinhood brings crypto trading to UK in AI-powered all-in-one app",
+      "t": "2026-08-10T07:00:00.000Z",
+      "ts": 1786345200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/07/robinhood-introduces-no-fee-crypto-trading-in-the-uk-with-ai-assistance",
+      "s_cn": "Robinhood 通过人工智能驱动的一体化应用程序将加密货币交易引入英国",
+      "_ts": 1786345252158
+    },
+    {
+      "s": "Live updates: BTC above $65,000 even as the Senate punts the CLARITY Act to the fall",
+      "t": "2026-08-10T06:56:50.000Z",
+      "ts": 1786345010,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/live-updates-btc-above-usd65-000-even-as-the-senate-punts-the-clarity-act-to-the-fall",
+      "s_cn": "实时更新：即使参议院将《澄清法案》押注到秋季，比特币仍突破 65,000 美元",
+      "_ts": 1786345029866
+    },
+    {
+      "s": "Could your tattoo stop you from getting a job?",
+      "t": "2026-08-10T00:40:48.000Z",
+      "ts": 1786322448,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cpq81y7x1yeo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "你的纹身会妨碍你找工作吗？",
+      "_ts": 1786343714694
+    },
+    {
+      "s": "This bitcoin miner rejected BIP-110 despite mining through a pool that supported it",
+      "t": "2026-08-10T06:25:17.000Z",
+      "ts": 1786343117,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it",
+      "s_cn": "该比特币矿工拒绝了 BIP-110，尽管通过支持它的矿池进行挖矿",
+      "_ts": 1786343465450
+    },
+    {
+      "s": "Bitcoin miner rejects BIP-110 despite mining through a pool that supported it",
+      "t": "2026-08-10T06:25:17.000Z",
+      "ts": 1786343117,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it",
+      "s_cn": "尽管通过支持 BIP-110 的矿池进行挖矿，比特币矿工仍拒绝 BIP-110",
+      "_ts": 1786343140505
+    },
+    {
+      "s": "Burnham brings forward ban on 'subscription traps' to ease cost of living",
+      "t": "2026-08-09T23:01:39.000Z",
+      "ts": 1786316499,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "伯纳姆提出禁止“订阅陷阱”以降低生活成本",
+      "_ts": 1786341661807
+    },
+    {
       "s": "Veteran Trader Brandt Leans Bearish on Bitcoin's Next Move",
       "t": "2026-08-10T05:39:41.000Z",
       "ts": 1786340381,
@@ -4273,233 +4498,8 @@
       "link": "https://www.coindesk.com/business/2026/08/04/bitgo-s-wbtc-move-pushes-layerzero-to-chainlink-tally-near-usd15-billion",
       "s_cn": "BitGo 的 WBTC 举措使 LayerZero 到 Chainlink 的总价值接近 150 亿美元",
       "_ts": 1785848452267
-    },
-    {
-      "s": "As Clarity Act teeters, mystery group hammers away at crypto in Washington ads",
-      "t": "2026-08-04T13:00:00.000Z",
-      "ts": 1785848400,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/03/as-clarity-act-teeters-mystery-group-hammers-away-at-crypto-in-washington-ads",
-      "s_cn": "随着《澄清法案》的摇摇欲坠，神秘组织在华盛顿广告中大肆攻击加密货币",
-      "_ts": 1785848439324
-    },
-    {
-      "s": "Texas electric grid moratorium won’t have big impact on BTC miners: Bernstein",
-      "t": "2026-08-04T12:37:59.000Z",
-      "ts": 1785847079,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/texas-electric-grid-moratorim-btc-miners-bernstein?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "伯恩斯坦：德克萨斯州电网暂停不会对比特币矿工产生重大影响",
-      "_ts": 1785847772932
-    },
-    {
-      "s": "Tether Gold reserves rise 9.5% as gold posts worst quarter in 13 years",
-      "t": "2026-08-04T12:30:07.000Z",
-      "ts": 1785846607,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/tether-gold-rise-q2-sharpest-quarterly-gold-correction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Tether 黄金储备增长 9.5%，金价录得 13 年来最差季度表现",
-      "_ts": 1785847179730
-    },
-    {
-      "s": "Morning Minute: Saylor Sells Bitcoin Again",
-      "t": "2026-08-04T12:33:21.000Z",
-      "ts": 1785846801,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374897/morning-minute-saylor-sells-bitcoin-again",
-      "s_cn": "早间分钟：塞勒再次出售比特币",
-      "_ts": 1785846840509
-    },
-    {
-      "s": "BNY to add crypto staking to digital asset custody platform",
-      "t": "2026-08-04T12:30:00.000Z",
-      "ts": 1785846600,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/04/bny-to-add-crypto-staking-to-digital-asset-custody-platform",
-      "s_cn": "纽约银行将在数字资产托管平台上添加加密货币质押",
-      "_ts": 1785846634828
-    },
-    {
-      "s": "Coldcard urges users to move bitcoin as exploit is still in progress",
-      "t": "2026-08-04T12:00:25.000Z",
-      "ts": 1785844825,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/tech/2026/08/04/coldcard-urges-users-to-move-bitcoin-as-active-wallet-exploit-continues",
-      "s_cn": "Coldcard 敦促用户转移比特币，因为漏洞仍在进行中",
-      "_ts": 1785845570084
-    },
-    {
-      "s": "Italy’s biggest bank triples staked Ether ETF holdings while cutting IBIT shares",
-      "t": "2026-08-04T11:55:19.000Z",
-      "ts": 1785844519,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/intesa-sanpaolo-bank-staked-ether-etf-ibit-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "意大利最大银行将 ETH ETF 持有量增加两倍，同时削减 IBIT 股票",
-      "_ts": 1785845072604
-    },
-    {
-      "s": "Half a Trillion Shiba Inu (SHIB) Is Out: Price Effect",
-      "t": "2026-08-04T11:50:00.000Z",
-      "ts": 1785844200,
-      "src": "U.Today",
-      "link": "https://u.today/half-a-trillion-shiba-inu-shib-is-out-price-effect",
-      "s_cn": "半万亿柴犬（SHIB）已出局：价格效应",
-      "_ts": 1785845037113
-    },
-    {
-      "s": "Coldcard urges users to move bitcoin as active wallet exploit continues",
-      "t": "2026-08-04T12:00:25.000Z",
-      "ts": 1785844825,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/tech/2026/08/04/coldcard-urges-users-to-move-bitcoin-as-active-wallet-exploit-continues",
-      "s_cn": "Coldcard 敦促用户转移比特币，因为活跃的钱包漏洞仍在继续",
-      "_ts": 1785844854783
-    },
-    {
-      "s": "Live updates: Bitcoin stuck in tight range as risk assets rise on Iran deal hopes",
-      "t": "2026-08-04T08:41:00.000Z",
-      "ts": 1785832860,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/04/live-updates-bitcoin-at-usd63-600-as-rare-us-japan-yen-action-tests-carry-trade-fears",
-      "s_cn": "实时更新：随着伊朗协议希望带来的风险资产上涨，比特币陷入窄幅波动",
-      "_ts": 1785844381719
-    },
-    {
-      "s": "BlackRock Tokenizes $311B of European Money Market Funds With JP Morgan's Kinexys",
-      "t": "2026-08-04T11:40:44.000Z",
-      "ts": 1785843644,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374894/blackrock-tokenizes-311b-of-european-money-market-funds-with-jp-morgans-kinexys",
-      "s_cn": "BlackRock 通过摩根大通的 Kinexys 对 311B 美元的欧洲货币市场基金进行代币化",
-      "_ts": 1785843727336
-    },
-    {
-      "s": "Pfizer tops estimates, hikes low end of revenue guidance on strength of Eliquis, other drugs",
-      "t": "2026-08-04T11:38:55.000Z",
-      "ts": 1785843535,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/pfizer-pfe-earnings-q2-2026.html",
-      "s_cn": "辉瑞（Pfizer）因 Eliquis 和其他药物的强劲表现而上调了收入指引的低端，超出了预期",
-      "_ts": 1785843558398
-    },
-    {
-      "s": "BlackRock Pumps Bitcoin Stash With $111 Million",
-      "t": "2026-08-04T11:23:18.000Z",
-      "ts": 1785842598,
-      "src": "U.Today",
-      "link": "https://u.today/blackrock-pumps-bitcoin-stash-with-111-million",
-      "s_cn": "贝莱德 (BlackRock) 斥资 1.11 亿美元囤积比特币",
-      "_ts": 1785843243047
-    },
-    {
-      "s": "The bitcoin market has plenty of reasons to freak out, yet calm pervades",
-      "t": "2026-08-04T11:23:33.000Z",
-      "ts": 1785842613,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/08/04/the-bitcoin-market-has-plenty-of-reasons-to-freak-out-yet-calm-pervades",
-      "s_cn": "比特币市场有很多理由让人惊慌，但总体平静",
-      "_ts": 1785842649417
-    },
-    {
-      "s": "'Not One Satoshi': Michael Saylor's Bitcoin Claim Triggers Peter Schiff's Response",
-      "t": "2026-08-04T10:30:01.000Z",
-      "ts": 1785839401,
-      "src": "U.Today",
-      "link": "https://u.today/not-one-satoshi-michael-saylors-bitcoin-claim-triggers-peter-schiffs-response",
-      "s_cn": "“不是一个中本聪”：迈克尔·塞勒的比特币主张引发了彼得·希夫的回应",
-      "_ts": 1785842637538
-    },
-    {
-      "s": "McDonald's names company veteran Skye Anderson as its U.S. president as growth in its largest market slows",
-      "t": "2026-08-04T11:01:01.000Z",
-      "ts": 1785841261,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/mcdonalds-skye-anderson-us-president.html",
-      "s_cn": "麦当劳任命公司资深人士斯凯·安德森为美国总裁，因为其最大市场的增长放缓",
-      "_ts": 1785842043690
-    },
-    {
-      "s": "McDonald's earnings beat estimates, chain announces new U.S. head to accelerate growth",
-      "t": "2026-08-04T11:09:33.000Z",
-      "ts": 1785841773,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/mcdonalds-mcd-q2-2026-earnings.html",
-      "s_cn": "麦当劳盈利超出预期，连锁店宣布新任美国负责人以加速增长",
-      "_ts": 1785842043690
-    },
-    {
-      "s": "Pfizer tops quarterly estimates, hikes low end of revenue guidance on strength of non-Covid products",
-      "t": "2026-08-04T11:13:24.000Z",
-      "ts": 1785842004,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/pfizer-pfe-earnings-q2-2026.html",
-      "s_cn": "辉瑞（Pfizer）超出季度预期，因非新冠产品的实力上调了收入指引的低端",
-      "_ts": 1785842043690
-    },
-    {
-      "s": "South African lawmakers propose draft rules on cross-border crypto transactions",
-      "t": "2026-08-04T10:59:41.000Z",
-      "ts": 1785841181,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/04/south-african-lawmakers-propose-draft-rules-on-cross-border-crypto-transactions",
-      "s_cn": "南非立法者提出跨境加密交易规则草案",
-      "_ts": 1785841207772
-    },
-    {
-      "s": "Jim Cramer plans to sell his Bitcoin over quantum fears as BTC rises 1.6%",
-      "t": "2026-08-04T10:47:39.000Z",
-      "ts": 1785840459,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/markets/jim-cramer-sell-bitcoin-quantum-fears-btc-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "比特币上涨 1.6%，吉姆·克莱默 (Jim Cramer) 计划因量子担忧而出售其比特币",
-      "_ts": 1785840868980
-    },
-    {
-      "s": "Hardware Wallet Firms Warn of Phishing Surge as Coldcard Losses Near $130M",
-      "t": "2026-08-04T10:52:57.000Z",
-      "ts": 1785840777,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374891/hardware-wallet-firms-warn-of-phishing-surge-as-coldcard-losses-near-130m",
-      "s_cn": "Coldcard 损失近 1.3 亿美元，硬件钱包公司警告网络钓鱼激增",
-      "_ts": 1785840820562
-    },
-    {
-      "s": "Bitcoin rises toward $64,000 as Coldcard exploit, Strategy sales recede. ADA advances",
-      "t": "2026-08-04T10:51:11.000Z",
-      "ts": 1785840671,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/04/bitcoin-rises-toward-usd64-000-as-coldcard-exploit-strategy-sales-recede-ada-advances",
-      "s_cn": "随着 Coldcard 的利用和策略销售的减少，比特币价格上涨至 64,000 美元。",
-      "_ts": 1785840711176
-    },
-    {
-      "s": "Zinc dresses and ice creams - how to survive a heatwave wedding",
-      "t": "2026-08-03T23:20:15.000Z",
-      "ts": 1785799215,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cgr7qrdx4qwo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "锌连衣裙和冰淇淋 - 如何在热浪婚礼中生存",
-      "_ts": 1785840432732
-    },
-    {
-      "s": "Merck hikes revenue outlook as new drug sales grow, but cuts profit guidance due to deal charges",
-      "t": "2026-08-04T10:34:21.000Z",
-      "ts": 1785839661,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/merck-mrk-earnings-q2-2026.html",
-      "s_cn": "随着新药销售增长，默克上调收入预期，但因交易费用而下调利润指引",
-      "_ts": 1785839754761
-    },
-    {
-      "s": "Why Trump Media's sale of fast access to market-moving social posts is controversial",
-      "t": "2026-08-04T10:34:45.000Z",
-      "ts": 1785839685,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c4gdkl9zn8wo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "为什么特朗普媒体出售快速访问影响市场的社交帖子的做法引起争议",
-      "_ts": 1785839718998
     }
   ],
-  "updated": 1786341601423,
+  "updated": 1786359600603,
   "sources": 6
 }

@@ -1,9 +1,242 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786341283304,
-  "total": 73,
+  "updated": 1786359312702,
+  "total": 99,
   "records": [
+    {
+      "s": "Cardano Holds $0.2 Line Despite ETF Rejection: What's Next for ADA?",
+      "t": "2026-08-10T10:40:44.000Z",
+      "ts": 1786358444,
+      "src": "U.Today",
+      "link": "https://u.today/cardano-holds-02-line-despite-etf-rejection-whats-next-for-ada",
+      "s_cn": "尽管 ETF 被拒绝，卡尔达诺仍维持 0.2 美元的线：ADA 的下一步是什么？",
+      "_ts": 1786359312693
+    },
+    {
+      "s": "Bitcoin steadies above $65,000 as Iran-Oman deal talk eases Hormuz concerns, lifts risk assets",
+      "t": "2026-08-10T10:45:43.000Z",
+      "ts": 1786358743,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-steadies-above-usd65-000-as-iran-oman-deal-talk-eases-hormuz-concerns-lifts-risk-assets",
+      "s_cn": "伊朗-阿曼协议谈判缓解了霍尔木兹海峡的担忧，提振了风险资产，比特币稳定在 65,000 美元以上",
+      "_ts": 1786358771037
+    },
+    {
+      "s": "'You could smell someone' who worked at Raleigh",
+      "t": "2026-08-10T05:10:15.000Z",
+      "ts": 1786338615,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cx2kgwrv6gvo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“你可以闻到有人在罗利工作的味道”",
+      "_ts": 1786358321816
+    },
+    {
+      "s": "H100 becomes Europe’s No. 2 Bitcoin treasury after 2,455 BTC deal",
+      "t": "2026-08-10T10:14:30.000Z",
+      "ts": 1786356870,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/sweden-h100-bitcoin-treasury-btc-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "H100 交易 2,455 比特币后成为欧洲第二大比特币金库",
+      "_ts": 1786357512288
+    },
+    {
+      "s": "Bitcoin (BTC) Is Back in 2018-2019",
+      "t": "2026-08-10T10:15:00.000Z",
+      "ts": 1786356900,
+      "src": "U.Today",
+      "link": "https://u.today/bitcoin-btc-is-back-in-2018-2019",
+      "s_cn": "比特币 (BTC) 于 2018-2019 年回归",
+      "_ts": 1786357508461
+    },
+    {
+      "s": "Standard Chartered Sees $4T Tokenization Driving Chainlink to $200 by 2030",
+      "t": "2026-08-10T10:19:06.000Z",
+      "ts": 1786357146,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375189/standard-chartered-sees-4t-tokenization-driving-chainlink-to-200-by-2030",
+      "s_cn": "渣打银行预计到 2030 年，4T 美元的代币化将推动 Chainlink 达到 200 美元",
+      "_ts": 1786357201090
+    },
+    {
+      "s": "Bitcoin volatility is in meltdown, but downside protection still commands a premium",
+      "t": "2026-08-10T10:13:58.000Z",
+      "ts": 1786356838,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-volatility-is-in-meltdown-but-downside-protection-still-commands-a-premium",
+      "s_cn": "比特币波动性正在崩溃，但下行保护仍然需要溢价",
+      "_ts": 1786356854839
+    },
+    {
+      "s": "Ban on 'subscription traps' brought forward by three months",
+      "t": "2026-08-10T09:57:54.000Z",
+      "ts": 1786355874,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“订阅陷阱”禁令提前三个月",
+      "_ts": 1786356308452
+    },
+    {
+      "s": "Burnham brings forward ban on 'subscription traps' by three months",
+      "t": "2026-08-10T09:57:54.000Z",
+      "ts": 1786355874,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "伯纳姆将“订阅陷阱”禁令提前三个月",
+      "_ts": 1786355903042
+    },
+    {
+      "s": "Crypto Whale Opens $14.3M XMR Long on Hyperliquid",
+      "t": "2026-08-10T09:09:50.000Z",
+      "ts": 1786352990,
+      "src": "U.Today",
+      "link": "https://u.today/crypto-whale-opens-143m-xmr-long-on-hyperliquid",
+      "s_cn": "Crypto Whale 在 Hyperliquid 上建仓 1,430 万美元 XMR 多头",
+      "_ts": 1786353606236
+    },
+    {
+      "s": "Ripple Mints $10 Million RLUSD While XRP Whales Start Moving Funds",
+      "t": "2026-08-10T08:56:30.000Z",
+      "ts": 1786352190,
+      "src": "U.Today",
+      "link": "https://u.today/ripple-mints-10-million-rlusd-while-xrp-whales-start-moving-funds",
+      "s_cn": "Ripple 铸造 1000 万美元 RLUSD，而 XRP 鲸鱼开始转移资金",
+      "_ts": 1786353002540
+    },
+    {
+      "s": "A rare CME shift: Hedge funds abandon structural shorts to bet on a bitcoin rally",
+      "t": "2026-08-10T09:09:32.000Z",
+      "ts": 1786352972,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/a-rare-cme-shift-hedge-funds-abandon-structural-shorts-to-bet-on-a-bitcoin-rally",
+      "s_cn": "CME 罕见转变：对冲基金放弃结构性空头，押注比特币反弹",
+      "_ts": 1786353002540
+    },
+    {
+      "s": "Bybit Sues North Korea Over $1.5B Hack, Wins Order Freezing Assets",
+      "t": "2026-08-10T09:04:00.000Z",
+      "ts": 1786352640,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375180/bybit-sues-north-korea-over-1-5b-hack-wins-order-freezing-assets",
+      "s_cn": "Bybit 起诉朝鲜 1.5B 美元黑客攻击，赢得资产冻结令",
+      "_ts": 1786352699712
+    },
+    {
+      "s": "Argos is getting a makeover - but can it attract new shoppers?",
+      "t": "2026-08-06T23:03:48.000Z",
+      "ts": 1786057428,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c2lqvwewgp2o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Argos 正在进行改造 - 但它能吸引新的购物者吗？"
+    },
+    {
+      "s": "Thames Water gave finance boss a £1m signing-on fee",
+      "t": "2026-08-10T08:57:54.000Z",
+      "ts": 1786352274,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c9d841yexe0o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "泰晤士水务公司向财务主管支付了 100 万英镑的签约费",
+      "_ts": 1786352467120
+    },
+    {
+      "s": "U.S. CPI inflation, Securitize, Gemini among earnings reports: Crypto Week Ahead",
+      "t": "2026-08-10T08:57:04.000Z",
+      "ts": 1786352224,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/u-s-cpi-inflation-securitize-gemini-among-earnings-reports-crypto-week-ahead",
+      "s_cn": "美国消费者物价指数 (CPI) 通胀、证券化、Gemini 等盈利报告：未来加密货币周",
+      "_ts": 1786352242835
+    },
+    {
+      "s": "Shiba Inu (SHIB) Spikes Up: Price Looks to Get Above $0.000005",
+      "t": "2026-08-10T08:20:00.000Z",
+      "ts": 1786350000,
+      "src": "U.Today",
+      "link": "https://u.today/shiba-inu-shib-spikes-up-price-looks-to-get-above-0000005",
+      "s_cn": "柴犬 (SHIB) 飙升：价格有望突破 0.000005 美元",
+      "_ts": 1786350902289
+    },
+    {
+      "s": "Inside stablecoin firm BVNK’s journey to a $1.8B acquisition by Mastercard",
+      "t": "2026-08-10T07:52:00.000Z",
+      "ts": 1786348320,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/inside-stablecoin-firm-bvnk-s-journey-to-a-usd1-8b-acquisition-by-mastercard",
+      "s_cn": "稳定币公司 BVNK 被万事达卡收购 $1.8B 的历程",
+      "_ts": 1786348499113
+    },
+    {
+      "s": "UK regulators to prepare tokenized gold framework: Report",
+      "t": "2026-08-10T07:25:45.000Z",
+      "ts": 1786346745,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/uk-regulators-tokenized-gold-framework-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "英国监管机构将准备代币化黄金框架：报告",
+      "_ts": 1786347302447
+    },
+    {
+      "s": "Bitcoin tops $65,000 with U.S. inflation data due this week",
+      "t": "2026-08-10T04:39:37.000Z",
+      "ts": 1786336777,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-tops-usd65-000-with-us-inflation-data-due-this-week",
+      "s_cn": "美国通胀数据本周公布，比特币突破 65,000 美元",
+      "_ts": 1786346745995
+    },
+    {
+      "s": "Robinhood brings crypto trading to UK in AI-powered all-in-one app",
+      "t": "2026-08-10T07:00:00.000Z",
+      "ts": 1786345200,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/07/robinhood-introduces-no-fee-crypto-trading-in-the-uk-with-ai-assistance",
+      "s_cn": "Robinhood 通过人工智能驱动的一体化应用程序将加密货币交易引入英国",
+      "_ts": 1786345252158
+    },
+    {
+      "s": "Live updates: BTC above $65,000 even as the Senate punts the CLARITY Act to the fall",
+      "t": "2026-08-10T06:56:50.000Z",
+      "ts": 1786345010,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/live-updates-btc-above-usd65-000-even-as-the-senate-punts-the-clarity-act-to-the-fall",
+      "s_cn": "实时更新：即使参议院将《澄清法案》押注到秋季，比特币仍突破 65,000 美元",
+      "_ts": 1786345029866
+    },
+    {
+      "s": "Could your tattoo stop you from getting a job?",
+      "t": "2026-08-10T00:40:48.000Z",
+      "ts": 1786322448,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cpq81y7x1yeo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "你的纹身会妨碍你找工作吗？",
+      "_ts": 1786343714694
+    },
+    {
+      "s": "This bitcoin miner rejected BIP-110 despite mining through a pool that supported it",
+      "t": "2026-08-10T06:25:17.000Z",
+      "ts": 1786343117,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it",
+      "s_cn": "该比特币矿工拒绝了 BIP-110，尽管通过支持它的矿池进行挖矿",
+      "_ts": 1786343465450
+    },
+    {
+      "s": "Bitcoin miner rejects BIP-110 despite mining through a pool that supported it",
+      "t": "2026-08-10T06:25:17.000Z",
+      "ts": 1786343117,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it",
+      "s_cn": "尽管通过支持 BIP-110 的矿池进行挖矿，比特币矿工仍拒绝 BIP-110",
+      "_ts": 1786343140505
+    },
+    {
+      "s": "Burnham brings forward ban on 'subscription traps' to ease cost of living",
+      "t": "2026-08-09T23:01:39.000Z",
+      "ts": 1786316499,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "伯纳姆提出禁止“订阅陷阱”以降低生活成本",
+      "_ts": 1786341661807
+    },
     {
       "s": "Veteran Trader Brandt Leans Bearish on Bitcoin's Next Move",
       "t": "2026-08-10T05:39:41.000Z",

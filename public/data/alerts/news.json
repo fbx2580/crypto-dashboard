@@ -1,6 +1,174 @@
 {
-  "updated": 1786341429511,
+  "updated": 1786359439111,
   "alerts": [
+    {
+      "ts": 1786358444,
+      "detected": 1786359439111,
+      "src": "U.Today",
+      "title": "尽管 ETF 被拒绝，卡尔达诺仍维持 0.2 美元的线：ADA 的下一步是什么？",
+      "orig": "Cardano Holds $0.2 Line Despite ETF Rejection: What's Next for ADA?",
+      "link": "https://u.today/cardano-holds-02-line-despite-etf-rejection-whats-next-for-ada"
+    },
+    {
+      "ts": 1786358743,
+      "detected": 1786358898717,
+      "src": "CoinDesk",
+      "title": "伊朗-阿曼协议谈判缓解了霍尔木兹海峡的担忧，提振了风险资产，比特币稳定在 65,000 美元以上",
+      "orig": "Bitcoin steadies above $65,000 as Iran-Oman deal talk eases Hormuz concerns, lifts risk assets",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-steadies-above-usd65-000-as-iran-oman-deal-talk-eases-hormuz-concerns-lifts-risk-assets"
+    },
+    {
+      "ts": 1786356900,
+      "detected": 1786357637691,
+      "src": "U.Today",
+      "title": "比特币 (BTC) 于 2018-2019 年回归",
+      "orig": "Bitcoin (BTC) Is Back in 2018-2019",
+      "link": "https://u.today/bitcoin-btc-is-back-in-2018-2019"
+    },
+    {
+      "ts": 1786356870,
+      "detected": 1786357637691,
+      "src": "CoinTelegraph",
+      "title": "H100 交易 2,455 比特币后成为欧洲第二大比特币金库",
+      "orig": "H100 becomes Europe’s No. 2 Bitcoin treasury after 2,455 BTC deal",
+      "link": "https://cointelegraph.com/news/sweden-h100-bitcoin-treasury-btc-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786357146,
+      "detected": 1786357277828,
+      "src": "Decrypt",
+      "title": "渣打银行预计到 2030 年，4T 美元的代币化将推动 Chainlink 达到 200 美元",
+      "orig": "Standard Chartered Sees $4T Tokenization Driving Chainlink to $200 by 2030",
+      "link": "https://decrypt.co/375189/standard-chartered-sees-4t-tokenization-driving-chainlink-to-200-by-2030"
+    },
+    {
+      "ts": 1786356838,
+      "detected": 1786356917453,
+      "src": "CoinDesk",
+      "title": "比特币波动性正在崩溃，但下行保护仍然需要溢价",
+      "orig": "Bitcoin volatility is in meltdown, but downside protection still commands a premium",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-volatility-is-in-meltdown-but-downside-protection-still-commands-a-premium"
+    },
+    {
+      "ts": 1786355874,
+      "detected": 1786356377541,
+      "src": "BBC Business",
+      "title": "“订阅陷阱”禁令提前三个月",
+      "orig": "Ban on 'subscription traps' brought forward by three months",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786355874,
+      "detected": 1786356017033,
+      "src": "BBC Business",
+      "title": "伯纳姆将“订阅陷阱”禁令提前三个月",
+      "orig": "Burnham brings forward ban on 'subscription traps' by three months",
+      "link": "https://www.bbc.co.uk/news/articles/cly5x9qlnvjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786352990,
+      "detected": 1786353676102,
+      "src": "U.Today",
+      "title": "Crypto Whale 在 Hyperliquid 上建仓 1,430 万美元 XMR 多头",
+      "orig": "Crypto Whale Opens $14.3M XMR Long on Hyperliquid",
+      "link": "https://u.today/crypto-whale-opens-143m-xmr-long-on-hyperliquid"
+    },
+    {
+      "ts": 1786352972,
+      "detected": 1786353135858,
+      "src": "CoinDesk",
+      "title": "CME 罕见转变：对冲基金放弃结构性空头，押注比特币反弹",
+      "orig": "A rare CME shift: Hedge funds abandon structural shorts to bet on a bitcoin rally",
+      "link": "https://www.coindesk.com/markets/2026/08/10/a-rare-cme-shift-hedge-funds-abandon-structural-shorts-to-bet-on-a-bitcoin-rally"
+    },
+    {
+      "ts": 1786352190,
+      "detected": 1786353135858,
+      "src": "U.Today",
+      "title": "Ripple 铸造 1000 万美元 RLUSD，而 XRP 鲸鱼开始转移资金",
+      "orig": "Ripple Mints $10 Million RLUSD While XRP Whales Start Moving Funds",
+      "link": "https://u.today/ripple-mints-10-million-rlusd-while-xrp-whales-start-moving-funds"
+    },
+    {
+      "ts": 1786352640,
+      "detected": 1786352775388,
+      "src": "Decrypt",
+      "title": "Bybit 起诉朝鲜 1.5B 美元黑客攻击，赢得资产冻结令",
+      "orig": "Bybit Sues North Korea Over $1.5B Hack, Wins Order Freezing Assets",
+      "link": "https://decrypt.co/375180/bybit-sues-north-korea-over-1-5b-hack-wins-order-freezing-assets"
+    },
+    {
+      "ts": 1786352274,
+      "detected": 1786352595462,
+      "src": "BBC Business",
+      "title": "泰晤士水务公司向财务主管支付了 100 万英镑的签约费",
+      "orig": "Thames Water gave finance boss a £1m signing-on fee",
+      "link": "https://www.bbc.co.uk/news/articles/c9d841yexe0o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786352224,
+      "detected": 1786352415007,
+      "src": "CoinDesk",
+      "title": "美国消费者物价指数 (CPI) 通胀、证券化、Gemini 等盈利报告：未来加密货币周",
+      "orig": "U.S. CPI inflation, Securitize, Gemini among earnings reports: Crypto Week Ahead",
+      "link": "https://www.coindesk.com/markets/2026/08/10/u-s-cpi-inflation-securitize-gemini-among-earnings-reports-crypto-week-ahead"
+    },
+    {
+      "ts": 1786350000,
+      "detected": 1786350976805,
+      "src": "U.Today",
+      "title": "柴犬 (SHIB) 飙升：价格有望突破 0.000005 美元",
+      "orig": "Shiba Inu (SHIB) Spikes Up: Price Looks to Get Above $0.000005",
+      "link": "https://u.today/shiba-inu-shib-spikes-up-price-looks-to-get-above-0000005"
+    },
+    {
+      "ts": 1786348320,
+      "detected": 1786348634952,
+      "src": "CoinDesk",
+      "title": "稳定币公司 BVNK 被万事达卡收购 $1.8B 的历程",
+      "orig": "Inside stablecoin firm BVNK’s journey to a $1.8B acquisition by Mastercard",
+      "link": "https://www.coindesk.com/business/2026/08/10/inside-stablecoin-firm-bvnk-s-journey-to-a-usd1-8b-acquisition-by-mastercard"
+    },
+    {
+      "ts": 1786346745,
+      "detected": 1786347375008,
+      "src": "CoinTelegraph",
+      "title": "英国监管机构将准备代币化黄金框架：报告",
+      "orig": "UK regulators to prepare tokenized gold framework: Report",
+      "link": "https://cointelegraph.com/news/uk-regulators-tokenized-gold-framework-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786345200,
+      "detected": 1786345393772,
+      "src": "CoinDesk",
+      "title": "Robinhood 通过人工智能驱动的一体化应用程序将加密货币交易引入英国",
+      "orig": "Robinhood brings crypto trading to UK in AI-powered all-in-one app",
+      "link": "https://www.coindesk.com/business/2026/08/07/robinhood-introduces-no-fee-crypto-trading-in-the-uk-with-ai-assistance"
+    },
+    {
+      "ts": 1786345010,
+      "detected": 1786345033844,
+      "src": "CoinDesk",
+      "title": "实时更新：即使参议院将《澄清法案》押注到秋季，比特币仍突破 65,000 美元",
+      "orig": "Live updates: BTC above $65,000 even as the Senate punts the CLARITY Act to the fall",
+      "link": "https://www.coindesk.com/markets/2026/08/10/live-updates-btc-above-usd65-000-even-as-the-senate-punts-the-clarity-act-to-the-fall"
+    },
+    {
+      "ts": 1786343117,
+      "detected": 1786343593100,
+      "src": "CoinDesk",
+      "title": "该比特币矿工拒绝了 BIP-110，尽管通过支持它的矿池进行挖矿",
+      "orig": "This bitcoin miner rejected BIP-110 despite mining through a pool that supported it",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it"
+    },
+    {
+      "ts": 1786343117,
+      "detected": 1786343230844,
+      "src": "CoinDesk",
+      "title": "尽管通过支持 BIP-110 的矿池进行挖矿，比特币矿工仍拒绝 BIP-110",
+      "orig": "Bitcoin miner rejects BIP-110 despite mining through a pool that supported it",
+      "link": "https://www.coindesk.com/markets/2026/08/10/bitcoin-miner-rejects-bip-110-despite-mining-through-a-pool-that-supported-it"
+    },
     {
       "ts": 1786340381,
       "detected": 1786341429511,
@@ -232,174 +400,6 @@
       "title": "10,684,707 只SHIB被烧毁，柴犬烧毁率飙升439%",
       "orig": "10,684,707 SHIB Burned With Shiba Inu Burn Rate Surge of 439%",
       "link": "https://u.today/10684707-shib-burned-with-shiba-inu-burn-rate-surge-of-439"
-    },
-    {
-      "ts": 1786266300,
-      "detected": 1786267055674,
-      "src": "U.Today",
-      "title": "87.5万亿：柴犬（SHIB）的新现实已经建立",
-      "orig": "87.5 Trillion: New Reality for Shiba Inu (SHIB) Is Established",
-      "link": "https://u.today/875-trillion-new-reality-for-shiba-inu-shib-is-established"
-    },
-    {
-      "ts": 1786266639,
-      "detected": 1786266874485,
-      "src": "CoinTelegraph",
-      "title": "巴西针对加密货币欺诈采取长达 24 小时的转账冻结措施",
-      "orig": "Brazil targets crypto fraud with up to 24-hour transfer hold",
-      "link": "https://cointelegraph.com/news/brazil-targets-crypto-fraud-with-up-to-24-hour-transfer-hold?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786261434,
-      "detected": 1786262372255,
-      "src": "U.Today",
-      "title": "“这只能以一种方式结束”：比特币波动性降至 2026 年新低",
-      "orig": "'This Can Only End in One Way': Bitcoin Volatility Falls to New 2026 Low",
-      "link": "https://u.today/this-can-only-end-in-one-way-bitcoin-volatility-falls-to-new-2026-low"
-    },
-    {
-      "ts": 1786255797,
-      "detected": 1786256609705,
-      "src": "U.Today",
-      "title": "新的比特币分叉已被视为失败",
-      "orig": "New Bitcoin Fork Already Deemed Failure",
-      "link": "https://u.today/new-bitcoin-fork-already-deemed-failure"
-    },
-    {
-      "ts": 1786254367,
-      "detected": 1786254808614,
-      "src": "CoinTelegraph",
-      "title": "攻击者窃取资金后 BTCPay 限制远程闪电访问",
-      "orig": "BTCPay restricts remote Lightning access after attackers steal funds",
-      "link": "https://cointelegraph.com/news/btcpay-restricts-remote-lightning-access-after-attackers-steal-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786252100,
-      "detected": 1786252287666,
-      "src": "CoinDesk",
-      "title": "有争议的比特币分叉 BIP-110 开采了两个区块，然后停止",
-      "orig": "Controversial Bitcoin fork BIP-110 mines two blocks, then stops",
-      "link": "https://www.coindesk.com/tech/2026/08/09/controversial-bitcoin-fork-bip-110-mines-two-blocks-then-stops"
-    },
-    {
-      "ts": 1786244401,
-      "detected": 1786245263913,
-      "src": "U.Today",
-      "title": "XRP 很可能在今年 8 月重新测试 1 美元：Kalshi",
-      "orig": "XRP Highly Likely to Retest $1 This August: Kalshi",
-      "link": "https://u.today/xrp-highly-likely-to-retest-1-this-august-kalshi"
-    },
-    {
-      "ts": 1786233901,
-      "detected": 1786234639213,
-      "src": "U.Today",
-      "title": "Shiba Inu 指标确认关键信号，$0.000005 即将到来？",
-      "orig": "Shiba Inu Indicator Confirms Key Signal, $0.000005 Incoming?",
-      "link": "https://u.today/shiba-inu-indicator-confirms-key-signal-0000005-incoming"
-    },
-    {
-      "ts": 1786223828,
-      "detected": 1786224553941,
-      "src": "CoinTelegraph",
-      "title": "比特币 BIP-110 进入强制信号，矿工支持率低于 3%",
-      "orig": "Bitcoin’s BIP-110 enters mandatory signaling with miner support below 3%",
-      "link": "https://cointelegraph.com/news/bitcoin-bip-110-mandatory-signaling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786219607,
-      "detected": 1786219691241,
-      "src": "CoinDesk",
-      "title": "随着有争议的 BIP-110 软分叉尝试开始，比特币触及区块 961,632",
-      "orig": "Bitcoin hits block 961,632 as the controversial BIP-110 soft fork attempt begins",
-      "link": "https://www.coindesk.com/tech/2026/08/07/frame-bitcoin-s-bip-110-enters-mandatory-signaling-with-less-than-3-miner-support"
-    },
-    {
-      "ts": 1786210711,
-      "detected": 1786211587764,
-      "src": "U.Today",
-      "title": "1100 亿只柴犬网络流量预示着势头正在转变",
-      "orig": "110 Billion Shiba Inu Netflow Signals Shifting Momentum",
-      "link": "https://u.today/110-billion-shiba-inu-netflow-signals-shifting-momentum"
-    },
-    {
-      "ts": 1786211282,
-      "detected": 1786211407620,
-      "src": "CoinDesk",
-      "title": "随着新的加密货币规则临近，俄罗斯的硬件钱包销量增长了一倍多",
-      "orig": "Hardware wallet sales in Russia more than double as new crypto rules near",
-      "link": "https://www.coindesk.com/business/2026/08/08/hardware-wallet-sales-in-russia-more-than-double-as-new-crypto-rules-near"
-    },
-    {
-      "ts": 1786210263,
-      "detected": 1786210327302,
-      "src": "Decrypt",
-      "title": "比特币红队表示人工智能正在跨核心项目寻找关键漏洞",
-      "orig": "Bitcoin Red Team Says AI Is Finding Critical Exploits Across Core Projects",
-      "link": "https://decrypt.co/375169/bitcoin-red-team-ai-finding-critical-vulnerabilities"
-    },
-    {
-      "ts": 1786204857,
-      "detected": 1786208166314,
-      "src": "U.Today",
-      "title": "XRP 对 BTC 的逆转：能否出现更大的反弹？",
-      "orig": "XRP U-Turns Against BTC: Can a Bigger Rebound Follow?",
-      "link": "https://u.today/xrp-u-turns-against-btc-can-a-bigger-rebound-follow"
-    },
-    {
-      "ts": 1786206782,
-      "detected": 1786206905689,
-      "src": "Decrypt",
-      "title": "参议院将在 9 月对加密货币法案进行投票，以保持《澄清法案》的活力",
-      "orig": "Senate Keeps Clarity Act Alive With Crypto Bill Vote Set for September",
-      "link": "https://decrypt.co/375174/senate-keeps-clarity-act-alive-with-crypto-bill-vote-set-for-september"
-    },
-    {
-      "ts": 1786206017,
-      "detected": 1786206727117,
-      "src": "CoinTelegraph",
-      "title": "美国现货比特币 ETF 创 4 月份以来最佳单周表现，资金流入达 10 亿美元",
-      "orig": "US spot Bitcoin ETFs post best week since April with $1B inflows",
-      "link": "https://cointelegraph.com/news/us-bitcoin-etfs-best-weekly-inflows-april-coldcard-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786203387,
-      "detected": 1786204384166,
-      "src": "U.Today",
-      "title": "XRP 交易所储备在降级至前 6 名加密资产后跃升",
-      "orig": "XRP Exchange Reserve Jumps Following Demotion to Top 6 Crypto Asset",
-      "link": "https://u.today/xrp-exchange-reserve-jumps-following-demotion-to-top-6-crypto-asset"
-    },
-    {
-      "ts": 1786201686,
-      "detected": 1786202943273,
-      "src": "CoinTelegraph",
-      "title": "Thune 申请终止后，美国参议院将于 9 月就推进 CLARITY 法案进行投票",
-      "orig": "US Senate to vote on advancing CLARITY Act in September after Thune files cloture",
-      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786202738,
-      "detected": 1786202763135,
-      "src": "CoinDesk",
-      "title": "巴西央行命令交易所推迟大规模加密货币海外转账",
-      "orig": "Brazil's central bank orders exchanges to delay large crypto transfers abroad",
-      "link": "https://www.coindesk.com/business/2026/08/08/brazil-s-central-bank-orders-exchanges-to-delay-large-crypto-transfers-abroad"
-    },
-    {
-      "ts": 1786201686,
-      "detected": 1786202222951,
-      "src": "CoinTelegraph",
-      "title": "Thune 申请终止后，美国参议院将于 9 月 15 日就推进 CLARITY 法案进行投票",
-      "orig": "US Senate to vote on advancing CLARITY Act on Sept. 15 after Thune files cloture",
-      "link": "https://cointelegraph.com/news/us-senate-clarity-act-september-vote-thune-cloture?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786200628,
-      "detected": 1786201322548,
-      "src": "U.Today",
-      "title": "快 88%？",
-      "orig": "88% Faster? Binance Smart Chain Upgrade Pushes Throughput to 2,324 TPS",
-      "link": "https://u.today/88-faster-binance-smart-chain-upgrade-pushes-throughput-to-2324-tps"
     }
   ]
 }

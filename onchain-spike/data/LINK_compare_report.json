@@ -1,0 +1,33 @@
+{
+  "symbol": "LINK",
+  "contract": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "range": {
+    "fromBlock": 25508145,
+    "toBlock": 25724145,
+    "days": 30
+  },
+  "sampleRange": {
+    "fromBlock": 25724045,
+    "toBlock": 25724145,
+    "note": "抽样~100块 (publicnode 非archive限制)"
+  },
+  "etherscan": {
+    "rawCount": 233948,
+    "dedupedCount": 233948,
+    "badLogIndexCount": 586,
+    "sampleSubsetCount": 101
+  },
+  "drpc": {
+    "rawCount": 103,
+    "dedupedCount": 103,
+    "badLogIndexCount": 0,
+    "note": "仅抽样最新~1天用于交叉核对，非完整 30 天"
+  },
+  "crossCheck": {
+    "inBoth": 101,
+    "onlyInEtherscan": 0,
+    "onlyInDrpc": 2,
+    "agreementRatio": 1
+  },
+  "generatedAt": "2026-08-10T10:58:10.875Z"
+}
