@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "s": "Veteran Trader Brandt Leans Bearish on Bitcoin's Next Move",
+      "t": "2026-08-10T05:39:41.000Z",
+      "ts": 1786340381,
+      "src": "U.Today",
+      "link": "https://u.today/veteran-trader-brandt-leans-bearish-on-bitcoins-next-move",
+      "s_cn": "资深交易员布兰特对比特币的下一步走势持悲观态度",
+      "_ts": 1786341283297
+    },
+    {
+      "s": "Tech leaders say AI means less work - their staff say they work up to 90 hours a week",
+      "t": "2026-08-10T05:00:32.000Z",
+      "ts": 1786338032,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cvgx4yd1gl2o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "科技领导者表示人工智能意味着更少的工作——他们的员工表示他们每周工作长达 90 小时",
+      "_ts": 1786340471147
+    },
+    {
+      "s": "Bitcoin Red Team founder turns to Chinese AI: ‘It absolutely guts me’",
+      "t": "2026-08-10T05:18:27.000Z",
+      "ts": 1786339107,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-red-team-founder-turns-to-chinese-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "比特币红队创始人转向中国人工智能：“这绝对让我感到沮丧”",
+      "_ts": 1786339792760
+    },
+    {
       "s": "BIP-110 ends with a whimper, CLARITY vote punted: Hodler’s Digest, Aug. 9",
       "t": "2026-08-10T00:32:21.000Z",
       "ts": 1786321941,
@@ -4471,35 +4498,8 @@
       "link": "https://www.bbc.co.uk/news/articles/c4gdkl9zn8wo?at_medium=RSS&at_campaign=rss",
       "s_cn": "为什么特朗普媒体出售快速访问影响市场的社交帖子的做法引起争议",
       "_ts": 1785839718998
-    },
-    {
-      "s": "Former FBI supervisor admits guilt in $1M crypto theft",
-      "t": "2026-08-04T10:30:56.000Z",
-      "ts": 1785839456,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/former-fbi-supervisor-charged-1m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "前 FBI 主管承认盗窃 100 万美元加密货币有罪",
-      "_ts": 1785839657942
-    },
-    {
-      "s": "Apple issues new challenge against UK order for access to private user data",
-      "t": "2026-08-04T10:22:40.000Z",
-      "ts": 1785838960,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cvg0kk3ek2vo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "苹果对英国访问私人用户数据的命令提出新挑战",
-      "_ts": 1785839197458
-    },
-    {
-      "s": "Cardano (ADA) Adds 33% in Volume Over Last 24 Hours, Securing Recovery Foundation",
-      "t": "2026-08-04T10:05:00.000Z",
-      "ts": 1785837900,
-      "src": "U.Today",
-      "link": "https://u.today/cardano-ada-adds-33-in-volume-over-last-24-hours-securing-recovery-foundation",
-      "s_cn": "卡尔达诺 (ADA) 交易量在过去 24 小时内增加了 33%，确保了复苏基础",
-      "_ts": 1785838725688
     }
   ],
-  "updated": 1786338000332,
+  "updated": 1786341601423,
   "sources": 6
 }

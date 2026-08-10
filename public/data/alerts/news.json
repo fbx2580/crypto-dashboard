@@ -1,6 +1,30 @@
 {
-  "updated": 1786336927482,
+  "updated": 1786341429511,
   "alerts": [
+    {
+      "ts": 1786340381,
+      "detected": 1786341429511,
+      "src": "U.Today",
+      "title": "资深交易员布兰特对比特币的下一步走势持悲观态度",
+      "orig": "Veteran Trader Brandt Leans Bearish on Bitcoin's Next Move",
+      "link": "https://u.today/veteran-trader-brandt-leans-bearish-on-bitcoins-next-move"
+    },
+    {
+      "ts": 1786338032,
+      "detected": 1786340529714,
+      "src": "BBC Business",
+      "title": "科技领导者表示人工智能意味着更少的工作——他们的员工表示他们每周工作长达 90 小时",
+      "orig": "Tech leaders say AI means less work - their staff say they work up to 90 hours a week",
+      "link": "https://www.bbc.co.uk/news/articles/cvgx4yd1gl2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786339107,
+      "detected": 1786339808736,
+      "src": "CoinTelegraph",
+      "title": "比特币红队创始人转向中国人工智能：“这绝对让我感到沮丧”",
+      "orig": "Bitcoin Red Team founder turns to Chinese AI: ‘It absolutely guts me’",
+      "link": "https://cointelegraph.com/news/bitcoin-red-team-founder-turns-to-chinese-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786336356,
       "detected": 1786336927481,
@@ -376,30 +400,6 @@
       "title": "快 88%？",
       "orig": "88% Faster? Binance Smart Chain Upgrade Pushes Throughput to 2,324 TPS",
       "link": "https://u.today/88-faster-binance-smart-chain-upgrade-pushes-throughput-to-2324-tps"
-    },
-    {
-      "ts": 1786199736,
-      "detected": 1786200422005,
-      "src": "U.Today",
-      "title": "Hyperlabs 卖得好吗？",
-      "orig": "Is Hyperlabs Selling? New 433,025 HYPE Unlock Stirs Concerns",
-      "link": "https://u.today/is-hyperlabs-selling-new-433025-hype-unlock-stirs-concerns"
-    },
-    {
-      "ts": 1786197600,
-      "detected": 1786197721600,
-      "src": "CoinDesk",
-      "title": "Bitwise 的 Matt Hougan 表示，数万亿机构资金将流入比特币",
-      "orig": "Trillions in institutional money to flow into bitcoin, says Bitwise's Matt Hougan",
-      "link": "https://www.coindesk.com/business/2026/08/08/trillions-in-institutional-money-to-flow-into-bitcoin-says-bitwise-s-matt-hougan"
-    },
-    {
-      "ts": 1786197665,
-      "detected": 1786197721600,
-      "src": "Decrypt",
-      "title": "Robinhood 加密负责人解释了为什么 Robinhood 链内有“两只狼”",
-      "orig": "Robinhood Crypto Chief Explains Why There Are 'Two Wolves' Inside Robinhood Chain",
-      "link": "https://decrypt.co/375158/robinhood-crypto-two-wolves-robinhood-chain-rwa-meme-coins"
     }
   ]
 }

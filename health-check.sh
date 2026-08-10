@@ -11,8 +11,9 @@ ALERTS=""
 log() { echo "[$(date '+%H:%M:%S')] $1" >> "$LOG"; }
 alert() { ALERTS="${ALERTS}$1\n"; }
 
-# ─── 1. 进程存活（9 核心进程） ───
-PROCS="whale-monitor.js binance-fetcher.js jin10-scraper.js monitor.js price-alert.js source-monitor.js server.js quant-server.js"
+# ─── 1. 进程存活（7 核心进程） ───
+# whale-monitor.js 已改为 rt-daemon.js 30s spawn 的瞬态 one-shot，不按常驻检查
+PROCS="rt-daemon.js binance-fetcher.js jin10-scraper.js monitor.js price-alert.js source-monitor.js server.js quant-server.js"
 for proc in $PROCS; do
   if ! pgrep -f "node $proc" > /dev/null 2>&1; then
     alert "❌ 进程挂掉: $proc"
