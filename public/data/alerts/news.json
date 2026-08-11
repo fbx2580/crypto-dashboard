@@ -1,6 +1,86 @@
 {
-  "updated": 1786432918519,
+  "updated": 1786441200632,
   "alerts": [
+    {
+      "ts": 1786441056,
+      "detected": 1786441200632,
+      "src": "CoinDesk",
+      "title": "Riot Platforms 因 Anthropic 交易价值 91 亿美元，盘前交易量飙升 20%",
+      "orig": "Riot Platforms surges 20% in pre-market trading on $9.1 billion Anthropic deal",
+      "link": "https://www.coindesk.com/business/2026/08/11/riot-platforms-surges-20-in-pre-market-trading-on-usd9-1-billion-anthropic-deal"
+    },
+    {
+      "ts": 1786440255,
+      "detected": 1786440840425,
+      "src": "CoinTelegraph",
+      "title": "第二季度收入下降 50%，Keel 关闭美国比特币挖矿业务",
+      "orig": "Keel shuts US Bitcoin mining operations as Q2 revenue falls 50%",
+      "link": "https://cointelegraph.com/news/keel-shuts-bitcoin-mining-ai-pivot-revenue-falls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786439326,
+      "detected": 1786439400198,
+      "src": "BBC Business",
+      "title": "1991 年发现的 Mars Bar - 比现在的大 56%",
+      "orig": "Mars Bar from 1991 found - and it's 56% bigger than today's",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786438470,
+      "detected": 1786439219469,
+      "src": "U.Today",
+      "title": "97 分钟内损失 200,000 XRP：谁该责怪？",
+      "orig": "200,000 XRP Lost in 97 Minutes: Who's to Blame?",
+      "link": "https://u.today/200000-xrp-lost-in-97-minutes-whos-to-blame"
+    },
+    {
+      "ts": 1786437000,
+      "detected": 1786437780339,
+      "src": "U.Today",
+      "title": "BEP-675：关于 BNB 重要更新您需要了解的一切",
+      "orig": "BEP-675: All You Need to Know About BNB's Crucial Update",
+      "link": "https://u.today/bep-675-all-you-need-to-know-about-bnbs-crucial-update"
+    },
+    {
+      "ts": 1786437677,
+      "detected": 1786437780339,
+      "src": "Decrypt",
+      "title": "英国立法者就加密账户被拒绝问题致信银行首席执行官",
+      "orig": "UK Lawmakers Write to Bank CEOs Over Crypto Account Refusals",
+      "link": "https://decrypt.co/375294/uk-lawmakers-write-to-bank-ceos-over-crypto-account-refusals"
+    },
+    {
+      "ts": 1786436602,
+      "detected": 1786437418781,
+      "src": "U.Today",
+      "title": "Ripple 资深人士施瓦茨对失败的比特币分叉做出反应",
+      "orig": "Ripple Veteran Schwartz Reacts to Failed Bitcoin Fork",
+      "link": "https://u.today/ripple-veteran-schwartz-reacts-to-failed-bitcoin-fork"
+    },
+    {
+      "ts": 1786435710,
+      "detected": 1786436518276,
+      "src": "BBC Business",
+      "title": "超过 10 家公司每月支付高达 10 万美元的费用，以快速访问 Truth Social 帖子",
+      "orig": "More than 10 firms pay up to $100,000 a month for fast access to Truth Social posts",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786435710,
+      "detected": 1786435801107,
+      "src": "BBC Business",
+      "title": "超过 10 家公司每月为 Trump Media 的快速访问数据源支付高达 10 万美元的费用",
+      "orig": "More than 10 firms pay up to $100,000 a month for Trump Media's fast-access data feed",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786435226,
+      "detected": 1786435439560,
+      "src": "CoinTelegraph",
+      "title": "Anthropic 与比特币矿商 Riot 达成 9B 美元计算协议：报告",
+      "orig": "Anthropic strikes $9B compute deal with Bitcoin miner Riot: Report",
+      "link": "https://cointelegraph.com/news/anthropic-9b-deal-bitcoin-miner-riot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786432749,
       "detected": 1786432918518,
@@ -320,86 +400,6 @@
       "title": "巴西 319B 美元的加密货币市场面临 10 月份的许可截止日期：CertiK",
       "orig": "Brazil's $319B Crypto Market Faces October Licensing Deadline: CertiK",
       "link": "https://decrypt.co/375249/brazils-319b-crypto-market-faces-october-licensing-deadline-certik"
-    },
-    {
-      "ts": 1786382329,
-      "detected": 1786382490407,
-      "src": "Decrypt",
-      "title": "比特币涨势消退——价格下一步走向何方？",
-      "orig": "Bitcoin Rally Fades—Where Does Price Go Next?",
-      "link": "https://decrypt.co/375238/bitcoin-rally-stalls-price-next-prediction-market"
-    },
-    {
-      "ts": 1786381714,
-      "detected": 1786382310677,
-      "src": "CoinTelegraph",
-      "title": "“令人失望”——加密货币倡导者对 CLARITY 投票延迟的反应",
-      "orig": "‘Disappointing’ — crypto advocates react to delay in CLARITY vote",
-      "link": "https://cointelegraph.com/news/clarity-act-vote-disappointing-crypto-advocates-delay?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786379128,
-      "detected": 1786379250221,
-      "src": "Decrypt",
-      "title": "Web3 只为那些能够承担错误的人建立财务自由",
-      "orig": "Web3 Is Building Financial Freedom Only for People Who Can Afford Mistakes",
-      "link": "https://decrypt.co/375226/web3-is-building-financial-freedom-only-for-people-who-can-afford-mistakes"
-    },
-    {
-      "ts": 1786378498,
-      "detected": 1786378888695,
-      "src": "CoinTelegraph",
-      "title": "霍尔木兹海峡令人失望，油价飙升 5%，比特币价格下滑抹去了周末涨幅",
-      "orig": "Bitcoin price slip wipes weekend gains as oil surge hits 5% on Hormuz disappointment",
-      "link": "https://cointelegraph.com/markets/bitcoin-wipes-weekend-gains-as-oil-nears-5-surge-on-hormuz-disappointment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786374633,
-      "detected": 1786378531164,
-      "src": "BBC Business",
-      "title": "沙门氏菌爆发后泰勒农场召回墨西哥辣椒产品",
-      "orig": "Taylor Farms recalls jalapeno products after salmonella outbreak",
-      "link": "https://www.bbc.co.uk/news/articles/cgljd9p6027o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786378280,
-      "detected": 1786378350589,
-      "src": "Decrypt",
-      "title": "加密货币市场等待明朗，XRP 价格走弱",
-      "orig": "XRP Price Weakens as Crypto Market Awaits Clarity",
-      "link": "https://decrypt.co/375214/xrp-price-weakens-crypto-market-awaits-clarity"
-    },
-    {
-      "ts": 1786377546,
-      "detected": 1786377989837,
-      "src": "CoinTelegraph",
-      "title": "贝莱德推出两只加拿大 ETF，其中一只将 3% 分配给比特币",
-      "orig": "BlackRock launches two Canada ETFs, with one allocating 3% to Bitcoin",
-      "link": "https://cointelegraph.com/news/blackrock-launches-two-canada-etfs-with-one-allocating-3-to-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786377390,
-      "detected": 1786377450119,
-      "src": "Decrypt",
-      "title": "黑客从两个区块链的加密货币交易所盗取 800 万美元",
-      "orig": "Hackers Drain $8 Million From Crypto Exchange Across Two Blockchains",
-      "link": "https://decrypt.co/375213/hackers-drain-8-million-from-crypto-platform-coinsbuy"
-    },
-    {
-      "ts": 1786375799,
-      "detected": 1786376549396,
-      "src": "U.Today",
-      "title": "Robinhood 的 RWA 转账量飙升 3,201%",
-      "orig": "Robinhood's RWA Transfer Volume Soars 3,201%",
-      "link": "https://u.today/robinhoods-rwa-transfer-volume-soars-3201"
-    },
-    {
-      "ts": 1786375770,
-      "detected": 1786376549396,
-      "src": "U.Today",
-      "title": "以太坊的下一个时代：Vitalik Buterin 通过新路线图瞄准量子安全、人工智能和一流隐私",
-      "orig": "Ethereum's Next Era: Vitalik Buterin Targets Quantum Safety, AI, and First-Class Privacy With New Roadmap",
-      "link": "https://u.today/ethereums-next-era-vitalik-buterin-targets-quantum-safety-ai-and-first-class-privacy-with-new"
     }
   ]
 }

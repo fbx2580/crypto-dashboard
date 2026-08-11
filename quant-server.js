@@ -65,7 +65,18 @@ function fetchSessionsList() {
       console.error('[fetchSessionsList] CLI returned non-object or missing sessions array:', typeof parsed);
       return [];
     }
-    return (parsed.sessions || []).filter(s => s.totalTokens != null || s.status === 'running');
+    // 字段名映射：CLI 输出字段名 → 代码内部期望字段名
+    // CLI outputs: sessionStartedAt, ageMs, updatedAt, totalTokens
+    // Code expects: startedAt,    runtimeMs,  endedAt,  totalTokens
+    const sessions = (parsed.sessions || []).map(s => ({
+      ...s,                                              // 保留所有原始字段
+      startedAt: s.sessionStartedAt || s.startedAt,      // CLI: sessionStartedAt
+      endedAt: s.updatedAt || s.endedAt,                 // CLI 无 endedAt, 用 updatedAt
+      runtimeMs: s.ageMs || s.runtimeMs,                 // CLI: ageMs
+      // estimatedCostUsd — CLI 不输出，保留原值（null），cost 由 estimateCostFromTokens 估算
+    }));
+
+    return sessions.filter(s => s.totalTokens != null || s.status === 'running');
   } catch (e) {
     console.error('[fetchSessionsList] CLI failed:', e.message);
     return [];
@@ -478,7 +489,45 @@ function buildTrendsFromSnapshots(days, type) {
   }
 }
 
+/**
+ * Resolve a sensible date for a session, using multiple fallback sources.
+ * Validates each candidate — if a value parses to an invalid Date, it falls
+ * through to the next source instead of returning NaN.
+ *
+ * Priority order:
+ *   1. s.startedAt  — native timestamp (from rich CLI output or internal API)
+ *   2. s.updatedAt  — always present in CLI output
+ *   3. s.transcriptPath file mtime — most reliable disk-based fallback
+ *   4. Date.now()   — last resort (session will group into today)
+ */
+function resolveSessionDate(s) {
+  // 1. startedAt (preferred: exact session start)
+  if (s.startedAt) {
+    const d = new Date(s.startedAt);
+    if (!isNaN(d.getTime())) return d;
+  }
+
+  // 2. updatedAt (CLI always includes this)
+  if (s.updatedAt) {
+    const d = new Date(s.updatedAt);
+    if (!isNaN(d.getTime())) return d;
+  }
+
+  // 3. Transcript file mtime (disk-based, always available)
+  if (s.transcriptPath) {
+    try {
+      const stat = fs.statSync(s.transcriptPath);
+      return stat.mtime;
+    } catch (_) { /* file doesn't exist or no access */ }
+  }
+
+  // 4. Last resort: group into today
+  return new Date();
+}
+
 // Fallback: aggregate live session data by date
+// Uses multi-source date resolution (startedAt → updatedAt → file mtime → now)
+// and token-based cost estimation when estimatedCostUsd is unavailable.
 function buildTrendsFromSessions(sessions, days, type) {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - days);
@@ -486,11 +535,16 @@ function buildTrendsFromSessions(sessions, days, type) {
 
   const dayMap = {};
   for (const s of sessions) {
-    const date = s.startedAt ? new Date(s.startedAt) : null;
-    if (!date || isNaN(date.getTime()) || date < cutoff) continue;
+    // Multi-source date resolution — never skip a session for missing startedAt
+    const date = resolveSessionDate(s);
+    if (isNaN(date.getTime()) || date < cutoff) continue;
+
     const dateKey = date.toISOString().slice(0, 10);
     if (!dayMap[dateKey]) dayMap[dateKey] = { cost: 0, tasks: 0, errors: 0 };
-    dayMap[dateKey].cost += s.estimatedCostUsd || 0;
+
+    // Use native cost if available, otherwise estimate from tokens
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens, s.model || s.agentId);
+    dayMap[dateKey].cost += cost;
     dayMap[dateKey].tasks++;
     if (s.status === 'failed' || s.status === 'error') dayMap[dateKey].errors++;
   }
@@ -567,211 +621,180 @@ function parseAlertsFile(filePath) {
 }
 
 // ── /api/monitor — system health endpoint ─────────────────────
-// Reads subsystem health: process counts, data freshness, last-scan age
-function buildMonitorResponse() {
+
+// Read saved volume snapshots from DATA_DIR
+function readVolumeSnapshots() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) return { volumes: [], ts: null };
+    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('volume-') && f.endsWith('.json')).sort();
+    if (!files.length) return { volumes: [], ts: null };
+    // Read the newest file
+    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
+    const data = JSON.parse(content);
+    return { volumes: data.volumes || [], ts: data.period?.end || data.timestamp || null };
+  } catch (e) {
+    console.error('[volume] read failed:', e.message);
+    return { volumes: [], ts: null };
+  }
+}
+
+// Read saved process snapshots from DATA_DIR
+function readProcessSnapshots() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) return { processes: [], ts: null };
+    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('proc-') && f.endsWith('.json')).sort();
+    if (!files.length) return { processes: [], ts: null };
+    // Read the newest file
+    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
+    const data = JSON.parse(content);
+    return { processes: data.processes || data.data || [], ts: data.period?.end || data.timestamp || null };
+  } catch (e) {
+    console.error('[process] read failed:', e.message);
+    return { processes: [], ts: null };
+  }
+}
+
+// Read saved freshness snapshots from DATA_DIR
+function readFreshnessSnapshots() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) return { services: [], ts: null };
+    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('fresh-') && f.endsWith('.json')).sort();
+    if (!files.length) return { services: [], ts: null };
+    // Read the newest file
+    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
+    const data = JSON.parse(content);
+    return { services: data.services || [], ts: data.period?.end || data.timestamp || null };
+  } catch (e) {
+    console.error('[freshness] read failed:', e.message);
+    return { services: [], ts: null };
+  }
+}
+
+// ── File-based cache helpers ──────────────────────────────────
+// Cache expensive operations in memory to reduce I/O on repeated requests.
+// sessionCache: sessions list (expensive CLI call)
+// trendsCache: per-(days,type) trend computation
+const cache = {
+  sessions: { data: null, ts: 0, ttlMs: 30000 },    // 30s TTL for session list
+  trends: {},                                         // keyed by "days:type"
+  overview: { data: null, ts: 0, ttlMs: 15000 },     // 15s for overview
+  roi: { data: null, ts: 0, ttlMs: 60000 },           // 60s for ROI (expensive)
+};
+
+function getCachedSessions() {
   const now = Date.now();
-  const processes = {};
-  const freshness = {};
-  const volumes = {};
-  const warnings = [];
-
-  try {
-    // Check quant-server itself
-    try {
-      const ps = execSync('ps aux | grep -v grep | grep "quant-server.js"', { timeout: 3000, encoding: 'utf-8' });
-      processes.quant_server = ps.trim().length > 0 ? 'running' : 'not found';
-    } catch { processes.quant_server = 'not found'; }
-
-    // Check tuhasen-cron
-    try {
-      const ps = execSync('ps aux | grep -v grep | grep "tuhasen-cron"', { timeout: 3000, encoding: 'utf-8' });
-      processes.tuhasen_cron = ps.trim().length > 0 ? 'running' : 'not found';
-    } catch { processes.tuhasen_cron = 'not found'; }
-
-    // Check data file ages
-    const files = [
-      { key: 'daily_snapshots', path: SNAPSHOT_PATH },
-      { key: 'alerts_log', path: ALERTS_PATH },
-      { key: 'agents_dir', path: AGENTS_DIR },
-    ];
-    for (const f of files) {
-      try {
-        const stat = fs.statSync(f.path);
-        const ageSec = Math.round((now - stat.mtimeMs) / 1000);
-        freshness[f.key] = { age_seconds: ageSec, last_modified: new Date(stat.mtimeMs).toISOString() };
-        if (ageSec > 86400) warnings.push(`${f.key} stale: ${Math.round(ageSec / 3600)}h old`);
-      } catch { freshness[f.key] = null; }
-    }
-
-    // Volume estimates
-    try {
-      const stat = fs.statSync(SNAPSHOT_PATH);
-      volumes.daily_snapshots_bytes = stat.size;
-      volumes.daily_snapshots_mb = parseFloat((stat.size / 1048576).toFixed(2));
-    } catch {}
-    try {
-      const stat = fs.statSync(ALERTS_PATH);
-      volumes.alerts_log_bytes = stat.size;
-      volumes.alerts_log_kb = parseFloat((stat.size / 1024).toFixed(2));
-    } catch {}
-
-    // Agent count
-    try {
-      const dirs = fs.readdirSync(AGENTS_DIR, { withFileTypes: true })
-        .filter(d => d.isDirectory());
-      volumes.agent_configs = dirs.length;
-    } catch { volumes.agent_configs = 0; }
-
-  } catch (e) {
-    warnings.push('monitor scan error: ' + e.message);
+  if (cache.sessions.data && (now - cache.sessions.ts) < cache.sessions.ttlMs) {
+    return cache.sessions.data;
   }
-
-  return {
-    status: warnings.length === 0 ? 'healthy' : 'degraded',
-    timestamp: new Date(now).toISOString(),
-    processes,
-    freshness,
-    volumes,
-    warnings,
-  };
+  const sessions = fetchSessionsList();
+  cache.sessions = { data: sessions, ts: now, ttlMs: 30000 };
+  return sessions;
 }
 
-// ── Periodic snapshot writer (every 10 min) ───────────────────
-async function writeSnapshot() {
-  try {
-    const sessions = fetchSessionsList();
-    if (sessions.length === 0) return;
-
-    const roi = await buildRoiResponse(sessions);
-    const tasks = roi.tasks.length;
-    const failed = roi.tasks.filter(t => t.status === 'failed' || t.status === 'error').length;
-    const avgRoi = roi.ranking.length > 0
-      ? roi.ranking.reduce((sum, r) => sum + r.avg_roi, 0) / roi.ranking.length
-      : 0;
-
-    const snapshot = {
-      date: new Date().toISOString(),
-      tasks,
-      failed,
-      avg_roi: parseFloat(avgRoi.toFixed(2)),
-      active_agents: roi.ranking.length,
-    };
-
-    // Append JSONL line
-    fs.appendFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot) + '\n');
-    console.log('[snapshot] wrote:', JSON.stringify(snapshot));
-  } catch (e) {
-    console.error('[snapshot] error:', e.message);
+function getCachedOverview(sessions) {
+  const now = Date.now();
+  if (cache.overview.data && (now - cache.overview.ts) < cache.overview.ttlMs) {
+    return cache.overview.data;
   }
+  const data = buildOverviewResponse(sessions);
+  cache.overview = { data, ts: now, ttlMs: 15000 };
+  return data;
 }
 
-// Start periodic snapshot
-setInterval(writeSnapshot, 10 * 60 * 1000);
+function getCachedTrends(sessions, days, type) {
+  const now = Date.now();
+  const key = `${days}:${type}`;
+  const entry = cache.trends[key];
+  if (entry && (now - entry.ts) < 30000) { // trends: 30s TTL
+    return entry.data;
+  }
+  const data = buildTrendsResponse(sessions, days, type);
+  cache.trends[key] = { data, ts: now };
+  return data;
+}
 
-// ── Request handler ────────────────────────────────────────────
+function getCachedRoi(sessions) {
+  const now = Date.now();
+  if (cache.roi.data && (now - cache.roi.ts) < cache.roi.ttlMs) {
+    return cache.roi.data;
+  }
+  // ROI is async (needs transcript analysis), handle at call site
+  // Return null to signal cache miss — caller will build and cache
+  return null;
+}
+
+function setCachedRoi(data) {
+  cache.roi = { data, ts: Date.now(), ttlMs: 60000 };
+}
+
+// ── Request router ─────────────────────────────────────────────
 async function handleRequest(req, res) {
+  const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
+
+  // CORS preflight
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, corsHeaders());
+    res.end();
+    return;
+  }
+
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
-    const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
 
-    // CORS preflight
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204, corsHeaders());
-      res.end();
-      return;
-    }
-
-    // ── /api/monitor — system health ──
-    if (req.method === 'GET' && url.pathname === '/api/monitor') {
-      const data = buildMonitorResponse();
-      res.writeHead(200, headers);
-      res.end(JSON.stringify(data, null, 2));
-      return;
-    }
-
-    // ── / ─── serve dashboard
-    if (req.method === 'GET' && url.pathname === '/') {
-      try {
-        const htmlPath = path.join(__dirname, 'public-quant', 'index.html');
-        const html = fs.readFileSync(htmlPath, 'utf-8');
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
-        res.end(html);
-      } catch (err) {
-        res.writeHead(404, headers);
-        res.end(JSON.stringify({ error: 'Dashboard HTML not found' }));
-      }
-      return;
-    }
-
-    // ── All /api/agent/* routes share one session fetch ──
-    if (req.method === 'GET' && url.pathname.startsWith('/api/agent/')) {
-      const sessions = fetchSessionsList();
-
-      // ── /api/agent/list (Phase 1) ──
-      if (url.pathname === '/api/agent/list') {
+    // ── /api/agent/* routes ──
+    if (url.pathname.startsWith('/api/agent/')) {
+      // ── /api/agent/list ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/list') {
+        const sessions = getCachedSessions();
         const data = buildListResponse(sessions);
         res.writeHead(200, headers);
         res.end(JSON.stringify(data, null, 2));
         return;
       }
 
-      // ── /api/agent/tasks (Phase 2) ──
-      if (url.pathname === '/api/agent/tasks') {
-        try {
-          const data = await buildTasksResponse(sessions);
-          res.writeHead(200, headers);
-          res.end(JSON.stringify(data, null, 2));
-        } catch (err) {
-          res.writeHead(500, headers);
-          res.end(JSON.stringify({ error: err.message }));
-        }
+      // ── /api/agent/tasks ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/tasks') {
+        const sessions = getCachedSessions();
+        const data = await buildTasksResponse(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
         return;
       }
 
-      // ── /api/agent/roi (Phase 3) ──
-      if (url.pathname === '/api/agent/roi') {
-        try {
-          const data = await buildRoiResponse(sessions);
-          res.writeHead(200, headers);
-          res.end(JSON.stringify(data, null, 2));
-        } catch (err) {
-          res.writeHead(500, headers);
-          res.end(JSON.stringify({ error: err.message }));
+      // ── /api/agent/roi ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/roi') {
+        const sessions = getCachedSessions();
+        let data = getCachedRoi(sessions);
+        if (!data) {
+          data = await buildRoiResponse(sessions);
+          setCachedRoi(data);
         }
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
         return;
       }
 
-      // ── /api/agent/overview (Phase 4) ──
-      if (url.pathname === '/api/agent/overview') {
-        try {
-          const data = buildOverviewResponse(sessions);
-          res.writeHead(200, headers);
-          res.end(JSON.stringify(data, null, 2));
-        } catch (err) {
-          res.writeHead(500, headers);
-          res.end(JSON.stringify({ error: err.message }));
-        }
+      // ── /api/agent/overview ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/overview') {
+        const sessions = getCachedSessions();
+        const data = getCachedOverview(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
         return;
       }
 
-      // ── /api/agent/trends (Phase 5) ──
-      if (url.pathname === '/api/agent/trends') {
-        try {
-          const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get('days') || '7', 10)));
-          const type = ['cost', 'tasks', 'errors'].includes(url.searchParams.get('type'))
-            ? url.searchParams.get('type')
-            : 'tasks';
-          const data = buildTrendsResponse(sessions, days, type);
-          res.writeHead(200, headers);
-          res.end(JSON.stringify(data, null, 2));
-        } catch (err) {
-          res.writeHead(500, headers);
-          res.end(JSON.stringify({ error: err.message }));
-        }
+      // ── /api/agent/trends ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/trends') {
+        const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get('days') || '7', 10)));
+        const type = url.searchParams.get('type') || 'cost'; // cost | tasks | errors
+        const sessions = getCachedSessions();
+        const data = getCachedTrends(sessions, days, type);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
         return;
       }
 
-      // ── /api/agent/alerts (Phase 6) ──
+      // ── /api/agent/alerts ──
       if (req.method === 'GET' && url.pathname === '/api/agent/alerts') {
         try {
           const limit = Math.max(1, Math.min(500, parseInt(url.searchParams.get('limit') || '20', 10)));

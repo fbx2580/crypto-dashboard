@@ -1,9 +1,117 @@
 {
   "date": "2026-08-11",
   "type": "news",
-  "updated": 1786432780226,
-  "total": 80,
+  "updated": 1786442364097,
+  "total": 92,
   "records": [
+    {
+      "s": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
+      "t": "2026-08-11T09:58:44.000Z",
+      "ts": 1786442324,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375301/coinbase-opens-uk-derivatives-trading-with-up-to-50x-leverage",
+      "s_cn": "Coinbase 开设高达 50 倍杠杆的英国衍生品交易",
+      "_ts": 1786442364091
+    },
+    {
+      "s": "Riot Platforms surges 20% in pre-market trading on $9.1 billion Anthropic deal",
+      "t": "2026-08-11T09:37:36.000Z",
+      "ts": 1786441056,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/riot-platforms-surges-20-in-pre-market-trading-on-usd9-1-billion-anthropic-deal",
+      "s_cn": "Riot Platforms 因 Anthropic 交易价值 91 亿美元，盘前交易量飙升 20%",
+      "_ts": 1786441079956
+    },
+    {
+      "s": "Keel shuts US Bitcoin mining operations as Q2 revenue falls 50%",
+      "t": "2026-08-11T09:24:15.000Z",
+      "ts": 1786440255,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/keel-shuts-bitcoin-mining-ai-pivot-revenue-falls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "第二季度收入下降 50%，Keel 关闭美国比特币挖矿业务",
+      "_ts": 1786440715038
+    },
+    {
+      "s": "Mars Bar from 1991 found - and it's 56% bigger than today's",
+      "t": "2026-08-11T09:08:46.000Z",
+      "ts": 1786439326,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar - 比现在的大 56%",
+      "_ts": 1786439349117
+    },
+    {
+      "s": "200,000 XRP Lost in 97 Minutes: Who's to Blame?",
+      "t": "2026-08-11T08:54:30.000Z",
+      "ts": 1786438470,
+      "src": "U.Today",
+      "link": "https://u.today/200000-xrp-lost-in-97-minutes-whos-to-blame",
+      "s_cn": "97 分钟内损失 200,000 XRP：谁该责怪？",
+      "_ts": 1786439152948
+    },
+    {
+      "s": "UK Lawmakers Write to Bank CEOs Over Crypto Account Refusals",
+      "t": "2026-08-11T08:41:17.000Z",
+      "ts": 1786437677,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375294/uk-lawmakers-write-to-bank-ceos-over-crypto-account-refusals",
+      "s_cn": "英国立法者就加密账户被拒绝问题致信银行首席执行官",
+      "_ts": 1786437732464
+    },
+    {
+      "s": "BEP-675: All You Need to Know About BNB's Crucial Update",
+      "t": "2026-08-11T08:30:00.000Z",
+      "ts": 1786437000,
+      "src": "U.Today",
+      "link": "https://u.today/bep-675-all-you-need-to-know-about-bnbs-crucial-update",
+      "s_cn": "BEP-675：关于 BNB 重要更新您需要了解的一切",
+      "_ts": 1786437653828
+    },
+    {
+      "s": "Ripple Veteran Schwartz Reacts to Failed Bitcoin Fork",
+      "t": "2026-08-11T08:23:22.000Z",
+      "ts": 1786436602,
+      "src": "U.Today",
+      "link": "https://u.today/ripple-veteran-schwartz-reacts-to-failed-bitcoin-fork",
+      "s_cn": "Ripple 资深人士施瓦茨对失败的比特币分叉做出反应",
+      "_ts": 1786437351137
+    },
+    {
+      "s": "More than 10 firms pay up to $100,000 a month for fast access to Truth Social posts",
+      "t": "2026-08-11T08:08:30.000Z",
+      "ts": 1786435710,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "超过 10 家公司每月支付高达 10 万美元的费用，以快速访问 Truth Social 帖子",
+      "_ts": 1786436473004
+    },
+    {
+      "s": "Mars Bar from 1991 found - and it's 20g bigger than today's",
+      "t": "2026-08-10T12:38:55.000Z",
+      "ts": 1786365535,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar - 比现在的大 20 克",
+      "_ts": 1786435816828
+    },
+    {
+      "s": "More than 10 firms pay up to $100,000 a month for Trump Media's fast-access data feed",
+      "t": "2026-08-11T08:08:30.000Z",
+      "ts": 1786435710,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "超过 10 家公司每月为 Trump Media 的快速访问数据源支付高达 10 万美元的费用",
+      "_ts": 1786435739238
+    },
+    {
+      "s": "Anthropic strikes $9B compute deal with Bitcoin miner Riot: Report",
+      "t": "2026-08-11T08:00:26.000Z",
+      "ts": 1786435226,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/anthropic-9b-deal-bitcoin-miner-riot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Anthropic 与比特币矿商 Riot 达成 9B 美元计算协议：报告",
+      "_ts": 1786435309953
+    },
     {
       "s": "A $2 trillion asset class is getting a new blockchain rail",
       "t": "2026-08-11T07:19:09.000Z",

@@ -1,6 +1,126 @@
 {
   "alerts": [
     {
+      "time": "2026-08-11T09:40:01.638Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "market_snapshot",
+      "message": "市场快照: Binance正常",
+      "errors": [
+        "延迟440758s但诊断通过: Binance正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 1170
+    },
+    {
+      "time": "2026-08-11T09:15:02.244Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "alerts",
+      "message": "异动数据: Binance API正常",
+      "errors": [
+        "延迟756949s但诊断通过: Binance API正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 2298
+    },
+    {
+      "time": "2026-08-11T09:15:02.244Z",
+      "type": "confirmed_failure",
+      "level": "critical",
+      "source": "eth",
+      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
+      "errors": [
+        "Alchemy不可达: Request failed with status code 429",
+        "建议修复: 检查Alchemy API Key或网络"
+      ],
+      "fix": "检查Alchemy API Key或网络",
+      "resolved": false,
+      "consecutiveFailures": 1083
+    },
+    {
+      "time": "2026-08-11T08:55:02.274Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "market_snapshot",
+      "message": "市场快照: Binance正常",
+      "errors": [
+        "延迟438059s但诊断通过: Binance正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 1161
+    },
+    {
+      "time": "2026-08-11T08:45:01.680Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "alerts",
+      "message": "异动数据: Binance API正常",
+      "errors": [
+        "延迟755149s但诊断通过: Binance API正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 2292
+    },
+    {
+      "time": "2026-08-11T08:45:01.680Z",
+      "type": "confirmed_failure",
+      "level": "critical",
+      "source": "eth",
+      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
+      "errors": [
+        "Alchemy不可达: Request failed with status code 429",
+        "建议修复: 检查Alchemy API Key或网络"
+      ],
+      "fix": "检查Alchemy API Key或网络",
+      "resolved": false,
+      "consecutiveFailures": 1077
+    },
+    {
+      "time": "2026-08-11T08:10:02.244Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "market_snapshot",
+      "message": "市场快照: Binance正常",
+      "errors": [
+        "延迟435359s但诊断通过: Binance正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 1152
+    },
+    {
+      "time": "2026-08-11T08:00:03.118Z",
+      "type": "confirmed_failure",
+      "level": "warn",
+      "source": "alerts",
+      "message": "异动数据: Binance API正常",
+      "errors": [
+        "延迟752450s但诊断通过: Binance API正常"
+      ],
+      "fix": "",
+      "resolved": false,
+      "consecutiveFailures": 2283
+    },
+    {
+      "time": "2026-08-11T08:00:03.118Z",
+      "type": "confirmed_failure",
+      "level": "critical",
+      "source": "eth",
+      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
+      "errors": [
+        "Alchemy不可达: Request failed with status code 429",
+        "建议修复: 检查Alchemy API Key或网络"
+      ],
+      "fix": "检查Alchemy API Key或网络",
+      "resolved": false,
+      "consecutiveFailures": 1068
+    },
+    {
       "time": "2026-08-11T07:40:02.067Z",
       "type": "confirmed_failure",
       "level": "warn",
@@ -10,8 +130,10 @@
         "延迟433559s但诊断通过: Binance正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1146
+      "resolved": true,
+      "consecutiveFailures": 1146,
+      "resolvedAt": "2026-08-11T09:45:01.487Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T07:30:02.503Z",
@@ -23,8 +145,10 @@
         "延迟750650s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 2277
+      "resolved": true,
+      "consecutiveFailures": 2277,
+      "resolvedAt": "2026-08-11T09:30:02.444Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T07:30:02.503Z",
@@ -37,8 +161,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 1062
+      "resolved": true,
+      "consecutiveFailures": 1062,
+      "resolvedAt": "2026-08-11T09:30:02.444Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T07:10:02.230Z",
@@ -50,8 +176,10 @@
         "延迟431759s但诊断通过: Binance正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1140
+      "resolved": true,
+      "consecutiveFailures": 1140,
+      "resolvedAt": "2026-08-11T09:10:02.006Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T07:00:01.859Z",
@@ -63,8 +191,10 @@
         "延迟748849s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 2271
+      "resolved": true,
+      "consecutiveFailures": 2271,
+      "resolvedAt": "2026-08-11T09:00:02.284Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T07:00:01.859Z",
@@ -77,8 +207,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 1056
+      "resolved": true,
+      "consecutiveFailures": 1056,
+      "resolvedAt": "2026-08-11T09:00:02.284Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:40:01.643Z",
@@ -90,8 +222,10 @@
         "延迟429958s但诊断通过: Binance正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1134
+      "resolved": true,
+      "consecutiveFailures": 1134,
+      "resolvedAt": "2026-08-11T08:40:01.336Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:30:02.147Z",
@@ -103,8 +237,10 @@
         "延迟747049s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 2265
+      "resolved": true,
+      "consecutiveFailures": 2265,
+      "resolvedAt": "2026-08-11T08:30:02.496Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:30:02.147Z",
@@ -117,8 +253,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 1050
+      "resolved": true,
+      "consecutiveFailures": 1050,
+      "resolvedAt": "2026-08-11T08:30:02.496Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:10:01.845Z",
@@ -130,8 +268,10 @@
         "延迟428159s但诊断通过: Binance正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 1128
+      "resolved": true,
+      "consecutiveFailures": 1128,
+      "resolvedAt": "2026-08-11T08:10:02.244Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:00:02.303Z",
@@ -143,8 +283,10 @@
         "延迟745249s但诊断通过: Binance API正常"
       ],
       "fix": "",
-      "resolved": false,
-      "consecutiveFailures": 2259
+      "resolved": true,
+      "consecutiveFailures": 2259,
+      "resolvedAt": "2026-08-11T08:00:03.118Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T06:00:02.303Z",
@@ -157,8 +299,10 @@
         "建议修复: 检查Alchemy API Key或网络"
       ],
       "fix": "检查Alchemy API Key或网络",
-      "resolved": false,
-      "consecutiveFailures": 1044
+      "resolved": true,
+      "consecutiveFailures": 1044,
+      "resolvedAt": "2026-08-11T08:00:03.118Z",
+      "expired": true
     },
     {
       "time": "2026-08-11T05:40:02.159Z",
@@ -2891,133 +3035,8 @@
       "resolved": true,
       "resolvedAt": "2026-08-09T21:10:01.815Z",
       "regressed": true
-    },
-    {
-      "time": "2026-08-09T20:55:02.130Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟308459s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 729,
-      "resolvedAt": "2026-08-09T23:00:01.723Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:45:02.102Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟625549s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1860,
-      "resolvedAt": "2026-08-09T22:50:01.297Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:45:02.102Z",
-      "type": "confirmed_failure",
-      "level": "critical",
-      "source": "eth",
-      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
-      "errors": [
-        "Alchemy不可达: Request failed with status code 429",
-        "建议修复: 检查Alchemy API Key或网络"
-      ],
-      "fix": "检查Alchemy API Key或网络",
-      "resolved": true,
-      "consecutiveFailures": 645,
-      "resolvedAt": "2026-08-09T22:50:01.297Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:25:01.684Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟306658s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 723,
-      "resolvedAt": "2026-08-09T22:25:01.590Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:00:02.303Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "alerts",
-      "message": "异动数据: Binance API正常",
-      "errors": [
-        "延迟622849s但诊断通过: Binance API正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 1851,
-      "resolvedAt": "2026-08-09T22:00:02.038Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:00:02.303Z",
-      "type": "confirmed_failure",
-      "level": "critical",
-      "source": "eth",
-      "message": "ETH大户: Alchemy不可达: Request failed with status code 429",
-      "errors": [
-        "Alchemy不可达: Request failed with status code 429",
-        "建议修复: 检查Alchemy API Key或网络"
-      ],
-      "fix": "检查Alchemy API Key或网络",
-      "resolved": true,
-      "consecutiveFailures": 636,
-      "resolvedAt": "2026-08-09T22:00:02.038Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T20:00:02.303Z",
-      "type": "recovery",
-      "level": "info",
-      "source": "whale",
-      "message": "鲸鱼转账 已恢复",
-      "errors": [],
-      "resolved": true
-    },
-    {
-      "time": "2026-08-09T19:55:01.955Z",
-      "type": "confirmed_failure",
-      "level": "warn",
-      "source": "market_snapshot",
-      "message": "市场快照: Binance正常",
-      "errors": [
-        "延迟304859s但诊断通过: Binance正常"
-      ],
-      "fix": "",
-      "resolved": true,
-      "consecutiveFailures": 717,
-      "resolvedAt": "2026-08-09T22:00:02.038Z",
-      "expired": true
-    },
-    {
-      "time": "2026-08-09T19:35:02.051Z",
-      "type": "recovery",
-      "level": "info",
-      "source": "whale",
-      "message": "鲸鱼转账 已恢复",
-      "errors": [],
-      "resolved": true
     }
   ],
-  "updated": "2026-08-11T07:55:01.633Z",
+  "updated": "2026-08-11T09:55:02.284Z",
   "total": 200
 }

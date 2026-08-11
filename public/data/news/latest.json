@@ -1,6 +1,114 @@
 {
   "items": [
     {
+      "s": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
+      "t": "2026-08-11T09:58:44.000Z",
+      "ts": 1786442324,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375301/coinbase-opens-uk-derivatives-trading-with-up-to-50x-leverage",
+      "s_cn": "Coinbase 开设高达 50 倍杠杆的英国衍生品交易",
+      "_ts": 1786442364091
+    },
+    {
+      "s": "Riot Platforms surges 20% in pre-market trading on $9.1 billion Anthropic deal",
+      "t": "2026-08-11T09:37:36.000Z",
+      "ts": 1786441056,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/riot-platforms-surges-20-in-pre-market-trading-on-usd9-1-billion-anthropic-deal",
+      "s_cn": "Riot Platforms 因 Anthropic 交易价值 91 亿美元，盘前交易量飙升 20%",
+      "_ts": 1786441079956
+    },
+    {
+      "s": "Keel shuts US Bitcoin mining operations as Q2 revenue falls 50%",
+      "t": "2026-08-11T09:24:15.000Z",
+      "ts": 1786440255,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/keel-shuts-bitcoin-mining-ai-pivot-revenue-falls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "第二季度收入下降 50%，Keel 关闭美国比特币挖矿业务",
+      "_ts": 1786440715038
+    },
+    {
+      "s": "Mars Bar from 1991 found - and it's 56% bigger than today's",
+      "t": "2026-08-11T09:08:46.000Z",
+      "ts": 1786439326,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar - 比现在的大 56%",
+      "_ts": 1786439349117
+    },
+    {
+      "s": "200,000 XRP Lost in 97 Minutes: Who's to Blame?",
+      "t": "2026-08-11T08:54:30.000Z",
+      "ts": 1786438470,
+      "src": "U.Today",
+      "link": "https://u.today/200000-xrp-lost-in-97-minutes-whos-to-blame",
+      "s_cn": "97 分钟内损失 200,000 XRP：谁该责怪？",
+      "_ts": 1786439152948
+    },
+    {
+      "s": "UK Lawmakers Write to Bank CEOs Over Crypto Account Refusals",
+      "t": "2026-08-11T08:41:17.000Z",
+      "ts": 1786437677,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375294/uk-lawmakers-write-to-bank-ceos-over-crypto-account-refusals",
+      "s_cn": "英国立法者就加密账户被拒绝问题致信银行首席执行官",
+      "_ts": 1786437732464
+    },
+    {
+      "s": "BEP-675: All You Need to Know About BNB's Crucial Update",
+      "t": "2026-08-11T08:30:00.000Z",
+      "ts": 1786437000,
+      "src": "U.Today",
+      "link": "https://u.today/bep-675-all-you-need-to-know-about-bnbs-crucial-update",
+      "s_cn": "BEP-675：关于 BNB 重要更新您需要了解的一切",
+      "_ts": 1786437653828
+    },
+    {
+      "s": "Ripple Veteran Schwartz Reacts to Failed Bitcoin Fork",
+      "t": "2026-08-11T08:23:22.000Z",
+      "ts": 1786436602,
+      "src": "U.Today",
+      "link": "https://u.today/ripple-veteran-schwartz-reacts-to-failed-bitcoin-fork",
+      "s_cn": "Ripple 资深人士施瓦茨对失败的比特币分叉做出反应",
+      "_ts": 1786437351137
+    },
+    {
+      "s": "More than 10 firms pay up to $100,000 a month for fast access to Truth Social posts",
+      "t": "2026-08-11T08:08:30.000Z",
+      "ts": 1786435710,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "超过 10 家公司每月支付高达 10 万美元的费用，以快速访问 Truth Social 帖子",
+      "_ts": 1786436473004
+    },
+    {
+      "s": "Mars Bar from 1991 found - and it's 20g bigger than today's",
+      "t": "2026-08-10T12:38:55.000Z",
+      "ts": 1786365535,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar - 比现在的大 20 克",
+      "_ts": 1786435816828
+    },
+    {
+      "s": "More than 10 firms pay up to $100,000 a month for Trump Media's fast-access data feed",
+      "t": "2026-08-11T08:08:30.000Z",
+      "ts": 1786435710,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "超过 10 家公司每月为 Trump Media 的快速访问数据源支付高达 10 万美元的费用",
+      "_ts": 1786435739238
+    },
+    {
+      "s": "Anthropic strikes $9B compute deal with Bitcoin miner Riot: Report",
+      "t": "2026-08-11T08:00:26.000Z",
+      "ts": 1786435226,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/anthropic-9b-deal-bitcoin-miner-riot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Anthropic 与比特币矿商 Riot 达成 9B 美元计算协议：报告",
+      "_ts": 1786435309953
+    },
+    {
       "s": "A $2 trillion asset class is getting a new blockchain rail",
       "t": "2026-08-11T07:19:09.000Z",
       "ts": 1786432749,
@@ -4390,116 +4498,8 @@
       "link": "https://u.today/xrp-ledger-adds-70-in-transaction-execution-what-triggered-the-growth",
       "s_cn": "XRP Ledger 的交易执行增加了 70%：是什么触发了增长？",
       "_ts": 1785925279246
-    },
-    {
-      "s": "Government to prioritise job creation in awarding public contracts under new rules",
-      "t": "2026-08-05T10:10:02.000Z",
-      "ts": 1785924602,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/ckgdmv7elg8o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "根据新规则，政府在授予公共合同时将优先考虑创造就业机会",
-      "_ts": 1785925072684
-    },
-    {
-      "s": "Coldcard hack sparks a self-custody security overhaul: Cory Klippsten",
-      "t": "2026-08-05T09:55:32.000Z",
-      "ts": 1785923732,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/coldcard-hack-sparks-a-self-custody-security-overhaul-cory-klippsten",
-      "s_cn": "Coldcard 黑客攻击引发了自我托管安全改革：Cory Klippsten",
-      "_ts": 1785923760720
-    },
-    {
-      "s": "Ex-LAPD Officer Gets Life Plus 15 Years Over $350K Bitcoin Robbery",
-      "t": "2026-08-05T09:52:42.000Z",
-      "ts": 1785923562,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374941/ex-lapd-officer-gets-life-plus-15-years-over-350k-bitcoin-robbery",
-      "s_cn": "前洛杉矶警察局官员因比特币抢劫 35 万美元被判终身监禁 15 年",
-      "_ts": 1785923639395
-    },
-    {
-      "s": "Bitcoin price-metric basket sees longest capitulation since FTX blow-up: Glassnode",
-      "t": "2026-08-05T09:34:41.000Z",
-      "ts": 1785922481,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-price-metric-basket-sees-longest-capitulation-since-ftx-blow-up-glassnode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "比特币价格衡量篮子经历了自 FTX 崩溃以来最长的投降：Glassnode",
-      "_ts": 1785923189806
-    },
-    {
-      "s": "BlackRock brings tokenized money market funds to Europe via JPMorgan",
-      "t": "2026-08-05T09:24:03.000Z",
-      "ts": 1785921843,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/blackrock-jpmorgan-tokenized-money-market-funds-europe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "贝莱德通过摩根大通将代币化货币市场基金引入欧洲",
-      "_ts": 1785922289959
-    },
-    {
-      "s": "Anthropic AI created fake profiles and impersonated people in attempted hack",
-      "t": "2026-08-05T09:24:18.000Z",
-      "ts": 1785921858,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c1w1lvn7d9go?at_medium=RSS&at_campaign=rss",
-      "s_cn": "人类人工智能创建虚假个人资料并冒充他人试图进行黑客攻击",
-      "_ts": 1785921888524
-    },
-    {
-      "s": "Proof of Play to shut down after blockchain gaming thesis falls short",
-      "t": "2026-08-05T09:10:04.000Z",
-      "ts": 1785921004,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/proof-of-play-shut-blockchain-gaming-thesis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "区块链游戏论文未达标后，游戏证明将被关闭",
-      "_ts": 1785921377519
-    },
-    {
-      "s": "'It's a Scam!': Ripple's David Schwartz Shatters New Clone Site Targeting XRP Holders",
-      "t": "2026-08-05T09:02:59.000Z",
-      "ts": 1785920579,
-      "src": "U.Today",
-      "link": "https://u.today/its-a-scam-ripples-david-schwartz-shatters-new-clone-site-targeting-xrp-holders",
-      "s_cn": "“这是一个骗局！”：Ripple 的 David Schwartz 粉碎了针对 XRP 持有者的新克隆网站",
-      "_ts": 1785921365279
-    },
-    {
-      "s": "Why bitcoin’s ‘500-day rule’ faces its biggest test yet",
-      "t": "2026-08-05T09:06:15.000Z",
-      "ts": 1785920775,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/why-bitcoin-s-500-day-rule-faces-its-biggest-test-yet",
-      "s_cn": "为什么比特币的“500天规则”面临迄今为止最大的考验",
-      "_ts": 1785920793816
-    },
-    {
-      "s": "Forgd brings its crypto market-maker leaderboard to DefiLlama",
-      "t": "2026-08-05T09:00:00.000Z",
-      "ts": 1785920400,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/forgd-market-maker-leaderboard-defillama?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Forgd 将其加密货币做市商排行榜带到 DefiLlama",
-      "_ts": 1785920476606
-    },
-    {
-      "s": "Live updates: An AI credit bubble could set up bitcoin’s path to $1 million",
-      "t": "2026-08-05T09:00:20.000Z",
-      "ts": 1785920420,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/live-updates-an-ai-credit-bubble-could-set-up-bitcoin-s-path-to-usd1-million",
-      "s_cn": "实时更新：人工智能信贷泡沫可能会帮助比特币迈向 100 万美元",
-      "_ts": 1785920442471
-    },
-    {
-      "s": "Boerse Stuttgart Digital, Tradias close European crypto merger",
-      "t": "2026-08-05T08:47:24.000Z",
-      "ts": 1785919644,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/boerse-stuttgart-digital-tradias-european-crypto-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Boerse Stuttgart Digital 与 Tradias 完成欧洲加密货币合并",
-      "_ts": 1785920183884
     }
   ],
-  "updated": 1786435200876,
+  "updated": 1786442400149,
   "sources": 6
 }
