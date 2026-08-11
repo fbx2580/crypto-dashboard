@@ -1,9 +1,90 @@
 {
   "date": "2026-08-11",
   "type": "news",
-  "updated": 1786445764816,
-  "total": 103,
+  "updated": 1786448767468,
+  "total": 112,
   "records": [
+    {
+      "s": "Australian watchdog suspends Cryptolink, forcing 96 ATMs offline",
+      "t": "2026-08-11T11:45:47.000Z",
+      "ts": 1786448747,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/australian-watchdog-suspends-cryptolink-forcing-96-atms-offline",
+      "s_cn": "澳大利亚监管机构暂停 Cryptolink，迫使 96 台 ATM 离线",
+      "_ts": 1786448767462
+    },
+    {
+      "s": "Cardano Millionaires Back Down: Why Whales Are Cashing Out of ADA Now",
+      "t": "2026-08-11T11:30:15.000Z",
+      "ts": 1786447815,
+      "src": "U.Today",
+      "link": "https://u.today/cardano-millionaires-back-down-why-whales-are-cashing-out-of-ada-now",
+      "s_cn": "卡尔达诺百万富翁退缩：为什么鲸鱼现在开始兑现 ADA",
+      "_ts": 1786448467653
+    },
+    {
+      "s": "Ravencoin could roll back four days of transactions after critical block flaw",
+      "t": "2026-08-11T11:24:56.000Z",
+      "ts": 1786447496,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/ravencoin-could-roll-back-four-days-of-transactions-after-critical-block-flaw",
+      "s_cn": "在严重区块缺陷后，Ravencoin 可能会回滚四天的交易",
+      "_ts": 1786447513566
+    },
+    {
+      "s": "Coinbase picks Abu Dhabi for its global tokenized asset push",
+      "t": "2026-08-11T11:23:25.000Z",
+      "ts": 1786447405,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/coinbase-picks-abu-dhabi-for-its-global-tokenized-asset-push",
+      "s_cn": "Coinbase 选择阿布扎比进行全球代币化资产推广",
+      "_ts": 1786447424873
+    },
+    {
+      "s": "Mars Bar from 1991 found – and it's 56% bigger than today's",
+      "t": "2026-08-11T09:08:46.000Z",
+      "ts": 1786439326,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar，比现在的大 56%",
+      "_ts": 1786447327810
+    },
+    {
+      "s": "When safe assets compete with risk. Lessons from the 1960s–90s for bitcoin and stocks.",
+      "t": "2026-08-11T11:13:55.000Z",
+      "ts": 1786446835,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/daybook-us/2026/08/11/when-safe-assets-compete-with-risk-lessons-from-the-1960s-90s-for-bitcoin-and-stocks",
+      "s_cn": "当安全资产与风险竞争时。",
+      "_ts": 1786446916429
+    },
+    {
+      "s": "Another $0 Day for Dogecoin ETF: Is Turnaround Near?",
+      "t": "2026-08-11T10:55:01.000Z",
+      "ts": 1786445701,
+      "src": "U.Today",
+      "link": "https://u.today/another-0-day-for-dogecoin-etf-is-turnaround-near",
+      "s_cn": "狗狗币 ETF 又迎来 0 美元日：扭亏为盈了吗？",
+      "_ts": 1786446665091
+    },
+    {
+      "s": "Bitcoin-backed lending is entering its institutional era: Two Prime",
+      "t": "2026-08-11T11:04:28.000Z",
+      "ts": 1786446268,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-backed-lending-is-entering-its-institutional-era-two-prime",
+      "s_cn": "比特币支持的贷款正在进入制度化时代：两个Prime",
+      "_ts": 1786446301293
+    },
+    {
+      "s": "Bitcoin sell pressure ‘closer to exhaustion’ after $4B USDT market-cap drop: CryptoQuant",
+      "t": "2026-08-11T10:54:19.000Z",
+      "ts": 1786445659,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-sell-pressure-closer-to-exhaustion-after-4b-usdt-market-cap-drop-cryptoquant?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "USDT 市值下跌 40 亿美元后，比特币抛售压力“接近耗尽”：CryptoQuant",
+      "_ts": 1786446123813
+    },
     {
       "s": "Solana ETFs See Biggest Inflows in Three Months",
       "t": "2026-08-11T10:42:27.000Z",

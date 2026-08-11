@@ -1,6 +1,70 @@
 {
-  "updated": 1786445883134,
+  "updated": 1786448944658,
   "alerts": [
+    {
+      "ts": 1786448747,
+      "detected": 1786448944658,
+      "src": "CoinDesk",
+      "title": "澳大利亚监管机构暂停 Cryptolink，迫使 96 台 ATM 离线",
+      "orig": "Australian watchdog suspends Cryptolink, forcing 96 ATMs offline",
+      "link": "https://www.coindesk.com/policy/2026/08/11/australian-watchdog-suspends-cryptolink-forcing-96-atms-offline"
+    },
+    {
+      "ts": 1786447815,
+      "detected": 1786448584282,
+      "src": "U.Today",
+      "title": "卡尔达诺百万富翁退缩：为什么鲸鱼现在开始兑现 ADA",
+      "orig": "Cardano Millionaires Back Down: Why Whales Are Cashing Out of ADA Now",
+      "link": "https://u.today/cardano-millionaires-back-down-why-whales-are-cashing-out-of-ada-now"
+    },
+    {
+      "ts": 1786447496,
+      "detected": 1786447683912,
+      "src": "CoinDesk",
+      "title": "在严重区块缺陷后，Ravencoin 可能会回滚四天的交易",
+      "orig": "Ravencoin could roll back four days of transactions after critical block flaw",
+      "link": "https://www.coindesk.com/tech/2026/08/11/ravencoin-could-roll-back-four-days-of-transactions-after-critical-block-flaw"
+    },
+    {
+      "ts": 1786447405,
+      "detected": 1786447504650,
+      "src": "CoinDesk",
+      "title": "Coinbase 选择阿布扎比进行全球代币化资产推广",
+      "orig": "Coinbase picks Abu Dhabi for its global tokenized asset push",
+      "link": "https://www.coindesk.com/business/2026/08/11/coinbase-picks-abu-dhabi-for-its-global-tokenized-asset-push"
+    },
+    {
+      "ts": 1786446835,
+      "detected": 1786446963590,
+      "src": "CoinDesk",
+      "title": "当安全资产与风险竞争时。",
+      "orig": "When safe assets compete with risk. Lessons from the 1960s–90s for bitcoin and stocks.",
+      "link": "https://www.coindesk.com/daybook-us/2026/08/11/when-safe-assets-compete-with-risk-lessons-from-the-1960s-90s-for-bitcoin-and-stocks"
+    },
+    {
+      "ts": 1786445701,
+      "detected": 1786446783597,
+      "src": "U.Today",
+      "title": "狗狗币 ETF 又迎来 0 美元日：扭亏为盈了吗？",
+      "orig": "Another $0 Day for Dogecoin ETF: Is Turnaround Near?",
+      "link": "https://u.today/another-0-day-for-dogecoin-etf-is-turnaround-near"
+    },
+    {
+      "ts": 1786446268,
+      "detected": 1786446423967,
+      "src": "CoinDesk",
+      "title": "比特币支持的贷款正在进入制度化时代：两个Prime",
+      "orig": "Bitcoin-backed lending is entering its institutional era: Two Prime",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-backed-lending-is-entering-its-institutional-era-two-prime"
+    },
+    {
+      "ts": 1786445659,
+      "detected": 1786446243295,
+      "src": "CoinTelegraph",
+      "title": "USDT 市值下跌 40 亿美元后，比特币抛售压力“接近耗尽”：CryptoQuant",
+      "orig": "Bitcoin sell pressure ‘closer to exhaustion’ after $4B USDT market-cap drop: CryptoQuant",
+      "link": "https://cointelegraph.com/markets/bitcoin-sell-pressure-closer-to-exhaustion-after-4b-usdt-market-cap-drop-cryptoquant?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786444947,
       "detected": 1786445883133,
@@ -336,70 +400,6 @@
       "title": "Nvidia 从各大银行获得 5000 亿美元用于 AI 建设",
       "orig": "Nvidia gets $500bn from major banks for AI build out",
       "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786397631,
-      "detected": 1786400679680,
-      "src": "BBC Business",
-      "title": "总理宣布，议会将获得更多权力来阻止电子烟和博彩店",
-      "orig": "Councils to get more powers to stop vape and betting shops, PM announces",
-      "link": "https://www.bbc.co.uk/news/articles/cvg90el9236o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786398502,
-      "detected": 1786398698625,
-      "src": "Decrypt",
-      "title": "Vitalik Buterin 表示以太坊将其未来押注于量子安全和人工智能",
-      "orig": "Vitalik Buterin Says Ethereum Is Betting Its Future on Quantum Security and AI",
-      "link": "https://decrypt.co/375285/vitalik-buterin-ethereum-betting-future-quantum-ai"
-    },
-    {
-      "ts": 1786395429,
-      "detected": 1786396357387,
-      "src": "U.Today",
-      "title": "Bitwise CIO：比特币年底将“大幅上涨”",
-      "orig": "Bitwise CIO: Bitcoin to End Year 'Significantly Higher'",
-      "link": "https://u.today/bitwise-cio-bitcoin-to-end-year-significantly-higher"
-    },
-    {
-      "ts": 1786396327,
-      "detected": 1786396357387,
-      "src": "CoinDesk",
-      "title": "加密货币损失达 3.61 亿美元，特朗普媒体的比特币持有量缩水",
-      "orig": "Trump Media’s bitcoin holdings shrink as crypto losses hit $361 million",
-      "link": "https://www.coindesk.com/business/2026/08/10/trump-media-s-bitcoin-holdings-shrink-as-crypto-losses-hit-usd361-million"
-    },
-    {
-      "ts": 1786395059,
-      "detected": 1786395997207,
-      "src": "CoinTelegraph",
-      "title": "法官驳回 CFTC 针对美国士兵预测市场押注的案件",
-      "orig": "Judge stays CFTC’s case against US soldier over prediction market bets",
-      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786395059,
-      "detected": 1786395817324,
-      "src": "CoinTelegraph",
-      "title": "法官维持 CFTC 针对美国士兵预测市场押注的案件",
-      "orig": "Judge stays CFTC’s case against US solider over prediction market bets",
-      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786395763,
-      "detected": 1786395817324,
-      "src": "Decrypt",
-      "title": "澳大利亚监管机构发出更广泛打击措施，比特币 ATM 机被撤下",
-      "orig": "Bitcoin ATMs Pulled in Australia as Regulators Signal Wider Crackdown",
-      "link": "https://decrypt.co/375282/bitcoin-atms-pulled-australia-regulators-crackdown"
-    },
-    {
-      "ts": 1786395503,
-      "detected": 1786395637088,
-      "src": "CNBC",
-      "title": "Nvidia 准备融资 5000 亿美元，首席执行官黄仁勋 (Jensen Huang) 告诉 CNBC，他的芯片是“可投资资产”",
-      "orig": "Nvidia lines up $500 billion in financing as CEO Jensen Huang tells CNBC his chips are ‘investable asset’",
-      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html"
     }
   ]
 }

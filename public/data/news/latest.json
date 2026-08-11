@@ -1,6 +1,87 @@
 {
   "items": [
     {
+      "s": "Australian watchdog suspends Cryptolink, forcing 96 ATMs offline",
+      "t": "2026-08-11T11:45:47.000Z",
+      "ts": 1786448747,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/australian-watchdog-suspends-cryptolink-forcing-96-atms-offline",
+      "s_cn": "澳大利亚监管机构暂停 Cryptolink，迫使 96 台 ATM 离线",
+      "_ts": 1786448767462
+    },
+    {
+      "s": "Cardano Millionaires Back Down: Why Whales Are Cashing Out of ADA Now",
+      "t": "2026-08-11T11:30:15.000Z",
+      "ts": 1786447815,
+      "src": "U.Today",
+      "link": "https://u.today/cardano-millionaires-back-down-why-whales-are-cashing-out-of-ada-now",
+      "s_cn": "卡尔达诺百万富翁退缩：为什么鲸鱼现在开始兑现 ADA",
+      "_ts": 1786448467653
+    },
+    {
+      "s": "Ravencoin could roll back four days of transactions after critical block flaw",
+      "t": "2026-08-11T11:24:56.000Z",
+      "ts": 1786447496,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/ravencoin-could-roll-back-four-days-of-transactions-after-critical-block-flaw",
+      "s_cn": "在严重区块缺陷后，Ravencoin 可能会回滚四天的交易",
+      "_ts": 1786447513566
+    },
+    {
+      "s": "Coinbase picks Abu Dhabi for its global tokenized asset push",
+      "t": "2026-08-11T11:23:25.000Z",
+      "ts": 1786447405,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/coinbase-picks-abu-dhabi-for-its-global-tokenized-asset-push",
+      "s_cn": "Coinbase 选择阿布扎比进行全球代币化资产推广",
+      "_ts": 1786447424873
+    },
+    {
+      "s": "Mars Bar from 1991 found – and it's 56% bigger than today's",
+      "t": "2026-08-11T09:08:46.000Z",
+      "ts": 1786439326,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "1991 年发现的 Mars Bar，比现在的大 56%",
+      "_ts": 1786447327810
+    },
+    {
+      "s": "When safe assets compete with risk. Lessons from the 1960s–90s for bitcoin and stocks.",
+      "t": "2026-08-11T11:13:55.000Z",
+      "ts": 1786446835,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/daybook-us/2026/08/11/when-safe-assets-compete-with-risk-lessons-from-the-1960s-90s-for-bitcoin-and-stocks",
+      "s_cn": "当安全资产与风险竞争时。",
+      "_ts": 1786446916429
+    },
+    {
+      "s": "Another $0 Day for Dogecoin ETF: Is Turnaround Near?",
+      "t": "2026-08-11T10:55:01.000Z",
+      "ts": 1786445701,
+      "src": "U.Today",
+      "link": "https://u.today/another-0-day-for-dogecoin-etf-is-turnaround-near",
+      "s_cn": "狗狗币 ETF 又迎来 0 美元日：扭亏为盈了吗？",
+      "_ts": 1786446665091
+    },
+    {
+      "s": "Bitcoin-backed lending is entering its institutional era: Two Prime",
+      "t": "2026-08-11T11:04:28.000Z",
+      "ts": 1786446268,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-backed-lending-is-entering-its-institutional-era-two-prime",
+      "s_cn": "比特币支持的贷款正在进入制度化时代：两个Prime",
+      "_ts": 1786446301293
+    },
+    {
+      "s": "Bitcoin sell pressure ‘closer to exhaustion’ after $4B USDT market-cap drop: CryptoQuant",
+      "t": "2026-08-11T10:54:19.000Z",
+      "ts": 1786445659,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-sell-pressure-closer-to-exhaustion-after-4b-usdt-market-cap-drop-cryptoquant?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "USDT 市值下跌 40 亿美元后，比特币抛售压力“接近耗尽”：CryptoQuant",
+      "_ts": 1786446123813
+    },
+    {
       "s": "Solana ETFs See Biggest Inflows in Three Months",
       "t": "2026-08-11T10:42:27.000Z",
       "ts": 1786444947,
@@ -4417,89 +4498,8 @@
       "link": "https://www.coindesk.com/markets/2026/08/05/live-updates-an-ai-credit-bubble-could-set-up-bitcoin-s-path-to-usd1-million",
       "s_cn": "实时更新：阿瑟·海耶斯 (Arthur Hayes) 表示，人工智能信贷泡沫可能会帮助比特币迈向 100 万美元的道路",
       "_ts": 1785932490319
-    },
-    {
-      "s": "Live updates: An AI credit bubble could set up bitcoin’s path to $1 million, s",
-      "t": "2026-08-05T09:00:20.000Z",
-      "ts": 1785920420,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/live-updates-an-ai-credit-bubble-could-set-up-bitcoin-s-path-to-usd1-million",
-      "s_cn": "实时更新：人工智能信贷泡沫可能会奠定比特币通往 100 万美元的道路",
-      "_ts": 1785932441562
-    },
-    {
-      "s": "SpaceX extends decline to 11% on lockup expiration and capex spending fears",
-      "t": "2026-08-05T12:12:08.000Z",
-      "ts": 1785931928,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/spacex-stock-drops-11-premarket-as-lockup-spending-fears-hit-first-earnings",
-      "s_cn": "由于锁定到期和资本支出担忧，SpaceX 跌幅扩大至 11%",
-      "_ts": 1785931954685
-    },
-    {
-      "s": "Binance sues RedotPay over alleged $473 million user losses: Report",
-      "t": "2026-08-05T12:01:31.000Z",
-      "ts": 1785931291,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/binance-redotpay-lawsuit-alleged-473-million-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "币安起诉 RedotPay，指控其用户损失 4.73 亿美元：报告",
-      "_ts": 1785931905343
-    },
-    {
-      "s": "Morning Minute: Jim Cramer Sells His Bitcoin Over Quantum Fears",
-      "t": "2026-08-05T12:09:32.000Z",
-      "ts": 1785931772,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374947/morning-minute-jim-cramer-sells-his-bitcoin-over-quantum-fears",
-      "s_cn": "早间分钟：吉姆·克莱默因量子恐惧而出售他的比特币",
-      "_ts": 1785931856909
-    },
-    {
-      "s": "Yellow Card raises $40 million to link banks to stablecoin processing",
-      "t": "2026-08-05T12:09:05.000Z",
-      "ts": 1785931745,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/05/yellow-card-raises-usd40-million-to-link-banks-to-stablecoin-processing",
-      "s_cn": "Yellow Card 融资 4000 万美元，将银行与稳定币处理联系起来",
-      "_ts": 1785931771751
-    },
-    {
-      "s": "Circle Q2 revenue falls short of Wall Street estimates",
-      "t": "2026-08-05T11:48:38.000Z",
-      "ts": 1785930518,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/circle-q2-revenue-misses-wall-street-estimates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Circle 第二季度收入低于华尔街预期",
-      "_ts": 1785930993427
-    },
-    {
-      "s": "Bitwise and Coinbase CEOs Agree: Crypto Fundamentals Outpace Prices Right Now",
-      "t": "2026-08-05T11:35:10.000Z",
-      "ts": 1785929710,
-      "src": "U.Today",
-      "link": "https://u.today/bitwise-and-coinbase-ceos-agree-crypto-fundamentals-outpace-prices-right-now",
-      "s_cn": "Bitwise 和 Coinbase 首席执行官一致认为：加密货币基本面目前超过了价格",
-      "_ts": 1785930385303
-    },
-    {
-      "s": "WSJ Editorial Board Slams Crypto Clarity Act",
-      "t": "2026-08-05T11:30:43.000Z",
-      "ts": 1785929443,
-      "src": "U.Today",
-      "link": "https://u.today/wsj-editorial-board-slams-crypto-clarity-act",
-      "s_cn": "《华尔街日报》编辑委员会猛烈抨击加密货币清晰度法案",
-      "_ts": 1785930081847
-    },
-    {
-      "s": "Ethereum Proposal Would Burn Staking Rewards to Zero if Half of ETH Is Staked",
-      "t": "2026-08-05T11:29:23.000Z",
-      "ts": 1785929363,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374944/ethereum-proposal-would-burn-staking-rewards-to-zero-if-half-of-eth-is-staked",
-      "s_cn": "如果抵押一半 ETH，以太坊提案会将抵押奖励降至零",
-      "_ts": 1785929448680
     }
   ],
-  "updated": 1786446001499,
+  "updated": 1786449599995,
   "sources": 6
 }
