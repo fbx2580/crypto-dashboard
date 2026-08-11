@@ -525,7 +525,7 @@ function resolveSessionDate(s) {
   return new Date();
 }
 
-// Fallback: aggregate live session data by date
+// Aggregate live session data by date
 // Uses multi-source date resolution (startedAt → updatedAt → file mtime → now)
 // and token-based cost estimation when estimatedCostUsd is unavailable.
 function buildTrendsFromSessions(sessions, days, type) {
@@ -569,15 +569,15 @@ function buildTrendsFromSessions(sessions, days, type) {
 
 // ── Build /api/agent/trends response (Phase 5) ────────────────
 function buildTrendsResponse(sessions, days, type) {
-  // Try snapshots first for tasks/errors
-  const fromSnapshots = buildTrendsFromSnapshots(days, type);
-  // For error type, snapshots take priority; for cost, we always use live
-  if (fromSnapshots) return fromSnapshots;
-
-  // Fall back to live aggregation (only works if we have sessions)
+  // Prefer live session aggregation for ALL types (cost, sessions, failed)
+  // Snapshots are only a fallback when no live sessions are available
   if (sessions.length > 0) {
     return buildTrendsFromSessions(sessions, days, type);
   }
+
+  // Fall back to snapshots when no live sessions available
+  const fromSnapshots = buildTrendsFromSnapshots(days, type);
+  if (fromSnapshots) return fromSnapshots;
 
   // No data at all — return zeroed trend
   const data = [];
@@ -851,6 +851,47 @@ async function handleRequest(req, res) {
         pid: process.pid,
         now: new Date().toISOString()
       }, null, 2));
+      return;
+    }
+
+    // ── /api/monitor ── system monitor JSON (non-blocking, cached data)
+    if (req.method === 'GET' && url.pathname === '/api/monitor') {
+      try {
+        const volumes = readVolumeSnapshots();
+        const processes = readProcessSnapshots();
+        const services = readFreshnessSnapshots();
+
+        res.writeHead(200, headers);
+        res.end(JSON.stringify({
+          timestamp: new Date().toISOString(),
+          uptime: process.uptime(),
+          pid: process.pid,
+          volumes: volumes.volumes,
+          volume_ts: volumes.ts,
+          processes: processes.processes,
+          process_ts: processes.ts,
+          services: services.services,
+          service_ts: services.ts,
+          source: 'data-dir',
+        }, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message, timestamp: new Date().toISOString() }));
+      }
+      return;
+    }
+
+    // ── / ── serve monitor dashboard
+    if (req.method === 'GET' && url.pathname === '/') {
+      try {
+        const htmlPath = path.join(__dirname, 'public', 'quant', 'index.html');
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
+        res.end(html);
+      } catch (err) {
+        res.writeHead(404, headers);
+        res.end(JSON.stringify({ error: 'dashboard not found' }));
+      }
       return;
     }
 

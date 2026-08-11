@@ -1,6 +1,105 @@
 {
   "items": [
     {
+      "s": "Solana ETFs See Biggest Inflows in Three Months",
+      "t": "2026-08-11T10:42:27.000Z",
+      "ts": 1786444947,
+      "src": "U.Today",
+      "link": "https://u.today/solana-etfs-see-biggest-inflows-in-three-months",
+      "s_cn": "Solana ETF 出现三个月来最大的资金流入",
+      "_ts": 1786445764810
+    },
+    {
+      "s": "Bitcoin stuck below $65,000 as Hormuz hopes evaporate, XRP close to dropping below $1",
+      "t": "2026-08-11T10:48:08.000Z",
+      "ts": 1786445288,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-stuck-below-usd65-000-as-the-strait-of-hormuz-stalemate-and-strategy-s-selling-squeeze-the-market",
+      "s_cn": "霍尔木兹希望破灭，比特币跌破 65,000 美元，XRP 接近跌破 1 美元",
+      "_ts": 1786445309553
+    },
+    {
+      "s": "Live updates: Bitcoin slips as corporate BTC enthusiasm moves to AI",
+      "t": "2026-08-11T10:34:52.000Z",
+      "ts": 1786444492,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/live-updates-bitcoin-slips-as-corporate-btc-enthusiasm-moves-to-ai",
+      "s_cn": "实时更新：随着企业对比特币的热情转向人工智能，比特币下滑",
+      "_ts": 1786444503459
+    },
+    {
+      "s": "FlightAware sues Kalshi over bets on flight cancellations",
+      "t": "2026-08-11T10:34:17.000Z",
+      "ts": 1786444457,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/kalshi-faces-new-lawsuit-flightaware-accuses-it-of-using-its-data-for-flight-cancellation-betting",
+      "s_cn": "FlightAware 因航班取消投注而起诉 Kalshi",
+      "_ts": 1786444478529
+    },
+    {
+      "s": "Software stocks break away from bitcoin: What the rare divergence means for crypto",
+      "t": "2026-08-11T10:31:26.000Z",
+      "ts": 1786444286,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/software-stocks-break-away-from-bitcoin-what-the-rare-divergence-means-for-crypto",
+      "s_cn": "软件股脱离比特币：罕见的分歧对加密货币意味着什么",
+      "_ts": 1786444304555
+    },
+    {
+      "s": "+3,402% Surge in Shiba Inu (SHIB) Future Flow is Not What You Think",
+      "t": "2026-08-11T10:15:00.000Z",
+      "ts": 1786443300,
+      "src": "U.Today",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think",
+      "s_cn": "柴犬 (SHIB) 激增 +3,402% 未来流量不是你想象的那样",
+      "_ts": 1786444260973
+    },
+    {
+      "s": "Luke Dashjr removed as Bitcoin BIP editor after controversial BIP-110 fork stalls",
+      "t": "2026-08-11T10:28:19.000Z",
+      "ts": 1786444099,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/luke-dashjr-removed-as-bitcoin-bip-editor-after-controversial-bip-110-fork-stalls",
+      "s_cn": "Luke Dashjr 在备受争议的 BIP-110 分叉停滞后被解除比特币 BIP 编辑职务",
+      "_ts": 1786444115205
+    },
+    {
+      "s": "3,402% Added on Shiba Inu Futures: What to Expect From SHIB Going Forward?",
+      "t": "2026-08-11T10:15:00.000Z",
+      "ts": 1786443300,
+      "src": "U.Today",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think",
+      "s_cn": "柴犬期货上涨 3,402%：对 SHIB 未来有何期待？",
+      "_ts": 1786443963750
+    },
+    {
+      "s": "Coldcard hack losses: How investigators trace stolen Bitcoin",
+      "t": "2026-08-11T10:14:39.000Z",
+      "ts": 1786443279,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/coldcard-losses-how-investigators-trace-stolen-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Coldcard 黑客损失：调查人员如何追踪被盗的比特币",
+      "_ts": 1786443719458
+    },
+    {
+      "s": "UK lawmakers question lenders over lack of banking for the country’s crypto firms",
+      "t": "2026-08-11T10:06:39.000Z",
+      "ts": 1786442799,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/uk-lawmakers-question-lenders-over-lack-of-banking-for-the-country-s-crypto-firms",
+      "s_cn": "英国立法者质疑贷方该国加密货币公司缺乏银行服务",
+      "_ts": 1786443611547
+    },
+    {
+      "s": "Nvidia’s $500 billion AI infrastructure push leaves crypto compute further behind",
+      "t": "2026-08-11T10:10:36.000Z",
+      "ts": 1786443036,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/nvidia-wants-to-turn-its-ai-chips-into-an-investable-asset-class",
+      "s_cn": "Nvidia 斥资 5000 亿美元推动人工智能基础设施建设，让加密计算进一步落后",
+      "_ts": 1786443117366
+    },
+    {
       "s": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
       "t": "2026-08-11T09:58:44.000Z",
       "ts": 1786442324,
@@ -4399,107 +4498,8 @@
       "link": "https://decrypt.co/374944/ethereum-proposal-would-burn-staking-rewards-to-zero-if-half-of-eth-is-staked",
       "s_cn": "如果抵押一半 ETH，以太坊提案会将抵押奖励降至零",
       "_ts": 1785929448680
-    },
-    {
-      "s": "SHIB Veteran Shares Ecosystem Progress With Key Warning on 'Official' Accounts",
-      "t": "2026-08-05T10:30:21.000Z",
-      "ts": 1785925821,
-      "src": "U.Today",
-      "link": "https://u.today/shib-veteran-shares-ecosystem-progress-with-key-warning-on-official-accounts",
-      "s_cn": "SHIB 资深人士分享生态系统进展并对“官方”账户发出重要警告",
-      "_ts": 1785929181665
-    },
-    {
-      "s": "The $120 million Coldcard hack lights up Bitcoin's memory pool",
-      "t": "2026-08-05T11:20:58.000Z",
-      "ts": 1785928858,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/08/05/the-usd120-million-coldcard-hack-lights-up-bitcoin-s-memory-pool",
-      "s_cn": "价值 1.2 亿美元的 Coldcard 黑客事件点亮了比特币的内存池",
-      "_ts": 1785928890631
-    },
-    {
-      "s": "Circle shares jump as earnings beat offsets revenue miss, Arc blockchain gains Wall Street backing",
-      "t": "2026-08-05T11:13:17.000Z",
-      "ts": 1785928397,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/circle-shares-jump-as-earnings-beat-offsets-revenue-miss-arc-blockchain-gains-wall-street-backing",
-      "s_cn": "Circle 股价上涨，盈利好于预期，弥补了收入不足，Arc 区块链获得了华尔街的支持",
-      "_ts": 1785928427830
-    },
-    {
-      "s": "Bitcoin, broader market fail to keep pace as global equities hit record highs",
-      "t": "2026-08-05T11:01:15.000Z",
-      "ts": 1785927675,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/bitcoin-broader-market-fail-to-keep-pace-as-global-equities-hit-record-highs",
-      "s_cn": "随着全球股市创历史新高，比特币和更广泛的市场未能跟上步伐",
-      "_ts": 1785927698658
-    },
-    {
-      "s": "Vegetables to get smaller and more expensive due to hot weather, farmers warn",
-      "t": "2026-08-05T08:53:01.000Z",
-      "ts": 1785919981,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c4gwv9590xeo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "农民警告说，由于天气炎热，蔬菜会变得更小、更贵",
-      "_ts": 1785927553114
-    },
-    {
-      "s": "Bitcoin ETFs log inflows as cold wallet hack reignites custody debate",
-      "t": "2026-08-05T10:43:05.000Z",
-      "ts": 1785926585,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-etfs-inflows-cold-wallet-hack-custody-debate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "冷钱包黑客事件再次引发托管争议，比特币 ETF 资金流入",
-      "_ts": 1785927090153
-    },
-    {
-      "s": "Eli Lilly easily tops quarterly estimates, raises outlook as Zepbound and Mounjaro sales surge",
-      "t": "2026-08-05T10:45:42.000Z",
-      "ts": 1785926742,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/05/eli-lilly-lly-earnings-q2-2026.html",
-      "s_cn": "随着 Zepbound 和 Mounjaro 销量激增，礼来公司轻松超过季度预期并提高前景",
-      "_ts": 1785926932209
-    },
-    {
-      "s": "S&P gives BlackRock tokenized reserve fund top stability rating",
-      "t": "2026-08-05T10:40:43.000Z",
-      "ts": 1785926443,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/sp-blackrock-tokenized-reserve-fund-stability?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "标准普尔给予贝莱德代币化储备基金最高稳定性评级",
-      "_ts": 1785926798491
-    },
-    {
-      "s": "CVS blows past estimates, hikes guidance as insurance unit continues to improve",
-      "t": "2026-08-05T10:38:14.000Z",
-      "ts": 1785926294,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/05/cvs-health-cvs-earnings-q2-2026.html",
-      "s_cn": "随着保险部门持续改善，CVS 超出了过去的预期并上调了指导",
-      "_ts": 1785926725381
-    },
-    {
-      "s": "Disney tops earnings estimates as parks and streaming offer a boost",
-      "t": "2026-08-05T10:32:49.000Z",
-      "ts": 1785925969,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/05/disney-dis-earnings-q3-2026.html",
-      "s_cn": "公园和流媒体业务提振迪士尼盈利超出预期",
-      "_ts": 1785925984296
-    },
-    {
-      "s": "XRP Ledger Adds +70% in Transaction Execution: What Triggered the Growth?",
-      "t": "2026-08-05T10:10:00.000Z",
-      "ts": 1785924600,
-      "src": "U.Today",
-      "link": "https://u.today/xrp-ledger-adds-70-in-transaction-execution-what-triggered-the-growth",
-      "s_cn": "XRP Ledger 的交易执行增加了 70%：是什么触发了增长？",
-      "_ts": 1785925279246
     }
   ],
-  "updated": 1786442400149,
+  "updated": 1786446001499,
   "sources": 6
 }

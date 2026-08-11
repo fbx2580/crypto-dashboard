@@ -1,9 +1,108 @@
 {
   "date": "2026-08-11",
   "type": "news",
-  "updated": 1786442364097,
-  "total": 92,
+  "updated": 1786445764816,
+  "total": 103,
   "records": [
+    {
+      "s": "Solana ETFs See Biggest Inflows in Three Months",
+      "t": "2026-08-11T10:42:27.000Z",
+      "ts": 1786444947,
+      "src": "U.Today",
+      "link": "https://u.today/solana-etfs-see-biggest-inflows-in-three-months",
+      "s_cn": "Solana ETF 出现三个月来最大的资金流入",
+      "_ts": 1786445764810
+    },
+    {
+      "s": "Bitcoin stuck below $65,000 as Hormuz hopes evaporate, XRP close to dropping below $1",
+      "t": "2026-08-11T10:48:08.000Z",
+      "ts": 1786445288,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-stuck-below-usd65-000-as-the-strait-of-hormuz-stalemate-and-strategy-s-selling-squeeze-the-market",
+      "s_cn": "霍尔木兹希望破灭，比特币跌破 65,000 美元，XRP 接近跌破 1 美元",
+      "_ts": 1786445309553
+    },
+    {
+      "s": "Live updates: Bitcoin slips as corporate BTC enthusiasm moves to AI",
+      "t": "2026-08-11T10:34:52.000Z",
+      "ts": 1786444492,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/live-updates-bitcoin-slips-as-corporate-btc-enthusiasm-moves-to-ai",
+      "s_cn": "实时更新：随着企业对比特币的热情转向人工智能，比特币下滑",
+      "_ts": 1786444503459
+    },
+    {
+      "s": "FlightAware sues Kalshi over bets on flight cancellations",
+      "t": "2026-08-11T10:34:17.000Z",
+      "ts": 1786444457,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/kalshi-faces-new-lawsuit-flightaware-accuses-it-of-using-its-data-for-flight-cancellation-betting",
+      "s_cn": "FlightAware 因航班取消投注而起诉 Kalshi",
+      "_ts": 1786444478529
+    },
+    {
+      "s": "Software stocks break away from bitcoin: What the rare divergence means for crypto",
+      "t": "2026-08-11T10:31:26.000Z",
+      "ts": 1786444286,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/software-stocks-break-away-from-bitcoin-what-the-rare-divergence-means-for-crypto",
+      "s_cn": "软件股脱离比特币：罕见的分歧对加密货币意味着什么",
+      "_ts": 1786444304555
+    },
+    {
+      "s": "+3,402% Surge in Shiba Inu (SHIB) Future Flow is Not What You Think",
+      "t": "2026-08-11T10:15:00.000Z",
+      "ts": 1786443300,
+      "src": "U.Today",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think",
+      "s_cn": "柴犬 (SHIB) 激增 +3,402% 未来流量不是你想象的那样",
+      "_ts": 1786444260973
+    },
+    {
+      "s": "Luke Dashjr removed as Bitcoin BIP editor after controversial BIP-110 fork stalls",
+      "t": "2026-08-11T10:28:19.000Z",
+      "ts": 1786444099,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/luke-dashjr-removed-as-bitcoin-bip-editor-after-controversial-bip-110-fork-stalls",
+      "s_cn": "Luke Dashjr 在备受争议的 BIP-110 分叉停滞后被解除比特币 BIP 编辑职务",
+      "_ts": 1786444115205
+    },
+    {
+      "s": "3,402% Added on Shiba Inu Futures: What to Expect From SHIB Going Forward?",
+      "t": "2026-08-11T10:15:00.000Z",
+      "ts": 1786443300,
+      "src": "U.Today",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think",
+      "s_cn": "柴犬期货上涨 3,402%：对 SHIB 未来有何期待？",
+      "_ts": 1786443963750
+    },
+    {
+      "s": "Coldcard hack losses: How investigators trace stolen Bitcoin",
+      "t": "2026-08-11T10:14:39.000Z",
+      "ts": 1786443279,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/coldcard-losses-how-investigators-trace-stolen-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Coldcard 黑客损失：调查人员如何追踪被盗的比特币",
+      "_ts": 1786443719458
+    },
+    {
+      "s": "UK lawmakers question lenders over lack of banking for the country’s crypto firms",
+      "t": "2026-08-11T10:06:39.000Z",
+      "ts": 1786442799,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/uk-lawmakers-question-lenders-over-lack-of-banking-for-the-country-s-crypto-firms",
+      "s_cn": "英国立法者质疑贷方该国加密货币公司缺乏银行服务",
+      "_ts": 1786443611547
+    },
+    {
+      "s": "Nvidia’s $500 billion AI infrastructure push leaves crypto compute further behind",
+      "t": "2026-08-11T10:10:36.000Z",
+      "ts": 1786443036,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/nvidia-wants-to-turn-its-ai-chips-into-an-investable-asset-class",
+      "s_cn": "Nvidia 斥资 5000 亿美元推动人工智能基础设施建设，让加密计算进一步落后",
+      "_ts": 1786443117366
+    },
     {
       "s": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
       "t": "2026-08-11T09:58:44.000Z",

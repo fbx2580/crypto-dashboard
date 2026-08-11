@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-08-11T09:55:02.284Z",
+  "timestamp": "2026-08-11T10:55:02.063Z",
   "overall_score": 84,
   "status": "healthy",
   "checks": {
@@ -14,14 +14,14 @@
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 1,
+      "delay": 3,
       "diagnosis": null
     },
     "whale": {
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 24,
+      "delay": 103,
       "diagnosis": null
     },
     "eth": {
@@ -31,7 +31,7 @@
         "Alchemy不可达: Request failed with status code 429",
         "建议修复: 检查Alchemy API Key或网络"
       ],
-      "delay": 330899,
+      "delay": 334499,
       "diagnosis": {
         "ok": false,
         "detail": "Alchemy不可达: Request failed with status code 429",
@@ -42,9 +42,9 @@
       "status": "warn",
       "score": 70,
       "errors": [
-        "延迟759349s但诊断通过: Binance API正常"
+        "延迟762949s但诊断通过: Binance API正常"
       ],
-      "delay": 759349,
+      "delay": 762949,
       "diagnosis": {
         "ok": true,
         "detail": "Binance API正常",
@@ -55,9 +55,9 @@
       "status": "warn",
       "score": 70,
       "errors": [
-        "延迟441659s但诊断通过: Binance正常"
+        "延迟445259s但诊断通过: Binance正常"
       ],
-      "delay": 441659,
+      "delay": 445259,
       "diagnosis": {
         "ok": true,
         "detail": "Binance正常",
@@ -83,7 +83,7 @@
   "errors": [
     "Alchemy不可达: Request failed with status code 429",
     "建议修复: 检查Alchemy API Key或网络",
-    "延迟759349s但诊断通过: Binance API正常",
-    "延迟441659s但诊断通过: Binance正常"
+    "延迟762949s但诊断通过: Binance API正常",
+    "延迟445259s但诊断通过: Binance正常"
   ]
 }

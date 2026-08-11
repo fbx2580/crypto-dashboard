@@ -1,6 +1,102 @@
 {
-  "updated": 1786441200632,
+  "updated": 1786445883134,
   "alerts": [
+    {
+      "ts": 1786444947,
+      "detected": 1786445883133,
+      "src": "U.Today",
+      "title": "Solana ETF 出现三个月来最大的资金流入",
+      "orig": "Solana ETFs See Biggest Inflows in Three Months",
+      "link": "https://u.today/solana-etfs-see-biggest-inflows-in-three-months"
+    },
+    {
+      "ts": 1786445288,
+      "detected": 1786445342703,
+      "src": "CoinDesk",
+      "title": "霍尔木兹希望破灭，比特币跌破 65,000 美元，XRP 接近跌破 1 美元",
+      "orig": "Bitcoin stuck below $65,000 as Hormuz hopes evaporate, XRP close to dropping below $1",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-stuck-below-usd65-000-as-the-strait-of-hormuz-stalemate-and-strategy-s-selling-squeeze-the-market"
+    },
+    {
+      "ts": 1786444457,
+      "detected": 1786444622682,
+      "src": "CoinDesk",
+      "title": "FlightAware 因航班取消投注而起诉 Kalshi",
+      "orig": "FlightAware sues Kalshi over bets on flight cancellations",
+      "link": "https://www.coindesk.com/policy/2026/08/11/kalshi-faces-new-lawsuit-flightaware-accuses-it-of-using-its-data-for-flight-cancellation-betting"
+    },
+    {
+      "ts": 1786444492,
+      "detected": 1786444622682,
+      "src": "CoinDesk",
+      "title": "实时更新：随着企业对比特币的热情转向人工智能，比特币下滑",
+      "orig": "Live updates: Bitcoin slips as corporate BTC enthusiasm moves to AI",
+      "link": "https://www.coindesk.com/tech/2026/08/11/live-updates-bitcoin-slips-as-corporate-btc-enthusiasm-moves-to-ai"
+    },
+    {
+      "ts": 1786444286,
+      "detected": 1786444442661,
+      "src": "CoinDesk",
+      "title": "软件股脱离比特币：罕见的分歧对加密货币意味着什么",
+      "orig": "Software stocks break away from bitcoin: What the rare divergence means for crypto",
+      "link": "https://www.coindesk.com/markets/2026/08/11/software-stocks-break-away-from-bitcoin-what-the-rare-divergence-means-for-crypto"
+    },
+    {
+      "ts": 1786444099,
+      "detected": 1786444262501,
+      "src": "CoinDesk",
+      "title": "Luke Dashjr 在备受争议的 BIP-110 分叉停滞后被解除比特币 BIP 编辑职务",
+      "orig": "Luke Dashjr removed as Bitcoin BIP editor after controversial BIP-110 fork stalls",
+      "link": "https://www.coindesk.com/tech/2026/08/11/luke-dashjr-removed-as-bitcoin-bip-editor-after-controversial-bip-110-fork-stalls"
+    },
+    {
+      "ts": 1786443300,
+      "detected": 1786444262501,
+      "src": "U.Today",
+      "title": "柴犬 (SHIB) 激增 +3,402% 未来流量不是你想象的那样",
+      "orig": "+3,402% Surge in Shiba Inu (SHIB) Future Flow is Not What You Think",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think"
+    },
+    {
+      "ts": 1786443300,
+      "detected": 1786444082441,
+      "src": "U.Today",
+      "title": "柴犬期货上涨 3,402%：对 SHIB 未来有何期待？",
+      "orig": "3,402% Added on Shiba Inu Futures: What to Expect From SHIB Going Forward?",
+      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think"
+    },
+    {
+      "ts": 1786442799,
+      "detected": 1786443722250,
+      "src": "CoinDesk",
+      "title": "英国立法者质疑贷方该国加密货币公司缺乏银行服务",
+      "orig": "UK lawmakers question lenders over lack of banking for the country’s crypto firms",
+      "link": "https://www.coindesk.com/policy/2026/08/11/uk-lawmakers-question-lenders-over-lack-of-banking-for-the-country-s-crypto-firms"
+    },
+    {
+      "ts": 1786443279,
+      "detected": 1786443722250,
+      "src": "CoinTelegraph",
+      "title": "Coldcard 黑客损失：调查人员如何追踪被盗的比特币",
+      "orig": "Coldcard hack losses: How investigators trace stolen Bitcoin",
+      "link": "https://cointelegraph.com/news/coldcard-losses-how-investigators-trace-stolen-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786443036,
+      "detected": 1786443182043,
+      "src": "CoinDesk",
+      "title": "Nvidia 斥资 5000 亿美元推动人工智能基础设施建设，让加密计算进一步落后",
+      "orig": "Nvidia’s $500 billion AI infrastructure push leaves crypto compute further behind",
+      "link": "https://www.coindesk.com/tech/2026/08/11/nvidia-wants-to-turn-its-ai-chips-into-an-investable-asset-class"
+    },
+    {
+      "ts": 1786442324,
+      "detected": 1786442461357,
+      "src": "Decrypt",
+      "title": "Coinbase 开设高达 50 倍杠杆的英国衍生品交易",
+      "orig": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
+      "link": "https://decrypt.co/375301/coinbase-opens-uk-derivatives-trading-with-up-to-50x-leverage"
+    },
     {
       "ts": 1786441056,
       "detected": 1786441200632,
@@ -304,102 +400,6 @@
       "title": "Nvidia 准备融资 5000 亿美元，首席执行官黄仁勋 (Jensen Huang) 告诉 CNBC，他的芯片是“可投资资产”",
       "orig": "Nvidia lines up $500 billion in financing as CEO Jensen Huang tells CNBC his chips are ‘investable asset’",
       "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html"
-    },
-    {
-      "ts": 1786394381,
-      "detected": 1786394557236,
-      "src": "CNBC",
-      "title": "Nvidia 向华尔街融资 5000 亿美元。",
-      "orig": "Nvidia taps Wall Street for $500 billion financing. CEO Jensen Huang tells CNBC AI chips now 'investable asset'",
-      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html"
-    },
-    {
-      "ts": 1786393206,
-      "detected": 1786393295793,
-      "src": "CoinDesk",
-      "title": "Bitwise 的 Rasmussen：随着稳定币走向数万亿美元，Circle 被错误定价",
-      "orig": "Bitwise's Rasmussen: Circle is mispriced as stablecoins head toward trillions",
-      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/bitwise-s-rasmussen-circle-is-mispriced-as-stablecoins-head-toward-trillions"
-    },
-    {
-      "ts": 1786391221,
-      "detected": 1786392755619,
-      "src": "CoinTelegraph",
-      "title": "Messari：第二季度转账达到 $2.1T，TRON USDT 供应量达到 $87.9B",
-      "orig": "TRON USDT supply hits $87.9B as transfers reach $2.1T in Q2: Messari",
-      "link": "https://cointelegraph.com/news/tron-usdt-supply-hits-879b-as-transfers-reach-21t-in-q2-messari?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786392204,
-      "detected": 1786392395820,
-      "src": "CoinDesk",
-      "title": "策略建立 47.5 亿美元现金缓冲，因为仅比特币不足以满足投资者需求",
-      "orig": "Strategy builds $4.75 billion cash cushion as only bitcoin isn’t enough for investors",
-      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/strategy-builds-usd4-75-billion-cash-cushion-as-only-bitcoin-isn-t-enough-for-investors"
-    },
-    {
-      "ts": 1786391810,
-      "detected": 1786392035290,
-      "src": "Decrypt",
-      "title": "PDF 中的隐藏文本正在劫持这个 AI 助手",
-      "orig": "Hidden Text in PDFs Is Hijacking This AI Assistant",
-      "link": "https://decrypt.co/375269/hidden-text-pdfs-hijacking-ai-assistant-prompt-injection"
-    },
-    {
-      "ts": 1786390519,
-      "detected": 1786390954845,
-      "src": "CoinTelegraph",
-      "title": "英国洗钱嫌疑人在特朗普加密业务中购买了 1 亿美元：纽约时报",
-      "orig": "UK money laundering suspect bought $100M in Trump crypto business: NYT",
-      "link": "https://cointelegraph.com/news/world-liberty-financial-uk-money-laundering-donald-trump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786389192,
-      "detected": 1786389345346,
-      "src": "Decrypt",
-      "title": "另一个休眠的比特币钱包在 12 年后苏醒，拥有数百万美元",
-      "orig": "Another Dormant Bitcoin Wallet Holding Millions Wakes Up After 12 Years",
-      "link": "https://decrypt.co/375266/dormant-bitcoin-wallet-millions-wakes-up-12-years"
-    },
-    {
-      "ts": 1786388327,
-      "detected": 1786388613646,
-      "src": "CNBC",
-      "title": "Nvidia 与华尔街资产管理公司联手斥资 5000 亿美元推动人工智能基础设施建设",
-      "orig": "Nvidia teams up with Wall Street asset managers on $500 billion AI infrastructure push",
-      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html"
-    },
-    {
-      "ts": 1786387406,
-      "detected": 1786388253373,
-      "src": "CoinTelegraph",
-      "title": "Coinsbuy 在周日发生安全漏洞后悬赏 10 万美元",
-      "orig": "Coinsbuy offers $100K reward after Sunday security breach",
-      "link": "https://cointelegraph.com/news/coinsbuy-confirms-security-breach-after-wallets-reportedly-drained-of-79m?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786386631,
-      "detected": 1786387352947,
-      "src": "U.Today",
-      "title": "英国投资者现在可以通过 Robinhood 购买 XRP、SHIB 和其他代币",
-      "orig": "UK Investors Can Now Buy XRP, SHIB, and Other Tokens via Robinhood",
-      "link": "https://u.today/uk-investors-can-now-buy-xrp-shib-and-other-tokens-via-robinhood"
-    },
-    {
-      "ts": 1786386666,
-      "detected": 1786386812759,
-      "src": "Decrypt",
-      "title": "华尔街开始将数据中心的强烈反对视为一种信用风险",
-      "orig": "Wall Street Is Starting to Treat Data Center Backlash as a Credit Risk",
-      "link": "https://decrypt.co/375237/wall-street-data-centers-backlash-credit-risk"
-    },
-    {
-      "ts": 1786384264,
-      "detected": 1786384471500,
-      "src": "Decrypt",
-      "title": "巴西 319B 美元的加密货币市场面临 10 月份的许可截止日期：CertiK",
-      "orig": "Brazil's $319B Crypto Market Faces October Licensing Deadline: CertiK",
-      "link": "https://decrypt.co/375249/brazils-319b-crypto-market-faces-october-licensing-deadline-certik"
     }
   ]
 }
