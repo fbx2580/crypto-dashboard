@@ -1,9 +1,216 @@
 {
   "date": "2026-08-10",
   "type": "news",
-  "updated": 1786384349694,
-  "total": 141,
+  "updated": 1786405157256,
+  "total": 164,
   "records": [
+    {
+      "s": "Nvidia gets $500bn from major investors to develop AI data centres",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从主要投资者那里获得 5000 亿美元用于开发人工智能数据中心",
+      "_ts": 1786405157251
+    },
+    {
+      "s": "'I started in my 20s and made £8,000': Why women are often better investors than men",
+      "t": "2026-08-10T23:32:10.000Z",
+      "ts": 1786404730,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/czdmgmzll1ro?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“我从 20 多岁开始，赚了 8,000 英镑”：为什么女性往往比男性更适合投资",
+      "_ts": 1786404815611
+    },
+    {
+      "s": "Nvidia gets $500bn from major banks to develop AI data centres",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从各大银行获得 5000 亿美元用于开发 AI 数据中心",
+      "_ts": 1786401451534
+    },
+    {
+      "s": "Nvidia gets $500bn from major banks for AI build out",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从各大银行获得 5000 亿美元用于 AI 建设",
+      "_ts": 1786401364575
+    },
+    {
+      "s": "Councils to get more powers to stop vape and betting shops, PM announces",
+      "t": "2026-08-10T21:33:51.000Z",
+      "ts": 1786397631,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cvg90el9236o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "总理宣布，议会将获得更多权力来阻止电子烟和博彩店",
+      "_ts": 1786400606504
+    },
+    {
+      "s": "Vitalik Buterin Says Ethereum Is Betting Its Future on Quantum Security and AI",
+      "t": "2026-08-10T21:48:22.000Z",
+      "ts": 1786398502,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375285/vitalik-buterin-ethereum-betting-future-quantum-ai",
+      "s_cn": "Vitalik Buterin 表示以太坊将其未来押注于量子安全和人工智能",
+      "_ts": 1786398539770
+    },
+    {
+      "s": "Trump Media’s bitcoin holdings shrink as crypto losses hit $361 million",
+      "t": "2026-08-10T21:12:07.000Z",
+      "ts": 1786396327,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/trump-media-s-bitcoin-holdings-shrink-as-crypto-losses-hit-usd361-million",
+      "s_cn": "加密货币损失达 3.61 亿美元，特朗普媒体的比特币持有量缩水",
+      "_ts": 1786396344060
+    },
+    {
+      "s": "Bitwise CIO: Bitcoin to End Year 'Significantly Higher'",
+      "t": "2026-08-10T20:57:09.000Z",
+      "ts": 1786395429,
+      "src": "U.Today",
+      "link": "https://u.today/bitwise-cio-bitcoin-to-end-year-significantly-higher",
+      "s_cn": "Bitwise CIO：比特币年底将“大幅上涨”",
+      "_ts": 1786396271665
+    },
+    {
+      "s": "Judge stays CFTC’s case against US soldier over prediction market bets",
+      "t": "2026-08-10T20:50:59.000Z",
+      "ts": 1786395059,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "法官驳回 CFTC 针对美国士兵预测市场押注的案件",
+      "_ts": 1786395956603
+    },
+    {
+      "s": "Bitcoin ATMs Pulled in Australia as Regulators Signal Wider Crackdown",
+      "t": "2026-08-10T21:02:43.000Z",
+      "ts": 1786395763,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375282/bitcoin-atms-pulled-australia-regulators-crackdown",
+      "s_cn": "澳大利亚监管机构发出更广泛打击措施，比特币 ATM 机被撤下",
+      "_ts": 1786395813055
+    },
+    {
+      "s": "Judge stays CFTC’s case against US solider over prediction market bets",
+      "t": "2026-08-10T20:50:59.000Z",
+      "ts": 1786395059,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "法官维持 CFTC 针对美国士兵预测市场押注的案件",
+      "_ts": 1786395657646
+    },
+    {
+      "s": "Nvidia lines up $500 billion in financing as CEO Jensen Huang tells CNBC his chips are ‘investable asset’",
+      "t": "2026-08-10T20:58:23.000Z",
+      "ts": 1786395503,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 准备融资 5000 亿美元，首席执行官黄仁勋 (Jensen Huang) 告诉 CNBC，他的芯片是“可投资资产”",
+      "_ts": 1786395516696
+    },
+    {
+      "s": "Nvidia taps Wall Street for $500 billion financing. CEO Jensen Huang tells CNBC AI chips now 'investable asset'",
+      "t": "2026-08-10T20:39:41.000Z",
+      "ts": 1786394381,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 向华尔街融资 5000 亿美元。",
+      "_ts": 1786394393613
+    },
+    {
+      "s": "Bitwise's Rasmussen: Circle is mispriced as stablecoins head toward trillions",
+      "t": "2026-08-10T20:20:06.000Z",
+      "ts": 1786393206,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/bitwise-s-rasmussen-circle-is-mispriced-as-stablecoins-head-toward-trillions",
+      "s_cn": "Bitwise 的 Rasmussen：随着稳定币走向数万亿美元，Circle 被错误定价",
+      "_ts": 1786393221439
+    },
+    {
+      "s": "TRON USDT supply hits $87.9B as transfers reach $2.1T in Q2: Messari",
+      "t": "2026-08-10T19:47:01.000Z",
+      "ts": 1786391221,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/tron-usdt-supply-hits-879b-as-transfers-reach-21t-in-q2-messari?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Messari：第二季度转账达到 $2.1T，TRON USDT 供应量达到 $87.9B",
+      "_ts": 1786392653856
+    },
+    {
+      "s": "Strategy builds $4.75 billion cash cushion as only bitcoin isn’t enough for investors",
+      "t": "2026-08-10T20:03:24.000Z",
+      "ts": 1786392204,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/strategy-builds-usd4-75-billion-cash-cushion-as-only-bitcoin-isn-t-enough-for-investors",
+      "s_cn": "策略建立 47.5 亿美元现金缓冲，因为仅比特币不足以满足投资者需求",
+      "_ts": 1786392221546
+    },
+    {
+      "s": "Hidden Text in PDFs Is Hijacking This AI Assistant",
+      "t": "2026-08-10T19:56:50.000Z",
+      "ts": 1786391810,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375269/hidden-text-pdfs-hijacking-ai-assistant-prompt-injection",
+      "s_cn": "PDF 中的隐藏文本正在劫持这个 AI 助手",
+      "_ts": 1786391862807
+    },
+    {
+      "s": "UK money laundering suspect bought $100M in Trump crypto business: NYT",
+      "t": "2026-08-10T19:35:19.000Z",
+      "ts": 1786390519,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/world-liberty-financial-uk-money-laundering-donald-trump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "英国洗钱嫌疑人在特朗普加密业务中购买了 1 亿美元：纽约时报",
+      "_ts": 1786390850882
+    },
+    {
+      "s": "Another Dormant Bitcoin Wallet Holding Millions Wakes Up After 12 Years",
+      "t": "2026-08-10T19:13:12.000Z",
+      "ts": 1786389192,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375266/dormant-bitcoin-wallet-millions-wakes-up-12-years",
+      "s_cn": "另一个休眠的比特币钱包在 12 年后苏醒，拥有数百万美元",
+      "_ts": 1786389263760
+    },
+    {
+      "s": "Nvidia teams up with Wall Street asset managers on $500 billion AI infrastructure push",
+      "t": "2026-08-10T18:58:47.000Z",
+      "ts": 1786388327,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 与华尔街资产管理公司联手斥资 5000 亿美元推动人工智能基础设施建设",
+      "_ts": 1786388550843
+    },
+    {
+      "s": "Coinsbuy offers $100K reward after Sunday security breach",
+      "t": "2026-08-10T18:43:26.000Z",
+      "ts": 1786387406,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/coinsbuy-confirms-security-breach-after-wallets-reportedly-drained-of-79m?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Coinsbuy 在周日发生安全漏洞后悬赏 10 万美元",
+      "_ts": 1786388149055
+    },
+    {
+      "s": "UK Investors Can Now Buy XRP, SHIB, and Other Tokens via Robinhood",
+      "t": "2026-08-10T18:30:31.000Z",
+      "ts": 1786386631,
+      "src": "U.Today",
+      "link": "https://u.today/uk-investors-can-now-buy-xrp-shib-and-other-tokens-via-robinhood",
+      "s_cn": "英国投资者现在可以通过 Robinhood 购买 XRP、SHIB 和其他代币",
+      "_ts": 1786387255256
+    },
+    {
+      "s": "Wall Street Is Starting to Treat Data Center Backlash as a Credit Risk",
+      "t": "2026-08-10T18:31:06.000Z",
+      "ts": 1786386666,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375237/wall-street-data-centers-backlash-credit-risk",
+      "s_cn": "华尔街开始将数据中心的强烈反对视为一种信用风险",
+      "_ts": 1786386706843
+    },
     {
       "s": "Brazil's $319B Crypto Market Faces October Licensing Deadline: CertiK",
       "t": "2026-08-10T17:51:04.000Z",

@@ -1,6 +1,249 @@
 {
   "items": [
     {
+      "s": "Thailand’s 0% crypto tax. Bitcoin Red Team forced to use Chinese AI: Asia Express",
+      "t": "2026-08-11T02:08:36.000Z",
+      "ts": 1786414116,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/magazine/thailands-0-crypto-tax-bitcoin-red-team-forced-to-use-chinese-ai-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "泰国的 0% 加密税。",
+      "_ts": 1786414581258
+    },
+    {
+      "s": "Trump Media reports $238m loss as crypto falls",
+      "t": "2026-08-11T01:12:11.000Z",
+      "ts": 1786410731,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "特朗普媒体报道加密货币下跌导致损失 2.38 亿美元",
+      "_ts": 1786411601740
+    },
+    {
+      "s": "XRP, Zcash (ZEC), Ethereum (ETH) and Bitcoin (BTC) Price Analysis For August 11: Market Reaction Is Uneven",
+      "t": "2026-08-11T00:01:00.000Z",
+      "ts": 1786406460,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-zcash-zec-ethereum-eth-and-bitcoin-btc-price-analysis-for-august-11-market-reaction-is-uneven",
+      "s_cn": "8 月 11 日 XRP、Zcash (ZEC)、以太坊 (ETH) 和比特币 (BTC) 价格分析：市场反应不均匀",
+      "_ts": 1786407088468
+    },
+    {
+      "s": "Nvidia gets $500bn from major investors to develop AI infrastructure",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从主要投资者那里获得 5000 亿美元用于开发人工智能基础设施",
+      "_ts": 1786406918555
+    },
+    {
+      "s": "Nvidia gets $500bn from major investors to develop AI data centres",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从主要投资者那里获得 5000 亿美元用于开发人工智能数据中心",
+      "_ts": 1786405157251
+    },
+    {
+      "s": "'I started in my 20s and made £8,000': Why women are often better investors than men",
+      "t": "2026-08-10T23:32:10.000Z",
+      "ts": 1786404730,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/czdmgmzll1ro?at_medium=RSS&at_campaign=rss",
+      "s_cn": "“我从 20 多岁开始，赚了 8,000 英镑”：为什么女性往往比男性更适合投资",
+      "_ts": 1786404815611
+    },
+    {
+      "s": "Nvidia gets $500bn from major banks to develop AI data centres",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从各大银行获得 5000 亿美元用于开发 AI 数据中心",
+      "_ts": 1786401451534
+    },
+    {
+      "s": "Nvidia gets $500bn from major banks for AI build out",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从各大银行获得 5000 亿美元用于 AI 建设",
+      "_ts": 1786401364575
+    },
+    {
+      "s": "Councils to get more powers to stop vape and betting shops, PM announces",
+      "t": "2026-08-10T21:33:51.000Z",
+      "ts": 1786397631,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cvg90el9236o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "总理宣布，议会将获得更多权力来阻止电子烟和博彩店",
+      "_ts": 1786400606504
+    },
+    {
+      "s": "Vitalik Buterin Says Ethereum Is Betting Its Future on Quantum Security and AI",
+      "t": "2026-08-10T21:48:22.000Z",
+      "ts": 1786398502,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375285/vitalik-buterin-ethereum-betting-future-quantum-ai",
+      "s_cn": "Vitalik Buterin 表示以太坊将其未来押注于量子安全和人工智能",
+      "_ts": 1786398539770
+    },
+    {
+      "s": "Trump Media’s bitcoin holdings shrink as crypto losses hit $361 million",
+      "t": "2026-08-10T21:12:07.000Z",
+      "ts": 1786396327,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/trump-media-s-bitcoin-holdings-shrink-as-crypto-losses-hit-usd361-million",
+      "s_cn": "加密货币损失达 3.61 亿美元，特朗普媒体的比特币持有量缩水",
+      "_ts": 1786396344060
+    },
+    {
+      "s": "Bitwise CIO: Bitcoin to End Year 'Significantly Higher'",
+      "t": "2026-08-10T20:57:09.000Z",
+      "ts": 1786395429,
+      "src": "U.Today",
+      "link": "https://u.today/bitwise-cio-bitcoin-to-end-year-significantly-higher",
+      "s_cn": "Bitwise CIO：比特币年底将“大幅上涨”",
+      "_ts": 1786396271665
+    },
+    {
+      "s": "Judge stays CFTC’s case against US soldier over prediction market bets",
+      "t": "2026-08-10T20:50:59.000Z",
+      "ts": 1786395059,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "法官驳回 CFTC 针对美国士兵预测市场押注的案件",
+      "_ts": 1786395956603
+    },
+    {
+      "s": "Bitcoin ATMs Pulled in Australia as Regulators Signal Wider Crackdown",
+      "t": "2026-08-10T21:02:43.000Z",
+      "ts": 1786395763,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375282/bitcoin-atms-pulled-australia-regulators-crackdown",
+      "s_cn": "澳大利亚监管机构发出更广泛打击措施，比特币 ATM 机被撤下",
+      "_ts": 1786395813055
+    },
+    {
+      "s": "Judge stays CFTC’s case against US solider over prediction market bets",
+      "t": "2026-08-10T20:50:59.000Z",
+      "ts": 1786395059,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/cftc-us-solider-insider-trading-polymarket-nicolas-maduro?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "法官维持 CFTC 针对美国士兵预测市场押注的案件",
+      "_ts": 1786395657646
+    },
+    {
+      "s": "Nvidia lines up $500 billion in financing as CEO Jensen Huang tells CNBC his chips are ‘investable asset’",
+      "t": "2026-08-10T20:58:23.000Z",
+      "ts": 1786395503,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 准备融资 5000 亿美元，首席执行官黄仁勋 (Jensen Huang) 告诉 CNBC，他的芯片是“可投资资产”",
+      "_ts": 1786395516696
+    },
+    {
+      "s": "Nvidia taps Wall Street for $500 billion financing. CEO Jensen Huang tells CNBC AI chips now 'investable asset'",
+      "t": "2026-08-10T20:39:41.000Z",
+      "ts": 1786394381,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 向华尔街融资 5000 亿美元。",
+      "_ts": 1786394393613
+    },
+    {
+      "s": "Bitwise's Rasmussen: Circle is mispriced as stablecoins head toward trillions",
+      "t": "2026-08-10T20:20:06.000Z",
+      "ts": 1786393206,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/bitwise-s-rasmussen-circle-is-mispriced-as-stablecoins-head-toward-trillions",
+      "s_cn": "Bitwise 的 Rasmussen：随着稳定币走向数万亿美元，Circle 被错误定价",
+      "_ts": 1786393221439
+    },
+    {
+      "s": "TRON USDT supply hits $87.9B as transfers reach $2.1T in Q2: Messari",
+      "t": "2026-08-10T19:47:01.000Z",
+      "ts": 1786391221,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/tron-usdt-supply-hits-879b-as-transfers-reach-21t-in-q2-messari?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Messari：第二季度转账达到 $2.1T，TRON USDT 供应量达到 $87.9B",
+      "_ts": 1786392653856
+    },
+    {
+      "s": "Strategy builds $4.75 billion cash cushion as only bitcoin isn’t enough for investors",
+      "t": "2026-08-10T20:03:24.000Z",
+      "ts": 1786392204,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/coindesk-news/2026/08/10/strategy-builds-usd4-75-billion-cash-cushion-as-only-bitcoin-isn-t-enough-for-investors",
+      "s_cn": "策略建立 47.5 亿美元现金缓冲，因为仅比特币不足以满足投资者需求",
+      "_ts": 1786392221546
+    },
+    {
+      "s": "Hidden Text in PDFs Is Hijacking This AI Assistant",
+      "t": "2026-08-10T19:56:50.000Z",
+      "ts": 1786391810,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375269/hidden-text-pdfs-hijacking-ai-assistant-prompt-injection",
+      "s_cn": "PDF 中的隐藏文本正在劫持这个 AI 助手",
+      "_ts": 1786391862807
+    },
+    {
+      "s": "UK money laundering suspect bought $100M in Trump crypto business: NYT",
+      "t": "2026-08-10T19:35:19.000Z",
+      "ts": 1786390519,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/world-liberty-financial-uk-money-laundering-donald-trump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "英国洗钱嫌疑人在特朗普加密业务中购买了 1 亿美元：纽约时报",
+      "_ts": 1786390850882
+    },
+    {
+      "s": "Another Dormant Bitcoin Wallet Holding Millions Wakes Up After 12 Years",
+      "t": "2026-08-10T19:13:12.000Z",
+      "ts": 1786389192,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375266/dormant-bitcoin-wallet-millions-wakes-up-12-years",
+      "s_cn": "另一个休眠的比特币钱包在 12 年后苏醒，拥有数百万美元",
+      "_ts": 1786389263760
+    },
+    {
+      "s": "Nvidia teams up with Wall Street asset managers on $500 billion AI infrastructure push",
+      "t": "2026-08-10T18:58:47.000Z",
+      "ts": 1786388327,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/10/nvidia-wall-street-asset-managers-500-billion-ai-push.html",
+      "s_cn": "Nvidia 与华尔街资产管理公司联手斥资 5000 亿美元推动人工智能基础设施建设",
+      "_ts": 1786388550843
+    },
+    {
+      "s": "Coinsbuy offers $100K reward after Sunday security breach",
+      "t": "2026-08-10T18:43:26.000Z",
+      "ts": 1786387406,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/coinsbuy-confirms-security-breach-after-wallets-reportedly-drained-of-79m?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Coinsbuy 在周日发生安全漏洞后悬赏 10 万美元",
+      "_ts": 1786388149055
+    },
+    {
+      "s": "UK Investors Can Now Buy XRP, SHIB, and Other Tokens via Robinhood",
+      "t": "2026-08-10T18:30:31.000Z",
+      "ts": 1786386631,
+      "src": "U.Today",
+      "link": "https://u.today/uk-investors-can-now-buy-xrp-shib-and-other-tokens-via-robinhood",
+      "s_cn": "英国投资者现在可以通过 Robinhood 购买 XRP、SHIB 和其他代币",
+      "_ts": 1786387255256
+    },
+    {
+      "s": "Wall Street Is Starting to Treat Data Center Backlash as a Credit Risk",
+      "t": "2026-08-10T18:31:06.000Z",
+      "ts": 1786386666,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375237/wall-street-data-centers-backlash-credit-risk",
+      "s_cn": "华尔街开始将数据中心的强烈反对视为一种信用风险",
+      "_ts": 1786386706843
+    },
+    {
       "s": "Brazil's $319B Crypto Market Faces October Licensing Deadline: CertiK",
       "t": "2026-08-10T17:51:04.000Z",
       "ts": 1786384264,
@@ -4255,251 +4498,8 @@
       "link": "https://www.bbc.co.uk/news/articles/c62enveg1dpo?at_medium=RSS&at_campaign=rss",
       "s_cn": "科技如何帮助消防员扑灭野火",
       "_ts": 1785909284127
-    },
-    {
-      "s": "CLARITY or not, crypto isn’t going back in the bottle: Bitwise",
-      "t": "2026-08-05T05:47:42.000Z",
-      "ts": 1785908862,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/clarity-or-not-crypto-isnt-going-back-in-the-bottle-bitwise?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "无论是否清晰，加密货币都不会回到瓶子里：Bitwise",
-      "_ts": 1785909065324
-    },
-    {
-      "s": "New Ethereum proposal would cut issuance to zero if staked ETH reaches $112 billion",
-      "t": "2026-08-05T05:49:57.000Z",
-      "ts": 1785908997,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/tech/2026/08/05/new-ethereum-proposal-would-cut-issuance-to-zero-if-staked-eth-reaches-usd112-billion",
-      "s_cn": "如果抵押的 ETH 达到 1120 亿美元，新的以太坊提案将把发行量减少到零",
-      "_ts": 1785909016015
-    },
-    {
-      "s": "SpaceX's first-ever earnings show higher revenues and huge spending",
-      "t": "2026-08-05T04:01:22.000Z",
-      "ts": 1785902482,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c0qvpveg20vo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "SpaceX 的首次财报显示收入增加和支出巨大",
-      "_ts": 1785908591124
-    },
-    {
-      "s": "\"You stole, please return some.\" Coldcard hacker's wallet becomes a graffiti wall of pleas and hustles",
-      "t": "2026-08-05T05:12:46.000Z",
-      "ts": 1785906766,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/you-stole-please-return-some-coldcard-hacker-s-wallet-becomes-a-graffiti-wall-of-pleas-and-hustles",
-      "s_cn": "“你偷了，请归还一些。”",
-      "_ts": 1785906794134
-    },
-    {
-      "s": "Bitcoin flat at $64,000 as stocks print records and Hormuz deal nears",
-      "t": "2026-08-05T04:32:16.000Z",
-      "ts": 1785904336,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/bitcoin-flat-at-usd64-000-as-stocks-print-records-and-hormuz-deal-nears",
-      "s_cn": "随着股市创纪录和霍尔木兹交易临近，比特币持平于 64,000 美元",
-      "_ts": 1785904363611
-    },
-    {
-      "s": "Ethereum researchers want to rein in staking; critics say it could backfire",
-      "t": "2026-08-05T02:30:07.000Z",
-      "ts": 1785897007,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-researchers-want-to-rein-in-staking-critics-say-it-could-backfire?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "以太坊研究人员希望控制质押；",
-      "_ts": 1785903051991
-    },
-    {
-      "s": "Bybit’s EU payments arm secures Austrian e-money license",
-      "t": "2026-08-05T04:03:16.000Z",
-      "ts": 1785902596,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/bybit-austria-electronic-money-license-europe-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "Bybit 的欧盟支付部门获得奥地利电子货币牌照",
-      "_ts": 1785903051991
-    },
-    {
-      "s": "Here's what to expect when Disney reports earnings before the bell",
-      "t": "2026-08-05T04:01:01.000Z",
-      "ts": 1785902461,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/05/disney-dis-earnings-q3-2026.html",
-      "s_cn": "以下是迪士尼在盘前公布收益时的预期",
-      "_ts": 1785902493650
-    },
-    {
-      "s": "Trump says Iran will be 'hit very hard' if Hormuz Strait not open soon as oil prices fall",
-      "t": "2026-08-05T03:37:27.000Z",
-      "ts": 1785901047,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cpw9v0gnzxwo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "特朗普表示，如果油价下跌，霍尔木兹海峡不尽快开放，伊朗将受到“严重打击”",
-      "_ts": 1785901072761
-    },
-    {
-      "s": "Ethereum researchers want to rein in staking, critics say it could backfire",
-      "t": "2026-08-05T02:30:07.000Z",
-      "ts": 1785897007,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-researchers-want-to-rein-in-staking-critics-say-it-could-backfire?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "以太坊研究人员希望控制质押，批评者称这可能适得其反",
-      "_ts": 1785897344918
-    },
-    {
-      "s": "GM, Chinese automaker extend joint venture for 20 years despite geopolitical tensions with U.S.",
-      "t": "2026-08-05T02:30:01.000Z",
-      "ts": 1785897001,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/gm-chinese-automaker-extend-tie-up-amid-geopolitical-tensions-with-us.html",
-      "s_cn": "尽管与美国地缘政治紧张，通用汽车与中国汽车制造商仍将合资企业延长20年",
-      "_ts": 1785897029382
-    },
-    {
-      "s": "Dogecoin (DOGE), XRP, Hyperliquid (HYPE) and Bitcoin (BTC) Price Analysis For August 5: Market's Attempt to Regain Relevancy",
-      "t": "2026-08-05T00:01:00.000Z",
-      "ts": 1785888060,
-      "src": "U.Today",
-      "link": "https://u.today/dogecoin-doge-xrp-hyperliquid-hype-and-bitcoin-btc-price-analysis-for-august-5-markets-attempt-to",
-      "s_cn": "8 月 5 日狗狗币 (DOGE)、XRP、Hyperliquid (HYPE) 和比特币 (BTC) 价格分析：市场试图重新获得相关性",
-      "_ts": 1785888917125
-    },
-    {
-      "s": "AI used new levels of 'autonomy and deception' to trick people in safety test",
-      "t": "2026-08-05T00:02:18.000Z",
-      "ts": 1785888138,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c1w1lvn7d9go?at_medium=RSS&at_campaign=rss",
-      "s_cn": "人工智能利用新水平的“自主性和欺骗性”在安全测试中欺骗人们",
-      "_ts": 1785888819223
-    },
-    {
-      "s": "'I feel like I dug my own grave': The workers caught in the AI transition",
-      "t": "2026-08-04T22:10:00.000Z",
-      "ts": 1785881400,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cgr7nxve05go?at_medium=RSS&at_campaign=rss",
-      "s_cn": "“我感觉就像我挖了自己的坟墓”：陷入人工智能转型的工人",
-      "_ts": 1785885966983
-    },
-    {
-      "s": "Saudi-led group completes $55bn purchase of gaming giant EA",
-      "t": "2026-08-04T23:09:44.000Z",
-      "ts": 1785884984,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cjejyl34345o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "沙特领导的集团以 550 亿美元完成对游戏巨头 EA 的收购",
-      "_ts": 1785885966983
-    },
-    {
-      "s": "Fashion brand Jaded has ad banned for 'glamourising smoking'",
-      "t": "2026-08-04T23:20:12.000Z",
-      "ts": 1785885612,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cly843vd3jmo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "时尚品牌 Jaded 因“美化吸烟”而被禁广告",
-      "_ts": 1785885966983
-    },
-    {
-      "s": "The cost of being single – and how friends are teaming up to beat it",
-      "t": "2026-08-04T23:21:08.000Z",
-      "ts": 1785885668,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cly7dqprlnvo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "单身的代价——以及朋友们如何联合起来克服单身",
-      "_ts": 1785885966983
-    },
-    {
-      "s": "Could tech replace firefighters in the battle against wildfires?",
-      "t": "2026-08-04T23:21:47.000Z",
-      "ts": 1785885707,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c62enveg1dpo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "科技能否取代消防员对抗野火？",
-      "_ts": 1785885966983
-    },
-    {
-      "s": "This Bitcoin Bridge Shut Itself Down Because AI Was Finding Bugs Too Fast",
-      "t": "2026-08-04T22:46:03.000Z",
-      "ts": 1785883563,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374933/bitcoin-bridge-shuts-down-ai-finding-bugs-too-fast",
-      "s_cn": "这座比特币桥因人工智能发现漏洞速度太快而自行关闭",
-      "_ts": 1785883625299
-    },
-    {
-      "s": "AI Enthusiast Bugs His Toddler's Sleepover and Feeds It to Claude—The Internet Bugs Back",
-      "t": "2026-08-04T22:16:03.000Z",
-      "ts": 1785881763,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374930/ai-enthusiast-bugged-toddler-sleepover-claude",
-      "s_cn": "人工智能爱好者在他蹒跚学步的孩子过夜时窃听并将其喂给克劳德——互联网又回来了",
-      "_ts": 1785881802865
-    },
-    {
-      "s": "OpenAI Dumps Apple Employees' Text Messages to Fight Trade Secret Suit",
-      "t": "2026-08-04T21:46:03.000Z",
-      "ts": 1785879963,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374928/openai-emails-text-messages-apple-trade-secrets-lawsuit",
-      "s_cn": "OpenAI 转存苹果员工短信以应对商业秘密诉讼",
-      "_ts": 1785879995933
-    },
-    {
-      "s": "Ledger Says Coldcard Exploit Shows Bitcoin Wallet Security Must Adapt to AI",
-      "t": "2026-08-04T21:16:03.000Z",
-      "ts": 1785878163,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374914/ledger-coldcard-exploit-bitcoin-wallet-security-ai",
-      "s_cn": "Ledger 称 Coldcard 漏洞表明比特币钱包安全必须适应人工智能",
-      "_ts": 1785878200226
-    },
-    {
-      "s": "Former SEC Boss Behind Ripple Lawsuit Sworn In as Intelligence Chief",
-      "t": "2026-08-04T20:41:55.000Z",
-      "ts": 1785876115,
-      "src": "U.Today",
-      "link": "https://u.today/former-sec-boss-behind-ripple-lawsuit-sworn-in-as-intelligence-chief",
-      "s_cn": "Ripple 诉讼背后的前 SEC 老板宣誓就任情报主管",
-      "_ts": 1785876890439
-    },
-    {
-      "s": "Jim Cramer Is Selling His Bitcoin Over Quantum Threat—Crypto Twitter Is Thrilled",
-      "t": "2026-08-04T20:45:18.000Z",
-      "ts": 1785876318,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374923/jim-cramer-selling-bitcoin-quantum-computing-threat",
-      "s_cn": "吉姆·克莱默（Jim Cramer）因量子威胁而出售他的比特币——加密推特很兴奋",
-      "_ts": 1785876380463
-    },
-    {
-      "s": "Lucid begins 'operational reset' as CEO says EV maker will delay midsize vehicle",
-      "t": "2026-08-04T20:36:43.000Z",
-      "ts": 1785875803,
-      "src": "CNBC",
-      "link": "https://www.cnbc.com/2026/08/04/lucid-group-lcid-earnings-q2-2026.html",
-      "s_cn": "Lucid 开始“运营重置”，首席执行官表示电动汽车制造商将推迟中型汽车生产",
-      "_ts": 1785875822470
-    },
-    {
-      "s": "Police Have Arrested 37 Americans Over AI Data Center Protests This Year",
-      "t": "2026-08-04T20:30:52.000Z",
-      "ts": 1785875452,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/374921/ai-data-center-protest-arrests",
-      "s_cn": "今年，警方因人工智能数据中心抗议活动逮捕了 37 名美国人",
-      "_ts": 1785875482435
-    },
-    {
-      "s": "SpaceX tops Wall Street revenue forecast, posts $540 million loss on bitcoin holdings",
-      "t": "2026-08-04T20:26:21.000Z",
-      "ts": 1785875181,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/08/04/spacex-tops-wall-street-revenue-forecast-posts-usd540-million-decline-on-bitcoin-holding-value",
-      "s_cn": "SpaceX 营收超过华尔街预期，因持有比特币而亏损 5.4 亿美元",
-      "_ts": 1785875215451
     }
   ],
-  "updated": 1786384800082,
+  "updated": 1786417201606,
   "sources": 6
 }

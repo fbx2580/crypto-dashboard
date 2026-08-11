@@ -82,12 +82,61 @@
   .score-bar { display:flex; align-items:center; gap:4px; }
   .score-bar .fill { height:4px; border-radius:2px; }
 
+  /* ── Phase 4: toolbar ── */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .search-input {
+    flex: 1;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-dim); }
+  .btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    transition: background .15s;
+  }
+  .btn:hover { background: rgba(88,166,255,.1); }
+  .filter-count { color: var(--text-dim); font-size: 0.75rem; white-space: nowrap; }
+
+  /* ── Phase 5: trend buttons ── */
+  .trend-btn { padding: 4px 10px; font-size: 0.75rem; }
+  .trend-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── Phase 6: alerts list ── */
+  .alert-item { display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); font-size:0.82rem; }
+  .alert-item:last-child { border-bottom:none; }
+  .alert-dot { flex-shrink:0; width:10px; height:10px; border-radius:50%; margin-top:4px; }
+  .alert-dot.error { background:var(--red); box-shadow: 0 0 6px rgba(248,81,73,.4); }
+  .alert-dot.warning { background:var(--yellow); box-shadow: 0 0 6px rgba(210,153,29,.3); }
+  .alert-time { flex-shrink:0; color:var(--text-dim); font-size:0.72rem; min-width:52px; white-space:nowrap; }
+  .alert-msg { flex:1; color:var(--text); word-break:break-word; line-height:1.4; }
+  .alerts-count { color:var(--text-dim); font-size:0.75rem; margin-left:auto; white-space:nowrap; }
+
   @media (max-width:900px) {
     .grid-3 { grid-template-columns: 1fr; }
   }
   @media (max-width:768px) {
     .grid-2 { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2,1fr); }
+    .toolbar { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -96,6 +145,30 @@
 <p class="subtitle">5s 自刷新 · <span id="updated"></span></p>
 
 <div class="stats" id="summary"></div>
+
+<!-- Phase 6: Alerts history card + Trend charts (side by side) -->
+<div class="grid-2" style="margin-bottom:20px">
+  <div class="card" id="alertsCard">
+    <h2 style="margin-bottom:8px">🚨 告警历史</h2>
+    <div id="alertsList" style="max-height:300px; overflow-y:auto;">
+      <div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">加载中…</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="margin-bottom:0">📈 趋势图</h2>
+      <div id="trendDays" style="display:flex; gap:4px;">
+        <button class="btn trend-btn" data-days="1">今天</button>
+        <button class="btn trend-btn active" data-days="7">7天</button>
+        <button class="btn trend-btn" data-days="30">30天</button>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:0.82rem; color:var(--text-dim); margin-bottom:6px;">💰 成本趋势 (USD/天)</h3>
+      <div id="costTrendChart"><div style="color:var(--text-dim);padding:8px 0;text-align:center;font-size:0.78rem;">加载中…</div></div>
+    </div>
+  </div>
+</div>
 
 <!-- Phase 3: ROI ranking card at top -->
 <div class="card" style="margin-bottom:20px" id="roiRankingCard">
@@ -114,7 +187,15 @@
 </div>
 
 <div class="card">
-  <h2>📋 最近会话</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <h2 style="margin-bottom:0">📋 最近会话</h2>
+  </div>
+  <!-- Phase 4: search + CSV toolbar -->
+  <div class="toolbar">
+    <input type="text" id="searchInput" class="search-input" placeholder="搜索 Agent/模型/状态…">
+    <button id="csvExportBtn" class="btn">📥 导出 CSV</button>
+    <span class="filter-count" id="filterCount"></span>
+  </div>
   <div class="table-wrap"><table id="sessionTable"></table></div>
 </div>
 
@@ -122,6 +203,9 @@
 const API_LIST = '/api/agent/list';
 const API_TASKS = '/api/agent/tasks';
 const API_ROI = '/api/agent/roi';
+const API_TRENDS = '/api/agent/trends';
+const API_ALERTS = '/api/agent/alerts';
+let currentTrendDays = 7;
 
 function fmtCost(v) { return v == null ? '--' : '$' + v.toFixed(4); }
 function fmtTokens(v) { return v == null ? '--' : v.toLocaleString(); }
@@ -159,6 +243,203 @@ function scoreBar(v) {
   const pct = Math.min(100, v * 10);
   const color = v >= 7 ? 'var(--green)' : v >= 4 ? 'var(--yellow)' : 'var(--red)';
   return `<span class="score-bar"><span class="fill" style="width:${pct}px;background:${color}"></span>${v}</span>`;
+}
+
+// ── Phase 4: Search with debounce ────────────────────────────
+let searchTimeout = null;
+function applyFilter(query) {
+  const rows = document.querySelectorAll('#sessionTable tr.session-row');
+  let visible = 0;
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const match = !query || text.includes(query);
+    row.style.display = match ? '' : 'none';
+    // Hide associated detail row when parent is hidden
+    const detailRow = row.nextElementSibling;
+    if (detailRow && detailRow.classList.contains('detail-row')) {
+      if (!match) {
+        detailRow.classList.remove('open');
+        row.classList.remove('open-row');
+      }
+    }
+    if (match) visible++;
+  });
+  document.getElementById('filterCount').textContent =
+    query ? `显示 ${visible} / ${rows.length} 条` : '';
+}
+
+// ── Phase 4: CSV export ──────────────────────────────────────
+function exportCSV() {
+  const rows = document.querySelectorAll('#sessionTable tr.session-row');
+  let csv = '\uFEFFAgent,模型,状态,Token,成本,耗时,Calls,ROI,分,活跃\n'; // BOM for Excel
+  rows.forEach(row => {
+    if (row.style.display === 'none') return;
+    const cells = row.querySelectorAll('td');
+    const vals = [];
+    for (let i = 1; i < cells.length; i++) {
+      let val = cells[i].textContent.trim().replace(/"/g, '""');
+      vals.push('"' + val + '"');
+    }
+    csv += vals.join(',') + '\n';
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'agent-sessions-' + new Date().toISOString().slice(0,16).replace(/:/g,'-') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ── Phase 5: SVG trend chart rendering ───────────────────────
+function renderTrendChart(containerId, data, type) {
+  const container = document.getElementById(containerId);
+  if (!data || data.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-dim);padding:20px;text-align:center">暂无趋势数据</div>';
+    return;
+  }
+
+  const W = 700, H = 250;
+  const left = 60, right = 20, top = 20, bottom = 35;
+  const chartW = W - left - right;
+  const chartH = H - top - bottom;
+  const barCount = data.length;
+  const barGap = Math.max(4, Math.min(10, (chartW / barCount) * 0.18));
+  const barW = Math.max(3, (chartW - barGap * (barCount + 1)) / barCount);
+
+  const maxVal = type === 'cost'
+    ? Math.max(0.5, ...data.map(d => d.cost))
+    : Math.max(1, ...data.map(d => d.errors || 0));
+
+  // Y-axis ticks and gridlines
+  const yTicks = 4;
+  let yTickHtml = '';
+  for (let i = 0; i <= yTicks; i++) {
+    const val = (maxVal * i / yTicks);
+    const y = top + chartH - (chartH * i / yTicks);
+    yTickHtml += `<text x="${left - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-dim)" font-size="10">${type === 'cost' ? '$' + val.toFixed(2) : val.toFixed(0)}</text>`;
+    if (i > 0) {
+      yTickHtml += `<line x1="${left}" y1="${y}" x2="${W - right}" y2="${y}" stroke="var(--border)" stroke-width="0.5"/>`;
+    }
+  }
+
+  // Bars + date labels
+  let barsHtml = '';
+  data.forEach((d, i) => {
+    const val = type === 'cost' ? d.cost : (d.errors || 0);
+    const barH = maxVal > 0 ? (val / maxVal * chartH) : 0;
+    const x = left + barGap + i * (barW + barGap);
+    const y = top + chartH - Math.max(barH, 0);
+
+    let color;
+    if (type === 'cost') {
+      if (val > 5) color = '#f85149';
+      else if (val > 1) color = '#d2991d';
+      else color = '#3fb950';
+    } else {
+      if (val > 3) color = '#f85149';
+      else if (val > 1) color = '#e06c75';
+      else if (val > 0) color = '#f0883e';
+      else color = '#30363d';
+    }
+
+    const dateLabel = barCount > 14 ? '' : d.date.slice(5); // MM-DD; skip label when too many bars
+    const titleText = type === 'cost'
+      ? `${d.date}: $${val.toFixed(4)} · ${d.tasks} 任务 · ${d.errors || 0} 异常`
+      : `${d.date}: ${d.errors || 0} 异常 / ${d.tasks} 任务`;
+
+    barsHtml += `<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(barH, 1)}" rx="2" fill="${color}" opacity="0.85"><title>${titleText}</title></rect>`;
+    if (dateLabel) {
+      barsHtml += `<text x="${x + barW/2}" y="${H - 8}" text-anchor="middle" fill="var(--text-dim)" font-size="9">${dateLabel}</text>`;
+    }
+  });
+
+  // Source badge
+  let sourceLabel = '';
+  if (window._trendsSource) {
+    const srcColor = window._trendsSource === 'snapshots' ? 'var(--green)' : 'var(--yellow)';
+    sourceLabel = `<text x="${W - right - 4}" y="14" text-anchor="end" fill="${srcColor}" font-size="9">${window._trendsSource}</text>`;
+  }
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:250px;overflow:visible">
+      ${yTickHtml}
+      <line x1="${left}" y1="${top + chartH}" x2="${W - right}" y2="${top + chartH}" stroke="var(--text-dim)" stroke-width="1"/>
+      ${barsHtml}
+      ${sourceLabel}
+    </svg>`;
+}
+
+// ── Phase 5: Load trends data ────────────────────────────────
+async function loadTrends(days) {
+  try {
+    const [costRes, errorRes] = await Promise.all([
+      fetch(`${API_TRENDS}?days=${days}&type=cost`),
+      fetch(`${API_TRENDS}?days=${days}&type=error`)
+    ]);
+    const costData = await costRes.json();
+    const errorData = await errorRes.json();
+
+    window._trendsSource = costData.source;
+    renderTrendChart('costTrendChart', costData.data || [], 'cost');
+
+    if (errorData.data && errorData.data.some(d => (d.errors || 0) > 0)) {
+      renderTrendChart('errorTrendChart', errorData.data, 'error');
+    } else {
+      document.getElementById('errorTrendChart').innerHTML =
+        '<div style="color:var(--text-dim);padding:20px;text-align:center">✅ 近期无异常</div>';
+    }
+
+    currentTrendDays = days;
+
+    // Update active button state
+    document.querySelectorAll('#trendDays .trend-btn').forEach(btn => {
+      btn.classList.toggle('active', parseInt(btn.dataset.days) === days);
+    });
+  } catch (e) {
+    console.error('trends fetch failed:', e);
+    document.getElementById('costTrendChart').innerHTML =
+      '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>';
+    document.getElementById('errorTrendChart').innerHTML =
+      '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>';
+  }
+}
+
+// ── Phase 6: Load alerts ─────────────────────────────────────
+async function loadAlerts() {
+  try {
+    const res = await fetch(`${API_ALERTS}?limit=5`);
+    const data = await res.json();
+    const alerts = data.alerts || [];
+    const container = document.getElementById('alertsList');
+
+    if (!alerts.length) {
+      container.innerHTML = '<div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">✅ 暂无告警</div>';
+      return;
+    }
+
+    let html = '';
+    alerts.forEach(a => {
+      const levelCls = a.level === 'error' ? 'error' : 'warning';
+      const d = new Date(a.time);
+      const timeStr = d.toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12: false });
+      html += `<div class="alert-item">
+        <span class="alert-dot ${levelCls}"></span>
+        <span class="alert-time">${timeStr}</span>
+        <span class="alert-msg">${a.message || '--'}</span>
+      </div>`;
+    });
+    html += `<div class="toolbar" style="margin-top:4px;justify-content:flex-end">
+      <span class="alerts-count">最近 ${alerts.length} / 共 ${data.total} 条</span>
+    </div>`;
+    container.innerHTML = html;
+  } catch (e) {
+    console.error('alerts fetch failed:', e);
+    document.getElementById('alertsList').innerHTML =
+      '<div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">加载失败</div>';
+  }
 }
 
 // ── Phase 1: /api/agent/list ──────────────────────────────────
@@ -200,7 +481,6 @@ async function loadPhase3() {
     renderSessionTableWithRoi(data.tasks || []);
   } catch (e) {
     console.error('ROI endpoint failed, falling back to tasks:', e);
-    // Fallback: ROI card shows placeholder, table uses phase 2 data
     document.getElementById('roiRanking').innerHTML = '<tr><td colspan="4" style="color:var(--text-dim)">ROI 数据加载中…</td></tr>';
   }
 }
@@ -352,6 +632,7 @@ function renderSessionTableWithRoi(sessions) {
   if (!sessions.length) {
     document.getElementById('sessionTable').innerHTML =
       '<tr><td colspan="10" style="color:var(--text-dim)">暂无数据</td></tr>';
+    document.getElementById('filterCount').textContent = '';
     return;
   }
   // Sort by roi desc
@@ -376,6 +657,11 @@ function renderSessionTableWithRoi(sessions) {
   });
   document.getElementById('sessionTable').innerHTML = html;
   window.sessions = sorted;
+
+  // Re-apply active search filter after re-render
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q) applyFilter(q);
+  else document.getElementById('filterCount').textContent = '';
 }
 
 // Phase 2 fallback render
@@ -401,6 +687,11 @@ function renderSessionTable(data) {
   });
   document.getElementById('sessionTable').innerHTML = html;
   window.sessions = sessions;
+
+  // Re-apply active search filter after re-render
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q) applyFilter(q);
+  else document.getElementById('filterCount').textContent = '';
 }
 
 function renderSessionTableLegacy(data) {
@@ -415,29 +706,56 @@ function renderSessionTableLegacy(data) {
       <td>${statusHtml(s.status)}</td>
       <td>${fmtTokens(s.total_tokens)}</td>
       <td class="cost">${fmtCost(s.estimated_cost_usd)}</td>
-      <td>${fmtMs(s.runtime_ms)}</td>
-      <td>--</td>
-      <td style="color:var(--text-dim)">--</td>
-      <td style="color:var(--text-dim)">--</td>
-      <td>${fmtTime(s.ended_at || s.started_at)}</td>
     </tr>`;
     html += `<tr class="detail-row" id="${rowId}-detail"><td colspan="11"><div class="detail-content"></div></td></tr>`;
   });
   document.getElementById('sessionTable').innerHTML = html;
   window.sessions = sessions;
+
+  // Re-apply active search filter after re-render
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q) applyFilter(q);
+  else document.getElementById('filterCount').textContent = '';
 }
+
+// ── Phase 4 + 5: Attach event listeners ──────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  // Search input debounce
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      applyFilter(e.target.value.trim().toLowerCase());
+    }, 300);
+  });
+
+  // CSV export
+  document.getElementById('csvExportBtn').addEventListener('click', exportCSV);
+
+  // Phase 5: Trend day filter buttons
+  document.querySelectorAll('#trendDays .trend-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const days = parseInt(this.dataset.days);
+      loadTrends(days);
+    });
+  });
+});
 
 // ── Init ──────────────────────────────────────────────────────
 async function init() {
   await loadPhase1();
   await loadPhase2();
   await loadPhase3();
+  await loadTrends(currentTrendDays);
+  await loadAlerts();
 }
 init();
 setInterval(async () => {
   await loadPhase1();
   await loadPhase2();
   await loadPhase3();
+  // Refresh trends less aggressively to avoid flicker
+  await loadTrends(currentTrendDays);
+  await loadAlerts();
 }, 5000);
 </script>
 </body>

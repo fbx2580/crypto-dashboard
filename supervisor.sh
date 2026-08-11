@@ -27,6 +27,8 @@ check_server() {
 check_quant() {
   if ! pgrep -f "node quant-server.js" > /dev/null 2>&1; then
     log "🔄 quant-server.js 挂了，重启..."
+    # 先释放端口避免 EADDRINUSE（旧进程 TCP 可能未完全关闭）
+    fuser -k 3002/tcp 2>/dev/null; sleep 2
     cd "$DIR" && nohup node quant-server.js > /tmp/quant-3002.log 2>&1 &
     sleep 2
     if pgrep -f "node quant-server.js" > /dev/null 2>&1; then

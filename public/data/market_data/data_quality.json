@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-08-10T17:55:01.278Z",
+  "timestamp": "2026-08-11T02:55:01.850Z",
   "overall_score": 84,
   "status": "healthy",
   "checks": {
@@ -7,21 +7,21 @@
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 5,
+      "delay": 1,
       "diagnosis": null
     },
     "rss": {
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 3,
+      "delay": 5,
       "diagnosis": null
     },
     "whale": {
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 17,
+      "delay": 5,
       "diagnosis": null
     },
     "eth": {
@@ -31,7 +31,7 @@
         "Alchemy不可达: Request failed with status code 429",
         "建议修复: 检查Alchemy API Key或网络"
       ],
-      "delay": 273298,
+      "delay": 305699,
       "diagnosis": {
         "ok": false,
         "detail": "Alchemy不可达: Request failed with status code 429",
@@ -42,9 +42,9 @@
       "status": "warn",
       "score": 70,
       "errors": [
-        "延迟701748s但诊断通过: Binance API正常"
+        "延迟734149s但诊断通过: Binance API正常"
       ],
-      "delay": 701748,
+      "delay": 734149,
       "diagnosis": {
         "ok": true,
         "detail": "Binance API正常",
@@ -55,9 +55,9 @@
       "status": "warn",
       "score": 70,
       "errors": [
-        "延迟384058s但诊断通过: Binance正常"
+        "延迟416459s但诊断通过: Binance正常"
       ],
-      "delay": 384058,
+      "delay": 416459,
       "diagnosis": {
         "ok": true,
         "detail": "Binance正常",
@@ -68,14 +68,14 @@
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 299,
+      "delay": 300,
       "diagnosis": null
     },
     "alerts_log": {
       "status": "ok",
       "score": 100,
       "errors": [],
-      "delay": 299,
+      "delay": 300,
       "diagnosis": null
     }
   },
@@ -83,7 +83,7 @@
   "errors": [
     "Alchemy不可达: Request failed with status code 429",
     "建议修复: 检查Alchemy API Key或网络",
-    "延迟701748s但诊断通过: Binance API正常",
-    "延迟384058s但诊断通过: Binance正常"
+    "延迟734149s但诊断通过: Binance API正常",
+    "延迟416459s但诊断通过: Binance正常"
   ]
 }

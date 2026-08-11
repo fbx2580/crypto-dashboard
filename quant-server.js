@@ -1,12 +1,15 @@
 /**
  * quant-server.js — Agent monitoring dashboard server
- * Phase 3: +ROI auto-scoring system
+ * Phase 6: +alerts API
  *
  * Serves:
- *   GET /api/agent/list  — existing (Phase 1)
- *   GET /api/agent/tasks  — enriched with calls field (Phase 2)
- *   GET /api/agent/roi    — ROI scoring + ranking (Phase 3)
- *   GET /agent             — static dashboard HTML
+ *   GET /api/agent/list     — existing (Phase 1)
+ *   GET /api/agent/tasks    — enriched with calls field (Phase 2)
+ *   GET /api/agent/roi      — ROI scoring + ranking (Phase 3)
+ *   GET /api/agent/overview — aggregated rollup (Phase 4)
+ *   GET /api/agent/trends   — cost/error daily trends (Phase 5)
+ *   GET /api/agent/alerts   — alert history from log file (Phase 6)
+ *   GET /agent              — static dashboard HTML
  */
 
 const http = require('http');
@@ -17,6 +20,21 @@ const readline = require('readline');
 
 const PORT = process.env.PORT || 3002;
 const AGENTS_DIR = '/root/.openclaw/agents';
+const SNAPSHOT_PATH = '/data/daily-snapshots.json';
+const ALERTS_PATH = '/tmp/tuhasen-alerts.log';
+
+// ── Global crash guards ──────────────────────────────────────
+// Prevent process death from uncaught exceptions/rejections.
+// Log and keep running — the request-level try/catch handles normal errors.
+process.on('uncaughtException', (err) => {
+  console.error('[FATAL] uncaughtException:', err.message, err.stack);
+  // Do NOT process.exit() — let the server survive
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[FATAL] unhandledRejection:', reason);
+  // Do NOT process.exit()
+});
 
 // ── CORS headers ──────────────────────────────────────────────
 function corsHeaders() {
@@ -296,76 +314,426 @@ async function buildRoiResponse(sessions) {
   };
 }
 
+// ── Build /api/agent/overview response (Phase 4) ───────────────
+// Pure computation from session list — no transcript analysis (fast).
+function buildOverviewResponse(sessions) {
+  const statusCounts = { running: 0, done: 0, failed: 0, timeout: 0 };
+  let totalCost = 0;
+  let totalTokens = 0;
+  const agentSet = new Set();
+  const agentCost = {}; // agentId → cost
+
+  for (const s of sessions) {
+    const status = s.status || 'unknown';
+    if (status === 'running') statusCounts.running++;
+    else if (status === 'done') statusCounts.done++;
+    else if (status === 'failed' || status === 'error') statusCounts.failed++;
+    else if (status === 'timeout' || status === 'dead') statusCounts.timeout++;
+    else statusCounts.failed++; // treat unknown as failed
+
+    totalCost += s.estimatedCostUsd || 0;
+    totalTokens += s.totalTokens || 0;
+
+    const agent = s.agentId || 'unknown';
+    agentSet.add(agent);
+    agentCost[agent] = (agentCost[agent] || 0) + (s.estimatedCostUsd || 0);
+  }
+
+  // Find top agent by cost
+  let topAgentName = null;
+  let topAgentCost = 0;
+  for (const [name, cost] of Object.entries(agentCost)) {
+    if (cost > topAgentCost) {
+      topAgentCost = cost;
+      topAgentName = name;
+    }
+  }
+
+  return {
+    total_sessions: sessions.length,
+    running: statusCounts.running,
+    done: statusCounts.done,
+    failed: statusCounts.failed,
+    timeout: statusCounts.timeout,
+    total_cost: parseFloat(totalCost.toFixed(4)),
+    total_tokens: totalTokens,
+    total_calls: null,
+    active_agents: agentSet.size,
+    avg_roi: null,
+    top_agent: topAgentName ? { name: topAgentName, cost: parseFloat(topAgentCost.toFixed(4)) } : null,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+// ── Phase 5: Trends helpers ───────────────────────────────────
+
+// Read daily snapshots (supports JSONL and legacy JSON array format).
+function parseSnapshotsFile(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf-8').trim();
+  if (!raw) return [];
+
+  // Try JSONL format FIRST (one JSON object per line).
+  // Must come before JSON.parse because JSON.parse stops at the first
+  // value — if the file starts with "[]\n{...}" it would parse [] and miss data.
+  const lines = raw.split('\n').filter(l => l.trim());
+  const entries = [];
+  for (const line of lines) {
+    try {
+      const obj = JSON.parse(line);
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        entries.push(obj);
+      }
+      // Skip array-like fragments (e.g. '[]' from legacy header)
+    } catch (_) { /* skip malformed lines */ }
+  }
+  if (entries.length > 0) return entries;
+
+  // Fallback: try legacy single JSON array
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch (_) { /* not valid JSON */ }
+
+  return [];
+}
+
+// Try reading from persisted daily snapshots (P4 output)
+function buildTrendsFromSnapshots(days, type) {
+  try {
+    if (!fs.existsSync(SNAPSHOT_PATH)) return null;
+    const snapshots = parseSnapshotsFile(SNAPSHOT_PATH);
+    if (snapshots.length === 0) return null;
+
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    cutoff.setHours(0, 0, 0, 0);
+
+    const filtered = snapshots.filter(s => new Date(s.date) >= cutoff);
+    const data = filtered.map(s => ({
+      date: s.date,
+      cost: parseFloat((s.total_cost || 0).toFixed(4)),
+      tasks: s.total_sessions || 0,
+      errors: s.failed || 0,
+    }));
+
+    return { type, data, source: 'snapshots' };
+  } catch (e) {
+    console.error('[trends] snapshot read failed:', e.message);
+    return null;
+  }
+}
+
+// Fallback: aggregate live session data by date
+function buildTrendsFromSessions(sessions, days, type) {
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - days);
+  cutoff.setHours(0, 0, 0, 0);
+
+  const dayMap = {};
+
+  for (const s of sessions) {
+    if (!s.startedAt) continue;
+    const d = new Date(s.startedAt);
+    if (d < cutoff) continue;
+
+    const dateKey = d.toISOString().slice(0, 10);
+    if (!dayMap[dateKey]) {
+      dayMap[dateKey] = { cost: 0, tasks: 0, errors: 0 };
+    }
+    dayMap[dateKey].tasks++;
+    dayMap[dateKey].cost += s.estimatedCostUsd || 0;
+    if (s.status === 'failed' || s.status === 'error' || s.status === 'timeout') {
+      dayMap[dateKey].errors++;
+    }
+  }
+
+  // Fill all dates in range (including zeros), ascending order
+  const data = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - i);
+    const dateKey = dt.toISOString().slice(0, 10);
+    const entry = dayMap[dateKey] || { cost: 0, tasks: 0, errors: 0 };
+    data.push({
+      date: dateKey,
+      cost: parseFloat(entry.cost.toFixed(4)),
+      tasks: entry.tasks,
+      errors: entry.errors,
+    });
+  }
+
+  return { type, data, source: 'live' };
+}
+
+// ── Phase 6: Alerts parser ────────────────────────────────────
+
+// Build a single alert entry from a timestamp and accumulated message lines
+function buildAlertEntry(timeStr, lines) {
+  const fullText = lines.join(' ');
+  let level = 'warning';
+  if (/🔴|❌/u.test(fullText)) level = 'error';
+  else if (/⚠️|🟡/u.test(fullText)) level = 'warning';
+
+  // Strip noisy headers to get a readable message
+  let message = fullText
+    // Remove "🚨 [Category] 异常 — YYYY-MM-DD HH:MM:SS" style headers
+    .replace(/^🚨\s*\[[\u4e00-\u9fa5\w]+\]\s*(?:异常|告警)?\s*[—–-]?\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s*/u, '')
+    // Remove "🚨 TUHASEN 巡检告警 YYYY-MM-DD HH:MM:SS" style headers
+    .replace(/^🚨\s*TUHASEN\s*\S*\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s*/u, '')
+    // Collapse whitespace
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (message.length > 300) message = message.substring(0, 297) + '...';
+
+  return {
+    time: new Date(timeStr.replace(' ', 'T') + ':00Z').toISOString(),
+    level,
+    message: message || fullText.substring(0, 300),
+  };
+}
+
+// Parse the alerts log file and return alert entries
+function parseAlertsFile(filePath) {
+  const alerts = [];
+  if (!fs.existsSync(filePath)) return alerts;
+
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const lines = raw.split('\n');
+  const tsRegex = /(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})/;
+
+  let currentTime = null;
+  let currentLines = [];
+
+  for (const line of lines) {
+    const match = line.match(tsRegex);
+    if (match) {
+      // Flush previous alert block
+      if (currentTime && currentLines.length > 0) {
+        alerts.push(buildAlertEntry(currentTime, currentLines));
+      }
+      currentTime = match[1];
+      currentLines = [line.trim()];
+    } else if (line.trim()) {
+      currentLines.push(line.trim());
+    } else if (currentLines.length > 1) {
+      // Blank line signals end of block
+      if (currentTime) {
+        alerts.push(buildAlertEntry(currentTime, currentLines));
+      }
+      currentTime = null;
+      currentLines = [];
+    }
+  }
+  // Don't forget the last block
+  if (currentTime && currentLines.length > 0) {
+    alerts.push(buildAlertEntry(currentTime, currentLines));
+  }
+
+  // Sort newest first
+  alerts.sort((a, b) => b.time.localeCompare(a.time));
+  return alerts;
+}
+
+// ── Request handler (sync wrapper with outer try/catch) ───────
+async function handleRequest(req, res) {
+  try {
+    // Handle CORS preflight
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, corsHeaders());
+      return res.end();
+    }
+
+    const url = new URL(req.url, `http://localhost:${PORT}`);
+    const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
+
+    // ── /api/agent/list ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/list') {
+      try {
+        const sessions = fetchSessionsList();
+        const data = buildListResponse(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/agent/tasks (Phase 2) ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/tasks') {
+      try {
+        const sessions = fetchSessionsList();
+        const data = await buildTasksResponse(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/agent/roi (Phase 3) ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/roi') {
+      try {
+        const sessions = fetchSessionsList();
+        const data = await buildRoiResponse(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/agent/overview (Phase 4) ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/overview') {
+      try {
+        const sessions = fetchSessionsList();
+        const data = buildOverviewResponse(sessions);
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/agent/trends (Phase 5) ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/trends') {
+      try {
+        const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10)));
+        const type = url.searchParams.get('type') || 'cost';
+
+        // Prefer persisted snapshots (fast, no CLI); fall back to live aggregation
+        let result = buildTrendsFromSnapshots(days, type);
+        if (!result) {
+          const sessions = fetchSessionsList();
+          result = buildTrendsFromSessions(sessions, days, type);
+        }
+
+        result.updated_at = new Date().toISOString();
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(result, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/agent/alerts (Phase 6) ──
+    if (req.method === 'GET' && url.pathname === '/api/agent/alerts') {
+      try {
+        const limit = Math.max(1, Math.min(500, parseInt(url.searchParams.get('limit') || '20', 10)));
+        const alerts = parseAlertsFile(ALERTS_PATH);
+        const total = alerts.length;
+        const paged = alerts.slice(0, limit);
+
+        res.writeHead(200, headers);
+        res.end(JSON.stringify({
+          alerts: paged,
+          total,
+          source: 'tuhasen-alerts.log',
+          updated_at: new Date().toISOString(),
+        }, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({
+          error: err.message,
+          alerts: [],
+          total: 0,
+          source: 'tuhasen-alerts.log',
+          updated_at: new Date().toISOString(),
+        }));
+      }
+      return;
+    }
+
+    // ── /agent ── serve agent.html
+    if (req.method === 'GET' && url.pathname === '/agent') {
+      try {
+        const htmlPath = path.join(__dirname, 'agent.html');
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
+        res.end(html);
+      } catch (err) {
+        res.writeHead(404, headers);
+        res.end(JSON.stringify({ error: 'agent.html not found' }));
+      }
+      return;
+    }
+
+    // ── /api/status ── health check (fast: reads snapshot file, no CLI execSync)
+    if (req.method === 'GET' && url.pathname === '/api/status') {
+      try {
+        let sessionCount = 0;
+        const snapshotData = parseSnapshotsFile(SNAPSHOT_PATH);
+        if (snapshotData.length > 0) {
+          sessionCount = snapshotData.reduce((sum, s) => sum + (s.session_count || 0), 0);
+        }
+        res.writeHead(200, headers);
+        res.end(JSON.stringify({
+          status: 'ok',
+          uptime: process.uptime(),
+          pid: process.pid,
+          sessions: sessionCount,
+          now: new Date().toISOString()
+        }, null, 2));
+      } catch (err) {
+        res.writeHead(200, headers);
+        res.end(JSON.stringify({
+          status: 'degraded',
+          uptime: process.uptime(),
+          pid: process.pid,
+          error: err.message,
+          now: new Date().toISOString()
+        }, null, 2));
+      }
+      return;
+    }
+
+    // ── 404 ──
+    res.writeHead(404, headers);
+    res.end(JSON.stringify({ error: 'not found' }));
+  } catch (outerErr) {
+    // Catch-all for errors outside per-route try/catch (e.g. URL parsing failure)
+    console.error('[handler] outer error:', outerErr.message);
+    try {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json', ...corsHeaders() });
+      }
+      res.end(JSON.stringify({ error: 'internal server error' }));
+    } catch (_) { /* response already sent or socket closed */ }
+  }
+}
+
 // ── HTTP Server ────────────────────────────────────────────────
-const server = http.createServer(async (req, res) => {
-  // Handle CORS preflight
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204, corsHeaders());
-    return res.end();
-  }
-
-  const url = new URL(req.url, `http://localhost:${PORT}`);
-  const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
-
-  // ── /api/agent/list ──
-  if (req.method === 'GET' && url.pathname === '/api/agent/list') {
+const server = http.createServer((req, res) => {
+  // Wrap async handler; .catch() prevents unhandled rejections
+  handleRequest(req, res).catch(err => {
+    console.error('[server] async handler rejection:', err.message);
     try {
-      const sessions = fetchSessionsList();
-      const data = buildListResponse(sessions);
-      res.writeHead(200, headers);
-      res.end(JSON.stringify(data, null, 2));
-    } catch (err) {
-      res.writeHead(500, headers);
-      res.end(JSON.stringify({ error: err.message }));
-    }
-    return;
-  }
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json', ...corsHeaders() });
+      }
+      res.end(JSON.stringify({ error: 'internal error' }));
+    } catch (_) { /* best effort */ }
+  });
+});
 
-  // ── /api/agent/tasks (Phase 2) ──
-  if (req.method === 'GET' && url.pathname === '/api/agent/tasks') {
-    try {
-      const sessions = fetchSessionsList();
-      const data = await buildTasksResponse(sessions);
-      res.writeHead(200, headers);
-      res.end(JSON.stringify(data, null, 2));
-    } catch (err) {
-      res.writeHead(500, headers);
-      res.end(JSON.stringify({ error: err.message }));
-    }
-    return;
+// Prevent crash on listen errors (e.g. port already in use)
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error('[quant-server] Port', PORT, 'already in use — is another instance running?');
+    console.error('[quant-server] Kill it: fuser -k', PORT + '/tcp');
+  } else {
+    console.error('[quant-server] server error:', err.message);
   }
-
-  // ── /api/agent/roi (Phase 3) ──
-  if (req.method === 'GET' && url.pathname === '/api/agent/roi') {
-    try {
-      const sessions = fetchSessionsList();
-      const data = await buildRoiResponse(sessions);
-      res.writeHead(200, headers);
-      res.end(JSON.stringify(data, null, 2));
-    } catch (err) {
-      res.writeHead(500, headers);
-      res.end(JSON.stringify({ error: err.message }));
-    }
-    return;
-  }
-
-  // ── /agent ── serve agent.html
-  if (req.method === 'GET' && url.pathname === '/agent') {
-    try {
-      const htmlPath = path.join(__dirname, 'agent.html');
-      const html = fs.readFileSync(htmlPath, 'utf-8');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
-      res.end(html);
-    } catch (err) {
-      res.writeHead(404, headers);
-      res.end(JSON.stringify({ error: 'agent.html not found' }));
-    }
-    return;
-  }
-
-  // ── 404 ──
-  res.writeHead(404, headers);
-  res.end(JSON.stringify({ error: 'not found' }));
 });
 
 server.listen(PORT, () => {
@@ -373,6 +741,9 @@ server.listen(PORT, () => {
   console.log(`[quant-server] endpoints:`);
   console.log(`  GET /api/agent/list`);
   console.log(`  GET /api/agent/tasks`);
-  console.log(`  GET /api/agent/roi    (Phase 3)`);
+  console.log(`  GET /api/agent/roi     (Phase 3)`);
+  console.log(`  GET /api/agent/overview (Phase 4)`);
+  console.log(`  GET /api/agent/trends   (Phase 5)`);
+  console.log(`  GET /api/agent/alerts   (Phase 6)`);
   console.log(`  GET /agent`);
 });
