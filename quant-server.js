@@ -172,7 +172,7 @@ function buildListResponse(sessions) {
     agent: s.agentId || null,
     model: s.model || null,
     total_tokens: s.totalTokens ?? null,
-    estimated_cost_usd: s.estimatedCostUsd ?? null,
+    estimated_cost_usd: s.estimatedCostUsd ?? (s.totalTokens ? estimateCostFromTokens(s.totalTokens) : null),
     status: s.status || null,
     started_at: s.startedAt || null,
     ended_at: s.endedAt || null,
@@ -416,6 +416,7 @@ function parseSnapshotsFile(filePath) {
 
 // Try reading from persisted daily snapshots (P4 output)
 // Snapshots use fields: tasks, ranking  (NOT total_cost/total_sessions/failed)
+// Periodic snapshots are aggregated by date (max value per day) with missing-date fill
 function buildTrendsFromSnapshots(days, type) {
   try {
     if (!fs.existsSync(SNAPSHOT_PATH)) return null;
@@ -429,13 +430,31 @@ function buildTrendsFromSnapshots(days, type) {
     cutoff.setDate(cutoff.getDate() - days);
     cutoff.setHours(0, 0, 0, 0);
 
-    const filtered = snapshots.filter(s => new Date(s.date) >= cutoff);
-    const data = filtered.map(s => ({
-      date: s.date ? s.date.slice(0, 10) : '',
-      cost: 0,
-      tasks: s.tasks || 0,
-      errors: s.failed || 0,
-    }));
+    // Aggregate periodic snapshots by date (snapshots are cumulative within the same day)
+    const dayMap = {};
+    for (const s of snapshots) {
+      const d = new Date(s.date);
+      if (isNaN(d.getTime()) || d < cutoff) continue;
+      const dateKey = d.toISOString().slice(0, 10);
+      if (!dayMap[dateKey]) dayMap[dateKey] = { tasks: 0, errors: 0 };
+      dayMap[dateKey].tasks = Math.max(dayMap[dateKey].tasks, s.tasks || 0);
+      dayMap[dateKey].errors = Math.max(dayMap[dateKey].errors, s.failed || 0);
+    }
+
+    // Fill all dates in range (including zeros), ascending order
+    const data = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() - i);
+      const dateKey = dt.toISOString().slice(0, 10);
+      const entry = dayMap[dateKey] || { tasks: 0, errors: 0 };
+      data.push({
+        date: dateKey,
+        cost: 0, // snapshots never have cost data
+        tasks: entry.tasks,
+        errors: entry.errors,
+      });
+    }
 
     return { type, data, source: 'snapshots' };
   } catch (e) {
@@ -509,7 +528,7 @@ function buildAlertEntry(timeStr, lines) {
   if (message.length > 300) message = message.substring(0, 297) + '...';
 
   return {
-    time: new Date(timeStr.replace(' ', 'T') + ':00Z').toISOString(),
+    time: new Date(timeStr.replace(' ', 'T') + 'Z').toISOString(),
     level,
     message: message || fullText.substring(0, 300),
   };
