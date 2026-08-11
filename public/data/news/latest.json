@@ -1,6 +1,78 @@
 {
   "items": [
     {
+      "s": "A $2 trillion asset class is getting a new blockchain rail",
+      "t": "2026-08-11T07:19:09.000Z",
+      "ts": 1786432749,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/emb-7-00-utc-a-usd2-trillion-asset-class-is-getting-a-new-blockchain-rail",
+      "s_cn": "2万亿美元的资产类别正在获得新的区块链轨道",
+      "_ts": 1786432780220
+    },
+    {
+      "s": "Wall Street giants hand Nvidia $500bn to fund boom in AI projects",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "华尔街巨头向英伟达提供 5000 亿美元资金，资助人工智能项目的繁荣",
+      "_ts": 1786430898335
+    },
+    {
+      "s": "Nvidia gets $500bn from major investors to develop AI projects",
+      "t": "2026-08-10T22:31:42.000Z",
+      "ts": 1786401102,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "Nvidia 从主要投资者处获得 5000 亿美元用于开发 AI 项目",
+      "_ts": 1786430601253
+    },
+    {
+      "s": "Bitcoin Miner Riot Secures Massive Deal With Anthropic",
+      "t": "2026-08-11T06:20:04.000Z",
+      "ts": 1786429204,
+      "src": "U.Today",
+      "link": "https://u.today/bitcoin-miner-riot-secures-massive-deal-with-anthropic",
+      "s_cn": "比特币矿工 Riot 与 Anthropic 达成大规模交易",
+      "_ts": 1786430106799
+    },
+    {
+      "s": "South Korea drops Travel Rule threshold for crypto transfers",
+      "t": "2026-08-11T06:28:16.000Z",
+      "ts": 1786429696,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/south-korea-travel-rule-threshold-crypto-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "韩国降低了加密货币转账的旅行规则门槛",
+      "_ts": 1786429904212
+    },
+    {
+      "s": "BTCPay offers $190,000 bounty after bitcoin payment servers drained in exploit",
+      "t": "2026-08-11T06:19:07.000Z",
+      "ts": 1786429147,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/btcpay-offers-usd190-000-bounty-after-bitcoin-payment-servers-drained-in-exploit",
+      "s_cn": "比特币支付服务器因漏洞被耗尽后，BTCPay 悬赏 19 万美元",
+      "_ts": 1786429166743
+    },
+    {
+      "s": "Tron USDT supply hits $87.9B as transfers reach $2.1T in Q2: Messari",
+      "t": "2026-08-10T19:47:01.000Z",
+      "ts": 1786391221,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/tron-usdt-supply-hits-879b-as-transfers-reach-21t-in-q2-messari?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Messari：第二季度转账达到 $2.1T，Tron USDT 供应量达到 $87.9B",
+      "_ts": 1786428398533
+    },
+    {
+      "s": "Payments platform Decta explores stablecoin-enabled treasury settlement",
+      "t": "2026-08-11T06:00:00.000Z",
+      "ts": 1786428000,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/payments-platform-decta-explores-stablecoin-enabled-treasury-settlement?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "支付平台 Decta 探索支持稳定币的国库结算",
+      "_ts": 1786428099891
+    },
+    {
       "s": "Bitcoin’s BIP-110 fork is 300 blocks behind BTC and six years from fixing itself",
       "t": "2026-08-11T05:26:37.000Z",
       "ts": 1786425997,
@@ -4426,80 +4498,8 @@
       "link": "https://cointelegraph.com/news/boerse-stuttgart-digital-tradias-european-crypto-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "s_cn": "Boerse Stuttgart Digital 与 Tradias 完成欧洲加密货币合并",
       "_ts": 1785920183884
-    },
-    {
-      "s": "Farmers warn shoppers face smaller and more expensive vegetables due to hot weather",
-      "t": "2026-08-05T08:53:01.000Z",
-      "ts": 1785919981,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c4gwv9590xeo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "农民警告说，由于天气炎热，购物者将面临更小、更贵的蔬菜",
-      "_ts": 1785920174723
-    },
-    {
-      "s": "MiCA list expands with 12 companies in fourth post-deadline update",
-      "t": "2026-08-05T08:25:34.000Z",
-      "ts": 1785918334,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/mica-register-casps-fourth-post-deadline-update?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "MiCA 名单在截止日期后的第四次更新中增加了 12 家公司",
-      "_ts": 1785918981771
-    },
-    {
-      "s": "Silent Giant Tron (TRX) Breaks 15 Billion Threshold, Leaving More Popular Chains Behind",
-      "t": "2026-08-05T08:25:00.000Z",
-      "ts": 1785918300,
-      "src": "U.Today",
-      "link": "https://u.today/silent-giant-tron-trx-breaks-15-billion-threshold-leaving-more-popular-chains-behind",
-      "s_cn": "沉默巨人波场（TRX）突破 150 亿大关，将更多热门链抛在后面",
-      "_ts": 1785918969290
-    },
-    {
-      "s": "Taiwan plans Travel Rule for domestic crypto transfers from October",
-      "t": "2026-08-05T08:21:54.000Z",
-      "ts": 1785918114,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/taiwan-crypto-travel-rule-domestic-vasp-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "台湾计划从 10 月开始实施国内加密货币转移旅行规则",
-      "_ts": 1785918676000
-    },
-    {
-      "s": "SpaceX shares sink after first earnings report reveals huge AI spending plans",
-      "t": "2026-08-05T08:18:03.000Z",
-      "ts": 1785917883,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c0qvpveg20vo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "首次财报披露巨额人工智能支出计划后 SpaceX 股价下跌",
-      "_ts": 1785917923169
-    },
-    {
-      "s": "Fashion brand Jaded has ad banned for 'glamorising smoking'",
-      "t": "2026-08-04T23:20:12.000Z",
-      "ts": 1785885612,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/cly843vd3jmo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "时尚品牌 Jaded 因“美化吸烟”而被禁广告",
-      "_ts": 1785916793475
-    },
-    {
-      "s": "The worst chart for bitcoin bulls right now",
-      "t": "2026-08-05T07:54:22.000Z",
-      "ts": 1785916462,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/markets/2026/08/05/the-worst-chart-for-bitcoin-bulls-right-now",
-      "s_cn": "目前比特币多头最糟糕的图表",
-      "_ts": 1785916501930
-    },
-    {
-      "s": "How tech is helping in the battle against wildfires",
-      "t": "2026-08-04T23:21:47.000Z",
-      "ts": 1785885707,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c62enveg1dpo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "科技如何帮助扑灭野火",
-      "_ts": 1785915980237
     }
   ],
-  "updated": 1786428001049,
+  "updated": 1786435200876,
   "sources": 6
 }

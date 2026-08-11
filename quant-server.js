@@ -136,8 +136,8 @@ function countCalls(transcriptPath) {
 //   加分: 有代码产出(write/edit) +2 / 快(<2min) +1
 //   扣分: calls>50 -1
 //   上限 10, 下限 0
-//   ROI = value_score / max(cost, 0.01)
-function computeScore(status, estimatedCostUsd, runtimeMs, calls, hasCodeOutput) {
+//   ROI = value_score / cost (min floor $0.50, token-based fallback)
+function computeScore(status, estimatedCostUsd, runtimeMs, calls, hasCodeOutput, totalTokens) {
   let score = 0;
 
   // Base score by status
@@ -157,8 +157,8 @@ function computeScore(status, estimatedCostUsd, runtimeMs, calls, hasCodeOutput)
   // Cap to [0, 10]
   score = Math.max(0, Math.min(10, score));
 
-  // ROI = value_score / max(cost, 0.01)
-  const cost = Math.max(estimatedCostUsd || 0, 0.01);
+  // ROI = value_score / cost (null-protection: floor at $0.50, fall back to token estimate)
+  const cost = Math.max(estimatedCostUsd ?? (totalTokens ? (totalTokens / 1e6 * 0.5) : 0.5), 0.5);
   const roi = parseFloat((score / cost).toFixed(2));
 
   return { value_score: score, roi };
@@ -172,7 +172,7 @@ function buildListResponse(sessions) {
     agent: s.agentId || null,
     model: s.model || null,
     total_tokens: s.totalTokens ?? null,
-    estimated_cost_usd: s.estimatedCostUsd ?? (s.totalTokens ? estimateCostFromTokens(s.totalTokens) : null),
+    estimated_cost_usd: s.estimatedCostUsd ?? (s.totalTokens ? estimateCostFromTokens(s.totalTokens, s.model || s.agentId) : null),
     status: s.status || null,
     started_at: s.startedAt || null,
     ended_at: s.endedAt || null,
@@ -193,7 +193,7 @@ function buildListResponse(sessions) {
     }
     agentMap[key].count++;
     // Use estimatedCostUsd if available, otherwise estimate from tokens
-    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens, s.model || s.agentId);
     agentMap[key].total_cost_usd += cost;
     if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
   }
@@ -241,7 +241,7 @@ async function buildTasksResponse(sessions) {
     }
     agentMap[key].count++;
     // Use estimatedCostUsd if available, otherwise estimate from tokens
-    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens, s.model || s.agentId);
     agentMap[key].total_cost_usd += cost;
     if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
   }
@@ -268,7 +268,8 @@ async function buildRoiResponse(sessions) {
         s.estimatedCostUsd,
         s.runtimeMs,
         calls,
-        hasCodeOutput
+        hasCodeOutput,
+        s.totalTokens
       );
       return {
         session_id: s.sessionId || null,
@@ -321,11 +322,25 @@ async function buildRoiResponse(sessions) {
   };
 }
 
-// ── Estimate USD cost from token count ─────────────────────────
-// 不自己瞎猜。OpenClaw 原生 estimatedCostUsd 基于真实 API 计费。
-// running 状态 session 的 cost 为 0，前端通过 cost_is_partial 标记知晓。
-function estimateCostFromTokens(tokens) {
-  return 0;
+// ── Model-based token cost estimation ─────────────────────────
+// Fallback rates (USD per 1M input tokens). These are approximate
+// estimates; OpenClaw native estimatedCostUsd is preferred when available.
+const MODEL_BASE_RATE = {
+  'deepseek': 0.50,       // deepseek-v4-pro ~$0.50-$0.75/1M input
+  'claude': 3.00,         // claude-sonnet-5 ~$3/1M input
+  'gpt': 5.00,            // gpt-5.6-sol ~$5/1M input
+  'gemini': 0.15,         // gemini-3.6-flash ~$0.15/1M input
+  'default': 0.50,
+};
+
+function estimateCostFromTokens(tokens, model) {
+  if (!tokens) return 0;
+  const modelLower = (model || '').toLowerCase();
+  let rate = MODEL_BASE_RATE.default;
+  for (const [key, r] of Object.entries(MODEL_BASE_RATE)) {
+    if (key !== 'default' && modelLower.includes(key)) { rate = r; break; }
+  }
+  return parseFloat((tokens / 1e6 * rate).toFixed(6));
 }
 
 // ── Build /api/agent/overview response (Phase 4) ───────────────
@@ -346,7 +361,7 @@ function buildOverviewResponse(sessions) {
     else statusCounts.failed++; // treat unknown as failed
 
     // Use estimatedCostUsd if available, otherwise estimate from tokens
-    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens, s.model || s.agentId);
     totalCost += cost;
     totalTokens += s.totalTokens || 0;
 

@@ -1,6 +1,46 @@
 {
-  "updated": 1786426252868,
+  "updated": 1786432918519,
   "alerts": [
+    {
+      "ts": 1786432749,
+      "detected": 1786432918518,
+      "src": "CoinDesk",
+      "title": "2万亿美元的资产类别正在获得新的区块链轨道",
+      "orig": "A $2 trillion asset class is getting a new blockchain rail",
+      "link": "https://www.coindesk.com/markets/2026/08/11/emb-7-00-utc-a-usd2-trillion-asset-class-is-getting-a-new-blockchain-rail"
+    },
+    {
+      "ts": 1786429204,
+      "detected": 1786430217139,
+      "src": "U.Today",
+      "title": "比特币矿工 Riot 与 Anthropic 达成大规模交易",
+      "orig": "Bitcoin Miner Riot Secures Massive Deal With Anthropic",
+      "link": "https://u.today/bitcoin-miner-riot-secures-massive-deal-with-anthropic"
+    },
+    {
+      "ts": 1786429696,
+      "detected": 1786430037183,
+      "src": "CoinTelegraph",
+      "title": "韩国降低了加密货币转账的旅行规则门槛",
+      "orig": "South Korea drops Travel Rule threshold for crypto transfers",
+      "link": "https://cointelegraph.com/news/south-korea-travel-rule-threshold-crypto-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786429147,
+      "detected": 1786429316573,
+      "src": "CoinDesk",
+      "title": "比特币支付服务器因漏洞被耗尽后，BTCPay 悬赏 19 万美元",
+      "orig": "BTCPay offers $190,000 bounty after bitcoin payment servers drained in exploit",
+      "link": "https://www.coindesk.com/markets/2026/08/11/btcpay-offers-usd190-000-bounty-after-bitcoin-payment-servers-drained-in-exploit"
+    },
+    {
+      "ts": 1786428000,
+      "detected": 1786428234146,
+      "src": "CoinTelegraph",
+      "title": "支付平台 Decta 探索支持稳定币的国库结算",
+      "orig": "Payments platform Decta explores stablecoin-enabled treasury settlement",
+      "link": "https://cointelegraph.com/news/payments-platform-decta-explores-stablecoin-enabled-treasury-settlement?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786425997,
       "detected": 1786426252868,
@@ -360,46 +400,6 @@
       "title": "以太坊的下一个时代：Vitalik Buterin 通过新路线图瞄准量子安全、人工智能和一流隐私",
       "orig": "Ethereum's Next Era: Vitalik Buterin Targets Quantum Safety, AI, and First-Class Privacy With New Roadmap",
       "link": "https://u.today/ethereums-next-era-vitalik-buterin-targets-quantum-safety-ai-and-first-class-privacy-with-new"
-    },
-    {
-      "ts": 1786374134,
-      "detected": 1786374387142,
-      "src": "CoinDesk",
-      "title": "Grayscale 悄悄放弃了 Cardano、Polkadot 和 Hedera ETF 计划",
-      "orig": "Grayscale quietly drops Cardano, Polkadot and Hedera ETF plans",
-      "link": "https://www.coindesk.com/business/2026/08/10/grayscale-quietly-drops-cardano-polkadot-and-hedera-etf-plans"
-    },
-    {
-      "ts": 1786374204,
-      "detected": 1786374387142,
-      "src": "CNBC",
-      "title": "随着安全问题的加剧，美国卫生与公众服务部采取措施加强对食品成分的监管",
-      "orig": "HHS moves to tighten oversight of food ingredients as safety concerns mount",
-      "link": "https://www.cnbc.com/2026/08/10/hhs-makes-announcements-on-gras-ultraprocessed-food.html"
-    },
-    {
-      "ts": 1786374187,
-      "detected": 1786374208260,
-      "src": "Decrypt",
-      "title": "OpenAI 称其下一代人工智能模型 Astra 可能太危险，暂停开发",
-      "orig": "OpenAI Says Its Next AI Model Astra May Be Too Dangerous, Pauses Development",
-      "link": "https://decrypt.co/375210/openai-pause-astra-ai-model-critical-cyber-capabilities"
-    },
-    {
-      "ts": 1786372455,
-      "detected": 1786373307482,
-      "src": "U.Today",
-      "title": "7,975% 的利润转移：后中本时代时代鲸鱼将休眠的比特币 (BTC) 转移到新的钱包标准",
-      "orig": "7,975% Profit on Move: Post-Satoshi Era Whale Shifts Dormant Bitcoin (BTC) to New Wallet Standard",
-      "link": "https://u.today/7975-profit-on-move-post-satoshi-era-whale-shifts-dormant-bitcoin-btc-to-new-wallet-standard"
-    },
-    {
-      "ts": 1786372200,
-      "detected": 1786372407304,
-      "src": "CoinDesk",
-      "title": "Solana 贷款巨头 Jupiter 现在让同样的美元赚取两倍的收入",
-      "orig": "Solana lending giant Jupiter now lets the same dollar earn twice",
-      "link": "https://www.coindesk.com/markets/2026/08/10/solana-lending-giant-jupiter-now-lets-the-same-dollar-earn-twice"
     }
   ]
 }
