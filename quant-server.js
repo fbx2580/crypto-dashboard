@@ -9,6 +9,8 @@
  *   GET /api/agent/overview — aggregated rollup (Phase 4)
  *   GET /api/agent/trends   — cost/error daily trends (Phase 5)
  *   GET /api/agent/alerts   — alert history from log file (Phase 6)
+ *   GET /                    — monitor dashboard (public-quant/index.html)
+ *   GET /api/monitor         — system monitor JSON (processes, freshness, volumes)
  *   GET /agent              — static dashboard HTML
  */
 
@@ -22,6 +24,7 @@ const PORT = process.env.PORT || 3002;
 const AGENTS_DIR = '/root/.openclaw/agents';
 const SNAPSHOT_PATH = '/data/daily-snapshots.json';
 const ALERTS_PATH = '/tmp/tuhasen-alerts.log';
+const DATA_DIR = path.join(__dirname, 'public', 'data');
 
 // ── Global crash guards ──────────────────────────────────────
 // Prevent process death from uncaught exceptions/rejections.
@@ -189,7 +192,9 @@ function buildListResponse(sessions) {
       agentMap[key] = { agent: key, count: 0, total_cost_usd: 0, error_count: 0 };
     }
     agentMap[key].count++;
-    if (s.estimatedCostUsd) agentMap[key].total_cost_usd += s.estimatedCostUsd;
+    // Use estimatedCostUsd if available, otherwise estimate from tokens
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    agentMap[key].total_cost_usd += cost;
     if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
   }
   const groups = Object.values(agentMap);
@@ -235,7 +240,9 @@ async function buildTasksResponse(sessions) {
       agentMap[key] = { agent: key, count: 0, total_cost_usd: 0, total_calls: 0, error_count: 0 };
     }
     agentMap[key].count++;
-    if (s.estimatedCostUsd) agentMap[key].total_cost_usd += s.estimatedCostUsd;
+    // Use estimatedCostUsd if available, otherwise estimate from tokens
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    agentMap[key].total_cost_usd += cost;
     if (s.status === 'failed' || s.status === 'error') agentMap[key].error_count++;
   }
   for (const item of enriched) {
@@ -314,6 +321,14 @@ async function buildRoiResponse(sessions) {
   };
 }
 
+// ── Estimate USD cost from token count ─────────────────────────
+// Fallback when estimatedCostUsd is missing from CLI output.
+// Rough average: ~$0.25 per 1M tokens (DeepSeek / mixed providers)
+function estimateCostFromTokens(tokens) {
+  if (!tokens) return 0;
+  return parseFloat((tokens / 1000000 * 0.25).toFixed(6));
+}
+
 // ── Build /api/agent/overview response (Phase 4) ───────────────
 // Pure computation from session list — no transcript analysis (fast).
 function buildOverviewResponse(sessions) {
@@ -331,12 +346,14 @@ function buildOverviewResponse(sessions) {
     else if (status === 'timeout' || status === 'dead') statusCounts.timeout++;
     else statusCounts.failed++; // treat unknown as failed
 
-    totalCost += s.estimatedCostUsd || 0;
+    // Use estimatedCostUsd if available, otherwise estimate from tokens
+    const cost = s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
+    totalCost += cost;
     totalTokens += s.totalTokens || 0;
 
     const agent = s.agentId || 'unknown';
     agentSet.add(agent);
-    agentCost[agent] = (agentCost[agent] || 0) + (s.estimatedCostUsd || 0);
+    agentCost[agent] = (agentCost[agent] || 0) + cost;
   }
 
   // Find top agent by cost
@@ -398,11 +415,15 @@ function parseSnapshotsFile(filePath) {
 }
 
 // Try reading from persisted daily snapshots (P4 output)
+// Snapshots use fields: tasks, ranking  (NOT total_cost/total_sessions/failed)
 function buildTrendsFromSnapshots(days, type) {
   try {
     if (!fs.existsSync(SNAPSHOT_PATH)) return null;
     const snapshots = parseSnapshotsFile(SNAPSHOT_PATH);
     if (snapshots.length === 0) return null;
+
+    // Snapshots have no cost data → return null for cost type, forcing live fallback
+    if (type === 'cost') return null;
 
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - days);
@@ -410,9 +431,9 @@ function buildTrendsFromSnapshots(days, type) {
 
     const filtered = snapshots.filter(s => new Date(s.date) >= cutoff);
     const data = filtered.map(s => ({
-      date: s.date,
-      cost: parseFloat((s.total_cost || 0).toFixed(4)),
-      tasks: s.total_sessions || 0,
+      date: s.date ? s.date.slice(0, 10) : '',
+      cost: 0,
+      tasks: s.tasks || 0,
       errors: s.failed || 0,
     }));
 
@@ -441,7 +462,8 @@ function buildTrendsFromSessions(sessions, days, type) {
       dayMap[dateKey] = { cost: 0, tasks: 0, errors: 0 };
     }
     dayMap[dateKey].tasks++;
-    dayMap[dateKey].cost += s.estimatedCostUsd || 0;
+    // Use estimatedCostUsd if available, otherwise estimate from tokens
+    dayMap[dateKey].cost += s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
     if (s.status === 'failed' || s.status === 'error' || s.status === 'timeout') {
       dayMap[dateKey].errors++;
     }
@@ -535,6 +557,94 @@ function parseAlertsFile(filePath) {
   return alerts;
 }
 
+// ── Build /api/monitor response ────────────────────────────────
+function buildMonitorResponse() {
+  // 1. Process checks
+  const procs = [
+    { name: 'rt-daemon', pid: 0, status: 'dead', uptime: '' },
+    { name: 'jin10-scraper', pid: 0, status: 'dead', uptime: '' },
+    { name: 'supervisor', pid: 0, status: 'dead', uptime: '' },
+    { name: 'quant-server', pid: 0, status: 'dead', uptime: '' },
+  ];
+  for (const p of procs) {
+    try {
+      const out = execSync(`pgrep -f '${p.name}' | head -1`, { encoding: 'utf8', timeout: 3000 }).trim();
+      if (out) {
+        p.pid = parseInt(out);
+        p.status = 'alive';
+        try {
+          const etime = execSync(`ps -p ${p.pid} -o etime=`, { encoding: 'utf8', timeout: 2000 }).trim();
+          p.uptime = etime;
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  // 2. Data freshness
+  const freshness = [];
+  const checkFresh = (name, filepath, maxDelaySec) => {
+    const fp = path.join(DATA_DIR, filepath);
+    if (!fs.existsSync(fp)) return { name, status: 'missing', delay: null, updated: null };
+    try {
+      const st = fs.statSync(fp);
+      const now = Date.now();
+      const delay = Math.round((now - st.mtimeMs) / 1000);
+      const status = delay < maxDelaySec ? 'fresh' : delay < maxDelaySec * 3 ? 'stale' : 'dead';
+      return { name, status, delay, updated: new Date(st.mtimeMs).toISOString() };
+    } catch (e) { return { name, status: 'error', delay: null, updated: null }; }
+  };
+  freshness.push(checkFresh('金十快讯', 'news/jin10.json', 30));
+  freshness.push(checkFresh('RSS新闻', 'news/latest.json', 30));
+  freshness.push(checkFresh('鲸鱼转账', 'whale/transfers.json', 60));
+  freshness.push(checkFresh('ETH大户', 'analysis/eth_whales.json', 30));
+  freshness.push(checkFresh('市场快照', 'market_data/latest.json', 3600));
+  freshness.push(checkFresh('数据质量', 'market_data/data_quality.json', 600));
+  freshness.push(checkFresh('告警日志', 'market_data/alerts_log.json', 600));
+
+  // 3. Archive stats (safe import)
+  let archiveStats = {};
+  try { archiveStats = require('./archive-manager').stats(); } catch (e) {}
+
+  // 4. Actual data volumes (read file counts)
+  const volumes = {};
+  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'news', 'jin10.json'), 'utf8')); volumes.jin10 = (d.items || []).length; } catch (e) {}
+  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'news', 'latest.json'), 'utf8')); volumes.rss = (d.items || []).length; } catch (e) {}
+  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'whale', 'transfers.json'), 'utf8')); volumes.whale = (d.transfers || []).length; } catch (e) {}
+  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'analysis', 'eth_whales.json'), 'utf8')); volumes.eth = (d.whales || []).length; } catch (e) {}
+
+  // Archive volumes
+  const archVolumes = {};
+  for (const [type, info] of Object.entries(archiveStats)) {
+    archVolumes[type] = info.total;
+  }
+
+  // SQLite database stats (safe import)
+  let dbStats = {};
+  try { dbStats = require('./data-store').dbStats(); } catch (e) {}
+
+  // 5. Market snapshot
+  let marketSnapshot = null;
+  try {
+    const mktFile = path.join(DATA_DIR, 'market_data', 'latest.json');
+    if (fs.existsSync(mktFile)) {
+      const raw = JSON.parse(fs.readFileSync(mktFile, 'utf8'));
+      const st = fs.statSync(mktFile);
+      marketSnapshot = {
+        date: raw.date || raw.today,
+        updated: st.mtime.toISOString(),
+        btc: raw.btc ? { price: raw.btc.price, change24h: raw.btc.change24h, ma200: raw.btc.ma200 } : null,
+        eth: raw.eth ? { price: raw.eth.price, change24h: raw.eth.change24h, ethbtc: raw.eth.ethBtc } : null,
+        btcDominance: raw.coingecko ? raw.coingecko.btcDominance : null,
+        totalMarketCap: raw.coingecko ? raw.coingecko.totalMarketCap : null,
+        fundingAvg: raw.funding ? raw.funding.avgFunding : null,
+        traditional: raw.traditional ? Object.keys(raw.traditional).reduce((o, k) => { o[k] = { price: raw.traditional[k].price, changePct: raw.traditional[k].changePct }; return o; }, {}) : null,
+      };
+    }
+  } catch (e) {}
+
+  return { procs, freshness, archive: archiveStats, volumes, archVolumes, dbStats, marketSnapshot, timestamp: Date.now() };
+}
+
 // ── Request handler (sync wrapper with outer try/catch) ───────
 async function handleRequest(req, res) {
   try {
@@ -546,6 +656,34 @@ async function handleRequest(req, res) {
 
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
+
+    // ── / ── serve monitor dashboard (public-quant/index.html)
+    // nginx rewrites /monitor/ → / on this port
+    if (req.method === 'GET' && url.pathname === '/') {
+      try {
+        const htmlPath = path.join(__dirname, 'public-quant', 'index.html');
+        const html = fs.readFileSync(htmlPath, 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', ...corsHeaders() });
+        res.end(html);
+      } catch (err) {
+        res.writeHead(404, headers);
+        res.end(JSON.stringify({ error: 'monitor page not found' }));
+      }
+      return;
+    }
+
+    // ── /api/monitor ── system monitor JSON
+    if (req.method === 'GET' && url.pathname === '/api/monitor') {
+      try {
+        const data = buildMonitorResponse();
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(data, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
 
     // ── /api/agent/list ──
     if (req.method === 'GET' && url.pathname === '/api/agent/list') {
@@ -668,32 +806,15 @@ async function handleRequest(req, res) {
       return;
     }
 
-    // ── /api/status ── health check (fast: reads snapshot file, no CLI execSync)
+    // ── /api/status ── health check (zero-I/O: no file read, no CLI, can never block)
     if (req.method === 'GET' && url.pathname === '/api/status') {
-      try {
-        let sessionCount = 0;
-        const snapshotData = parseSnapshotsFile(SNAPSHOT_PATH);
-        if (snapshotData.length > 0) {
-          sessionCount = snapshotData.reduce((sum, s) => sum + (s.session_count || 0), 0);
-        }
-        res.writeHead(200, headers);
-        res.end(JSON.stringify({
-          status: 'ok',
-          uptime: process.uptime(),
-          pid: process.pid,
-          sessions: sessionCount,
-          now: new Date().toISOString()
-        }, null, 2));
-      } catch (err) {
-        res.writeHead(200, headers);
-        res.end(JSON.stringify({
-          status: 'degraded',
-          uptime: process.uptime(),
-          pid: process.pid,
-          error: err.message,
-          now: new Date().toISOString()
-        }, null, 2));
-      }
+      res.writeHead(200, headers);
+      res.end(JSON.stringify({
+        status: 'ok',
+        uptime: process.uptime(),
+        pid: process.pid,
+        now: new Date().toISOString()
+      }, null, 2));
       return;
     }
 
@@ -739,6 +860,8 @@ server.on('error', (err) => {
 server.listen(PORT, () => {
   console.log(`[quant-server] listening on :${PORT}`);
   console.log(`[quant-server] endpoints:`);
+  console.log(`  GET /                   (monitor dashboard)`);
+  console.log(`  GET /api/monitor        (system monitor JSON)`);
   console.log(`  GET /api/agent/list`);
   console.log(`  GET /api/agent/tasks`);
   console.log(`  GET /api/agent/roi     (Phase 3)`);

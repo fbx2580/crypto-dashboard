@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "s": "Bitcoin's 'strongest hands' are back, on-chain data show",
+      "t": "2026-08-11T03:48:40.000Z",
+      "ts": 1786420120,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-s-strongest-hands-are-back-on-chain-data-show",
+      "s_cn": "链上数据显示，比特币的“最强之手”又回来了",
+      "_ts": 1786420154955
+    },
+    {
+      "s": "Trump Media to revamp crypto treasury strategy after $238M Q2 loss",
+      "t": "2026-08-11T03:21:27.000Z",
+      "ts": 1786418487,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/trump-media-crypto-treasury-strategy-after-238m-loss?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "特朗普媒体在第二季度亏损 2.38 亿美元后调整加密货币财务策略",
+      "_ts": 1786419087946
+    },
+    {
       "s": "Thailand’s 0% crypto tax. Bitcoin Red Team forced to use Chinese AI: Asia Express",
       "t": "2026-08-11T02:08:36.000Z",
       "ts": 1786414116,
@@ -4480,26 +4498,8 @@
       "link": "https://cointelegraph.com/markets/arthur-hayes-ai-credit-crisis-bitcoin-1-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "s_cn": "海耶斯：人工智能信贷泡沫可能助推比特币突破 100 万美元“崩溃热潮”",
       "_ts": 1785911473858
-    },
-    {
-      "s": "XRP ETFs See Four Consecutive Days of Positive Flows",
-      "t": "2026-08-05T05:41:34.000Z",
-      "ts": 1785908494,
-      "src": "U.Today",
-      "link": "https://u.today/xrp-etfs-see-four-consecutive-days-of-positive-flows",
-      "s_cn": "XRP ETF 连续四天出现正流量",
-      "_ts": 1785909344734
-    },
-    {
-      "s": "How tech is helping firefighters in the battle against wildfires",
-      "t": "2026-08-04T23:21:47.000Z",
-      "ts": 1785885707,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c62enveg1dpo?at_medium=RSS&at_campaign=rss",
-      "s_cn": "科技如何帮助消防员扑灭野火",
-      "_ts": 1785909284127
     }
   ],
-  "updated": 1786417201606,
+  "updated": 1786420796284,
   "sources": 6
 }

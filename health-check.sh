@@ -92,5 +92,7 @@ if [ -n "$ALERTS" ]; then
   echo -e "$MSG" >> /tmp/tuhasen-alerts.log
 fi
 
-# 即使没告警也记录心跳
-echo "[$(date '+%H:%M:%S')] ✅ all clear" >> "$LOG"
+# 心跳（有告警时跳过，避免"all clear"和告警同时出现）
+if [ -z "$ALERTS" ]; then
+  echo "[$(date '+%H:%M:%S')] ✅ all clear" >> "$LOG"
+fi

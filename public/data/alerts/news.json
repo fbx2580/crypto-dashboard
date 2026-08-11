@@ -1,6 +1,22 @@
 {
-  "updated": 1786414727047,
+  "updated": 1786420313279,
   "alerts": [
+    {
+      "ts": 1786420120,
+      "detected": 1786420313279,
+      "src": "CoinDesk",
+      "title": "链上数据显示，比特币的“最强之手”又回来了",
+      "orig": "Bitcoin's 'strongest hands' are back, on-chain data show",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-s-strongest-hands-are-back-on-chain-data-show"
+    },
+    {
+      "ts": 1786418487,
+      "detected": 1786419229526,
+      "src": "CoinTelegraph",
+      "title": "特朗普媒体在第二季度亏损 2.38 亿美元后调整加密货币财务策略",
+      "orig": "Trump Media to revamp crypto treasury strategy after $238M Q2 loss",
+      "link": "https://cointelegraph.com/news/trump-media-crypto-treasury-strategy-after-238m-loss?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
     {
       "ts": 1786414116,
       "detected": 1786414727046,
@@ -384,22 +400,6 @@
       "title": "Solana 通过 Solstice Finance 获得其首个 Strategy STRC 产品",
       "orig": "Solana gets its first Strategy STRC product through Solstice Finance",
       "link": "https://www.coindesk.com/business/2026/08/10/solstice-rolls-out-strategy-s-strc-preferred-stock-income-to-solana"
-    },
-    {
-      "ts": 1786367700,
-      "detected": 1786368443415,
-      "src": "U.Today",
-      "title": "新专家预测比特币将迎来“爆炸性”突破；",
-      "orig": "Bitcoin Primed for 'Explosive' Breakout in New Expert Forecast; Ex-Meta Exec Sparks Buzz Over New XRP Startup; Mining Titan MARA Secures $1.63 Billion Cash-Out — Morning Crypto Report",
-      "link": "https://u.today/bitcoin-primed-for-explosive-breakout-in-new-expert-forecast-ex-meta-exec-sparks-buzz-over-new-xrp"
-    },
-    {
-      "ts": 1786367262,
-      "detected": 1786367723735,
-      "src": "CoinTelegraph",
-      "title": "Bitdeer 第二季度比特币挖矿产出增加近五倍",
-      "orig": "Bitdeer increased Bitcoin mining output by nearly fivefold in Q2",
-      "link": "https://cointelegraph.com/news/bitdeer-bitcoin-mining-output-fivefold-q2?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     }
   ]
 }
