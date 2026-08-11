@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "s": "Bitcoin’s BIP-110 fork is 300 blocks behind BTC and six years from fixing itself",
+      "t": "2026-08-11T05:26:37.000Z",
+      "ts": 1786425997,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/bitcoin-s-bip-110-fork-is-300-blocks-behind-btc-and-six-years-from-fixing-itself",
+      "s_cn": "比特币的 BIP-110 分叉比 BTC 落后 300 个区块，并且需要六年时间才能修复",
+      "_ts": 1786426082469
+    },
+    {
+      "s": "Luke Dashjr removed as Bitcoin Improvement Proposal editor",
+      "t": "2026-08-11T04:54:15.000Z",
+      "ts": 1786424055,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/luke-dashjr-removed-as-bitcoin-proposal-editor?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Luke Dashjr 被解除比特币改进提案编辑职务",
+      "_ts": 1786425095131
+    },
+    {
       "s": "XRP, ether lead crypto losses as traders eye $70,000 bitcoin next",
       "t": "2026-08-11T04:50:23.000Z",
       "ts": 1786423823,
@@ -4480,26 +4498,8 @@
       "link": "https://www.bbc.co.uk/news/articles/c62enveg1dpo?at_medium=RSS&at_campaign=rss",
       "s_cn": "科技如何帮助扑灭野火",
       "_ts": 1785915980237
-    },
-    {
-      "s": "Missouri trio charged over alleged Bitcoin kidnapping plot",
-      "t": "2026-08-05T07:34:12.000Z",
-      "ts": 1785915252,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/three-missouri-men-charged-bitcoin-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "密苏里州三人因涉嫌比特币绑架阴谋被指控",
-      "_ts": 1785915980237
-    },
-    {
-      "s": "Paramount chief executive David Ellison breaks silence on Warner Bros mega merger",
-      "t": "2026-08-04T19:48:06.000Z",
-      "ts": 1785872886,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c0qvp2nkxd9o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "派拉蒙首席执行官大卫·埃里森打破沉默，谈华纳兄弟大型合并",
-      "_ts": 1785914752754
     }
   ],
-  "updated": 1786424398668,
+  "updated": 1786428001049,
   "sources": 6
 }

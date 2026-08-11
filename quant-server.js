@@ -322,11 +322,10 @@ async function buildRoiResponse(sessions) {
 }
 
 // ── Estimate USD cost from token count ─────────────────────────
-// Fallback when estimatedCostUsd is missing from CLI output.
-// Rough average: ~$0.25 per 1M tokens (DeepSeek / mixed providers)
+// 不自己瞎猜。OpenClaw 原生 estimatedCostUsd 基于真实 API 计费。
+// running 状态 session 的 cost 为 0，前端通过 cost_is_partial 标记知晓。
 function estimateCostFromTokens(tokens) {
-  if (!tokens) return 0;
-  return parseFloat((tokens / 1000000 * 0.25).toFixed(6));
+  return 0;
 }
 
 // ── Build /api/agent/overview response (Phase 4) ───────────────
@@ -378,6 +377,7 @@ function buildOverviewResponse(sessions) {
     active_agents: agentSet.size,
     avg_roi: null,
     top_agent: topAgentName ? { name: topAgentName, cost: parseFloat(topAgentCost.toFixed(4)) } : null,
+    cost_is_partial: statusCounts.running > 0,
     updated_at: new Date().toISOString(),
   };
 }
@@ -470,25 +470,17 @@ function buildTrendsFromSessions(sessions, days, type) {
   cutoff.setHours(0, 0, 0, 0);
 
   const dayMap = {};
-
   for (const s of sessions) {
-    if (!s.startedAt) continue;
-    const d = new Date(s.startedAt);
-    if (d < cutoff) continue;
-
-    const dateKey = d.toISOString().slice(0, 10);
-    if (!dayMap[dateKey]) {
-      dayMap[dateKey] = { cost: 0, tasks: 0, errors: 0 };
-    }
+    const date = s.startedAt ? new Date(s.startedAt) : null;
+    if (!date || isNaN(date.getTime()) || date < cutoff) continue;
+    const dateKey = date.toISOString().slice(0, 10);
+    if (!dayMap[dateKey]) dayMap[dateKey] = { cost: 0, tasks: 0, errors: 0 };
+    dayMap[dateKey].cost += s.estimatedCostUsd || 0;
     dayMap[dateKey].tasks++;
-    // Use estimatedCostUsd if available, otherwise estimate from tokens
-    dayMap[dateKey].cost += s.estimatedCostUsd || estimateCostFromTokens(s.totalTokens);
-    if (s.status === 'failed' || s.status === 'error' || s.status === 'timeout') {
-      dayMap[dateKey].errors++;
-    }
+    if (s.status === 'failed' || s.status === 'error') dayMap[dateKey].errors++;
   }
 
-  // Fill all dates in range (including zeros), ascending order
+  // Fill all dates in range
   const data = [];
   for (let i = days - 1; i >= 0; i--) {
     const dt = new Date();
@@ -506,178 +498,183 @@ function buildTrendsFromSessions(sessions, days, type) {
   return { type, data, source: 'live' };
 }
 
-// ── Phase 6: Alerts parser ────────────────────────────────────
+// ── Build /api/agent/trends response (Phase 5) ────────────────
+function buildTrendsResponse(sessions, days, type) {
+  // Try snapshots first for tasks/errors
+  const fromSnapshots = buildTrendsFromSnapshots(days, type);
+  // For error type, snapshots take priority; for cost, we always use live
+  if (fromSnapshots) return fromSnapshots;
 
-// Build a single alert entry from a timestamp and accumulated message lines
-function buildAlertEntry(timeStr, lines) {
-  const fullText = lines.join(' ');
-  let level = 'warning';
-  if (/🔴|❌/u.test(fullText)) level = 'error';
-  else if (/⚠️|🟡/u.test(fullText)) level = 'warning';
+  // Fall back to live aggregation (only works if we have sessions)
+  if (sessions.length > 0) {
+    return buildTrendsFromSessions(sessions, days, type);
+  }
 
-  // Strip noisy headers to get a readable message
-  let message = fullText
-    // Remove "🚨 [Category] 异常 — YYYY-MM-DD HH:MM:SS" style headers
-    .replace(/^🚨\s*\[[\u4e00-\u9fa5\w]+\]\s*(?:异常|告警)?\s*[—–-]?\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s*/u, '')
-    // Remove "🚨 TUHASEN 巡检告警 YYYY-MM-DD HH:MM:SS" style headers
-    .replace(/^🚨\s*TUHASEN\s*\S*\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s*/u, '')
-    // Collapse whitespace
-    .replace(/\s+/g, ' ')
-    .trim();
+  // No data at all — return zeroed trend
+  const data = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - i);
+    data.push({ date: dt.toISOString().slice(0, 10), cost: 0, tasks: 0, errors: 0 });
+  }
+  return { type, data, source: 'empty' };
+}
 
-  if (message.length > 300) message = message.substring(0, 297) + '...';
+// ── Phase 6: Alert parsing ────────────────────────────────────
+
+// Parse tuhasen-alerts.log (JSONL: one JSON object per line)
+function parseAlertsFile(filePath) {
+  try {
+    if (!fs.existsSync(filePath)) return [];
+    const raw = fs.readFileSync(filePath, 'utf-8').trim();
+    if (!raw) return [];
+    const lines = raw.split('\n').filter(l => l.trim());
+    const entries = [];
+    for (const line of lines) {
+      try {
+        const obj = JSON.parse(line);
+        if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+          entries.push(obj);
+        }
+      } catch (_) { /* skip malformed lines */ }
+    }
+    // Sort by timestamp descending (newest first)
+    entries.sort((a, b) => {
+      const ta = new Date(a.timestamp || 0).getTime();
+      const tb = new Date(b.timestamp || 0).getTime();
+      return tb - ta;
+    });
+    return entries;
+  } catch (e) {
+    console.error('[alerts] parse failed:', e.message);
+    return [];
+  }
+}
+
+// ── /api/monitor — system health endpoint ─────────────────────
+// Reads subsystem health: process counts, data freshness, last-scan age
+function buildMonitorResponse() {
+  const now = Date.now();
+  const processes = {};
+  const freshness = {};
+  const volumes = {};
+  const warnings = [];
+
+  try {
+    // Check quant-server itself
+    try {
+      const ps = execSync('ps aux | grep -v grep | grep "quant-server.js"', { timeout: 3000, encoding: 'utf-8' });
+      processes.quant_server = ps.trim().length > 0 ? 'running' : 'not found';
+    } catch { processes.quant_server = 'not found'; }
+
+    // Check tuhasen-cron
+    try {
+      const ps = execSync('ps aux | grep -v grep | grep "tuhasen-cron"', { timeout: 3000, encoding: 'utf-8' });
+      processes.tuhasen_cron = ps.trim().length > 0 ? 'running' : 'not found';
+    } catch { processes.tuhasen_cron = 'not found'; }
+
+    // Check data file ages
+    const files = [
+      { key: 'daily_snapshots', path: SNAPSHOT_PATH },
+      { key: 'alerts_log', path: ALERTS_PATH },
+      { key: 'agents_dir', path: AGENTS_DIR },
+    ];
+    for (const f of files) {
+      try {
+        const stat = fs.statSync(f.path);
+        const ageSec = Math.round((now - stat.mtimeMs) / 1000);
+        freshness[f.key] = { age_seconds: ageSec, last_modified: new Date(stat.mtimeMs).toISOString() };
+        if (ageSec > 86400) warnings.push(`${f.key} stale: ${Math.round(ageSec / 3600)}h old`);
+      } catch { freshness[f.key] = null; }
+    }
+
+    // Volume estimates
+    try {
+      const stat = fs.statSync(SNAPSHOT_PATH);
+      volumes.daily_snapshots_bytes = stat.size;
+      volumes.daily_snapshots_mb = parseFloat((stat.size / 1048576).toFixed(2));
+    } catch {}
+    try {
+      const stat = fs.statSync(ALERTS_PATH);
+      volumes.alerts_log_bytes = stat.size;
+      volumes.alerts_log_kb = parseFloat((stat.size / 1024).toFixed(2));
+    } catch {}
+
+    // Agent count
+    try {
+      const dirs = fs.readdirSync(AGENTS_DIR, { withFileTypes: true })
+        .filter(d => d.isDirectory());
+      volumes.agent_configs = dirs.length;
+    } catch { volumes.agent_configs = 0; }
+
+  } catch (e) {
+    warnings.push('monitor scan error: ' + e.message);
+  }
 
   return {
-    time: new Date(timeStr.replace(' ', 'T') + 'Z').toISOString(),
-    level,
-    message: message || fullText.substring(0, 300),
+    status: warnings.length === 0 ? 'healthy' : 'degraded',
+    timestamp: new Date(now).toISOString(),
+    processes,
+    freshness,
+    volumes,
+    warnings,
   };
 }
 
-// Parse the alerts log file and return alert entries
-function parseAlertsFile(filePath) {
-  const alerts = [];
-  if (!fs.existsSync(filePath)) return alerts;
-
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const lines = raw.split('\n');
-  const tsRegex = /(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})/;
-
-  let currentTime = null;
-  let currentLines = [];
-
-  for (const line of lines) {
-    const match = line.match(tsRegex);
-    if (match) {
-      // Flush previous alert block
-      if (currentTime && currentLines.length > 0) {
-        alerts.push(buildAlertEntry(currentTime, currentLines));
-      }
-      currentTime = match[1];
-      currentLines = [line.trim()];
-    } else if (line.trim()) {
-      currentLines.push(line.trim());
-    } else if (currentLines.length > 1) {
-      // Blank line signals end of block
-      if (currentTime) {
-        alerts.push(buildAlertEntry(currentTime, currentLines));
-      }
-      currentTime = null;
-      currentLines = [];
-    }
-  }
-  // Don't forget the last block
-  if (currentTime && currentLines.length > 0) {
-    alerts.push(buildAlertEntry(currentTime, currentLines));
-  }
-
-  // Sort newest first
-  alerts.sort((a, b) => b.time.localeCompare(a.time));
-  return alerts;
-}
-
-// ── Build /api/monitor response ────────────────────────────────
-function buildMonitorResponse() {
-  // 1. Process checks
-  const procs = [
-    { name: 'rt-daemon', pid: 0, status: 'dead', uptime: '' },
-    { name: 'jin10-scraper', pid: 0, status: 'dead', uptime: '' },
-    { name: 'supervisor', pid: 0, status: 'dead', uptime: '' },
-    { name: 'quant-server', pid: 0, status: 'dead', uptime: '' },
-  ];
-  for (const p of procs) {
-    try {
-      const out = execSync(`pgrep -f '${p.name}' | head -1`, { encoding: 'utf8', timeout: 3000 }).trim();
-      if (out) {
-        p.pid = parseInt(out);
-        p.status = 'alive';
-        try {
-          const etime = execSync(`ps -p ${p.pid} -o etime=`, { encoding: 'utf8', timeout: 2000 }).trim();
-          p.uptime = etime;
-        } catch (e) {}
-      }
-    } catch (e) {}
-  }
-
-  // 2. Data freshness
-  const freshness = [];
-  const checkFresh = (name, filepath, maxDelaySec) => {
-    const fp = path.join(DATA_DIR, filepath);
-    if (!fs.existsSync(fp)) return { name, status: 'missing', delay: null, updated: null };
-    try {
-      const st = fs.statSync(fp);
-      const now = Date.now();
-      const delay = Math.round((now - st.mtimeMs) / 1000);
-      const status = delay < maxDelaySec ? 'fresh' : delay < maxDelaySec * 3 ? 'stale' : 'dead';
-      return { name, status, delay, updated: new Date(st.mtimeMs).toISOString() };
-    } catch (e) { return { name, status: 'error', delay: null, updated: null }; }
-  };
-  freshness.push(checkFresh('金十快讯', 'news/jin10.json', 30));
-  freshness.push(checkFresh('RSS新闻', 'news/latest.json', 30));
-  freshness.push(checkFresh('鲸鱼转账', 'whale/transfers.json', 60));
-  freshness.push(checkFresh('ETH大户', 'analysis/eth_whales.json', 30));
-  freshness.push(checkFresh('市场快照', 'market_data/latest.json', 3600));
-  freshness.push(checkFresh('数据质量', 'market_data/data_quality.json', 600));
-  freshness.push(checkFresh('告警日志', 'market_data/alerts_log.json', 600));
-
-  // 3. Archive stats (safe import)
-  let archiveStats = {};
-  try { archiveStats = require('./archive-manager').stats(); } catch (e) {}
-
-  // 4. Actual data volumes (read file counts)
-  const volumes = {};
-  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'news', 'jin10.json'), 'utf8')); volumes.jin10 = (d.items || []).length; } catch (e) {}
-  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'news', 'latest.json'), 'utf8')); volumes.rss = (d.items || []).length; } catch (e) {}
-  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'whale', 'transfers.json'), 'utf8')); volumes.whale = (d.transfers || []).length; } catch (e) {}
-  try { const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'analysis', 'eth_whales.json'), 'utf8')); volumes.eth = (d.whales || []).length; } catch (e) {}
-
-  // Archive volumes
-  const archVolumes = {};
-  for (const [type, info] of Object.entries(archiveStats)) {
-    archVolumes[type] = info.total;
-  }
-
-  // SQLite database stats (safe import)
-  let dbStats = {};
-  try { dbStats = require('./data-store').dbStats(); } catch (e) {}
-
-  // 5. Market snapshot
-  let marketSnapshot = null;
+// ── Periodic snapshot writer (every 10 min) ───────────────────
+async function writeSnapshot() {
   try {
-    const mktFile = path.join(DATA_DIR, 'market_data', 'latest.json');
-    if (fs.existsSync(mktFile)) {
-      const raw = JSON.parse(fs.readFileSync(mktFile, 'utf8'));
-      const st = fs.statSync(mktFile);
-      marketSnapshot = {
-        date: raw.date || raw.today,
-        updated: st.mtime.toISOString(),
-        btc: raw.btc ? { price: raw.btc.price, change24h: raw.btc.change24h, ma200: raw.btc.ma200 } : null,
-        eth: raw.eth ? { price: raw.eth.price, change24h: raw.eth.change24h, ethbtc: raw.eth.ethBtc } : null,
-        btcDominance: raw.coingecko ? raw.coingecko.btcDominance : null,
-        totalMarketCap: raw.coingecko ? raw.coingecko.totalMarketCap : null,
-        fundingAvg: raw.funding ? raw.funding.avgFunding : null,
-        traditional: raw.traditional ? Object.keys(raw.traditional).reduce((o, k) => { o[k] = { price: raw.traditional[k].price, changePct: raw.traditional[k].changePct }; return o; }, {}) : null,
-      };
-    }
-  } catch (e) {}
+    const sessions = fetchSessionsList();
+    if (sessions.length === 0) return;
 
-  return { procs, freshness, archive: archiveStats, volumes, archVolumes, dbStats, marketSnapshot, timestamp: Date.now() };
+    const roi = await buildRoiResponse(sessions);
+    const tasks = roi.tasks.length;
+    const failed = roi.tasks.filter(t => t.status === 'failed' || t.status === 'error').length;
+    const avgRoi = roi.ranking.length > 0
+      ? roi.ranking.reduce((sum, r) => sum + r.avg_roi, 0) / roi.ranking.length
+      : 0;
+
+    const snapshot = {
+      date: new Date().toISOString(),
+      tasks,
+      failed,
+      avg_roi: parseFloat(avgRoi.toFixed(2)),
+      active_agents: roi.ranking.length,
+    };
+
+    // Append JSONL line
+    fs.appendFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot) + '\n');
+    console.log('[snapshot] wrote:', JSON.stringify(snapshot));
+  } catch (e) {
+    console.error('[snapshot] error:', e.message);
+  }
 }
 
-// ── Request handler (sync wrapper with outer try/catch) ───────
+// Start periodic snapshot
+setInterval(writeSnapshot, 10 * 60 * 1000);
+
+// ── Request handler ────────────────────────────────────────────
 async function handleRequest(req, res) {
   try {
-    // Handle CORS preflight
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204, corsHeaders());
-      return res.end();
-    }
-
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const headers = { 'Content-Type': 'application/json', ...corsHeaders() };
 
-    // ── / ── serve monitor dashboard (public-quant/index.html)
-    // nginx rewrites /monitor/ → / on this port
+    // CORS preflight
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, corsHeaders());
+      res.end();
+      return;
+    }
+
+    // ── /api/monitor — system health ──
+    if (req.method === 'GET' && url.pathname === '/api/monitor') {
+      const data = buildMonitorResponse();
+      res.writeHead(200, headers);
+      res.end(JSON.stringify(data, null, 2));
+      return;
+    }
+
+    // ── / ─── serve dashboard
     if (req.method === 'GET' && url.pathname === '/') {
       try {
         const htmlPath = path.join(__dirname, 'public-quant', 'index.html');
@@ -686,128 +683,110 @@ async function handleRequest(req, res) {
         res.end(html);
       } catch (err) {
         res.writeHead(404, headers);
-        res.end(JSON.stringify({ error: 'monitor page not found' }));
+        res.end(JSON.stringify({ error: 'Dashboard HTML not found' }));
       }
       return;
     }
 
-    // ── /api/monitor ── system monitor JSON
-    if (req.method === 'GET' && url.pathname === '/api/monitor') {
-      try {
-        const data = buildMonitorResponse();
-        res.writeHead(200, headers);
-        res.end(JSON.stringify(data, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
-      }
-      return;
-    }
+    // ── All /api/agent/* routes share one session fetch ──
+    if (req.method === 'GET' && url.pathname.startsWith('/api/agent/')) {
+      const sessions = fetchSessionsList();
 
-    // ── /api/agent/list ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/list') {
-      try {
-        const sessions = fetchSessionsList();
+      // ── /api/agent/list (Phase 1) ──
+      if (url.pathname === '/api/agent/list') {
         const data = buildListResponse(sessions);
         res.writeHead(200, headers);
         res.end(JSON.stringify(data, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
+        return;
       }
-      return;
-    }
 
-    // ── /api/agent/tasks (Phase 2) ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/tasks') {
-      try {
-        const sessions = fetchSessionsList();
-        const data = await buildTasksResponse(sessions);
-        res.writeHead(200, headers);
-        res.end(JSON.stringify(data, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
-      }
-      return;
-    }
-
-    // ── /api/agent/roi (Phase 3) ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/roi') {
-      try {
-        const sessions = fetchSessionsList();
-        const data = await buildRoiResponse(sessions);
-        res.writeHead(200, headers);
-        res.end(JSON.stringify(data, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
-      }
-      return;
-    }
-
-    // ── /api/agent/overview (Phase 4) ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/overview') {
-      try {
-        const sessions = fetchSessionsList();
-        const data = buildOverviewResponse(sessions);
-        res.writeHead(200, headers);
-        res.end(JSON.stringify(data, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
-      }
-      return;
-    }
-
-    // ── /api/agent/trends (Phase 5) ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/trends') {
-      try {
-        const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10)));
-        const type = url.searchParams.get('type') || 'cost';
-
-        // Prefer persisted snapshots (fast, no CLI); fall back to live aggregation
-        let result = buildTrendsFromSnapshots(days, type);
-        if (!result) {
-          const sessions = fetchSessionsList();
-          result = buildTrendsFromSessions(sessions, days, type);
+      // ── /api/agent/tasks (Phase 2) ──
+      if (url.pathname === '/api/agent/tasks') {
+        try {
+          const data = await buildTasksResponse(sessions);
+          res.writeHead(200, headers);
+          res.end(JSON.stringify(data, null, 2));
+        } catch (err) {
+          res.writeHead(500, headers);
+          res.end(JSON.stringify({ error: err.message }));
         }
-
-        result.updated_at = new Date().toISOString();
-        res.writeHead(200, headers);
-        res.end(JSON.stringify(result, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({ error: err.message }));
+        return;
       }
-      return;
-    }
 
-    // ── /api/agent/alerts (Phase 6) ──
-    if (req.method === 'GET' && url.pathname === '/api/agent/alerts') {
-      try {
-        const limit = Math.max(1, Math.min(500, parseInt(url.searchParams.get('limit') || '20', 10)));
-        const alerts = parseAlertsFile(ALERTS_PATH);
-        const total = alerts.length;
-        const paged = alerts.slice(0, limit);
-
-        res.writeHead(200, headers);
-        res.end(JSON.stringify({
-          alerts: paged,
-          total,
-          source: 'tuhasen-alerts.log',
-          updated_at: new Date().toISOString(),
-        }, null, 2));
-      } catch (err) {
-        res.writeHead(500, headers);
-        res.end(JSON.stringify({
-          error: err.message,
-          alerts: [],
-          total: 0,
-          source: 'tuhasen-alerts.log',
-          updated_at: new Date().toISOString(),
-        }));
+      // ── /api/agent/roi (Phase 3) ──
+      if (url.pathname === '/api/agent/roi') {
+        try {
+          const data = await buildRoiResponse(sessions);
+          res.writeHead(200, headers);
+          res.end(JSON.stringify(data, null, 2));
+        } catch (err) {
+          res.writeHead(500, headers);
+          res.end(JSON.stringify({ error: err.message }));
+        }
+        return;
       }
+
+      // ── /api/agent/overview (Phase 4) ──
+      if (url.pathname === '/api/agent/overview') {
+        try {
+          const data = buildOverviewResponse(sessions);
+          res.writeHead(200, headers);
+          res.end(JSON.stringify(data, null, 2));
+        } catch (err) {
+          res.writeHead(500, headers);
+          res.end(JSON.stringify({ error: err.message }));
+        }
+        return;
+      }
+
+      // ── /api/agent/trends (Phase 5) ──
+      if (url.pathname === '/api/agent/trends') {
+        try {
+          const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get('days') || '7', 10)));
+          const type = ['cost', 'tasks', 'errors'].includes(url.searchParams.get('type'))
+            ? url.searchParams.get('type')
+            : 'tasks';
+          const data = buildTrendsResponse(sessions, days, type);
+          res.writeHead(200, headers);
+          res.end(JSON.stringify(data, null, 2));
+        } catch (err) {
+          res.writeHead(500, headers);
+          res.end(JSON.stringify({ error: err.message }));
+        }
+        return;
+      }
+
+      // ── /api/agent/alerts (Phase 6) ──
+      if (req.method === 'GET' && url.pathname === '/api/agent/alerts') {
+        try {
+          const limit = Math.max(1, Math.min(500, parseInt(url.searchParams.get('limit') || '20', 10)));
+          const alerts = parseAlertsFile(ALERTS_PATH);
+          const total = alerts.length;
+          const paged = alerts.slice(0, limit);
+
+          res.writeHead(200, headers);
+          res.end(JSON.stringify({
+            alerts: paged,
+            total,
+            source: 'tuhasen-alerts.log',
+            updated_at: new Date().toISOString(),
+          }, null, 2));
+        } catch (err) {
+          res.writeHead(500, headers);
+          res.end(JSON.stringify({
+            error: err.message,
+            alerts: [],
+            total: 0,
+            source: 'tuhasen-alerts.log',
+            updated_at: new Date().toISOString(),
+          }));
+        }
+        return;
+      }
+
+      // ── Unknown /api/agent/* route ──
+      res.writeHead(404, headers);
+      res.end(JSON.stringify({ error: 'not found' }));
       return;
     }
 

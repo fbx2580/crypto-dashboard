@@ -1,5 +1,6 @@
 #!/bin/sh
-# 全局保活：采集器 + 服务 + 隧道，挂了秒级重启
+# 全局保活：采集器 + 服务 + 隧道 + OpenClaw Gateway，挂了秒级重启
+# 2026-08-11: 新增 OpenClaw Gateway 自愈
 DIR=$(dirname "$0")
 LOG="/tmp/supervisor.log"
 
@@ -50,6 +51,20 @@ check_tunnel() {
   fi
 }
 
+# 🆕 OpenClaw Gateway 自愈（2026-08-11）
+check_openclaw() {
+  if ! pgrep -f "node.*openclaw.*gateway" > /dev/null 2>&1; then
+    log "🔄 OpenClaw Gateway 挂了，重启..."
+    nohup /usr/bin/node /usr/lib/node_modules/openclaw/dist/index.js gateway --port 8443 > /tmp/openclaw-gateway.log 2>&1 &
+    sleep 5
+    if pgrep -f "node.*openclaw.*gateway" > /dev/null 2>&1; then
+      log "✅ OpenClaw Gateway restarted"
+    else
+      log "❌ OpenClaw Gateway 重启失败"
+    fi
+  fi
+}
+
 while true; do
   # 采集器
   for script in $PROCS; do
@@ -70,6 +85,9 @@ while true; do
 
   # cloudflared 隧道
   check_tunnel
+
+  # 🆕 OpenClaw Gateway 自愈
+  check_openclaw
 
   sleep 10
 done

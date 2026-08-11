@@ -167,6 +167,10 @@
       <h3 style="font-size:0.82rem; color:var(--text-dim); margin-bottom:6px;">💰 成本趋势 (USD/天)</h3>
       <div id="costTrendChart"><div style="color:var(--text-dim);padding:8px 0;text-align:center;font-size:0.78rem;">加载中…</div></div>
     </div>
+    <div style="margin-top:12px;">
+      <h3 style="font-size:0.82rem; color:var(--text-dim); margin-bottom:6px;">⚠️ 异常趋势 (次/天)</h3>
+      <div id="errorTrendChart"><div style="color:var(--text-dim);padding:8px 0;text-align:center;font-size:0.78rem;">加载中…</div></div>
+    </div>
   </div>
 </div>
 
@@ -225,6 +229,14 @@ function statusHtml(s) {
   return `<span class="status-dot status-${cls}"></span>${s || '--'}`;
 }
 
+// ── Safe getElementById (returns null silently instead of throwing) ──
+function safeSet(containerId, html) {
+  const el = document.getElementById(containerId);
+  if (el) { el.innerHTML = html; return true; }
+  console.warn('safeSet: element not found:', containerId);
+  return false;
+}
+
 // ── Phase 3: ROI color helpers ──
 function roiClass(v) {
   if (v == null) return '';
@@ -254,7 +266,6 @@ function applyFilter(query) {
     const text = row.textContent.toLowerCase();
     const match = !query || text.includes(query);
     row.style.display = match ? '' : 'none';
-    // Hide associated detail row when parent is hidden
     const detailRow = row.nextElementSibling;
     if (detailRow && detailRow.classList.contains('detail-row')) {
       if (!match) {
@@ -264,14 +275,14 @@ function applyFilter(query) {
     }
     if (match) visible++;
   });
-  document.getElementById('filterCount').textContent =
-    query ? `显示 ${visible} / ${rows.length} 条` : '';
+  var fc = document.getElementById('filterCount');
+  if (fc) fc.textContent = query ? `显示 ${visible} / ${rows.length} 条` : '';
 }
 
 // ── Phase 4: CSV export ──────────────────────────────────────
 function exportCSV() {
   const rows = document.querySelectorAll('#sessionTable tr.session-row');
-  let csv = '\uFEFFAgent,模型,状态,Token,成本,耗时,Calls,ROI,分,活跃\n'; // BOM for Excel
+  var csv = '\uFEFFAgent,模型,状态,Token,成本,耗时,Calls,ROI,分,活跃\n';
   rows.forEach(row => {
     if (row.style.display === 'none') return;
     const cells = row.querySelectorAll('td');
@@ -295,45 +306,49 @@ function exportCSV() {
 
 // ── Phase 5: SVG trend chart rendering ───────────────────────
 function renderTrendChart(containerId, data, type) {
-  const container = document.getElementById(containerId);
+  var container = document.getElementById(containerId);
+  if (!container) {
+    console.warn('renderTrendChart: container not found:', containerId);
+    return;
+  }
   if (!data || data.length === 0) {
     container.innerHTML = '<div style="color:var(--text-dim);padding:20px;text-align:center">暂无趋势数据</div>';
     return;
   }
 
-  const W = 700, H = 250;
-  const left = 60, right = 20, top = 20, bottom = 35;
-  const chartW = W - left - right;
-  const chartH = H - top - bottom;
-  const barCount = data.length;
-  const barGap = Math.max(4, Math.min(10, (chartW / barCount) * 0.18));
-  const barW = Math.max(3, (chartW - barGap * (barCount + 1)) / barCount);
+  var W = 700, H = 250;
+  var left = 60, right = 20, top = 20, bottom = 35;
+  var chartW = W - left - right;
+  var chartH = H - top - bottom;
+  var barCount = data.length;
+  var barGap = Math.max(4, Math.min(10, (chartW / barCount) * 0.18));
+  var barW = Math.max(3, (chartW - barGap * (barCount + 1)) / barCount);
 
-  const maxVal = type === 'cost'
-    ? Math.max(0.5, ...data.map(d => d.cost))
-    : Math.max(1, ...data.map(d => d.errors || 0));
+  var maxVal = type === 'cost'
+    ? Math.max(0.5, ...data.map(function(d) { return d.cost; }))
+    : Math.max(1, ...data.map(function(d) { return d.errors || 0; }));
 
   // Y-axis ticks and gridlines
-  const yTicks = 4;
-  let yTickHtml = '';
-  for (let i = 0; i <= yTicks; i++) {
-    const val = (maxVal * i / yTicks);
-    const y = top + chartH - (chartH * i / yTicks);
-    yTickHtml += `<text x="${left - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-dim)" font-size="10">${type === 'cost' ? '$' + val.toFixed(2) : val.toFixed(0)}</text>`;
+  var yTicks = 4;
+  var yTickHtml = '';
+  for (var i = 0; i <= yTicks; i++) {
+    var val = (maxVal * i / yTicks);
+    var y = top + chartH - (chartH * i / yTicks);
+    yTickHtml += '<text x="' + (left - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="var(--text-dim)" font-size="10">' + (type === 'cost' ? '$' + val.toFixed(2) : val.toFixed(0)) + '</text>';
     if (i > 0) {
-      yTickHtml += `<line x1="${left}" y1="${y}" x2="${W - right}" y2="${y}" stroke="var(--border)" stroke-width="0.5"/>`;
+      yTickHtml += '<line x1="' + left + '" y1="' + y + '" x2="' + (W - right) + '" y2="' + y + '" stroke="var(--border)" stroke-width="0.5"/>';
     }
   }
 
   // Bars + date labels
-  let barsHtml = '';
-  data.forEach((d, i) => {
-    const val = type === 'cost' ? d.cost : (d.errors || 0);
-    const barH = maxVal > 0 ? (val / maxVal * chartH) : 0;
-    const x = left + barGap + i * (barW + barGap);
-    const y = top + chartH - Math.max(barH, 0);
+  var barsHtml = '';
+  data.forEach(function(d, i) {
+    var val = type === 'cost' ? d.cost : (d.errors || 0);
+    var barH = maxVal > 0 ? (val / maxVal * chartH) : 0;
+    var x = left + barGap + i * (barW + barGap);
+    var y = top + chartH - Math.max(barH, 0);
 
-    let color;
+    var color;
     if (type === 'cost') {
       if (val > 5) color = '#f85149';
       else if (val > 1) color = '#d2991d';
@@ -345,108 +360,146 @@ function renderTrendChart(containerId, data, type) {
       else color = '#30363d';
     }
 
-    const dateLabel = barCount > 14 ? '' : d.date.slice(5); // MM-DD; skip label when too many bars
-    const titleText = type === 'cost'
-      ? `${d.date}: $${val.toFixed(4)} · ${d.tasks} 任务 · ${d.errors || 0} 异常`
-      : `${d.date}: ${d.errors || 0} 异常 / ${d.tasks} 任务`;
+    var dateLabel = barCount > 14 ? '' : d.date.slice(5);
+    var titleText = type === 'cost'
+      ? d.date + ': $' + val.toFixed(4) + ' · ' + (d.tasks || 0) + ' 任务 · ' + (d.errors || 0) + ' 异常'
+      : d.date + ': ' + (d.errors || 0) + ' 异常 / ' + (d.tasks || 0) + ' 任务';
 
-    barsHtml += `<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(barH, 1)}" rx="2" fill="${color}" opacity="0.85"><title>${titleText}</title></rect>`;
+    barsHtml += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + Math.max(barH, 1) + '" rx="2" fill="' + color + '" opacity="0.85"><title>' + titleText + '</title></rect>';
     if (dateLabel) {
-      barsHtml += `<text x="${x + barW/2}" y="${H - 8}" text-anchor="middle" fill="var(--text-dim)" font-size="9">${dateLabel}</text>`;
+      barsHtml += '<text x="' + (x + barW/2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--text-dim)" font-size="9">' + dateLabel + '</text>';
     }
   });
 
   // Source badge
-  let sourceLabel = '';
+  var sourceLabel = '';
   if (window._trendsSource) {
-    const srcColor = window._trendsSource === 'snapshots' ? 'var(--green)' : 'var(--yellow)';
-    sourceLabel = `<text x="${W - right - 4}" y="14" text-anchor="end" fill="${srcColor}" font-size="9">${window._trendsSource}</text>`;
+    var srcColor = window._trendsSource === 'snapshots' ? 'var(--green)' : 'var(--yellow)';
+    sourceLabel = '<text x="' + (W - right - 4) + '" y="14" text-anchor="end" fill="' + srcColor + '" font-size="9">' + window._trendsSource + '</text>';
   }
 
-  container.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:250px;overflow:visible">
-      ${yTickHtml}
-      <line x1="${left}" y1="${top + chartH}" x2="${W - right}" y2="${top + chartH}" stroke="var(--text-dim)" stroke-width="1"/>
-      ${barsHtml}
-      ${sourceLabel}
-    </svg>`;
+  container.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;max-height:250px;overflow:visible">' +
+      yTickHtml +
+      '<line x1="' + left + '" y1="' + (top + chartH) + '" x2="' + (W - right) + '" y2="' + (top + chartH) + '" stroke="var(--text-dim)" stroke-width="1"/>' +
+      barsHtml +
+      sourceLabel +
+    '</svg>';
+}
+
+// ── Phase 5: Extract data array from various API response shapes ──
+function extractDataArray(response) {
+  if (!response) return [];
+  // Direct array
+  if (Array.isArray(response)) return response;
+  // Common wrapper properties
+  if (Array.isArray(response.data)) return response.data;
+  if (Array.isArray(response.trends)) return response.trends;
+  if (Array.isArray(response.cost)) return response.cost;
+  if (Array.isArray(response.days)) return response.days;
+  if (Array.isArray(response.results)) return response.results;
+  // If nothing found, try to return as-is (may fail downstream but won't crash)
+  return [];
 }
 
 // ── Phase 5: Load trends data ────────────────────────────────
 async function loadTrends(days) {
+  currentTrendDays = days;
+
+  // Update active button state immediately (regardless of fetch success)
+  var trendBtns = document.querySelectorAll('#trendDays .trend-btn');
+  trendBtns.forEach(function(btn) {
+    btn.classList.toggle('active', parseInt(btn.dataset.days) === days);
+  });
+
   try {
-    const [costRes, errorRes] = await Promise.all([
-      fetch(`${API_TRENDS}?days=${days}&type=cost`),
-      fetch(`${API_TRENDS}?days=${days}&type=error`)
-    ]);
-    const costData = await costRes.json();
-    const errorData = await errorRes.json();
-
-    window._trendsSource = costData.source;
-    renderTrendChart('costTrendChart', costData.data || [], 'cost');
-
-    if (errorData.data && errorData.data.some(d => (d.errors || 0) > 0)) {
-      renderTrendChart('errorTrendChart', errorData.data, 'error');
-    } else {
-      document.getElementById('errorTrendChart').innerHTML =
-        '<div style="color:var(--text-dim);padding:20px;text-align:center">✅ 近期无异常</div>';
+    var costData = null;
+    try {
+      var costRes = await fetch(API_TRENDS + '?days=' + days + '&type=cost');
+      costData = await costRes.json();
+    } catch(e1) {
+      console.error('cost trends fetch failed:', e1);
     }
 
-    currentTrendDays = days;
+    if (costData) {
+      window._trendsSource = costData.source || null;
+      renderTrendChart('costTrendChart', extractDataArray(costData), 'cost');
+    } else {
+      safeSet('costTrendChart', '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>');
+    }
 
-    // Update active button state
-    document.querySelectorAll('#trendDays .trend-btn').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.dataset.days) === days);
-    });
+    // Error trends (secondary, don't block cost chart)
+    try {
+      var errorRes = await fetch(API_TRENDS + '?days=' + days + '&type=error');
+      var errorData = await errorRes.json();
+      var errorArr = extractDataArray(errorData);
+      if (errorArr && errorArr.some(function(d) { return (d.errors || 0) > 0; })) {
+        renderTrendChart('errorTrendChart', errorArr, 'error');
+      } else {
+        safeSet('errorTrendChart', '<div style="color:var(--text-dim);padding:20px;text-align:center">✅ 近期无异常</div>');
+      }
+    } catch(e2) {
+      console.error('error trends fetch failed:', e2);
+      safeSet('errorTrendChart', '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>');
+    }
   } catch (e) {
-    console.error('trends fetch failed:', e);
-    document.getElementById('costTrendChart').innerHTML =
-      '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>';
-    document.getElementById('errorTrendChart').innerHTML =
-      '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>';
+    console.error('trends load failed:', e);
+    safeSet('costTrendChart', '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>');
+    safeSet('errorTrendChart', '<div style="color:var(--text-dim);padding:20px;text-align:center">加载失败</div>');
   }
 }
 
 // ── Phase 6: Load alerts ─────────────────────────────────────
 async function loadAlerts() {
   try {
-    const res = await fetch(`${API_ALERTS}?limit=5`);
-    const data = await res.json();
-    const alerts = data.alerts || [];
-    const container = document.getElementById('alertsList');
+    var res = await fetch(API_ALERTS + '?limit=5');
+    var data = await res.json();
+
+    // Handle various API response shapes
+    var alerts = [];
+    if (Array.isArray(data)) {
+      alerts = data;
+    } else if (Array.isArray(data.alerts)) {
+      alerts = data.alerts;
+    } else if (Array.isArray(data.data)) {
+      alerts = data.data;
+    }
+
+    var container = document.getElementById('alertsList');
+    if (!container) return;
 
     if (!alerts.length) {
       container.innerHTML = '<div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">✅ 暂无告警</div>';
       return;
     }
 
-    let html = '';
-    alerts.forEach(a => {
-      const levelCls = a.level === 'error' ? 'error' : 'warning';
-      const d = new Date(a.time);
-      const timeStr = d.toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12: false });
-      html += `<div class="alert-item">
-        <span class="alert-dot ${levelCls}"></span>
-        <span class="alert-time">${timeStr}</span>
-        <span class="alert-msg">${a.message || '--'}</span>
-      </div>`;
+    var html = '';
+    alerts.forEach(function(a) {
+      var levelCls = (a.level === 'error' || a.level === 'critical') ? 'error' : 'warning';
+      var d = new Date(a.time || a.timestamp || a.ts);
+      var timeStr = d.toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12: false });
+      html += '<div class="alert-item">' +
+        '<span class="alert-dot ' + levelCls + '"></span>' +
+        '<span class="alert-time">' + timeStr + '</span>' +
+        '<span class="alert-msg">' + (a.message || a.msg || a.title || '--') + '</span>' +
+      '</div>';
     });
-    html += `<div class="toolbar" style="margin-top:4px;justify-content:flex-end">
-      <span class="alerts-count">最近 ${alerts.length} / 共 ${data.total} 条</span>
-    </div>`;
+    html += '<div class="toolbar" style="margin-top:4px;justify-content:flex-end">' +
+      '<span class="alerts-count">最近 ' + alerts.length + ' / 共 ' + (data.total || alerts.length) + ' 条</span>' +
+    '</div>';
     container.innerHTML = html;
   } catch (e) {
     console.error('alerts fetch failed:', e);
-    document.getElementById('alertsList').innerHTML =
-      '<div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">加载失败</div>';
+    var c = document.getElementById('alertsList');
+    if (c) c.innerHTML = '<div style="color:var(--text-dim);padding:12px 0;text-align:center;font-size:0.82rem;">加载失败</div>';
   }
 }
 
 // ── Phase 1: /api/agent/list ──────────────────────────────────
 async function loadPhase1() {
   try {
-    const res = await fetch(API_LIST);
-    const data = await res.json();
+    var res = await fetch(API_LIST);
+    var data = await res.json();
     renderSummary(data);
     renderCostRanking(data);
     renderModelRanking(data);
@@ -457,17 +510,19 @@ async function loadPhase1() {
 // ── Phase 2: /api/agent/tasks (with calls) ────────────────────
 async function loadPhase2() {
   try {
-    const res = await fetch(API_TASKS);
-    const data = await res.json();
+    var res = await fetch(API_TASKS);
+    var data = await res.json();
     renderSessionTable(data);
-    document.getElementById('updated').textContent = new Date(data.updated_at).toLocaleTimeString('zh-CN', { hour12: false });
+    var up = document.getElementById('updated');
+    if (up) up.textContent = new Date(data.updated_at).toLocaleTimeString('zh-CN', { hour12: false });
   } catch (e) {
     console.error('tasks failed:', e);
     try {
-      const res = await fetch(API_LIST);
-      const data = await res.json();
-      renderSessionTableLegacy(data);
-      document.getElementById('updated').textContent = new Date(data.updated_at).toLocaleTimeString('zh-CN', { hour12: false });
+      var res2 = await fetch(API_LIST);
+      var data2 = await res2.json();
+      renderSessionTableLegacy(data2);
+      var up2 = document.getElementById('updated');
+      if (up2) up2.textContent = new Date(data2.updated_at).toLocaleTimeString('zh-CN', { hour12: false });
     } catch(e2) { console.error('fallback failed:', e2); }
   }
 }
@@ -475,91 +530,94 @@ async function loadPhase2() {
 // ── Phase 3: /api/agent/roi ───────────────────────────────────
 async function loadPhase3() {
   try {
-    const res = await fetch(API_ROI);
-    const data = await res.json();
+    var res = await fetch(API_ROI);
+    var data = await res.json();
     renderRoiRanking(data.ranking || []);
     renderSessionTableWithRoi(data.tasks || []);
   } catch (e) {
     console.error('ROI endpoint failed, falling back to tasks:', e);
-    document.getElementById('roiRanking').innerHTML = '<tr><td colspan="4" style="color:var(--text-dim)">ROI 数据加载中…</td></tr>';
+    var rk = document.getElementById('roiRanking');
+    if (rk) rk.innerHTML = '<tr><td colspan="4" style="color:var(--text-dim)">ROI 数据加载中…</td></tr>';
   }
 }
 
 // ── Render: ROI Ranking ───────────────────────────────────────
 function renderRoiRanking(ranking) {
+  var el = document.getElementById('roiRanking');
+  if (!el) return;
   if (!ranking.length) {
-    document.getElementById('roiRanking').innerHTML =
-      '<tr><td colspan="4" style="color:var(--text-dim)">暂无数据</td></tr>';
+    el.innerHTML = '<tr><td colspan="4" style="color:var(--text-dim)">暂无数据</td></tr>';
     return;
   }
-  let html = '<tr><th>#</th><th>Agent</th><th>任务数</th><th>平均 ROI</th><th>平均分</th><th>ROI 等级</th></tr>';
-  ranking.forEach((r, i) => {
-    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
-    html += `<tr>
-      <td>${medal}</td>
-      <td><strong>${r.agent}</strong></td>
-      <td>${r.task_count}</td>
-      <td class="${roiClass(r.avg_roi)}">${r.avg_roi.toFixed(1)}</td>
-      <td>${scoreBar(r.avg_score)}</td>
-      <td>${roiBadge(r.avg_roi)}</td>
-    </tr>`;
+  var html = '<tr><th>#</th><th>Agent</th><th>任务数</th><th>平均 ROI</th><th>平均分</th><th>ROI 等级</th></tr>';
+  ranking.forEach(function(r, i) {
+    var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+    html += '<tr>' +
+      '<td>' + medal + '</td>' +
+      '<td><strong>' + (r.agent || '--') + '</strong></td>' +
+      '<td>' + (r.task_count || 0) + '</td>' +
+      '<td class="' + roiClass(r.avg_roi) + '">' + ((r.avg_roi != null) ? r.avg_roi.toFixed(1) : '--') + '</td>' +
+      '<td>' + scoreBar(r.avg_score) + '</td>' +
+      '<td>' + roiBadge(r.avg_roi) + '</td>' +
+    '</tr>';
   });
-  html += '</table>';
-  document.getElementById('roiRanking').innerHTML = html;
+  el.innerHTML = html;
 }
 
 function renderSummary(data) {
-  const sessions = data.latest || [];
-  const total = sessions.length;
-  const running = sessions.filter(s => s.status === 'running').length;
-  const errors = sessions.filter(s => s.status === 'failed' || s.status === 'error' || s.status === 'timeout').length;
-  const totalCost = sessions.reduce((sum, s) => sum + (s.estimated_cost_usd || 0), 0);
-  document.getElementById('summary').innerHTML = `
-    <div class="stat-card"><div class="label">今日总任务</div><div class="value">${total}</div></div>
-    <div class="stat-card"><div class="label">运行中</div><div class="value" style="color:var(--accent)">${running}</div></div>
-    <div class="stat-card"><div class="label">异常</div><div class="value" style="color:var(--red)">${errors}</div></div>
-    <div class="stat-card"><div class="label">今日总成本 (USD)</div><div class="value">$${totalCost.toFixed(4)}</div></div>
-  `;
+  var sessions = data.latest || [];
+  var total = sessions.length;
+  var running = sessions.filter(function(s) { return s.status === 'running'; }).length;
+  var errors = sessions.filter(function(s) { return s.status === 'failed' || s.status === 'error' || s.status === 'timeout'; }).length;
+  var totalCost = sessions.reduce(function(sum, s) { return sum + (s.estimated_cost_usd || 0); }, 0);
+  var sm = document.getElementById('summary');
+  if (!sm) return;
+  sm.innerHTML =
+    '<div class="stat-card"><div class="label">今日总任务</div><div class="value">' + total + '</div></div>' +
+    '<div class="stat-card"><div class="label">运行中</div><div class="value" style="color:var(--accent)">' + running + '</div></div>' +
+    '<div class="stat-card"><div class="label">异常</div><div class="value" style="color:var(--red)">' + errors + '</div></div>' +
+    '<div class="stat-card"><div class="label">今日总成本 (USD)</div><div class="value">$' + totalCost.toFixed(4) + '</div></div>';
 }
 
 function renderCostRanking(data) {
-  const groups = data.groups || [];
-  groups.sort((a,b) => b.total_cost_usd - a.total_cost_usd);
-  const maxCost = groups[0]?.total_cost_usd || 1;
-  let html = '<h2>💰 Agent 成本排行</h2><table><tr><th>#</th><th>Agent</th><th>任务数</th><th>成本 (USD)</th></tr>';
-  groups.forEach((g, i) => {
-    html += `<tr><td>${i+1}</td><td>${g.agent}</td><td>${g.count}</td><td class="cost">${fmtCost(g.total_cost_usd)}</td></tr>`;
+  var groups = data.groups || [];
+  groups.sort(function(a,b) { return b.total_cost_usd - a.total_cost_usd; });
+  var html = '<h2>💰 Agent 成本排行</h2><table><tr><th>#</th><th>Agent</th><th>任务数</th><th>成本 (USD)</th></tr>';
+  groups.forEach(function(g, i) {
+    html += '<tr><td>' + (i+1) + '</td><td>' + (g.agent || '--') + '</td><td>' + (g.count || 0) + '</td><td class="cost">' + fmtCost(g.total_cost_usd) + '</td></tr>';
   });
   html += '</table>';
-  document.getElementById('costRanking').innerHTML = html;
+  var el = document.getElementById('costRanking');
+  if (el) el.innerHTML = html;
 }
 
 function renderModelRanking(data) {
-  const sessions = data.latest || [];
-  const modelMap = {};
-  let totalCost = 0;
-  sessions.forEach(s => {
-    const m = s.model || 'unknown';
+  var sessions = data.latest || [];
+  var modelMap = {};
+  var totalCost = 0;
+  sessions.forEach(function(s) {
+    var m = s.model || 'unknown';
     if (!modelMap[m]) modelMap[m] = { model: m, count: 0, cost: 0 };
     modelMap[m].count++;
     modelMap[m].cost += (s.estimated_cost_usd || 0);
     totalCost += (s.estimated_cost_usd || 0);
   });
-  const models = Object.values(modelMap).sort((a,b) => b.cost - a.cost);
-  let html = '<h2>🧠 模型排行</h2><table><tr><th>#</th><th>模型</th><th>会话数</th><th>成本 (USD)</th><th>占比</th></tr>';
-  models.forEach((m, i) => {
-    const pct = totalCost > 0 ? (m.cost / totalCost * 100).toFixed(1) : '0.0';
-    html += `<tr><td>${i+1}</td><td>${m.model}</td><td>${m.count}</td><td class="cost">${fmtCost(m.cost)}</td><td>${pct}%</td></tr>`;
+  var models = Object.values(modelMap).sort(function(a,b) { return b.cost - a.cost; });
+  var html = '<h2>🧠 模型排行</h2><table><tr><th>#</th><th>模型</th><th>会话数</th><th>成本 (USD)</th><th>占比</th></tr>';
+  models.forEach(function(m, i) {
+    var pct = totalCost > 0 ? (m.cost / totalCost * 100).toFixed(1) : '0.0';
+    html += '<tr><td>' + (i+1) + '</td><td>' + m.model + '</td><td>' + m.count + '</td><td class="cost">' + fmtCost(m.cost) + '</td><td>' + pct + '%</td></tr>';
   });
   html += '</table>';
-  document.getElementById('modelRanking').innerHTML = html;
+  var el = document.getElementById('modelRanking');
+  if (el) el.innerHTML = html;
 }
 
 function renderAgentAgg(data) {
-  const sessions = data.latest || [];
-  const agentMap = {};
-  sessions.forEach(s => {
-    const a = s.agent || 'unknown';
+  var sessions = data.latest || [];
+  var agentMap = {};
+  sessions.forEach(function(s) {
+    var a = s.agent || 'unknown';
     if (!agentMap[a]) agentMap[a] = { agent: a, models: new Set(), cost: 0, count: 0, tokens: 0, status: 'done' };
     agentMap[a].models.add(s.model || 'unknown');
     agentMap[a].cost += (s.estimated_cost_usd || 0);
@@ -568,20 +626,21 @@ function renderAgentAgg(data) {
     if (s.status === 'running') agentMap[a].status = 'running';
     else if (s.status === 'failed' || s.status === 'error') agentMap[a].status = s.status;
   });
-  const agents = Object.values(agentMap).sort((a,b) => b.cost - a.cost);
-  let html = '<tr><th>Agent</th><th>模型</th><th>今日成本</th><th>任务数</th><th>Token 合计</th><th>状态</th></tr>';
-  agents.forEach(a => {
-    html += `<tr><td>${a.agent}</td><td>${[...a.models].join(', ')}</td><td class="cost">${fmtCost(a.cost)}</td><td>${a.count}</td><td>${fmtTokens(a.tokens)}</td><td>${statusHtml(a.status)}</td></tr>`;
+  var agents = Object.values(agentMap).sort(function(a,b) { return b.cost - a.cost; });
+  var html = '<tr><th>Agent</th><th>模型</th><th>今日成本</th><th>任务数</th><th>Token 合计</th><th>状态</th></tr>';
+  agents.forEach(function(a) {
+    html += '<tr><td>' + a.agent + '</td><td>' + [...a.models].join(', ') + '</td><td class="cost">' + fmtCost(a.cost) + '</td><td>' + a.count + '</td><td>' + fmtTokens(a.tokens) + '</td><td>' + statusHtml(a.status) + '</td></tr>';
   });
-  document.getElementById('agentAgg').innerHTML = html;
+  var el = document.getElementById('agentAgg');
+  if (el) el.innerHTML = html;
 }
 
 // ── Phase 2: Session table with Calls column + expandable detail ──
-let selectedRow = null;
-window._roiSessions = null; // populated by phase 3
+var selectedRow = null;
+window._roiSessions = null;
 
 function toggleDetail(rowEl, session) {
-  const detailEl = rowEl.nextElementSibling;
+  var detailEl = rowEl.nextElementSibling;
   if (!detailEl || !detailEl.classList.contains('detail-row')) return;
 
   if (detailEl.classList.contains('open')) {
@@ -590,7 +649,7 @@ function toggleDetail(rowEl, session) {
     selectedRow = null;
   } else {
     if (selectedRow) {
-      const prevDetail = selectedRow.nextElementSibling;
+      var prevDetail = selectedRow.nextElementSibling;
       if (prevDetail) prevDetail.classList.remove('open');
       selectedRow.classList.remove('open-row');
     }
@@ -598,143 +657,159 @@ function toggleDetail(rowEl, session) {
     rowEl.classList.add('open-row');
     selectedRow = rowEl;
     if (!detailEl.dataset.populated) {
-      detailEl.querySelector('.detail-content').innerHTML = buildDetailHtml(session);
+      var dc = detailEl.querySelector('.detail-content');
+      if (dc) { dc.innerHTML = buildDetailHtml(session); }
       detailEl.dataset.populated = '1';
     }
   }
 }
 
 function buildDetailHtml(s) {
-  const roiInfo = (s.value_score != null)
-    ? `<div><dt>ROI</dt><dd class="${roiClass(s.roi)}">${s.roi.toFixed(1)} (score: ${s.value_score}/10)</dd></div>
-       <div><dt>代码产出</dt><dd>${s.has_code_output ? '✅ 是' : '❌ 否'}</dd></div>`
+  var roiInfo = (s.value_score != null)
+    ? '<div><dt>ROI</dt><dd class="' + roiClass(s.roi) + '">' + (s.roi != null ? s.roi.toFixed(1) : '--') + ' (score: ' + (s.value_score || 0) + '/10)</dd></div>' +
+       '<div><dt>代码产出</dt><dd>' + (s.has_code_output ? '✅ 是' : '❌ 否') + '</dd></div>'
     : '';
-  return `
-    <div class="detail-grid">
-      <div><dt>Session ID</dt><dd>${s.session_id || '--'}</dd></div>
-      <div><dt>Model</dt><dd>${s.model || '--'}</dd></div>
-      <div><dt>Status</dt><dd>${statusHtml(s.status)}</dd></div>
-      <div><dt>Total Tokens</dt><dd>${fmtTokens(s.total_tokens)}</dd></div>
-      <div><dt>Estimated Cost</dt><dd>${fmtCost(s.estimated_cost_usd)}</dd></div>
-      <div><dt>API Calls</dt><dd>${s.calls ?? '--'}</dd></div>
-      ${roiInfo}
-      <div><dt>Started At</dt><dd>${s.started_at ? new Date(s.started_at).toLocaleString('zh-CN') : '--'}</dd></div>
-      <div><dt>Ended At</dt><dd>${s.ended_at ? new Date(s.ended_at).toLocaleString('zh-CN') : '--'}</dd></div>
-      <div><dt>Runtime</dt><dd>${fmtMs(s.runtime_ms)}</dd></div>
-      <div><dt>Session Key</dt><dd style="font-size:0.7rem;color:var(--text-dim)">${s.session_key || '--'}</dd></div>
-    </div>
-  `;
+  return '<div class="detail-grid">' +
+    '<div><dt>Session ID</dt><dd>' + (s.session_id || '--') + '</dd></div>' +
+    '<div><dt>Model</dt><dd>' + (s.model || '--') + '</dd></div>' +
+    '<div><dt>Status</dt><dd>' + statusHtml(s.status) + '</dd></div>' +
+    '<div><dt>Total Tokens</dt><dd>' + fmtTokens(s.total_tokens) + '</dd></div>' +
+    '<div><dt>Estimated Cost</dt><dd>' + fmtCost(s.estimated_cost_usd) + '</dd></div>' +
+    '<div><dt>API Calls</dt><dd>' + (s.calls != null ? s.calls : '--') + '</dd></div>' +
+    roiInfo +
+    '<div><dt>Started At</dt><dd>' + (s.started_at ? new Date(s.started_at).toLocaleString('zh-CN') : '--') + '</dd></div>' +
+    '<div><dt>Ended At</dt><dd>' + (s.ended_at ? new Date(s.ended_at).toLocaleString('zh-CN') : '--') + '</dd></div>' +
+    '<div><dt>Runtime</dt><dd>' + fmtMs(s.runtime_ms) + '</dd></div>' +
+    '<div><dt>Session Key</dt><dd style="font-size:0.7rem;color:var(--text-dim)">' + (s.session_key || '--') + '</dd></div>' +
+  '</div>';
 }
 
 // ── Phase 3: Session table with ROI column ────────────────────
 function renderSessionTableWithRoi(sessions) {
   window._roiSessions = sessions;
+  var st = document.getElementById('sessionTable');
+  if (!st) return;
   if (!sessions.length) {
-    document.getElementById('sessionTable').innerHTML =
-      '<tr><td colspan="10" style="color:var(--text-dim)">暂无数据</td></tr>';
-    document.getElementById('filterCount').textContent = '';
+    st.innerHTML = '<tr><td colspan="10" style="color:var(--text-dim)">暂无数据</td></tr>';
+    var fc = document.getElementById('filterCount');
+    if (fc) fc.textContent = '';
     return;
   }
-  // Sort by roi desc
-  const sorted = [...sessions].sort((a, b) => (b.roi || 0) - (a.roi || 0));
-  let html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
-  sorted.forEach((s, i) => {
-    const rowId = `sess-${i}`;
-    html += `<tr class="session-row" id="${rowId}" onclick="toggleDetail(this, window._roiSessions[${sessions.indexOf(s)}])">
-      <td><span class="expand-icon">▶</span></td>
-      <td>${s.agent || '--'}</td>
-      <td>${(s.model || '--').substring(0,20)}</td>
-      <td>${statusHtml(s.status)}</td>
-      <td>${fmtTokens(s.total_tokens)}</td>
-      <td class="cost">${fmtCost(s.estimated_cost_usd)}</td>
-      <td>${fmtMs(s.runtime_ms)}</td>
-      <td>${s.calls ?? '--'}</td>
-      <td class="${roiClass(s.roi)}">${s.roi != null ? s.roi.toFixed(1) : '--'}</td>
-      <td>${scoreBar(s.value_score)}</td>
-      <td>${fmtTime(s.ended_at || s.started_at)}</td>
-    </tr>`;
-    html += `<tr class="detail-row" id="${rowId}-detail"><td colspan="11"><div class="detail-content"></div></td></tr>`;
+  var sorted = [...sessions].sort(function(a, b) { return (b.roi || 0) - (a.roi || 0); });
+  var html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
+  sorted.forEach(function(s, i) {
+    var rowId = 'sess-' + i;
+    html += '<tr class="session-row" id="' + rowId + '" onclick="toggleDetail(this, window._roiSessions[' + sessions.indexOf(s) + '])">' +
+      '<td><span class="expand-icon">▶</span></td>' +
+      '<td>' + (s.agent || '--') + '</td>' +
+      '<td>' + ((s.model || '--').substring(0,20)) + '</td>' +
+      '<td>' + statusHtml(s.status) + '</td>' +
+      '<td>' + fmtTokens(s.total_tokens) + '</td>' +
+      '<td class="cost">' + fmtCost(s.estimated_cost_usd) + '</td>' +
+      '<td>' + fmtMs(s.runtime_ms) + '</td>' +
+      '<td>' + (s.calls != null ? s.calls : '--') + '</td>' +
+      '<td class="' + roiClass(s.roi) + '">' + (s.roi != null ? s.roi.toFixed(1) : '--') + '</td>' +
+      '<td>' + scoreBar(s.value_score) + '</td>' +
+      '<td>' + fmtTime(s.ended_at || s.started_at) + '</td>' +
+    '</tr>';
+    html += '<tr class="detail-row" id="' + rowId + '-detail"><td colspan="11"><div class="detail-content"></div></td></tr>';
   });
-  document.getElementById('sessionTable').innerHTML = html;
+  st.innerHTML = html;
   window.sessions = sorted;
 
-  // Re-apply active search filter after re-render
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  if (q) applyFilter(q);
-  else document.getElementById('filterCount').textContent = '';
+  var qIn = document.getElementById('searchInput');
+  if (qIn) {
+    var q = qIn.value.trim().toLowerCase();
+    if (q) applyFilter(q);
+    else { var fc2 = document.getElementById('filterCount'); if (fc2) fc2.textContent = ''; }
+  }
 }
 
-// Phase 2 fallback render
 function renderSessionTable(data) {
-  const sessions = data.latest || [];
-  let html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
-  sessions.forEach((s, i) => {
-    const rowId = `sess-${i}`;
-    html += `<tr class="session-row" id="${rowId}" onclick="toggleDetail(this, sessions[${i}])">
-      <td><span class="expand-icon">▶</span></td>
-      <td>${s.agent || '--'}</td>
-      <td>${(s.model || '--').substring(0,20)}</td>
-      <td>${statusHtml(s.status)}</td>
-      <td>${fmtTokens(s.total_tokens)}</td>
-      <td class="cost">${fmtCost(s.estimated_cost_usd)}</td>
-      <td>${fmtMs(s.runtime_ms)}</td>
-      <td>${s.calls ?? '--'}</td>
-      <td style="color:var(--text-dim)">--</td>
-      <td style="color:var(--text-dim)">--</td>
-      <td>${fmtTime(s.ended_at || s.started_at)}</td>
-    </tr>`;
-    html += `<tr class="detail-row" id="${rowId}-detail"><td colspan="11"><div class="detail-content"></div></td></tr>`;
+  var sessions = data.latest || [];
+  var st = document.getElementById('sessionTable');
+  if (!st) return;
+  var html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
+  sessions.forEach(function(s, i) {
+    var rowId = 'sess-' + i;
+    html += '<tr class="session-row" id="' + rowId + '" onclick="toggleDetail(this, sessions[' + i + '])">' +
+      '<td><span class="expand-icon">▶</span></td>' +
+      '<td>' + (s.agent || '--') + '</td>' +
+      '<td>' + ((s.model || '--').substring(0,20)) + '</td>' +
+      '<td>' + statusHtml(s.status) + '</td>' +
+      '<td>' + fmtTokens(s.total_tokens) + '</td>' +
+      '<td class="cost">' + fmtCost(s.estimated_cost_usd) + '</td>' +
+      '<td>' + fmtMs(s.runtime_ms) + '</td>' +
+      '<td>' + (s.calls != null ? s.calls : '--') + '</td>' +
+      '<td style="color:var(--text-dim)">--</td>' +
+      '<td style="color:var(--text-dim)">--</td>' +
+      '<td>' + fmtTime(s.ended_at || s.started_at) + '</td>' +
+    '</tr>';
+    html += '<tr class="detail-row" id="' + rowId + '-detail"><td colspan="11"><div class="detail-content"></div></td></tr>';
   });
-  document.getElementById('sessionTable').innerHTML = html;
+  st.innerHTML = html;
   window.sessions = sessions;
 
-  // Re-apply active search filter after re-render
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  if (q) applyFilter(q);
-  else document.getElementById('filterCount').textContent = '';
+  var qIn = document.getElementById('searchInput');
+  if (qIn) {
+    var q = qIn.value.trim().toLowerCase();
+    if (q) applyFilter(q);
+    else { var fc = document.getElementById('filterCount'); if (fc) fc.textContent = ''; }
+  }
 }
 
 function renderSessionTableLegacy(data) {
-  const sessions = data.latest || [];
-  let html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
-  sessions.forEach((s, i) => {
-    const rowId = `sess-${i}`;
-    html += `<tr class="session-row" id="${rowId}" onclick="toggleDetail(this, sessions[${i}])">
-      <td><span class="expand-icon">▶</span></td>
-      <td>${s.agent || '--'}</td>
-      <td>${(s.model || '--').substring(0,20)}</td>
-      <td>${statusHtml(s.status)}</td>
-      <td>${fmtTokens(s.total_tokens)}</td>
-      <td class="cost">${fmtCost(s.estimated_cost_usd)}</td>
-    </tr>`;
-    html += `<tr class="detail-row" id="${rowId}-detail"><td colspan="11"><div class="detail-content"></div></td></tr>`;
+  var sessions = data.latest || [];
+  var st = document.getElementById('sessionTable');
+  if (!st) return;
+  var html = '<tr><th></th><th>Agent</th><th>模型</th><th>状态</th><th>Token</th><th>成本</th><th>耗时</th><th>Calls</th><th>ROI</th><th>分</th><th>活跃</th></tr>';
+  sessions.forEach(function(s, i) {
+    var rowId = 'sess-' + i;
+    html += '<tr class="session-row" id="' + rowId + '" onclick="toggleDetail(this, sessions[' + i + '])">' +
+      '<td><span class="expand-icon">▶</span></td>' +
+      '<td>' + (s.agent || '--') + '</td>' +
+      '<td>' + ((s.model || '--').substring(0,20)) + '</td>' +
+      '<td>' + statusHtml(s.status) + '</td>' +
+      '<td>' + fmtTokens(s.total_tokens) + '</td>' +
+      '<td class="cost">' + fmtCost(s.estimated_cost_usd) + '</td>' +
+    '</tr>';
+    html += '<tr class="detail-row" id="' + rowId + '-detail"><td colspan="11"><div class="detail-content"></div></td></tr>';
   });
-  document.getElementById('sessionTable').innerHTML = html;
+  st.innerHTML = html;
   window.sessions = sessions;
 
-  // Re-apply active search filter after re-render
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  if (q) applyFilter(q);
-  else document.getElementById('filterCount').textContent = '';
+  var qIn = document.getElementById('searchInput');
+  if (qIn) {
+    var q = qIn.value.trim().toLowerCase();
+    if (q) applyFilter(q);
+    else { var fc = document.getElementById('filterCount'); if (fc) fc.textContent = ''; }
+  }
 }
 
 // ── Phase 4 + 5: Attach event listeners ──────────────────────
 document.addEventListener('DOMContentLoaded', function() {
   // Search input debounce
-  document.getElementById('searchInput').addEventListener('input', function(e) {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      applyFilter(e.target.value.trim().toLowerCase());
-    }, 300);
-  });
+  var searchEl = document.getElementById('searchInput');
+  if (searchEl) {
+    searchEl.addEventListener('input', function(e) {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(function() {
+        applyFilter(e.target.value.trim().toLowerCase());
+      }, 300);
+    });
+  }
 
   // CSV export
-  document.getElementById('csvExportBtn').addEventListener('click', exportCSV);
+  var csvBtn = document.getElementById('csvExportBtn');
+  if (csvBtn) {
+    csvBtn.addEventListener('click', exportCSV);
+  }
 
   // Phase 5: Trend day filter buttons
-  document.querySelectorAll('#trendDays .trend-btn').forEach(btn => {
+  var trendBtns = document.querySelectorAll('#trendDays .trend-btn');
+  trendBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
-      const days = parseInt(this.dataset.days);
+      var days = parseInt(this.dataset.days);
       loadTrends(days);
     });
   });
@@ -742,20 +817,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ── Init ──────────────────────────────────────────────────────
 async function init() {
-  await loadPhase1();
-  await loadPhase2();
-  await loadPhase3();
-  await loadTrends(currentTrendDays);
-  await loadAlerts();
+  // Safety wrapper: each phase runs independently, failures don't block others
+  var phases = [
+    ['phase1', loadPhase1],
+    ['phase2', loadPhase2],
+    ['phase3', loadPhase3],
+    ['trends', function() { return loadTrends(currentTrendDays); }],
+    ['alerts', loadAlerts]
+  ];
+  for (var i = 0; i < phases.length; i++) {
+    try {
+      await phases[i][1]();
+    } catch(e) {
+      console.error('init phase ' + phases[i][0] + ' failed:', e);
+    }
+  }
 }
 init();
-setInterval(async () => {
-  await loadPhase1();
-  await loadPhase2();
-  await loadPhase3();
-  // Refresh trends less aggressively to avoid flicker
-  await loadTrends(currentTrendDays);
-  await loadAlerts();
+setInterval(async function() {
+  var phases = [
+    ['phase1', loadPhase1],
+    ['phase2', loadPhase2],
+    ['phase3', loadPhase3],
+    ['trends', function() { return loadTrends(currentTrendDays); }],
+    ['alerts', loadAlerts]
+  ];
+  for (var i = 0; i < phases.length; i++) {
+    try {
+      await phases[i][1]();
+    } catch(e) {
+      console.error('refresh phase ' + phases[i][0] + ' failed:', e);
+    }
+  }
 }, 5000);
 </script>
 </body>
