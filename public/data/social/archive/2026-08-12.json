@@ -1,0 +1,3639 @@
+[
+  {
+    "timestamp": 1786536016396,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.859,
+        "reddit": 1,
+        "cg": 0.8,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.268,
+        "reddit": 0.67,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.132,
+        "reddit": 0.33,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.132,
+        "reddit": 0.33,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "BR",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "MON",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "LAB",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786537816576,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.76,
+        "reddit": 1,
+        "cg": 0.47,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "MON",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PI",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "CYS",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "DOS",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786539617100,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.619,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.501,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 1
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "DOS",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "CYS",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "ANSEM",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "WKC",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786541416393,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.619,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.339,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 1
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "TIBBIR",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PEPE",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "WKC",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786543215902,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.838,
+        "reddit": 1,
+        "cg": 0.73,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.48,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 1
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "TIBBIR",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "PEPE",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786545015768,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.859,
+        "reddit": 1,
+        "cg": 0.8,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.52,
+        "reddit": 1,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.399,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 1
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "ONDO",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "AVAX",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PI",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "PROM",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786546815632,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.419,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "PI",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "MON",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "POL",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786548616333,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.62,
+        "reddit": 0.5,
+        "cg": 0.67,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.381,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 1
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "PI",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "2Z",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "BR",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786550415232,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.68,
+        "reddit": 0.5,
+        "cg": 0.87,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.58,
+        "reddit": 1,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "ADA",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "CYS",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786552214964,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.68,
+        "reddit": 0.5,
+        "cg": 0.87,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.499,
+        "reddit": 1,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786554015898,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.638,
+        "reddit": 0.5,
+        "cg": 0.73,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.321,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 1
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "DOS",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "POD",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786555815569,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.659,
+        "reddit": 0.5,
+        "cg": 0.8,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.381,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "TIBBIR",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "CYS",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786557616705,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.539,
+        "reddit": 0.5,
+        "cg": 0.4,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.439,
+        "reddit": 1,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.36,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "AERO",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "ICP",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786559415509,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.599,
+        "reddit": 0.5,
+        "cg": 0.6,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 1
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "PI",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "DOGE",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "ADA",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "MON",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786561216114,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.68,
+        "reddit": 0.5,
+        "cg": 0.87,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.48,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 1
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.4,
+        "reddit": 1,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "2Z",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTW",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "PONS",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "ADA",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786563015332,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.638,
+        "reddit": 0.5,
+        "cg": 0.73,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.459,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 1
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.421,
+        "reddit": 1,
+        "cg": 0.07,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTW",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "GRVT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "2Z",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "MORPHO",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786564815399,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.68,
+        "reddit": 0.5,
+        "cg": 0.87,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.441,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 1
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.439,
+        "reddit": 1,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTW",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "AAVE",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786566615082,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.68,
+        "reddit": 0.5,
+        "cg": 0.87,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.421,
+        "reddit": 1,
+        "cg": 0.07,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.381,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTW",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "AAVE",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "BEAT",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786568415616,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.62,
+        "reddit": 0.5,
+        "cg": 0.67,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.46,
+        "reddit": 1,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.441,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "ALGO",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "AVAX",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "JUP",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786570215935,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "BTC",
+        "composite": 0.638,
+        "reddit": 0.5,
+        "cg": 0.73,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "ETH",
+        "composite": 0.481,
+        "reddit": 1,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.441,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "JUP",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "ALGO",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "CRV",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "XMR",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786572015632,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "ETH",
+        "composite": 0.661,
+        "reddit": 1,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTC",
+        "composite": 0.518,
+        "reddit": 0.5,
+        "cg": 0.33,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.501,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 1
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.18,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "LINK",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "AAVE",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "ONDO",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "CRV",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786573815939,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "ETH",
+        "composite": 0.661,
+        "reddit": 1,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "SOL",
+        "composite": 0.48,
+        "reddit": 0,
+        "cg": 0.6,
+        "santiment": 1
+      },
+      {
+        "symbol": "BTC",
+        "composite": 0.419,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0.73
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "HMM",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "OP",
+        "composite": 0.168,
+        "reddit": 0,
+        "cg": 0,
+        "santiment": 0.56
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "XRP",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "ONDO",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "STONKBROKER",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "DOT",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "POL",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "ACU",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786575616176,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "ETH",
+        "composite": 0.58,
+        "reddit": 1,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.281,
+        "reddit": 0.5,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAS",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "LIT",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTC",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "HYPE",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAITO",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "BERA",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "ACU",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "DOT",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "BP",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  },
+  {
+    "timestamp": 1786577416288,
+    "sources": {
+      "reddit": {
+        "posts": 25,
+        "subreddits": [
+          "CryptoCurrency"
+        ],
+        "coinMentions": 4
+      },
+      "coingecko": {
+        "trending": 15
+      },
+      "santiment": {
+        "words": 30
+      }
+    },
+    "topCoins": [
+      {
+        "symbol": "ETH",
+        "composite": 0.58,
+        "reddit": 1,
+        "cg": 0.6,
+        "santiment": 0
+      },
+      {
+        "symbol": "DEUS",
+        "composite": 0.3,
+        "reddit": 0,
+        "cg": 1,
+        "santiment": 0
+      },
+      {
+        "symbol": "APR",
+        "composite": 0.279,
+        "reddit": 0,
+        "cg": 0.93,
+        "santiment": 0
+      },
+      {
+        "symbol": "CASHCAT",
+        "composite": 0.261,
+        "reddit": 0,
+        "cg": 0.87,
+        "santiment": 0
+      },
+      {
+        "symbol": "PENGU",
+        "composite": 0.24,
+        "reddit": 0,
+        "cg": 0.8,
+        "santiment": 0
+      },
+      {
+        "symbol": "KAS",
+        "composite": 0.219,
+        "reddit": 0,
+        "cg": 0.73,
+        "santiment": 0
+      },
+      {
+        "symbol": "VIRTUAL",
+        "composite": 0.201,
+        "reddit": 0,
+        "cg": 0.67,
+        "santiment": 0
+      },
+      {
+        "symbol": "ARB",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "BTC",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "MKR",
+        "composite": 0.2,
+        "reddit": 0.5,
+        "cg": 0,
+        "santiment": 0
+      },
+      {
+        "symbol": "PUMP",
+        "composite": 0.159,
+        "reddit": 0,
+        "cg": 0.53,
+        "santiment": 0
+      },
+      {
+        "symbol": "UNI",
+        "composite": 0.141,
+        "reddit": 0,
+        "cg": 0.47,
+        "santiment": 0
+      },
+      {
+        "symbol": "CAP",
+        "composite": 0.12,
+        "reddit": 0,
+        "cg": 0.4,
+        "santiment": 0
+      },
+      {
+        "symbol": "ALGO",
+        "composite": 0.099,
+        "reddit": 0,
+        "cg": 0.33,
+        "santiment": 0
+      },
+      {
+        "symbol": "CYS",
+        "composite": 0.081,
+        "reddit": 0,
+        "cg": 0.27,
+        "santiment": 0
+      },
+      {
+        "symbol": "VELVET",
+        "composite": 0.06,
+        "reddit": 0,
+        "cg": 0.2,
+        "santiment": 0
+      },
+      {
+        "symbol": "COTI",
+        "composite": 0.039,
+        "reddit": 0,
+        "cg": 0.13,
+        "santiment": 0
+      },
+      {
+        "symbol": "RAVE",
+        "composite": 0.021,
+        "reddit": 0,
+        "cg": 0.07,
+        "santiment": 0
+      }
+    ]
+  }
+]

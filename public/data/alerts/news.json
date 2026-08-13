@@ -1,405 +1,405 @@
 {
-  "updated": 1786448944658,
+  "updated": 1786636597697,
   "alerts": [
     {
-      "ts": 1786448747,
-      "detected": 1786448944658,
-      "src": "CoinDesk",
-      "title": "澳大利亚监管机构暂停 Cryptolink，迫使 96 台 ATM 离线",
-      "orig": "Australian watchdog suspends Cryptolink, forcing 96 ATMs offline",
-      "link": "https://www.coindesk.com/policy/2026/08/11/australian-watchdog-suspends-cryptolink-forcing-96-atms-offline"
-    },
-    {
-      "ts": 1786447815,
-      "detected": 1786448584282,
+      "ts": 1786635542,
+      "detected": 1786636597697,
       "src": "U.Today",
-      "title": "卡尔达诺百万富翁退缩：为什么鲸鱼现在开始兑现 ADA",
-      "orig": "Cardano Millionaires Back Down: Why Whales Are Cashing Out of ADA Now",
-      "link": "https://u.today/cardano-millionaires-back-down-why-whales-are-cashing-out-of-ada-now"
+      "title": "诺沃格拉茨：这就是我看好比特币的原因",
+      "orig": "Novogratz: This Is What Keeps Me Bullish on Bitcoin",
+      "link": "https://u.today/novogratz-this-is-what-keeps-me-bullish-on-bitcoin"
     },
     {
-      "ts": 1786447496,
-      "detected": 1786447683912,
-      "src": "CoinDesk",
-      "title": "在严重区块缺陷后，Ravencoin 可能会回滚四天的交易",
-      "orig": "Ravencoin could roll back four days of transactions after critical block flaw",
-      "link": "https://www.coindesk.com/tech/2026/08/11/ravencoin-could-roll-back-four-days-of-transactions-after-critical-block-flaw"
-    },
-    {
-      "ts": 1786447405,
-      "detected": 1786447504650,
-      "src": "CoinDesk",
-      "title": "Coinbase 选择阿布扎比进行全球代币化资产推广",
-      "orig": "Coinbase picks Abu Dhabi for its global tokenized asset push",
-      "link": "https://www.coindesk.com/business/2026/08/11/coinbase-picks-abu-dhabi-for-its-global-tokenized-asset-push"
-    },
-    {
-      "ts": 1786446835,
-      "detected": 1786446963590,
-      "src": "CoinDesk",
-      "title": "当安全资产与风险竞争时。",
-      "orig": "When safe assets compete with risk. Lessons from the 1960s–90s for bitcoin and stocks.",
-      "link": "https://www.coindesk.com/daybook-us/2026/08/11/when-safe-assets-compete-with-risk-lessons-from-the-1960s-90s-for-bitcoin-and-stocks"
-    },
-    {
-      "ts": 1786445701,
-      "detected": 1786446783597,
-      "src": "U.Today",
-      "title": "狗狗币 ETF 又迎来 0 美元日：扭亏为盈了吗？",
-      "orig": "Another $0 Day for Dogecoin ETF: Is Turnaround Near?",
-      "link": "https://u.today/another-0-day-for-dogecoin-etf-is-turnaround-near"
-    },
-    {
-      "ts": 1786446268,
-      "detected": 1786446423967,
-      "src": "CoinDesk",
-      "title": "比特币支持的贷款正在进入制度化时代：两个Prime",
-      "orig": "Bitcoin-backed lending is entering its institutional era: Two Prime",
-      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-backed-lending-is-entering-its-institutional-era-two-prime"
-    },
-    {
-      "ts": 1786445659,
-      "detected": 1786446243295,
+      "ts": 1786635405,
+      "detected": 1786636058167,
       "src": "CoinTelegraph",
-      "title": "USDT 市值下跌 40 亿美元后，比特币抛售压力“接近耗尽”：CryptoQuant",
-      "orig": "Bitcoin sell pressure ‘closer to exhaustion’ after $4B USDT market-cap drop: CryptoQuant",
-      "link": "https://cointelegraph.com/markets/bitcoin-sell-pressure-closer-to-exhaustion-after-4b-usdt-market-cap-drop-cryptoquant?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "第二季度调整后 EBITDA 增长三倍以上，看涨股价上涨 10%",
+      "orig": "Bullish shares jump 10% as Q2 adjusted EBITDA more than triples",
+      "link": "https://cointelegraph.com/news/bullish-shares-surge-as-q2-adjusted-revenue-surges-62?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786444947,
-      "detected": 1786445883133,
-      "src": "U.Today",
-      "title": "Solana ETF 出现三个月来最大的资金流入",
-      "orig": "Solana ETFs See Biggest Inflows in Three Months",
-      "link": "https://u.today/solana-etfs-see-biggest-inflows-in-three-months"
-    },
-    {
-      "ts": 1786445288,
-      "detected": 1786445342703,
-      "src": "CoinDesk",
-      "title": "霍尔木兹希望破灭，比特币跌破 65,000 美元，XRP 接近跌破 1 美元",
-      "orig": "Bitcoin stuck below $65,000 as Hormuz hopes evaporate, XRP close to dropping below $1",
-      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-stuck-below-usd65-000-as-the-strait-of-hormuz-stalemate-and-strategy-s-selling-squeeze-the-market"
-    },
-    {
-      "ts": 1786444457,
-      "detected": 1786444622682,
-      "src": "CoinDesk",
-      "title": "FlightAware 因航班取消投注而起诉 Kalshi",
-      "orig": "FlightAware sues Kalshi over bets on flight cancellations",
-      "link": "https://www.coindesk.com/policy/2026/08/11/kalshi-faces-new-lawsuit-flightaware-accuses-it-of-using-its-data-for-flight-cancellation-betting"
-    },
-    {
-      "ts": 1786444492,
-      "detected": 1786444622682,
-      "src": "CoinDesk",
-      "title": "实时更新：随着企业对比特币的热情转向人工智能，比特币下滑",
-      "orig": "Live updates: Bitcoin slips as corporate BTC enthusiasm moves to AI",
-      "link": "https://www.coindesk.com/tech/2026/08/11/live-updates-bitcoin-slips-as-corporate-btc-enthusiasm-moves-to-ai"
-    },
-    {
-      "ts": 1786444286,
-      "detected": 1786444442661,
-      "src": "CoinDesk",
-      "title": "软件股脱离比特币：罕见的分歧对加密货币意味着什么",
-      "orig": "Software stocks break away from bitcoin: What the rare divergence means for crypto",
-      "link": "https://www.coindesk.com/markets/2026/08/11/software-stocks-break-away-from-bitcoin-what-the-rare-divergence-means-for-crypto"
-    },
-    {
-      "ts": 1786444099,
-      "detected": 1786444262501,
-      "src": "CoinDesk",
-      "title": "Luke Dashjr 在备受争议的 BIP-110 分叉停滞后被解除比特币 BIP 编辑职务",
-      "orig": "Luke Dashjr removed as Bitcoin BIP editor after controversial BIP-110 fork stalls",
-      "link": "https://www.coindesk.com/tech/2026/08/11/luke-dashjr-removed-as-bitcoin-bip-editor-after-controversial-bip-110-fork-stalls"
-    },
-    {
-      "ts": 1786443300,
-      "detected": 1786444262501,
-      "src": "U.Today",
-      "title": "柴犬 (SHIB) 激增 +3,402% 未来流量不是你想象的那样",
-      "orig": "+3,402% Surge in Shiba Inu (SHIB) Future Flow is Not What You Think",
-      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think"
-    },
-    {
-      "ts": 1786443300,
-      "detected": 1786444082441,
-      "src": "U.Today",
-      "title": "柴犬期货上涨 3,402%：对 SHIB 未来有何期待？",
-      "orig": "3,402% Added on Shiba Inu Futures: What to Expect From SHIB Going Forward?",
-      "link": "https://u.today/3402-surge-in-shiba-inu-shib-future-flow-is-not-what-you-think"
-    },
-    {
-      "ts": 1786442799,
-      "detected": 1786443722250,
-      "src": "CoinDesk",
-      "title": "英国立法者质疑贷方该国加密货币公司缺乏银行服务",
-      "orig": "UK lawmakers question lenders over lack of banking for the country’s crypto firms",
-      "link": "https://www.coindesk.com/policy/2026/08/11/uk-lawmakers-question-lenders-over-lack-of-banking-for-the-country-s-crypto-firms"
-    },
-    {
-      "ts": 1786443279,
-      "detected": 1786443722250,
+      "ts": 1786634714,
+      "detected": 1786635159058,
       "src": "CoinTelegraph",
-      "title": "Coldcard 黑客损失：调查人员如何追踪被盗的比特币",
-      "orig": "Coldcard hack losses: How investigators trace stolen Bitcoin",
-      "link": "https://cointelegraph.com/news/coldcard-losses-how-investigators-trace-stolen-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "Trezor 报告通过运输提供商暴露的 14K 用户的数据",
+      "orig": "Trezor reports data from 14K users exposed through shipping provider",
+      "link": "https://cointelegraph.com/news/trezor-customer-data-shipping-provider-shipmonk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786443036,
-      "detected": 1786443182043,
-      "src": "CoinDesk",
-      "title": "Nvidia 斥资 5000 亿美元推动人工智能基础设施建设，让加密计算进一步落后",
-      "orig": "Nvidia’s $500 billion AI infrastructure push leaves crypto compute further behind",
-      "link": "https://www.coindesk.com/tech/2026/08/11/nvidia-wants-to-turn-its-ai-chips-into-an-investable-asset-class"
+      "ts": 1786634100,
+      "detected": 1786634978944,
+      "src": "U.Today",
+      "title": "Saylor 将比特币与稳定币联系起来：为什么最大的企业持有者突然需要 USDT",
+      "orig": "Saylor Bridges Bitcoin to Stablecoin: Why the Biggest Corporate Holder Suddenly Needs USDT",
+      "link": "https://u.today/saylor-bridges-bitcoin-to-stablecoin-why-the-biggest-corporate-holder-suddenly-needs-usdt"
     },
     {
-      "ts": 1786442324,
-      "detected": 1786442461357,
+      "ts": 1786633658,
+      "detected": 1786634258741,
+      "src": "CoinTelegraph",
+      "title": "随着美国生产者物价指数 (PPI) 数据走强，股市上涨，交易员猜测比特币价格接近 6.4 万美元",
+      "orig": "Bitcoin keeps traders guessing near $64K as stocks gain on cool US PPI data",
+      "link": "https://cointelegraph.com/markets/bitcoin-keeps-traders-guessing-near-64k-as-stocks-gain-on-cool-us-ppi-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786626888,
+      "detected": 1786634078648,
+      "src": "CoinTelegraph",
+      "title": "Bitmine 2.57 亿美元的年化质押收入“填补”了运营缺口和股票回购：分析师",
+      "orig": "Bitmine’s $257M annualized staking income ‘fills’ operational gaps, share buybacks: analysts",
+      "link": "https://cointelegraph.com/news/bitmines-257m-staking-income-operational-gaps-share-buybacks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786626901,
+      "detected": 1786633539234,
+      "src": "CNBC",
+      "title": "在年轻买家的帮助下，蒙特利汽车周拍卖可能达到创纪录的 5 亿美元",
+      "orig": "Monterey Car Week auctions could hit a record $500 million, with help from younger buyers",
+      "link": "https://www.cnbc.com/2026/08/13/monterey-car-week-auctions-sales-estimates.html"
+    },
+    {
+      "ts": 1786626643,
+      "detected": 1786633357842,
       "src": "Decrypt",
-      "title": "Coinbase 开设高达 50 倍杠杆的英国衍生品交易",
-      "orig": "Coinbase Opens UK Derivatives Trading With Up to 50x Leverage",
-      "link": "https://decrypt.co/375301/coinbase-opens-uk-derivatives-trading-with-up-to-50x-leverage"
+      "title": "Trezor 客户数据因运输合作伙伴违规而暴露",
+      "orig": "Trezor Customer Data Exposed in Shipping Partner Breach",
+      "link": "https://decrypt.co/375556/trezor-customer-data-exposed-in-shipping-partner-breach"
     },
     {
-      "ts": 1786441056,
-      "detected": 1786441200632,
+      "ts": 1786633200,
+      "detected": 1786633357842,
       "src": "CoinDesk",
-      "title": "Riot Platforms 因 Anthropic 交易价值 91 亿美元，盘前交易量飙升 20%",
-      "orig": "Riot Platforms surges 20% in pre-market trading on $9.1 billion Anthropic deal",
-      "link": "https://www.coindesk.com/business/2026/08/11/riot-platforms-surges-20-in-pre-market-trading-on-usd9-1-billion-anthropic-deal"
+      "title": "加密货币顾问：加密货币建议差距",
+      "orig": "Crypto for Advisors: The crypto advice gap",
+      "link": "https://www.coindesk.com/coindesk-indices/2026/08/12/crypto-for-advisors-the-crypto-advice-gap"
     },
     {
-      "ts": 1786440255,
-      "detected": 1786440840425,
+      "ts": 1786632195,
+      "detected": 1786632997738,
+      "src": "U.Today",
+      "title": "由于 XRP 价格上涨，Ripple 支持的 Evernorth 重写了 10 亿美元的纳斯达克上市公式",
+      "orig": "Ripple-Backed Evernorth Rewrites $1 Billion Nasdaq Listing Formula Because of XRP Price",
+      "link": "https://u.today/ripple-backed-evernorth-rewrites-1-billion-nasdaq-listing-formula-because-of-xrp-price"
+    },
+    {
+      "ts": 1786626037,
+      "detected": 1786632817996,
       "src": "CoinTelegraph",
-      "title": "第二季度收入下降 50%，Keel 关闭美国比特币挖矿业务",
-      "orig": "Keel shuts US Bitcoin mining operations as Q2 revenue falls 50%",
-      "link": "https://cointelegraph.com/news/keel-shuts-bitcoin-mining-ai-pivot-revenue-falls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "title": "三菱日联金融集团 PoC 将日本政府债券回购交易引入链上",
+      "orig": "MUFG PoC to bring Japanese government bond repo transactions onchain",
+      "link": "https://cointelegraph.com/news/mufg-bring-japanese-government-bond-repo-transactions-onchain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786439326,
-      "detected": 1786439400198,
+      "ts": 1786626144,
+      "detected": 1786632637851,
       "src": "BBC Business",
-      "title": "1991 年发现的 Mars Bar - 比现在的大 56%",
-      "orig": "Mars Bar from 1991 found - and it's 56% bigger than today's",
-      "link": "https://www.bbc.co.uk/news/articles/c1j1kjy7gewo?at_medium=RSS&at_campaign=rss"
+      "title": "羊群老板承认监控公司花了太长时间才对警察滥用职权采取行动",
+      "orig": "Flock boss admits surveillance firm took too long to act over police abuse",
+      "link": "https://www.bbc.co.uk/news/articles/crrv1rjwgl9o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "ts": 1786438470,
-      "detected": 1786439219469,
-      "src": "U.Today",
-      "title": "97 分钟内损失 200,000 XRP：谁该责怪？",
-      "orig": "200,000 XRP Lost in 97 Minutes: Who's to Blame?",
-      "link": "https://u.today/200000-xrp-lost-in-97-minutes-whos-to-blame"
-    },
-    {
-      "ts": 1786437000,
-      "detected": 1786437780339,
-      "src": "U.Today",
-      "title": "BEP-675：关于 BNB 重要更新您需要了解的一切",
-      "orig": "BEP-675: All You Need to Know About BNB's Crucial Update",
-      "link": "https://u.today/bep-675-all-you-need-to-know-about-bnbs-crucial-update"
-    },
-    {
-      "ts": 1786437677,
-      "detected": 1786437780339,
+      "ts": 1786626065,
+      "detected": 1786632277604,
       "src": "Decrypt",
-      "title": "英国立法者就加密账户被拒绝问题致信银行首席执行官",
-      "orig": "UK Lawmakers Write to Bank CEOs Over Crypto Account Refusals",
-      "link": "https://decrypt.co/375294/uk-lawmakers-write-to-bank-ceos-over-crypto-account-refusals"
+      "title": "XRP 持有者现在可以使用 Flare 的 FXRP 作为抵押品进行期权交易",
+      "orig": "XRP Holders Can Now Trade Options Using Flare’s FXRP as Collateral",
+      "link": "https://decrypt.co/375526/xrp-holders-trade-options-flare-fxrp-collateral"
     },
     {
-      "ts": 1786436602,
-      "detected": 1786437418781,
+      "ts": 1786632218,
+      "detected": 1786632277604,
+      "src": "CoinDesk",
+      "title": "B2C2 聘请施罗德资深人士追逐亚洲不断增长的加密货币财富",
+      "orig": "B2C2 taps Schroders veteran to chase Asia’s growing crypto wealth",
+      "link": "https://www.coindesk.com/business/2026/08/13/b2c2-taps-schroders-veteran-to-chase-asia-s-growing-crypto-wealth"
+    },
+    {
+      "ts": 1786624838,
+      "detected": 1786631737139,
+      "src": "BBC Business",
+      "title": "Harvey Nichols 被 Sports Direct 所有者收购",
+      "orig": "Harvey Nichols bought by Sports Direct owner",
+      "link": "https://www.bbc.co.uk/news/articles/cd69p89gl6xo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786631516,
+      "detected": 1786631737139,
+      "src": "Decrypt",
+      "title": "FCA 与 HTX 就英国非法加密货币促销进行和解谈判：报告",
+      "orig": "FCA, HTX in Settlement Talks Over Illegal UK Crypto Promotions: Report",
+      "link": "https://decrypt.co/375551/fca-htx-in-settlement-talks-over-illegal-uk-crypto-promotions-report"
+    },
+    {
+      "ts": 1786630566,
+      "detected": 1786630654556,
+      "src": "CoinDesk",
+      "title": "Kalshi 正在与惠灵顿红杉资本洽谈筹集 7.5 亿美元资金，估值达 400 亿美元",
+      "orig": "Kalshi in talks with Sequoia, Wellington for $750 million fund raise at $40 billion valuation",
+      "link": "https://www.coindesk.com/business/2026/08/13/kalshi-in-talks-with-sequoia-wellington-for-usd750-million-fund-raise-at-usd40-billion-valuation"
+    },
+    {
+      "ts": 1786630145,
+      "detected": 1786630654556,
+      "src": "BBC Business",
+      "title": "Bumble 通过放弃其标志性的“女性优先”聊天规则来分裂用户",
+      "orig": "Bumble divides users by ditching its signature 'women-first' chat rule",
+      "link": "https://www.bbc.co.uk/news/articles/cvglzlj81x2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786627240,
+      "detected": 1786630294515,
       "src": "U.Today",
-      "title": "Ripple 资深人士施瓦茨对失败的比特币分叉做出反应",
-      "orig": "Ripple Veteran Schwartz Reacts to Failed Bitcoin Fork",
-      "link": "https://u.today/ripple-veteran-schwartz-reacts-to-failed-bitcoin-fork"
+      "title": "Trezor 发出紧急数据泄露警告，表示钱包仍然安全",
+      "orig": "Trezor Issues Urgent Data Breach Warning, Says Wallets Remain Secure",
+      "link": "https://u.today/trezor-issues-urgent-data-breach-warning-says-wallets-remain-secure"
     },
     {
-      "ts": 1786435710,
-      "detected": 1786436518276,
-      "src": "BBC Business",
-      "title": "超过 10 家公司每月支付高达 10 万美元的费用，以快速访问 Truth Social 帖子",
-      "orig": "More than 10 firms pay up to $100,000 a month for fast access to Truth Social posts",
-      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786435710,
-      "detected": 1786435801107,
-      "src": "BBC Business",
-      "title": "超过 10 家公司每月为 Trump Media 的快速访问数据源支付高达 10 万美元的费用",
-      "orig": "More than 10 firms pay up to $100,000 a month for Trump Media's fast-access data feed",
-      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786435226,
-      "detected": 1786435439560,
-      "src": "CoinTelegraph",
-      "title": "Anthropic 与比特币矿商 Riot 达成 9B 美元计算协议：报告",
-      "orig": "Anthropic strikes $9B compute deal with Bitcoin miner Riot: Report",
-      "link": "https://cointelegraph.com/news/anthropic-9b-deal-bitcoin-miner-riot?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786432749,
-      "detected": 1786432918518,
+      "ts": 1786622998,
+      "detected": 1786630114503,
       "src": "CoinDesk",
-      "title": "2万亿美元的资产类别正在获得新的区块链轨道",
-      "orig": "A $2 trillion asset class is getting a new blockchain rail",
-      "link": "https://www.coindesk.com/markets/2026/08/11/emb-7-00-utc-a-usd2-trillion-asset-class-is-getting-a-new-blockchain-rail"
+      "title": "看涨第二季度调整后收益，订阅收入增长抵消了数字资产放缓的影响",
+      "orig": "Bullish Q2 adjusted earnings in line as rise in subscription revenue offsets digital asset slowdown",
+      "link": "https://www.coindesk.com/business/2026/08/13/bullish-reports-usd280-million-q2-net-loss-as-crypto-trading-slows"
     },
     {
-      "ts": 1786429204,
-      "detected": 1786430217139,
+      "ts": 1786622962,
+      "detected": 1786630114503,
       "src": "U.Today",
-      "title": "比特币矿工 Riot 与 Anthropic 达成大规模交易",
-      "orig": "Bitcoin Miner Riot Secures Massive Deal With Anthropic",
-      "link": "https://u.today/bitcoin-miner-riot-secures-massive-deal-with-anthropic"
+      "title": "9.925 亿 XRP 现已锁定，但 Ripple 并未落后",
+      "orig": "992.5 Million XRP Now Locked, But Ripple Is Not Behind It",
+      "link": "https://u.today/9925-million-xrp-now-locked-but-ripple-is-not-behind-it"
     },
     {
-      "ts": 1786429696,
-      "detected": 1786430037183,
-      "src": "CoinTelegraph",
-      "title": "韩国降低了加密货币转账的旅行规则门槛",
-      "orig": "South Korea drops Travel Rule threshold for crypto transfers",
-      "link": "https://cointelegraph.com/news/south-korea-travel-rule-threshold-crypto-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      "ts": 1786630099,
+      "detected": 1786630114503,
+      "src": "CNBC",
+      "title": "内部财富：在年轻买家的帮助下，蒙特利汽车周拍卖可能达到创纪录的 5 亿美元",
+      "orig": "Inside Wealth: Monterey Car Week auctions could hit a record $500 million, with help from younger buyers",
+      "link": "https://www.cnbc.com/2026/08/13/monterey-car-week-auctions-sales-estimates.html"
     },
     {
-      "ts": 1786429147,
-      "detected": 1786429316573,
+      "ts": 1786629663,
+      "detected": 1786629754197,
+      "src": "Decrypt",
+      "title": "以太坊 DeFi 平台 Ether.fi 增加代币化股票和投资组合支持贷款",
+      "orig": "Ethereum DeFi Platform Ether.fi Adds Tokenized Stocks and Portfolio-Backed Loans",
+      "link": "https://decrypt.co/375529/ethereum-defi-etherfi-tokenized-stocks"
+    },
+    {
+      "ts": 1786622998,
+      "detected": 1786629213773,
       "src": "CoinDesk",
-      "title": "比特币支付服务器因漏洞被耗尽后，BTCPay 悬赏 19 万美元",
-      "orig": "BTCPay offers $190,000 bounty after bitcoin payment servers drained in exploit",
-      "link": "https://www.coindesk.com/markets/2026/08/11/btcpay-offers-usd190-000-bounty-after-bitcoin-payment-servers-drained-in-exploit"
+      "title": "看涨报告称，由于加密货币交易放缓，第二季度净亏损 2.8 亿美元",
+      "orig": "Bullish reports $280 million Q2 net loss as crypto trading slows",
+      "link": "https://www.coindesk.com/business/2026/08/13/bullish-reports-usd280-million-q2-net-loss-as-crypto-trading-slows"
     },
     {
-      "ts": 1786428000,
-      "detected": 1786428234146,
-      "src": "CoinTelegraph",
-      "title": "支付平台 Decta 探索支持稳定币的国库结算",
-      "orig": "Payments platform Decta explores stablecoin-enabled treasury settlement",
-      "link": "https://cointelegraph.com/news/payments-platform-decta-explores-stablecoin-enabled-treasury-settlement?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786425997,
-      "detected": 1786426252868,
-      "src": "CoinDesk",
-      "title": "比特币的 BIP-110 分叉比 BTC 落后 300 个区块，并且需要六年时间才能修复",
-      "orig": "Bitcoin’s BIP-110 fork is 300 blocks behind BTC and six years from fixing itself",
-      "link": "https://www.coindesk.com/tech/2026/08/11/bitcoin-s-bip-110-fork-is-300-blocks-behind-btc-and-six-years-from-fixing-itself"
-    },
-    {
-      "ts": 1786424055,
-      "detected": 1786425172813,
-      "src": "CoinTelegraph",
-      "title": "Luke Dashjr 被解除比特币改进提案编辑职务",
-      "orig": "Luke Dashjr removed as Bitcoin Improvement Proposal editor",
-      "link": "https://cointelegraph.com/news/luke-dashjr-removed-as-bitcoin-proposal-editor?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786423823,
-      "detected": 1786423912029,
-      "src": "CoinDesk",
-      "title": "XRP、以太币引领加密货币损失，交易员下一步关注 70,000 美元的比特币",
-      "orig": "XRP, ether lead crypto losses as traders eye $70,000 bitcoin next",
-      "link": "https://www.coindesk.com/markets/2026/08/11/xrp-ether-lead-crypto-losses-as-traders-eye-usd70-000-bitcoin-next"
-    },
-    {
-      "ts": 1786421578,
-      "detected": 1786422111017,
-      "src": "CoinTelegraph",
-      "title": "白宫誓言要在 9 月份让 CLARITY 跨越“终点线”",
-      "orig": "White House vows to get CLARITY across ‘finish line’ in September",
-      "link": "https://cointelegraph.com/news/white-house-clarity-across-finish-line-september?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786421268,
-      "detected": 1786421392443,
-      "src": "CoinDesk",
-      "title": "美国 SEC 召开会议提议监管加密货币以支持某些数字资产产品",
-      "orig": "U.S. SEC sets meeting to propose Reg Crypto to support certain digital assets offerings",
-      "link": "https://www.coindesk.com/policy/2026/08/11/u-s-sec-sets-meeting-to-propose-reg-crypto-to-support-certain-digital-assets-offerings"
-    },
-    {
-      "ts": 1786420120,
-      "detected": 1786420313279,
-      "src": "CoinDesk",
-      "title": "链上数据显示，比特币的“最强之手”又回来了",
-      "orig": "Bitcoin's 'strongest hands' are back, on-chain data show",
-      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-s-strongest-hands-are-back-on-chain-data-show"
-    },
-    {
-      "ts": 1786418487,
-      "detected": 1786419229526,
-      "src": "CoinTelegraph",
-      "title": "特朗普媒体在第二季度亏损 2.38 亿美元后调整加密货币财务策略",
-      "orig": "Trump Media to revamp crypto treasury strategy after $238M Q2 loss",
-      "link": "https://cointelegraph.com/news/trump-media-crypto-treasury-strategy-after-238m-loss?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786414116,
-      "detected": 1786414727046,
-      "src": "CoinTelegraph",
-      "title": "泰国的 0% 加密税。",
-      "orig": "Thailand’s 0% crypto tax. Bitcoin Red Team forced to use Chinese AI: Asia Express",
-      "link": "https://cointelegraph.com/magazine/thailands-0-crypto-tax-bitcoin-red-team-forced-to-use-chinese-ai-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-    },
-    {
-      "ts": 1786410731,
-      "detected": 1786411665727,
-      "src": "BBC Business",
-      "title": "特朗普媒体报道加密货币下跌导致损失 2.38 亿美元",
-      "orig": "Trump Media reports $238m loss as crypto falls",
-      "link": "https://www.bbc.co.uk/news/articles/ce3q5nxpgk1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786406460,
-      "detected": 1786407163193,
+      "ts": 1786621995,
+      "detected": 1786628853888,
       "src": "U.Today",
-      "title": "8 月 11 日 XRP、Zcash (ZEC)、以太坊 (ETH) 和比特币 (BTC) 价格分析：市场反应不均匀",
-      "orig": "XRP, Zcash (ZEC), Ethereum (ETH) and Bitcoin (BTC) Price Analysis For August 11: Market Reaction Is Uneven",
-      "link": "https://u.today/xrp-zcash-zec-ethereum-eth-and-bitcoin-btc-price-analysis-for-august-11-market-reaction-is-uneven"
+      "title": "MiCA 陷阱：14 家欧洲稳定币发行人被禁止托管自己的代币",
+      "orig": "MiCA Trap: 14 European Stablecoin Issuers Cut Off From Custodying Their Own Tokens",
+      "link": "https://u.today/mica-trap-14-european-stablecoin-issuers-cut-off-from-custodying-their-own-tokens"
     },
     {
-      "ts": 1786401102,
-      "detected": 1786406982973,
-      "src": "BBC Business",
-      "title": "Nvidia 从主要投资者那里获得 5000 亿美元用于开发人工智能基础设施",
-      "orig": "Nvidia gets $500bn from major investors to develop AI infrastructure",
-      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss"
+      "ts": 1786622424,
+      "detected": 1786628673584,
+      "src": "CNBC",
+      "title": "内部财富：Giorgos Tsetis 新型家族办公室蓝图背后的“20% 规则”",
+      "orig": "Inside Wealth: The ‘20% rule’ behind Giorgos Tsetis’ blueprint for a new kind of family office",
+      "link": "https://www.cnbc.com/2026/08/13/family-office-giorgos-tsetis-nutrafol.html"
     },
     {
-      "ts": 1786401102,
-      "detected": 1786405182320,
-      "src": "BBC Business",
-      "title": "Nvidia 从主要投资者那里获得 5000 亿美元用于开发人工智能数据中心",
-      "orig": "Nvidia gets $500bn from major investors to develop AI data centres",
-      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss"
+      "ts": 1786628492,
+      "detected": 1786628673584,
+      "src": "CoinDesk",
+      "title": "由于上半年加密货币收入暴跌、股价下滑，瑞讯下调全年指引",
+      "orig": "Swissquote cuts full-year guidance as 1H crypto income plunges, shares slide",
+      "link": "https://www.coindesk.com/business/2026/08/13/swissquote-cuts-full-year-guidance-as-1h-crypto-income-plunges-shares-slide"
     },
     {
-      "ts": 1786404730,
-      "detected": 1786404823032,
+      "ts": 1786621767,
+      "detected": 1786628313719,
       "src": "BBC Business",
-      "title": "“我从 20 多岁开始，赚了 8,000 英镑”：为什么女性往往比男性更适合投资",
-      "orig": "'I started in my 20s and made £8,000': Why women are often better investors than men",
-      "link": "https://www.bbc.co.uk/news/articles/czdmgmzll1ro?at_medium=RSS&at_campaign=rss"
+      "title": "在公司允许额外资金后，许多人的水费将上涨",
+      "orig": "Water bills set to rise for many after firms permitted extra funding",
+      "link": "https://www.bbc.co.uk/news/articles/cx2j1j5ypjdo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "ts": 1786401102,
-      "detected": 1786401580504,
-      "src": "BBC Business",
-      "title": "Nvidia 从各大银行获得 5000 亿美元用于开发 AI 数据中心",
-      "orig": "Nvidia gets $500bn from major banks to develop AI data centres",
-      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss"
+      "ts": 1786621717,
+      "detected": 1786628313719,
+      "src": "CoinTelegraph",
+      "title": "SEC 允许富兰克林邓普顿基金投资链上货币基金",
+      "orig": "SEC allows Franklin Templeton funds to invest in onchain money fund",
+      "link": "https://cointelegraph.com/news/sec-franklin-templeton-funds-invest-onchain-money-fund?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
     },
     {
-      "ts": 1786401102,
-      "detected": 1786401399999,
+      "ts": 1786627960,
+      "detected": 1786628313719,
       "src": "BBC Business",
-      "title": "Nvidia 从各大银行获得 5000 亿美元用于 AI 建设",
-      "orig": "Nvidia gets $500bn from major banks for AI build out",
-      "link": "https://www.bbc.co.uk/news/articles/c78gr0jv0mdo?at_medium=RSS&at_campaign=rss"
+      "title": "Harvey Nichols 被 Sports Direct 所有者收购",
+      "orig": "Harvey Nichols bought by owner of Sports Direct",
+      "link": "https://www.bbc.co.uk/news/articles/cd69p89gl6xo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786628276,
+      "detected": 1786628313719,
+      "src": "CoinDesk",
+      "title": "韩国加密货币平台运营商因诈骗 5000 万美元被判 15 年监禁",
+      "orig": "Crypto platform operator gets 15-year prison sentence in South Korea due to $50 million scam",
+      "link": "https://www.coindesk.com/business/2026/08/13/crypto-platform-operator-gets-15-year-prison-sentence-in-south-korea-due-to-usd50-million-scam"
+    },
+    {
+      "ts": 1786621997,
+      "detected": 1786628133193,
+      "src": "Decrypt",
+      "title": "早间纪要：美国证券交易委员会计划制定代币化股票规则",
+      "orig": "Morning Minute: The SEC Plans Rules for Tokenized Stocks",
+      "link": "https://decrypt.co/375547/morning-minute-the-sec-plans-rules-for-tokenized-stocks"
+    },
+    {
+      "ts": 1786627240,
+      "detected": 1786628133193,
+      "src": "U.Today",
+      "title": "Trezor 发出紧急数据泄露警告",
+      "orig": "Trezor Issues Urgent Data Breach Warning",
+      "link": "https://u.today/crypto-wallet-giant-trezor-announces-massive-data-breach"
+    },
+    {
+      "ts": 1786627768,
+      "detected": 1786627953238,
+      "src": "CoinDesk",
+      "title": "随着区块链贷款市场数量激增，数字收入翻了一番",
+      "orig": "Figure revenue doubles as blockchain loan marketplace volumes surge",
+      "link": "https://www.coindesk.com/business/2026/08/13/figure-revenue-doubles-as-blockchain-loan-marketplace-volumes-surge"
+    },
+    {
+      "ts": 1786621347,
+      "detected": 1786627593416,
+      "src": "Decrypt",
+      "title": "Twitch 默认开启亚马逊人工智能培训：“没有人会选择加入”",
+      "orig": "Twitch Turns On Amazon AI Training by Default: 'Nobody Would Opt In'",
+      "link": "https://decrypt.co/375535/twitch-turns-on-amazon-ai-training-by-default-nobody-would-opt-in"
+    },
+    {
+      "ts": 1786620953,
+      "detected": 1786627412914,
+      "src": "CoinDesk",
+      "title": "策略，Metaplanet 未实现的比特币损失突显了仅专注于一种代币的风险",
+      "orig": "Strategy, Metaplanet unrealized bitcoin losses highlight risk of concentrating on just one token",
+      "link": "https://www.coindesk.com/daybook-us/2026/08/13/strategy-metaplanet-unrealized-bitcoin-losses-highlight-risk-of-concentrating-on-just-one-token"
+    },
+    {
+      "ts": 1786626888,
+      "detected": 1786627412914,
+      "src": "CoinTelegraph",
+      "title": "Bitmine 2.57 亿美元的年化质押收入“填补”了运营缺口和股票回购：分析师",
+      "orig": "Bitmine’s $257M annualized staking income ‘fills’ operational gaps, share buybacks: analysts",
+      "link": "https://cointelegraph.com/news/bitmines-257m-staking-income-operational-gaps-share-buybacks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786620601,
+      "detected": 1786627052766,
+      "src": "CNBC",
+      "title": "Giorgos Tsetis 新型家族办公室蓝图背后的“20% 规则”",
+      "orig": "The ‘20% rule’ behind Giorgos Tsetis’ blueprint for a new kind of family office",
+      "link": "https://www.cnbc.com/2026/08/13/family-office-giorgos-tsetis-nutrafol.html"
+    },
+    {
+      "ts": 1786626901,
+      "detected": 1786627052766,
+      "src": "CNBC",
+      "title": "在年轻买家的帮助下，蒙特利汽车周拍卖可能达到创纪录的 5 亿美元",
+      "orig": "Monterey Car Week auctions could hit a record $500 million, with help from younger buyers",
+      "link": "https://www.cnbc.com/2026/08/13/monterey-car-week-auctions-sales-estimates.html"
+    },
+    {
+      "ts": 1786626643,
+      "detected": 1786626872715,
+      "src": "Decrypt",
+      "title": "Trezor 客户数据因运输合作伙伴违规而暴露",
+      "orig": "Trezor Customer Data Exposed in Shipping Partner Breach",
+      "link": "https://decrypt.co/375556/trezor-customer-data-exposed-in-shipping-partner-breach"
+    },
+    {
+      "ts": 1786625737,
+      "detected": 1786626693275,
+      "src": "U.Today",
+      "title": "卡尔达诺面临 899% 的清算失衡：空头被困了吗？",
+      "orig": "Cardano Faces 899% Liquidation Imbalance: Are Bears Trapped?",
+      "link": "https://u.today/cardano-faces-899-liquidation-imbalance-are-bears-trapped"
+    },
+    {
+      "ts": 1786626037,
+      "detected": 1786626512500,
+      "src": "CoinTelegraph",
+      "title": "三菱日联金融集团 PoC 将日本政府债券回购交易引入链上",
+      "orig": "MUFG PoC to bring Japanese government bond repo transactions onchain",
+      "link": "https://cointelegraph.com/news/mufg-bring-japanese-government-bond-repo-transactions-onchain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786626144,
+      "detected": 1786626332547,
+      "src": "BBC Business",
+      "title": "羊群老板承认监控公司花了太长时间才对警察滥用职权采取行动",
+      "orig": "Flock boss admits surveillance firm took too long to act over police abuse",
+      "link": "https://www.bbc.co.uk/news/articles/crrv1rjwgl9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786626065,
+      "detected": 1786626152253,
+      "src": "Decrypt",
+      "title": "XRP 持有者现在可以使用 Flare 的 FXRP 作为抵押品进行期权交易",
+      "orig": "XRP Holders Can Now Trade Options Using Flare’s FXRP as Collateral",
+      "link": "https://decrypt.co/375526/xrp-holders-trade-options-flare-fxrp-collateral"
+    },
+    {
+      "ts": 1786618963,
+      "detected": 1786625792298,
+      "src": "CoinDesk",
+      "title": "门罗币、超流动性跑赢大盘，比特币稳定在 64,000 美元附近",
+      "orig": "Bitcoin holds steady near $64,000 as monero, hyperliquid outperform",
+      "link": "https://www.coindesk.com/markets/2026/08/13/bitcoin-holds-steady-near-usd64-000-as-monero-hyperliquid-outperform"
+    },
+    {
+      "ts": 1786624838,
+      "detected": 1786625432537,
+      "src": "BBC Business",
+      "title": "Harvey Nichols 被 Sports Direct 所有者收购",
+      "orig": "Harvey Nichols bought by Sports Direct owner",
+      "link": "https://www.bbc.co.uk/news/articles/cd69p89gl6xo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786617542,
+      "detected": 1786624711575,
+      "src": "BBC Business",
+      "title": "Twitch 用户对亚马逊使用他们的内容训练人工智能的选择退出功能感到愤怒",
+      "orig": "Twitch users outraged as Amazon uses their content to train AI in opt-out feature",
+      "link": "https://www.bbc.co.uk/news/articles/cp30pz8d09jo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "ts": 1786622998,
+      "detected": 1786623811140,
+      "src": "CoinDesk",
+      "title": "看涨第二季度调整后收益，订阅收入增长抵消了数字资产放缓的影响",
+      "orig": "Bullish Q2 adjusted earnings in line as rise in subscription revenue offsets digital asset slowdown",
+      "link": "https://www.coindesk.com/business/2026/08/13/bullish-reports-usd280-million-q2-net-loss-as-crypto-trading-slows"
+    },
+    {
+      "ts": 1786622962,
+      "detected": 1786623811140,
+      "src": "U.Today",
+      "title": "9.925 亿 XRP 现已锁定，但 Ripple 并未落后",
+      "orig": "992.5 Million XRP Now Locked, But Ripple Is Not Behind It",
+      "link": "https://u.today/9925-million-xrp-now-locked-but-ripple-is-not-behind-it"
+    },
+    {
+      "ts": 1786622398,
+      "detected": 1786623811140,
+      "src": "U.Today",
+      "title": "狗狗币（DOGE）最终能否逆转？",
+      "orig": "Can Dogecoin (DOGE) Finally Reverse? Price Scratches Bottom",
+      "link": "https://u.today/can-dogecoin-doge-finally-reverse-price-scratches-bottom"
     }
   ]
 }

@@ -15506,6 +15506,16 @@
       "date": "2026-08-11",
       "value": 38,
       "label": "Fear"
+    },
+    {
+      "date": "2026-08-12",
+      "value": 37,
+      "label": "Fear"
+    },
+    {
+      "date": "2026-08-13",
+      "value": 38,
+      "label": "Fear"
     }
   ]
 }

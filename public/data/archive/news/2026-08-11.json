@@ -1,9 +1,603 @@
 {
   "date": "2026-08-11",
   "type": "news",
-  "updated": 1786448767468,
-  "total": 112,
+  "updated": 1786489562188,
+  "total": 178,
   "records": [
+    {
+      "s": "First 'pounds for pylons' energy bill discount sites revealed",
+      "t": "2026-08-11T23:03:04.000Z",
+      "ts": 1786489384,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c8rn42jp7d6o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "第一个“以英镑换电塔”能源账单折扣网站揭晓",
+      "_ts": 1786489562181
+    },
+    {
+      "s": "Tokenomics: Why making AI pay is tricky",
+      "t": "2026-08-03T23:21:10.000Z",
+      "ts": 1785799270,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c872r52x7jgo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "代币经济学：为什么让人工智能付费很棘手",
+      "_ts": 1786489367510
+    },
+    {
+      "s": "Sun-tanned cauliflowers and knobbly spuds - the heatwave veg that's good to eat",
+      "t": "2026-08-11T23:00:26.000Z",
+      "ts": 1786489226,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c4g360z8d2lo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "晒黑的花椰菜和多节土豆——适合吃的热浪蔬菜",
+      "_ts": 1786489367509
+    },
+    {
+      "s": "Another OpenAI Exec Quits in Leadership Shake-Up as AI Giant Eyes IPO",
+      "t": "2026-08-11T22:04:06.000Z",
+      "ts": 1786485846,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375381/openai-exec-brad-lightcap-quits-leadership-shake-up-ipo",
+      "s_cn": "AI 巨头着眼 IPO，又一位 OpenAI 高管因领导层变动而辞职",
+      "_ts": 1786485875953
+    },
+    {
+      "s": "Bitcoin stuck as ETF inflows offset selling, but inflation data could spark a move",
+      "t": "2026-08-11T21:38:13.000Z",
+      "ts": 1786484293,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/11/bitcoin-stuck-as-etf-inflows-offset-selling-but-inflation-data-could-spark-a-move",
+      "s_cn": "由于 ETF 资金流入抵消了抛售，比特币陷入困境，但通胀数据可能引发走势",
+      "_ts": 1786484313612
+    },
+    {
+      "s": "CFTC orders Kalshi to continue offering prediction markets in New York after state lawsuit",
+      "t": "2026-08-11T21:28:59.000Z",
+      "ts": 1786483739,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/policy/2026/08/11/cftc-orders-kalshi-to-continue-offering-prediction-markets-in-new-york-after-state-lawsuit",
+      "s_cn": "在州诉讼后，CFTC 命令 Kalshi 继续在纽约提供预测市场",
+      "_ts": 1786483754080
+    },
+    {
+      "s": "BTCPay Backers Offer Bitcoin Bounty After Wallet Exploit",
+      "t": "2026-08-11T21:16:03.000Z",
+      "ts": 1786482963,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375376/btcpay-bitcoin-bounty-critical-wallet-exploit",
+      "s_cn": "BTCPay 支持者在钱包被利用后提供比特币赏金",
+      "_ts": 1786482985618
+    },
+    {
+      "s": "Itaú joins Brazil tokenization pilot with OpenAssets",
+      "t": "2026-08-11T20:55:58.000Z",
+      "ts": 1786481758,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/ita-joins-brazil-tokenization-pilot-with-openassets-brief?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Itaú 与 OpenAssets 一起加入巴西代币化试点",
+      "_ts": 1786482469348
+    },
+    {
+      "s": "SEC to address crypto regulations in absence of CLARITY passage",
+      "t": "2026-08-11T20:59:07.000Z",
+      "ts": 1786481947,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/sec-crypto-regulations-absence-clarity-act?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "SEC 将在缺乏 CLARITY 通过的情况下解决加密货币法规",
+      "_ts": 1786482469348
+    },
+    {
+      "s": "Why Jensen Huang’s $500 billion AI financing plan faces a big risk from China",
+      "t": "2026-08-11T21:01:13.000Z",
+      "ts": 1786482073,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/nvidia-ai-funding-jensen-huang-china-risk.html",
+      "s_cn": "黄仁勋5000亿美元AI融资计划为何面临来自中国的巨大风险",
+      "_ts": 1786482197159
+    },
+    {
+      "s": "Billionaire Draper: Bitcoin to Go Infinite Against US Dollar",
+      "t": "2026-08-11T20:38:49.000Z",
+      "ts": 1786480729,
+      "src": "U.Today",
+      "link": "https://u.today/billionaire-draper-bitcoin-to-go-infinite-against-us-dollar",
+      "s_cn": "亿万富翁德雷珀：比特币兑美元汇率将无限上涨",
+      "_ts": 1786481383414
+    },
+    {
+      "s": "The Bull and Bear Case for Solana’s Next Price Move",
+      "t": "2026-08-11T20:46:04.000Z",
+      "ts": 1786481164,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375364/solana-price-death-cross-bull-bear-case-next-move",
+      "s_cn": "Solana 下一步价格变动的牛市和熊市案例",
+      "_ts": 1786481238569
+    },
+    {
+      "s": "GM reaches up to $4.5 billion parts deal designed to avoid supply chain troubles",
+      "t": "2026-08-11T20:31:20.000Z",
+      "ts": 1786480280,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/gm-makes-4point5-billion-parts-deal-to-bolster-supply-chain.html",
+      "s_cn": "通用汽车达成高达 45 亿美元的零部件交易，旨在避免供应链问题",
+      "_ts": 1786480428777
+    },
+    {
+      "s": "Tributes to co-founder of John Pye auction house",
+      "t": "2026-08-11T20:22:40.000Z",
+      "ts": 1786479760,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c8xn7k2ldzxo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "向约翰·派伊拍卖行联合创始人致敬",
+      "_ts": 1786480408469
+    },
+    {
+      "s": "Tribute paid to co-founder of John Pye auction house",
+      "t": "2026-08-11T20:11:22.000Z",
+      "ts": 1786479082,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/c8xn7k2ldzxo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "向约翰·派伊拍卖行联合创始人致敬",
+      "_ts": 1786479740591
+    },
+    {
+      "s": "SEC Prepares Escape Hatch From Securities Registration for Crypto Projects",
+      "t": "2026-08-11T20:10:00.000Z",
+      "ts": 1786479000,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375375/sec-prepares-escape-hatch-securities-registration-crypto-projects",
+      "s_cn": "SEC 为加密项目准备逃生通道",
+      "_ts": 1786479070675
+    },
+    {
+      "s": "MoneyGram expands crypto cash ramps to Solana",
+      "t": "2026-08-11T19:53:02.000Z",
+      "ts": 1786477982,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/moneygram-expands-crypto-cash-ramps-to-solana?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "MoneyGram 将加密货币现金扩展至 Solana",
+      "_ts": 1786478562567
+    },
+    {
+      "s": "Following Senate delay, crypto bill has a narrow window to become law",
+      "t": "2026-08-11T19:42:08.000Z",
+      "ts": 1786477328,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/clarity-act-senate-delay-window-become-law-midterm-elections?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "在参议院推迟之后，加密货币法案成为法律的窗口很窄",
+      "_ts": 1786477961668
+    },
+    {
+      "s": "Brazil's largest lender Itaú is stepping deeper into the tokenization",
+      "t": "2026-08-11T19:06:23.000Z",
+      "ts": 1786475183,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/brazil-s-largest-lender-itau-is-stepping-deeper-into-the-tokenization",
+      "s_cn": "巴西最大的贷款机构 Itaú 正在进一步推进代币化",
+      "_ts": 1786475316892
+    },
+    {
+      "s": "AI Agent Hacks a Gym—And the Tech World Wonders What's Next",
+      "t": "2026-08-11T18:56:03.000Z",
+      "ts": 1786474563,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375358/ai-agent-hacks-gym-membership-tech-world-reacts",
+      "s_cn": "人工智能代理入侵了一家健身房——科技界想知道接下来会发生什么",
+      "_ts": 1786474603170
+    },
+    {
+      "s": "XRP Worth Less Than RLUSD",
+      "t": "2026-08-11T17:54:53.000Z",
+      "ts": 1786470893,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-worth-less-than-rlusd",
+      "s_cn": "XRP 的价值低于 RLUSD",
+      "_ts": 1786472970050
+    },
+    {
+      "s": "Trump Media’s Crypto Bet Fuels Massive $238M Quarterly Loss",
+      "t": "2026-08-11T18:25:14.000Z",
+      "ts": 1786472714,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375359/trump-media-crypto-bet-238m-quarterly-loss",
+      "s_cn": "特朗普媒体的加密货币押注导致季度损失高达 2.38 亿美元",
+      "_ts": 1786472794926
+    },
+    {
+      "s": "Strategy CEO says company will resume Bitcoin accumulation this year",
+      "t": "2026-08-11T18:03:49.000Z",
+      "ts": 1786471429,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/strategy-ceo-resume-bitcoin-accumulation-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Strategy首席执行官表示公司今年将恢复比特币积累",
+      "_ts": 1786471955832
+    },
+    {
+      "s": "XRP Plunges Below $1 for the First Time Since November 2024",
+      "t": "2026-08-11T17:54:53.000Z",
+      "ts": 1786470893,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-plunges-below-1-for-the-first-time-since-november-2024",
+      "s_cn": "XRP 自 2024 年 11 月以来首次跌破 1 美元",
+      "_ts": 1786471768580
+    },
+    {
+      "s": "ARP Digital secures Dubai VARA broker-dealer license",
+      "t": "2026-08-11T17:53:51.000Z",
+      "ts": 1786470831,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/arp-digital-secures-dubai-vara-broker-dealer-license?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "ARP Digital 获得迪拜 VARA 经纪自营商牌照",
+      "_ts": 1786471355292
+    },
+    {
+      "s": "Russia Approves Trading of Bitcoin, Ethereum and USDT—But No XRP",
+      "t": "2026-08-11T17:26:54.000Z",
+      "ts": 1786469214,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375345/russia-approves-trading-bitcoin-ethereum-usdt-no-xrp",
+      "s_cn": "俄罗斯批准比特币、以太坊和 USDT 交易，但不允许 XRP",
+      "_ts": 1786469243272
+    },
+    {
+      "s": "EToro reports second quarter crypto loss even as total profit beats estimates",
+      "t": "2026-08-11T17:12:11.000Z",
+      "ts": 1786468331,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/digital-broker-etoro-reports-q2-crypto-revenue-dropped-120-compared-to-2025",
+      "s_cn": "EToro 报告第二季度加密货币亏损，尽管总利润超出预期",
+      "_ts": 1786468345490
+    },
+    {
+      "s": "Ravencoin Crashes 20% as Critical Exploit Threatens to Rollback Network",
+      "t": "2026-08-11T17:02:36.000Z",
+      "ts": 1786467756,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375330/ravencoin-crashes-critical-exploit-threatens-rollback",
+      "s_cn": "Ravencoin 崩溃 20%，关键漏洞威胁网络回滚",
+      "_ts": 1786467798243
+    },
+    {
+      "s": "FlightAware sues Kalshi over flight cancellation data",
+      "t": "2026-08-11T16:55:14.000Z",
+      "ts": 1786467314,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/flightaware-lawsuit-kalshi-flight-cancellations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "FlightAware 就航班取消数据起诉 Kalshi",
+      "_ts": 1786467749661
+    },
+    {
+      "s": "Invitation Homes CEO says ban on institutional homebuying will bring down prices, but not immediately",
+      "t": "2026-08-11T16:54:38.000Z",
+      "ts": 1786467278,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/invitation-homes-ceo-institutional-homebuying-ban-prices.html",
+      "s_cn": "Invitation Homes 首席执行官表示，禁止机构购房将降低价格，但不会立即降低",
+      "_ts": 1786467364967
+    },
+    {
+      "s": "Trump wants to split the MMR vaccine. Experts say that's unlikely — and comes with consequences",
+      "t": "2026-08-11T16:50:04.000Z",
+      "ts": 1786467004,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/mmr-vaccine-trump-wants-to-split-childhood-shot-up.html",
+      "s_cn": "特朗普想要拆分 MMR 疫苗。",
+      "_ts": 1786467047816
+    },
+    {
+      "s": "Coinbase-backed Flowdesk secures full broker-dealer license in Dubai",
+      "t": "2026-08-11T16:39:17.000Z",
+      "ts": 1786466357,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/flowdesk-dubai-vara-broker-dealer-license?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "Coinbase 支持的 Flowdesk 在迪拜获得完整的经纪自营商执照",
+      "_ts": 1786466849274
+    },
+    {
+      "s": "eToro Agrees to Acquire TradeZero in $231M US Expansion, Stock Tanks 10%",
+      "t": "2026-08-11T16:45:30.000Z",
+      "ts": 1786466730,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375324/etoro-acquire-tradezero-us-expansion-stock-tanks",
+      "s_cn": "eToro 同意收购 TradeZero 以 2.31 亿美元在美国扩张，Stock Tanks 10%",
+      "_ts": 1786466771234
+    },
+    {
+      "s": "Nasdaq to acquire LeveL Markets in push toward ‘always-on’ markets",
+      "t": "2026-08-11T16:34:40.000Z",
+      "ts": 1786466080,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/nasdaq-to-acquire-level-markets-in-push-toward-always-on-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "纳斯达克将收购 Level Markets 以推动“永远在线”的市场",
+      "_ts": 1786466549339
+    },
+    {
+      "s": "Bitcoin drops to one-week low as retail buys gold at highest prices since June",
+      "t": "2026-08-11T16:24:48.000Z",
+      "ts": 1786465488,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-drops-to-one-week-low-as-retail-buys-gold-at-highest-prices-since-june?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "由于散户以六月以来的最高价格购买黄金，比特币跌至一周低点",
+      "_ts": 1786465951215
+    },
+    {
+      "s": "Unusual Bitcoin On-Chain Activity: Four Post-Satoshi Era Wallets Awaken With 8,000% Gains After 12 Years",
+      "t": "2026-08-11T16:12:10.000Z",
+      "ts": 1786464730,
+      "src": "U.Today",
+      "link": "https://u.today/unusual-bitcoin-on-chain-activity-four-post-satoshi-era-wallets-awaken-with-8000-gains-after-12",
+      "s_cn": "不寻常的比特币链上活动：四个后中本聪时代钱包苏醒，12年后涨幅达8000%",
+      "_ts": 1786465461542
+    },
+    {
+      "s": "AI agent hacks gym to get its user a spot in pilates class",
+      "t": "2026-08-11T12:09:26.000Z",
+      "ts": 1786450166,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cn0nww2qlp7o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "AI 代理入侵健身房，让用户参加普拉提课程",
+      "_ts": 1786463653236
+    },
+    {
+      "s": "Target appoints its first chief AI officer as big retailers bet on AI",
+      "t": "2026-08-11T15:44:43.000Z",
+      "ts": 1786463083,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/target-appoints-chief-ai-officer-chandhu-nair.html",
+      "s_cn": "大型零售商押注人工智能，塔吉特任命首位首席人工智能官",
+      "_ts": 1786463125431
+    },
+    {
+      "s": "Why JPMorgan is investing big in the 2028 LA Olympics",
+      "t": "2026-08-11T15:35:01.000Z",
+      "ts": 1786462501,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/why-jpmorgan-is-investing-big-in-the-2028-la-olympics.html",
+      "s_cn": "摩根大通为何大力投资 2028 年洛杉矶奥运会",
+      "_ts": 1786462521309
+    },
+    {
+      "s": "OpenAI's Only Dedicated Ethicist Has Left With No Replacement: FT",
+      "t": "2026-08-11T15:05:35.000Z",
+      "ts": 1786460735,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375315/openais-only-dedicated-ethicist-has-left-with-no-replacement-ft",
+      "s_cn": "OpenAI 唯一一位敬业的伦理学家已离职，无人接替：FT",
+      "_ts": 1786460808795
+    },
+    {
+      "s": "RippleX Engineering Head Urges Elon Musk to Add RLUSD to X",
+      "t": "2026-08-11T14:49:39.000Z",
+      "ts": 1786459779,
+      "src": "U.Today",
+      "link": "https://u.today/ripplex-engineering-head-urges-elon-musk-to-add-rlusd-to-x",
+      "s_cn": "RippleX 工程负责人敦促埃隆·马斯克将 RLUSD 添加到 X",
+      "_ts": 1786460492271
+    },
+    {
+      "s": "France bans unsolicited telemarketing calls",
+      "t": "2026-08-11T14:19:45.000Z",
+      "ts": 1786457985,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cy5d11g72ppo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "法国禁止未经请求的电话营销电话",
+      "_ts": 1786460089014
+    },
+    {
+      "s": "If crypto goes back to the congressional drawing board, 3 Democrat women loom large",
+      "t": "2026-08-11T14:40:15.000Z",
+      "ts": 1786459215,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/news-analysis/2026/08/11/if-crypto-goes-back-to-the-congressional-drawing-board-3-democrat-women-loom-large",
+      "s_cn": "如果加密货币重回国会绘图板，三位民主党女性将脱颖而出",
+      "_ts": 1786459677956
+    },
+    {
+      "s": "Why Strategy Is Selling Bitcoin and How Much It Has Sold So Far",
+      "t": "2026-08-11T14:46:11.000Z",
+      "ts": 1786459571,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375312/why-strategy-selling-bitcoin-how-much",
+      "s_cn": "为什么战略要出售比特币以及迄今为止已售出多少",
+      "_ts": 1786459604717
+    },
+    {
+      "s": "Shiba Inu: Shibarium Activity Surges 507% but Then Loses It All",
+      "t": "2026-08-11T14:30:00.000Z",
+      "ts": 1786458600,
+      "src": "U.Today",
+      "link": "https://u.today/shiba-inu-shibarium-activity-surges-507-but-then-loses-it-all",
+      "s_cn": "柴犬：柴犬活动激增 507%，但随后全部消失",
+      "_ts": 1786459587792
+    },
+    {
+      "s": "Crypto-friendly bank Erebor in talks to raise $1.5 billion at $9.5 billion valuation: FT",
+      "t": "2026-08-11T14:39:12.000Z",
+      "ts": 1786459152,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/crypto-friendly-bank-erebor-in-talks-to-raise-usd1-5-billion-at-usd9-5-billion-valuation-ft",
+      "s_cn": "加密友好银行 Erebor 正在洽谈融资 15 亿美元，估值 95 亿美元：FT",
+      "_ts": 1786459166215
+    },
+    {
+      "s": "Binance to Delist Five Cryptocurrencies: Details",
+      "t": "2026-08-11T14:11:45.000Z",
+      "ts": 1786457505,
+      "src": "U.Today",
+      "link": "https://u.today/binance-to-delist-five-cryptocurrencies-details",
+      "s_cn": "币安将下架五种加密货币：详细信息",
+      "_ts": 1786458389654
+    },
+    {
+      "s": "XRP Faces Make-or-Break Moment After Sudden $171 Million Open Interest Influx",
+      "t": "2026-08-11T14:06:05.000Z",
+      "ts": 1786457165,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-faces-make-or-break-moment-after-sudden-171-million-open-interest-influx",
+      "s_cn": "未平仓合约突然涌入 1.71 亿美元后，XRP 面临成败时刻",
+      "_ts": 1786457788401
+    },
+    {
+      "s": "ADI Chain, Shipfinex partner to tokenize $500M vessel pipeline",
+      "t": "2026-08-11T13:59:20.000Z",
+      "ts": 1786456760,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/adi-chain-shipfinex-partner-to-tokenize-500m-vessel-pipeline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "ADI Chain 与 Shipfinex 合作对价值 5 亿美元的船舶管道进行代币化",
+      "_ts": 1786457238384
+    },
+    {
+      "s": "Ravencoin, a blockchain built from Bitcoin’s code, could roll back four days of transactions",
+      "t": "2026-08-11T11:24:56.000Z",
+      "ts": 1786447496,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/ravencoin-could-roll-back-four-days-of-transactions-after-critical-block-flaw",
+      "s_cn": "Ravencoin 是一种由比特币代码构建的区块链，可以回滚四天的交易",
+      "_ts": 1786455925654
+    },
+    {
+      "s": "Ripple Engineer Clarifies Key XRP Ledger Update Metric: What's Important?",
+      "t": "2026-08-11T13:00:24.000Z",
+      "ts": 1786453224,
+      "src": "U.Today",
+      "link": "https://u.today/ripple-engineer-clarifies-key-xrp-ledger-update-metric-whats-important",
+      "s_cn": "Ripple 工程师阐明了关键的 XRP 账本更新指标：什么是重要的？",
+      "_ts": 1786455078250
+    },
+    {
+      "s": "Luke Dashjr Removed as BIP Editor After BIP-110 Bitcoin Fork Stalls",
+      "t": "2026-08-11T13:27:58.000Z",
+      "ts": 1786454878,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375310/luke-dashjr-removed-as-bip-editor-after-bip-110-bitcoin-fork-stalls",
+      "s_cn": "BIP-110 比特币分叉停滞后，Luke Dashjr 被解除 BIP 编辑职务",
+      "_ts": 1786454960783
+    },
+    {
+      "s": "SharpLink reports $394M in Q2 net loss fueled by ETH decline",
+      "t": "2026-08-11T13:13:10.000Z",
+      "ts": 1786453990,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/sharplink-reports-394m-q2-net-loss?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "SharpLink 报告称，由于 ETH 下跌，第二季度净亏损 3.94 亿美元",
+      "_ts": 1786454533968
+    },
+    {
+      "s": "Pokémon cards are becoming multibillion dollar market. Crypto wants to fix how they trade",
+      "t": "2026-08-11T13:06:07.000Z",
+      "ts": 1786453567,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/11/pokemon-cards-are-becoming-multibillion-dollar-market-crypto-wants-to-fix-how-they-trade",
+      "s_cn": "神奇宝贝卡正在成为数十亿美元的市场。",
+      "_ts": 1786454338905
+    },
+    {
+      "s": "XRP Invalidates Most Important Support Level of 2026",
+      "t": "2026-08-11T12:40:00.000Z",
+      "ts": 1786452000,
+      "src": "U.Today",
+      "link": "https://u.today/xrp-invalidates-most-important-support-level-of-2026",
+      "s_cn": "XRP 使 2026 年最重要的支撑位失效",
+      "_ts": 1786452674157
+    },
+    {
+      "s": "AI agent hacks gym to get its owner spot in pilates class",
+      "t": "2026-08-11T12:09:26.000Z",
+      "ts": 1786450166,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cn0nww2qlp7o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "AI特工入侵健身房，为其主人获取普拉提课程名额",
+      "_ts": 1786452579850
+    },
+    {
+      "s": "Live updates: Bitcoin holds $64,200; Anthropic to watermark Claude's AI content after EU regulations",
+      "t": "2026-08-11T10:34:52.000Z",
+      "ts": 1786444492,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/11/live-updates-bitcoin-slips-as-corporate-btc-enthusiasm-moves-to-ai",
+      "s_cn": "实时更新：比特币价格为 64,200 美元；",
+      "_ts": 1786451595506
+    },
+    {
+      "s": "EToro to buy TradeZero as Q2 crypto revenue falls 30%",
+      "t": "2026-08-11T12:25:41.000Z",
+      "ts": 1786451141,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/etoro-buy-tradezero-crypto-revenue-falls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "第二季度加密货币收入下降 30%，EToro 将收购 TradeZero",
+      "_ts": 1786451533122
+    },
+    {
+      "s": "Morning Minute: Saylor's Strategy Sells Bitcoin for Second Week in a Row",
+      "t": "2026-08-11T12:22:13.000Z",
+      "ts": 1786450933,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375304/morning-minute-saylors-strategy-sells-bitcoin-for-second-week-in-a-row",
+      "s_cn": "早间分钟：塞勒的策略连续第二周出售比特币",
+      "_ts": 1786450986843
+    },
+    {
+      "s": "Russia proposes exchange trading of Bitcoin, Ether and Tether’s USDT",
+      "t": "2026-08-11T12:09:38.000Z",
+      "ts": 1786450178,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bank-of-russia-trading-bitcoin-ether-tether-usdt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "俄罗斯提议比特币、以太币和 Tether 的 USDT 进行交易所交易",
+      "_ts": 1786450630776
+    },
+    {
+      "s": "Bitcoin May Have Already Set New 4-Year Cycle Bottom on July 1, Market Missed It",
+      "t": "2026-08-11T12:03:15.000Z",
+      "ts": 1786449795,
+      "src": "U.Today",
+      "link": "https://u.today/bitcoin-may-have-already-set-new-4-year-cycle-bottom-on-july-1-market-missed-it",
+      "s_cn": "比特币可能已在 7 月 1 日创下新的 4 年周期底部，但市场错过了",
+      "_ts": 1786450570091
+    },
+    {
+      "s": "MoneyGram expands on Solana with global crypto-to-cash service",
+      "t": "2026-08-11T12:02:22.000Z",
+      "ts": 1786449742,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/business/2026/08/10/moneygram-expands-on-solana-with-global-crypto-to-cash-service",
+      "s_cn": "MoneyGram 通过全球加密货币到现金服务扩展 Solana",
+      "_ts": 1786450003945
+    },
+    {
+      "s": "London Heathrow no longer Europe's busiest airport",
+      "t": "2026-08-11T07:24:19.000Z",
+      "ts": 1786433059,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/cdx7kwkqqkgo?at_medium=RSS&at_campaign=rss",
+      "s_cn": "伦敦希思罗机场不再是欧洲最繁忙的机场",
+      "_ts": 1786449942557
+    },
+    {
+      "s": "Eclipse chasers scramble for glasses as stocks run low",
+      "t": "2026-08-11T11:49:20.000Z",
+      "ts": 1786448960,
+      "src": "BBC Business",
+      "link": "https://www.bbc.co.uk/news/articles/clyqxx27620o?at_medium=RSS&at_campaign=rss",
+      "s_cn": "由于库存不足，日食追逐者争先恐后地抢购眼镜",
+      "_ts": 1786449888032
+    },
+    {
+      "s": "North Korea Now Leans on Crime Networks to Launder Stolen Crypto: RUSI",
+      "t": "2026-08-11T12:02:42.000Z",
+      "ts": 1786449762,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375305/north-korea-now-leans-on-crime-networks-to-launder-stolen-crypto-rusi",
+      "s_cn": "朝鲜现在依靠犯罪网络来洗钱被盗加密货币：RUSI",
+      "_ts": 1786449833559
+    },
+    {
+      "s": "Baby products company Frida is expanding into kids’ personal care",
+      "t": "2026-08-11T12:00:02.000Z",
+      "ts": 1786449602,
+      "src": "CNBC",
+      "link": "https://www.cnbc.com/2026/08/11/frida-kids-personal-care.html",
+      "s_cn": "婴儿用品公司 Frida 正在进军儿童个人护理领域",
+      "_ts": 1786449611871
+    },
     {
       "s": "Australian watchdog suspends Cryptolink, forcing 96 ATMs offline",
       "t": "2026-08-11T11:45:47.000Z",
