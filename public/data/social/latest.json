@@ -1,5 +1,5 @@
 {
-  "timestamp": 1786638616889,
+  "timestamp": 1786642216470,
   "sources": {
     "reddit": {
       "posts": 25,
@@ -20,15 +20,26 @@
       "symbol": "BTC",
       "redditHeat": 3,
       "redditSent": 0,
-      "cgScore": 12,
+      "cgScore": 14,
       "santimentScore": 0,
-      "composite": 0.64,
+      "composite": 0.679,
       "redditNorm": 1,
-      "cgNorm": 0.8,
+      "cgNorm": 0.93,
       "santimentNorm": 0
     },
     {
-      "symbol": "DEUS",
+      "symbol": "SOL",
+      "redditHeat": 2,
+      "redditSent": 0,
+      "cgScore": 9,
+      "santimentScore": 0,
+      "composite": 0.448,
+      "redditNorm": 0.67,
+      "cgNorm": 0.6,
+      "santimentNorm": 0
+    },
+    {
+      "symbol": "ETHFI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 15,
@@ -36,17 +47,6 @@
       "composite": 0.3,
       "redditNorm": 0,
       "cgNorm": 1,
-      "santimentNorm": 0
-    },
-    {
-      "symbol": "ETHFI",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 14,
-      "santimentScore": 0,
-      "composite": 0.279,
-      "redditNorm": 0,
-      "cgNorm": 0.93,
       "santimentNorm": 0
     },
     {
@@ -61,7 +61,18 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "VVV",
+      "symbol": "DEUS",
+      "redditHeat": 0,
+      "redditSent": 0,
+      "cgScore": 12,
+      "santimentScore": 0,
+      "composite": 0.24,
+      "redditNorm": 0,
+      "cgNorm": 0.8,
+      "santimentNorm": 0
+    },
+    {
+      "symbol": "APR",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 11,
@@ -72,7 +83,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "AKE",
+      "symbol": "HYPE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 10,
@@ -83,18 +94,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "APR",
-      "redditHeat": 0,
-      "redditSent": 0,
-      "cgScore": 9,
-      "santimentScore": 0,
-      "composite": 0.18,
-      "redditNorm": 0,
-      "cgNorm": 0.6,
-      "santimentNorm": 0
-    },
-    {
-      "symbol": "HYPE",
+      "symbol": "PENGU",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 8,
@@ -127,17 +127,6 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SOL",
-      "redditHeat": 1,
-      "redditSent": 0,
-      "cgScore": 0,
-      "santimentScore": 0,
-      "composite": 0.132,
-      "redditNorm": 0.33,
-      "cgNorm": 0,
-      "santimentNorm": 0
-    },
-    {
       "symbol": "CRV",
       "redditHeat": 1,
       "redditSent": 1,
@@ -149,7 +138,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ETH",
+      "symbol": "CASHCAT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 6,
@@ -160,7 +149,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PENGU",
+      "symbol": "ETH",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 5,
@@ -171,7 +160,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "STONKBROKER",
+      "symbol": "VVV",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 4,
@@ -182,7 +171,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ACU",
+      "symbol": "ADA",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 3,
@@ -193,7 +182,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TUT",
+      "symbol": "ZAMA",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 2,
@@ -204,7 +193,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PI",
+      "symbol": "TAO",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 1,
@@ -226,21 +215,21 @@
       "heat": 3
     },
     {
+      "symbol": "SOL",
+      "mentions": 2,
+      "bullish": 0,
+      "bearish": 0,
+      "posts": 2,
+      "sentiment": 0,
+      "heat": 2
+    },
+    {
       "symbol": "ARB",
       "mentions": 1,
       "bullish": 1,
       "bearish": 0,
       "posts": 1,
       "sentiment": 1,
-      "heat": 1
-    },
-    {
-      "symbol": "SOL",
-      "mentions": 1,
-      "bullish": 0,
-      "bearish": 0,
-      "posts": 1,
-      "sentiment": 0,
       "heat": 1
     },
     {
@@ -255,51 +244,51 @@
   ],
   "cgRaw": [
     {
-      "symbol": "DEUS",
-      "name": "XMAQUINA",
-      "mcapRank": 907,
-      "score": 0
-    },
-    {
       "symbol": "ETHFI",
       "name": "Ether.fi",
       "mcapRank": 105,
-      "score": 1
-    },
-    {
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "mcapRank": 62,
-      "score": 2
+      "score": 0
     },
     {
       "symbol": "BTC",
       "name": "Bitcoin",
       "mcapRank": 1,
+      "score": 1
+    },
+    {
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "mcapRank": 64,
+      "score": 2
+    },
+    {
+      "symbol": "DEUS",
+      "name": "XMAQUINA",
+      "mcapRank": 912,
       "score": 3
-    },
-    {
-      "symbol": "VVV",
-      "name": "Venice Token",
-      "mcapRank": 89,
-      "score": 4
-    },
-    {
-      "symbol": "AKE",
-      "name": "Akedo",
-      "mcapRank": 200,
-      "score": 5
     },
     {
       "symbol": "APR",
       "name": "aPriori",
-      "mcapRank": 208,
-      "score": 6
+      "mcapRank": 205,
+      "score": 4
     },
     {
       "symbol": "HYPE",
       "name": "Hyperliquid",
       "mcapRank": 10,
+      "score": 5
+    },
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "mcapRank": 7,
+      "score": 6
+    },
+    {
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "mcapRank": 107,
       "score": 7
     },
     {
@@ -309,39 +298,39 @@
       "score": 8
     },
     {
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "mcapRank": 2,
+      "symbol": "CASHCAT",
+      "name": "Cash Cat",
+      "mcapRank": 191,
       "score": 9
     },
     {
-      "symbol": "PENGU",
-      "name": "Pudgy Penguins",
-      "mcapRank": 106,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "mcapRank": 2,
       "score": 10
     },
     {
-      "symbol": "STONKBROKER",
-      "name": "StonkBroker",
-      "mcapRank": 508,
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "mcapRank": 89,
       "score": 11
     },
     {
-      "symbol": "ACU",
-      "name": "Acurast",
-      "mcapRank": 475,
+      "symbol": "ADA",
+      "name": "Cardano",
+      "mcapRank": 17,
       "score": 12
     },
     {
-      "symbol": "TUT",
-      "name": "Tutorial",
-      "mcapRank": 553,
+      "symbol": "ZAMA",
+      "name": "Zama",
+      "mcapRank": 247,
       "score": 13
     },
     {
-      "symbol": "PI",
-      "name": "Pi Network",
-      "mcapRank": 66,
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "mcapRank": 41,
       "score": 14
     }
   ],
@@ -359,11 +348,11 @@
       "score": 464.2771809895833
     },
     {
-      "word": "sender",
+      "word": "rat",
       "score": 383.6524251302083
     },
     {
-      "word": "rat",
+      "word": "sender",
       "score": 383.6524251302083
     },
     {
@@ -469,6 +458,20 @@
       ]
     },
     {
+      "title": "Curtis Jobling the designer of Bob the builder has made Solana coin",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T16:55:11+00:00",
+      "coins": [
+        "SOL"
+      ]
+    },
+    {
+      "title": "The Tether Freeze Regime: Every USDT Freeze, Audited On-Chain",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T15:46:00+00:00",
+      "coins": []
+    },
+    {
       "title": "The altcoin season was in 2024",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T10:20:43+00:00",
@@ -481,15 +484,15 @@
       "coins": []
     },
     {
-      "title": "The Tether Freeze Regime: Every USDT Freeze, Audited On-Chain",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-13T15:46:00+00:00",
-      "coins": []
-    },
-    {
       "title": "best crypto wallet to use?",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T14:08:39+00:00",
+      "coins": []
+    },
+    {
+      "title": "Is this like forex factory for crypto ?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T16:46:33+00:00",
       "coins": []
     },
     {
@@ -502,12 +505,6 @@
       "title": "Why Visa and Mastercard are embracing stablecoins (a long explainer on how credit card networks actually work)",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T13:22:54+00:00",
-      "coins": []
-    },
-    {
-      "title": "Profits actually losses",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-13T15:41:50+00:00",
       "coins": []
     },
     {
@@ -543,12 +540,6 @@
       "coins": []
     },
     {
-      "title": "How has everyone been fairing with Kraken Funded? Does anyone have any early success stories?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-12T23:27:09+00:00",
-      "coins": []
-    },
-    {
       "title": "Getting ahead of the (elliptic) curve: what's in the next consensus upgrade",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T01:47:40+00:00",
@@ -557,18 +548,18 @@
       ]
     },
     {
+      "title": "How has everyone been fairing with Kraken Funded? Does anyone have any early success stories?",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-12T23:27:09+00:00",
+      "coins": []
+    },
+    {
       "title": "How do you track your dozen(s) or so number of crypto wallets? How do you track all of your bitcoin & crypto?",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T12:37:42+00:00",
       "coins": [
         "BTC"
       ]
-    },
-    {
-      "title": "The Crypto Support Paradox: High-tech protocols, bottom-tier customer service.",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-13T03:43:58+00:00",
-      "coins": []
     }
   ]
 }

@@ -1,6 +1,60 @@
 {
   "items": [
     {
+      "s": "Crypto Group Warns Fed Could Use Banking Access to Squeeze Digital Asset Firms",
+      "t": "2026-08-13T17:47:12.000Z",
+      "ts": 1786643232,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375567/crypto-group-fed-banking-access-squeeze-firms",
+      "s_cn": "加密货币组织警告美联储可能利用银行业务来挤压数字资产公司",
+      "_ts": 1786643290739
+    },
+    {
+      "s": "Crypto group backs Custodia in Supreme Court battle over Fed access",
+      "t": "2026-08-13T17:36:09.000Z",
+      "ts": 1786642569,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/blockchain-association-backs-custodia-in-supreme-court-fight-over-fed-master-account?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "加密货币组织在最高法院关于美联储准入权的斗争中支持 Custodia",
+      "_ts": 1786643166887
+    },
+    {
+      "s": "Forecasts for $1 million bitcoin price likely look too ambitious, key ratio suggests",
+      "t": "2026-08-13T17:43:25.000Z",
+      "ts": 1786643005,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/markets/2026/08/13/forecasts-for-usd1-million-bitcoin-price-likely-look-too-ambitious-key-ratio-suggests",
+      "s_cn": "关键比率表明，对 100 万美元比特币价格的预测可能看起来过于雄心勃勃",
+      "_ts": 1786643043803
+    },
+    {
+      "s": "Robinhood Chain nears $1B TVL as Uniswap drives liquidity: Standard Chartered",
+      "t": "2026-08-13T17:28:54.000Z",
+      "ts": 1786642134,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/robinhood-chain-uniswap-liquidity-uni-burns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "随着 Uniswap 推动流动性，Robinhood Chain 的 TVL 接近 10 亿美元：渣打银行",
+      "_ts": 1786642566804
+    },
+    {
+      "s": "Bitcoin Companies Want Help From AI Labs to Guard Against Hackers",
+      "t": "2026-08-13T17:11:04.000Z",
+      "ts": 1786641064,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375564/bitcoin-firms-want-ai-hacking-tools",
+      "s_cn": "比特币公司希望人工智能实验室帮助防范黑客",
+      "_ts": 1786641132346
+    },
+    {
+      "s": "Trezor warns 14,000 customers after fulfilment partner suffers data breach",
+      "t": "2026-08-13T17:10:57.000Z",
+      "ts": 1786641057,
+      "src": "CoinDesk",
+      "link": "https://www.coindesk.com/tech/2026/08/13/trezor-warns-14-000-users-after-fulfilment-partner-suffers-data-breach",
+      "s_cn": "履行合作伙伴遭受数据泄露后，Trezor 向 14,000 名客户发出警告",
+      "_ts": 1786641083206
+    },
+    {
       "s": "44 Billion SHIB in Hours: Shiba Inu May Head for Rebound",
       "t": "2026-08-13T16:44:05.000Z",
       "ts": 1786639445,
@@ -4445,62 +4499,8 @@
       "link": "https://u.today/morgan-stanley-posts-three-day-bitcoin-buy-streak",
       "s_cn": "摩根士丹利连续三天买入比特币",
       "_ts": 1786123868147
-    },
-    {
-      "s": "New Bug Targets Web-Based Crypto Wallets: How 12-Year-Old Code Bug Cost Investors $5.7 Million",
-      "t": "2026-08-07T17:01:30.000Z",
-      "ts": 1786122090,
-      "src": "U.Today",
-      "link": "https://u.today/new-bug-targets-web-based-crypto-wallets-how-12-year-old-code-bug-cost-investors-57-million",
-      "s_cn": "新漏洞瞄准基于网络的加密钱包：12 年之久的代码漏洞如何让投资者损失 570 万美元",
-      "_ts": 1786122968202
-    },
-    {
-      "s": "Reform UK chair calls for probe into SBF-linked donation: Report",
-      "t": "2026-08-07T17:03:50.000Z",
-      "ts": 1786122230,
-      "src": "CoinTelegraph",
-      "link": "https://cointelegraph.com/news/reform-uk-probe-ftx-sam-bankman-fried-donation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "s_cn": "英国改革委员会主席呼吁调查与 SBF 相关的捐赠：报告",
-      "_ts": 1786122607464
-    },
-    {
-      "s": "BitMEX sale collapsed as buyers balked at founder ownership and shrinking business",
-      "t": "2026-08-07T16:53:56.000Z",
-      "ts": 1786121636,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/business/2026/07/31/bitmex-sale-collapsed-as-buyers-balked-at-founder-ownership-and-shrinking-business",
-      "s_cn": "由于买家对创始人所有权和业务萎缩犹豫不决，BitMEX 销售崩溃",
-      "_ts": 1786121707857
-    },
-    {
-      "s": "Hackers Use BNB Chain to Spread Malware Through Fake CAPTCHAs",
-      "t": "2026-08-07T16:36:59.000Z",
-      "ts": 1786120619,
-      "src": "Decrypt",
-      "link": "https://decrypt.co/375133/hackers-use-bnb-chain-spread-malware-fake-captchas",
-      "s_cn": "黑客利用 BNB 链通过虚假验证码传播恶意软件",
-      "_ts": 1786120806697
-    },
-    {
-      "s": "Bybit sues North Korea and Lazarus Group over $1.5 billion hack, secures asset freeze",
-      "t": "2026-08-07T16:32:41.000Z",
-      "ts": 1786120361,
-      "src": "CoinDesk",
-      "link": "https://www.coindesk.com/policy/2026/08/07/bybit-sues-north-korea-and-lazarus-group-over-usd1-5-billion-hack-secures-asset-freeze",
-      "s_cn": "Bybit起诉朝鲜和Lazarus Group，指控其价值15亿美元的黑客攻击，并确保资产冻结",
-      "_ts": 1786120446900
-    },
-    {
-      "s": "How a 90-second power outage sparked chaos for rail commuters",
-      "t": "2026-08-07T16:11:32.000Z",
-      "ts": 1786119092,
-      "src": "BBC Business",
-      "link": "https://www.bbc.co.uk/news/articles/c3ekd5784k5o?at_medium=RSS&at_campaign=rss",
-      "s_cn": "90秒停电如何给铁路通勤者带来混乱",
-      "_ts": 1786119188187
     }
   ],
-  "updated": 1786640401776,
+  "updated": 1786643998975,
   "sources": 6
 }

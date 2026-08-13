@@ -33,7 +33,7 @@
     var minTvl = parseFloat((document.getElementById('defiMinTvl') || {}).value);
     var minTurnover = parseFloat((document.getElementById('defiMinTurnover') || {}).value);
     var fakeOnly = !!(document.getElementById('defiFakeOnly') && document.getElementById('defiFakeOnly').checked);
-    if (isNaN(minTvl)) minTvl = 0;
+    if (isNaN(minTvl)) minTvl = 10000;
     if (isNaN(minTurnover)) minTurnover = 0;
     return { dex: dex, sort: sort, minTvl: minTvl, minTurnover: minTurnover, fakeOnly: fakeOnly };
   }
@@ -48,12 +48,12 @@
         '&sort=' + encodeURIComponent(f.sort) +
         '&minTvl=' + f.minTvl +
         '&minTurnover=' + f.minTurnover +
+        '&fakeOnly=' + (f.fakeOnly ? 'true' : 'false') +
         '&limit=50';
       var resp = await fetch('/api/defi/pools?' + qs);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var data = await resp.json();
       var pools = data.pools || [];
-      if (f.fakeOnly) pools = pools.filter(function (p) { return p.fake_liquidity === true; });
 
       if (!pools.length) {
         tbody.innerHTML = '<tr><td colspan="9" class="defi-empty">无匹配池</td></tr>';
@@ -67,7 +67,7 @@
         var reason = (p.reason && p.reason.length) ? p.reason.join('、') : '';
         var badge = fake ? '<span class="fake-liquidity-badge" title="' + esc(reason) + '">⚠ 假量</span>' : '—';
         var trClass = fake ? ' class="fake"' : '';
-        var turnoverHtml = turnover > 5
+        var turnoverHtml = parseFloat(p.risk_score) > 0
           ? '<span class="defi-turnover-hot">' + turnover.toFixed(2) + ' 倍</span>'
           : turnover.toFixed(2) + ' 倍';
         return '<tr' + trClass + '>' +
@@ -85,8 +85,10 @@
 
       var updated = data.updated ? new Date(data.updated).toLocaleTimeString() : '—';
       var fakeCount = pools.filter(function (p) { return p.fake_liquidity === true; }).length;
+      var shown = pools.length;
       var total = data.total != null ? data.total : pools.length;
-      if (meta) meta.textContent = '共 ' + total + ' 池' +
+      var countText = total > shown ? '显示 ' + shown + ' / 共 ' + total + ' 池' : '共 ' + total + ' 池';
+      if (meta) meta.textContent = countText +
         (fakeCount ? ' · 假量 ' + fakeCount : '') +
         ' · 更新于 ' + updated + ' · GeckoTerminal';
     } catch (e) {
@@ -132,5 +134,8 @@
     bind();
     refreshDefiPools();
   }
-  setInterval(refreshDefiPools, 180000);
+  setInterval(function () {
+    var t = document.getElementById('tabDefi');
+    if (t && t.classList.contains('active')) refreshDefiPools();
+  }, 180000);
 })();
