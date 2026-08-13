@@ -1,6 +1,46 @@
 {
-  "updated": 1786636597697,
+  "updated": 1786640379502,
   "alerts": [
+    {
+      "ts": 1786639445,
+      "detected": 1786640379501,
+      "src": "U.Today",
+      "title": "几小时内 440 亿个 SHIB：柴犬可能会反弹",
+      "orig": "44 Billion SHIB in Hours: Shiba Inu May Head for Rebound",
+      "link": "https://u.today/44-billion-shib-in-hours-shiba-inu-may-head-for-rebound"
+    },
+    {
+      "ts": 1786639249,
+      "detected": 1786639479060,
+      "src": "Decrypt",
+      "title": "Metaplanet 否认在推出 BitBonds 时出售了 3.2 亿美元的比特币",
+      "orig": "Metaplanet Denies Selling $320M in Bitcoin as Firm Launches BitBonds",
+      "link": "https://decrypt.co/375562/metaplanet-denies-bitcoin-sale-launches-bitbonds"
+    },
+    {
+      "ts": 1786637955,
+      "detected": 1786638938845,
+      "src": "U.Today",
+      "title": "人工智能战胜比特币：矿业巨头 Riot 兑现 4,300 比特币用于数据中心建设",
+      "orig": "AI Over Bitcoin: Mining Giant Riot Cashes Out 4,300 BTC for Data Center Buildout",
+      "link": "https://u.today/ai-over-bitcoin-mining-giant-riot-cashes-out-4300-btc-for-data-center-buildout"
+    },
+    {
+      "ts": 1786636823,
+      "detected": 1786637318551,
+      "src": "CoinTelegraph",
+      "title": "随着人工智能基础设施收入的增长，公共比特币矿工将算力削减了 13.4%",
+      "orig": "Public Bitcoin miners cut hashrate 13.4% as AI infrastructure revenue grows",
+      "link": "https://cointelegraph.com/news/bitcoin-miners-hashrate-ai-data-centers-hpc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "ts": 1786637139,
+      "detected": 1786637318551,
+      "src": "Decrypt",
+      "title": "夏威夷从 10 月起禁止在加密货币 ATM 上存入现金",
+      "orig": "Hawaii To Ban Cash Deposits at Crypto ATMs From October",
+      "link": "https://decrypt.co/375560/hawaii-to-ban-cash-deposits-at-crypto-atms-from-october"
+    },
     {
       "ts": 1786635542,
       "detected": 1786636597697,
@@ -360,46 +400,6 @@
       "title": "门罗币、超流动性跑赢大盘，比特币稳定在 64,000 美元附近",
       "orig": "Bitcoin holds steady near $64,000 as monero, hyperliquid outperform",
       "link": "https://www.coindesk.com/markets/2026/08/13/bitcoin-holds-steady-near-usd64-000-as-monero-hyperliquid-outperform"
-    },
-    {
-      "ts": 1786624838,
-      "detected": 1786625432537,
-      "src": "BBC Business",
-      "title": "Harvey Nichols 被 Sports Direct 所有者收购",
-      "orig": "Harvey Nichols bought by Sports Direct owner",
-      "link": "https://www.bbc.co.uk/news/articles/cd69p89gl6xo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786617542,
-      "detected": 1786624711575,
-      "src": "BBC Business",
-      "title": "Twitch 用户对亚马逊使用他们的内容训练人工智能的选择退出功能感到愤怒",
-      "orig": "Twitch users outraged as Amazon uses their content to train AI in opt-out feature",
-      "link": "https://www.bbc.co.uk/news/articles/cp30pz8d09jo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "ts": 1786622998,
-      "detected": 1786623811140,
-      "src": "CoinDesk",
-      "title": "看涨第二季度调整后收益，订阅收入增长抵消了数字资产放缓的影响",
-      "orig": "Bullish Q2 adjusted earnings in line as rise in subscription revenue offsets digital asset slowdown",
-      "link": "https://www.coindesk.com/business/2026/08/13/bullish-reports-usd280-million-q2-net-loss-as-crypto-trading-slows"
-    },
-    {
-      "ts": 1786622962,
-      "detected": 1786623811140,
-      "src": "U.Today",
-      "title": "9.925 亿 XRP 现已锁定，但 Ripple 并未落后",
-      "orig": "992.5 Million XRP Now Locked, But Ripple Is Not Behind It",
-      "link": "https://u.today/9925-million-xrp-now-locked-but-ripple-is-not-behind-it"
-    },
-    {
-      "ts": 1786622398,
-      "detected": 1786623811140,
-      "src": "U.Today",
-      "title": "狗狗币（DOGE）最终能否逆转？",
-      "orig": "Can Dogecoin (DOGE) Finally Reverse? Price Scratches Bottom",
-      "link": "https://u.today/can-dogecoin-doge-finally-reverse-price-scratches-bottom"
     }
   ]
 }

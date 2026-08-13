@@ -261,34 +261,47 @@
 
     <!-- Tab: DeFi -->
     <div class="tab-content" id="tabDefi">
-      <div class="signal-layout">
-        <div class="signal-section">
-<div class="defi-yield-section" style="margin:0;background:var(--card-bg);border-radius:8px;padding:10px;border:1px solid var(--border);">
-      <div class="rank-title" style="font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-        <span>🦙 DeFi 全链收益排行</span>
-        <span id="llamaCount" style="font-size:10px;color:var(--text-dim);">加载中...</span>
-      </div>
-      <div style="margin-bottom:6px;">
-        <select id="llamaProject" style="width:100%;font-size:10px;padding:3px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:4px;">
-          <option value="">📦 全部</option>
-          <option value="uniswap-v3">Uniswap V3</option>
-          <option value="uniswap-v4">Uniswap V4</option>
-          <option value="pancakeswap-amm">PancakeSwap AMM</option>
-          <option value="pancakeswap-amm-v3">PancakeSwap AMM V3</option>
-        </select>
-      </div>
-      <div id="llamaList" style="font-size:11px;max-height:300px;overflow-y:auto;">
-        <span style="color:var(--text-dim);">加载中...</span>
-      </div>
-    </div>
-
-    
+      <div class="defi-filter-bar">
+        <div class="defi-dex-group">
+          <button class="btn-sm active" data-dex="all">全部</button>
+          <button class="btn-sm" data-dex="uniswap_v3">Uniswap V3</button>
+          <button class="btn-sm" data-dex="pancakeswap-v3-bsc">Pancake V3</button>
         </div>
+        <select id="defiSort" class="defi-select">
+          <option value="turnover">按换手率</option>
+          <option value="volume">按24h量</option>
+          <option value="tvl">按TVL</option>
+        </select>
+        <label class="defi-field">TVL≥<input type="number" id="defiMinTvl" value="10000" min="0" step="1000"></label>
+        <label class="defi-field">换手率≥<input type="number" id="defiMinTurnover" value="0" min="0" step="0.5"></label>
+        <label class="defi-field defi-check"><input type="checkbox" id="defiFakeOnly"> 只看假量</label>
+      </div>
+      <div class="defi-meta" id="defiMeta">加载中...</div>
+      <div class="defi-table-wrap">
+        <table class="token-table defi-table">
+          <thead>
+            <tr>
+              <th>池名</th>
+              <th>DEX</th>
+              <th>24h量</th>
+              <th>TVL</th>
+              <th>换手率</th>
+              <th>tx数</th>
+              <th>独立地址</th>
+              <th>费率</th>
+              <th>标记</th>
+            </tr>
+          </thead>
+          <tbody id="defiTbody">
+            <tr><td colspan="9" class="defi-empty">加载中...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <script src="app.js?v=1785894154"></script>
+  <script src="defi-pools.js?v=1"></script>
 <script>
 // 强制渲染存储板块——如果refreshAnomalies没生效就手动触发
 setTimeout(() => {

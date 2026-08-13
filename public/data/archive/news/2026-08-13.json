@@ -1,9 +1,54 @@
 {
   "date": "2026-08-13",
   "type": "news",
-  "updated": 1786636433983,
-  "total": 142,
+  "updated": 1786640339314,
+  "total": 147,
   "records": [
+    {
+      "s": "44 Billion SHIB in Hours: Shiba Inu May Head for Rebound",
+      "t": "2026-08-13T16:44:05.000Z",
+      "ts": 1786639445,
+      "src": "U.Today",
+      "link": "https://u.today/44-billion-shib-in-hours-shiba-inu-may-head-for-rebound",
+      "s_cn": "几小时内 440 亿个 SHIB：柴犬可能会反弹",
+      "_ts": 1786640339308
+    },
+    {
+      "s": "Metaplanet Denies Selling $320M in Bitcoin as Firm Launches BitBonds",
+      "t": "2026-08-13T16:40:49.000Z",
+      "ts": 1786639249,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375562/metaplanet-denies-bitcoin-sale-launches-bitbonds",
+      "s_cn": "Metaplanet 否认在推出 BitBonds 时出售了 3.2 亿美元的比特币",
+      "_ts": 1786639310256
+    },
+    {
+      "s": "AI Over Bitcoin: Mining Giant Riot Cashes Out 4,300 BTC for Data Center Buildout",
+      "t": "2026-08-13T16:19:15.000Z",
+      "ts": 1786637955,
+      "src": "U.Today",
+      "link": "https://u.today/ai-over-bitcoin-mining-giant-riot-cashes-out-4300-btc-for-data-center-buildout",
+      "s_cn": "人工智能战胜比特币：矿业巨头 Riot 兑现 4,300 比特币用于数据中心建设",
+      "_ts": 1786638837396
+    },
+    {
+      "s": "Hawaii To Ban Cash Deposits at Crypto ATMs From October",
+      "t": "2026-08-13T16:05:39.000Z",
+      "ts": 1786637139,
+      "src": "Decrypt",
+      "link": "https://decrypt.co/375560/hawaii-to-ban-cash-deposits-at-crypto-atms-from-october",
+      "s_cn": "夏威夷从 10 月起禁止在加密货币 ATM 上存入现金",
+      "_ts": 1786637194053
+    },
+    {
+      "s": "Public Bitcoin miners cut hashrate 13.4% as AI infrastructure revenue grows",
+      "t": "2026-08-13T16:00:23.000Z",
+      "ts": 1786636823,
+      "src": "CoinTelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-miners-hashrate-ai-data-centers-hpc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "s_cn": "随着人工智能基础设施收入的增长，公共比特币矿工将算力削减了 13.4%",
+      "_ts": 1786637159921
+    },
     {
       "s": "Novogratz: This Is What Keeps Me Bullish on Bitcoin",
       "t": "2026-08-13T15:39:02.000Z",

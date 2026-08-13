@@ -684,3 +684,100 @@ input:focus, select:focus { border-color: var(--accent); }
 .news-section, .defi-yield-section {
   border-radius: var(--radius);
 }
+
+/* ─── DeFi Tab ─── */
+.defi-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--gap);
+}
+.defi-dex-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.defi-select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px 8px;
+  font-family: var(--font);
+}
+.defi-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.defi-field input[type="number"] {
+  width: 72px;
+  padding: 3px 6px;
+  font-size: 11px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font);
+}
+.defi-check {
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+.defi-check input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.defi-meta {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin: 4px 2px 6px;
+}
+.defi-table-wrap {
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  max-height: 68vh;
+}
+.defi-table {
+  font-size: 12px;
+}
+.defi-table th,
+.defi-table td {
+  white-space: nowrap;
+  padding: 6px 8px;
+}
+.defi-empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 18px 8px !important;
+  cursor: default !important;
+}
+.fake-liquidity-badge {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.defi-table tbody tr.fake {
+  background: rgba(255, 51, 51, 0.08);
+  border-left: 3px solid var(--red);
+}
+.defi-turnover-hot {
+  color: var(--accent);
+  font-weight: 700;
+}

@@ -1,5 +1,5 @@
 {
-  "timestamp": 1786635015986,
+  "timestamp": 1786638616889,
   "sources": {
     "reddit": {
       "posts": 25,
@@ -28,7 +28,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ETHFI",
+      "symbol": "DEUS",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 15,
@@ -39,7 +39,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "DEUS",
+      "symbol": "ETHFI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 14,
@@ -50,7 +50,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "NUSD",
+      "symbol": "PUMP",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 13,
@@ -61,7 +61,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "TAO",
+      "symbol": "VVV",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 11,
@@ -72,7 +72,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "PENGU",
+      "symbol": "AKE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 10,
@@ -83,18 +83,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SOL",
-      "redditHeat": 1,
-      "redditSent": 0,
-      "cgScore": 3,
-      "santimentScore": 0,
-      "composite": 0.192,
-      "redditNorm": 0.33,
-      "cgNorm": 0.2,
-      "santimentNorm": 0
-    },
-    {
-      "symbol": "PUMP",
+      "symbol": "APR",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 9,
@@ -105,7 +94,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "VVV",
+      "symbol": "HYPE",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 8,
@@ -116,7 +105,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "HYPE",
+      "symbol": "XRP",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 7,
@@ -138,6 +127,17 @@
       "santimentNorm": 0
     },
     {
+      "symbol": "SOL",
+      "redditHeat": 1,
+      "redditSent": 0,
+      "cgScore": 0,
+      "santimentScore": 0,
+      "composite": 0.132,
+      "redditNorm": 0.33,
+      "cgNorm": 0,
+      "santimentNorm": 0
+    },
+    {
       "symbol": "CRV",
       "redditHeat": 1,
       "redditSent": 1,
@@ -149,7 +149,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "AKE",
+      "symbol": "ETH",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 6,
@@ -160,7 +160,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "APR",
+      "symbol": "PENGU",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 5,
@@ -171,7 +171,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "CASHCAT",
+      "symbol": "STONKBROKER",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 4,
@@ -182,7 +182,18 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "SUI",
+      "symbol": "ACU",
+      "redditHeat": 0,
+      "redditSent": 0,
+      "cgScore": 3,
+      "santimentScore": 0,
+      "composite": 0.06,
+      "redditNorm": 0,
+      "cgNorm": 0.2,
+      "santimentNorm": 0
+    },
+    {
+      "symbol": "TUT",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 2,
@@ -193,7 +204,7 @@
       "santimentNorm": 0
     },
     {
-      "symbol": "ATOM",
+      "symbol": "PI",
       "redditHeat": 0,
       "redditSent": 0,
       "cgScore": 1,
@@ -244,21 +255,21 @@
   ],
   "cgRaw": [
     {
-      "symbol": "ETHFI",
-      "name": "Ether.fi",
-      "mcapRank": 108,
+      "symbol": "DEUS",
+      "name": "XMAQUINA",
+      "mcapRank": 907,
       "score": 0
     },
     {
-      "symbol": "DEUS",
-      "name": "XMAQUINA",
-      "mcapRank": 898,
+      "symbol": "ETHFI",
+      "name": "Ether.fi",
+      "mcapRank": 105,
       "score": 1
     },
     {
-      "symbol": "NUSD",
-      "name": "Neutrl USD",
-      "mcapRank": 411,
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "mcapRank": 62,
       "score": 2
     },
     {
@@ -268,69 +279,69 @@
       "score": 3
     },
     {
-      "symbol": "TAO",
-      "name": "Bittensor",
-      "mcapRank": 41,
-      "score": 4
-    },
-    {
-      "symbol": "PENGU",
-      "name": "Pudgy Penguins",
-      "mcapRank": 105,
-      "score": 5
-    },
-    {
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "mcapRank": 63,
-      "score": 6
-    },
-    {
       "symbol": "VVV",
       "name": "Venice Token",
       "mcapRank": 89,
-      "score": 7
+      "score": 4
+    },
+    {
+      "symbol": "AKE",
+      "name": "Akedo",
+      "mcapRank": 200,
+      "score": 5
+    },
+    {
+      "symbol": "APR",
+      "name": "aPriori",
+      "mcapRank": 208,
+      "score": 6
     },
     {
       "symbol": "HYPE",
       "name": "Hyperliquid",
       "mcapRank": 10,
+      "score": 7
+    },
+    {
+      "symbol": "XRP",
+      "name": "XRP",
+      "mcapRank": 6,
       "score": 8
     },
     {
-      "symbol": "AKE",
-      "name": "Akedo",
-      "mcapRank": 203,
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "mcapRank": 2,
       "score": 9
     },
     {
-      "symbol": "APR",
-      "name": "aPriori",
-      "mcapRank": 206,
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins",
+      "mcapRank": 106,
       "score": 10
     },
     {
-      "symbol": "CASHCAT",
-      "name": "Cash Cat",
-      "mcapRank": 198,
+      "symbol": "STONKBROKER",
+      "name": "StonkBroker",
+      "mcapRank": 508,
       "score": 11
     },
     {
-      "symbol": "SOL",
-      "name": "Solana",
-      "mcapRank": 7,
+      "symbol": "ACU",
+      "name": "Acurast",
+      "mcapRank": 475,
       "score": 12
     },
     {
-      "symbol": "SUI",
-      "name": "Sui",
-      "mcapRank": 30,
+      "symbol": "TUT",
+      "name": "Tutorial",
+      "mcapRank": 553,
       "score": 13
     },
     {
-      "symbol": "ATOM",
-      "name": "Cosmos Hub",
-      "mcapRank": 76,
+      "symbol": "PI",
+      "name": "Pi Network",
+      "mcapRank": 66,
       "score": 14
     }
   ],
@@ -444,12 +455,6 @@
       "coins": []
     },
     {
-      "title": "Is ZEC the next LUNA? From June 1–July 27, when the critical bug was disclosed and panic was highest, less than 1M ZEC moved. Since July 28, 3.3M ZEC has moved into Ironwood in just 16 days. That looks less like real users moving coins and more like an exploiter moving funds.",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-13T12:53:44+00:00",
-      "coins": []
-    },
-    {
       "title": "Hawaii to Ban Crypto ATMs From October 1",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T15:07:53+00:00",
@@ -467,6 +472,18 @@
       "title": "The altcoin season was in 2024",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T10:20:43+00:00",
+      "coins": []
+    },
+    {
+      "title": "The next generation of DeFi protocols - making assets hyper-productive",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T16:14:39+00:00",
+      "coins": []
+    },
+    {
+      "title": "The Tether Freeze Regime: Every USDT Freeze, Audited On-Chain",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T15:46:00+00:00",
       "coins": []
     },
     {
@@ -488,6 +505,12 @@
       "coins": []
     },
     {
+      "title": "Profits actually losses",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T15:41:50+00:00",
+      "coins": []
+    },
+    {
       "title": "Digital gold, copper and uranium: prospectors stake bets on metals-crypto fusion",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T04:19:04+00:00",
@@ -500,6 +523,12 @@
       "coins": [
         "BTC"
       ]
+    },
+    {
+      "title": "Is Tornado Cash Coming Back? A Seven-Year On-Chain Audit",
+      "subreddit": "CryptoCurrency",
+      "time": "2026-08-13T15:45:26+00:00",
+      "coins": []
     },
     {
       "title": "Advice needed - Creating currency system for users to pay market stall vendors",
@@ -539,24 +568,6 @@
       "title": "The Crypto Support Paradox: High-tech protocols, bottom-tier customer service.",
       "subreddit": "CryptoCurrency",
       "time": "2026-08-13T03:43:58+00:00",
-      "coins": []
-    },
-    {
-      "title": "Bank of England digital pound lab just started testing stablecoin & CBDC interoperability with real infrastructure",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-12T13:44:39+00:00",
-      "coins": []
-    },
-    {
-      "title": "does anyone uses a Duress PIN or decoy wallet?",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-13T08:42:28+00:00",
-      "coins": []
-    },
-    {
-      "title": "Senate Delays CLARITY Act Vote to September. Here's What That Means",
-      "subreddit": "CryptoCurrency",
-      "time": "2026-08-12T15:44:04+00:00",
       "coins": []
     }
   ]
