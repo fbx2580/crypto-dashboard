@@ -45,5 +45,9 @@ public/data/**/*.json
 public/data/**/*.jsonl
 
 # 运行时数据目录全量忽略（本地保留，GitHub 只留代码）—— 2026-08-14 决定「摘」
-data/
-public/data/
+/data/
+public/data/*
+
+# 例外：config.json 是静态监听配置，留回 git 做版本管理
+!public/data/config.json
+
