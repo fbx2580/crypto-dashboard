@@ -30,17 +30,17 @@ public/data/snapshots.db
 *.bak
 *.tar.gz
 .server_pid_checked
-data/dashboard.db*
-data/*.db*
+/data/dashboard.db*
+/data/*.db*
 public_bak/
-data/dashboard.db*
+/data/dashboard.db*
 trade_data/
 trade_data2/
 
 # Data (runtime generated) — 2026-08-14 追加：SQLite 二进制 + 运行时 JSON 全量忽略
 *.db*
 public/data/*.db*
-data/*.json
+/data/*.json
 public/data/**/*.json
 public/data/**/*.jsonl
 
