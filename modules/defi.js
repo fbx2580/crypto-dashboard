@@ -84,6 +84,7 @@ router.get('/llama', async (req, res) => {
 // ─── /pools 新增路由（DeFi 池筛选数据接入 P1） ───
 // 假流动性评分阈值（模块顶部常量，方便后续调）
 const CACHE_TTL_MS = 5 * 60 * 1000;   // 5 分钟 TTL
+const SNAPSHOT_INTERVAL_MS = 5 * 60 * 1000;  // 固定 5 分钟主动快照周期
 const TURNOVER_HIGH = 10;             // 换手率 > 10x
 const TURNOVER_EXTREME = 20;          // 换手率 > 20x
 const AVG_TX_HIGH = 10000;            // 平均单笔 > $10,000
@@ -114,6 +115,7 @@ const SORT_KEY = {
 };
 
 let poolsCache = { data: null, time: 0 };
+let snapshotInFlight = null;   // 并发去重：同一时刻只允许一个「拉取+落盘」在飞
 
 const r2 = n => Math.round(n * 100) / 100;
 const r4 = n => Math.round(n * 10000) / 10000;
@@ -176,65 +178,92 @@ function normalize(pool, dex, network) {
   };
 }
 
-// 拉取并缓存「归一化 + 派生后的全量池列表（未过滤未排序）」
+// 拉取 + 归一化 + SQL/JSON 双写。
+// 用 snapshotInFlight 共享同一个 in-flight Promise：并发调用（多个 /pools 请求、
+// 或定时器与请求撞车）只会触发一次拉取和一次落盘，杜绝「同次采集重复写入」
+// 造成的 6ms 级重复快照。定时器与请求都走这里，拉取逻辑只此一份。
+async function snapshotNow() {
+  if (snapshotInFlight) return snapshotInFlight;
+  snapshotInFlight = (async () => {
+    const results = await Promise.allSettled(
+      SOURCES.map(s => axios.get(s.url, { timeout: 15000 }))
+    );
+    const pools = [];
+    results.forEach((r, i) => {
+      if (r.status === 'fulfilled' && r.value && r.value.data) {
+        const meta = SOURCES[i];
+        (r.value.data.data || []).forEach(p => pools.push(normalize(p, meta.dex, meta.network)));
+      }
+    });
+    // 至少一个源成功才缓存，避免把空结果缓存 5 分钟
+    if (pools.length > 0) {
+      poolsCache = { data: pools, time: Date.now() };
+
+      // ─── SQL + JSON 双写（仅在成功拉到新数据时触发） ───
+      const snapshotTs = Date.now();
+      try {
+        const writeTxn = db.transaction(() => {
+          for (const p of pools) {
+            insertPool.run({
+              pool_id: p.id,
+              pool_address: p.pool_address,
+              name: p.name,
+              dex: p.dex,
+              network: p.network,
+              base: p.base,
+              quote: p.quote,
+              fee_tier: p.fee_tier,
+              price_usd: p.price_usd,
+              tvl_usd: p.tvl_usd,
+              volume_24h_usd: p.volume_24h_usd,
+              turnover: p.turnover,
+              tx_24h: p.tx_24h,
+              unique_addresses: p.unique_addresses,
+              risk_score: p.risk_score,
+              fake_liquidity: p.fake_liquidity ? 1 : 0,
+              reason: JSON.stringify(p.reason),
+              snapshot_ts: snapshotTs,
+            });
+          }
+        });
+        writeTxn();
+      } catch (e) {
+        // 双写失败不阻断响应，仅静默跳过
+      }
+      try {
+        fs.writeFileSync(
+          path.join(__dirname, '..', 'data', 'defi-pools.json'),
+          JSON.stringify({ updated: Date.now(), total: pools.length, pools }, null, 2)
+        );
+      } catch (e) {
+        // JSON 快照失败不阻断响应
+      }
+    }
+    return pools;
+  })();
+  try {
+    return await snapshotInFlight;
+  } finally {
+    snapshotInFlight = null;
+  }
+}
+
+// 请求路径：先走 5 分钟内存缓存，缓存过期才触发一次快照
 async function getPools() {
   if (poolsCache.data && Date.now() - poolsCache.time < CACHE_TTL_MS) return poolsCache.data;
-  const results = await Promise.allSettled(
-    SOURCES.map(s => axios.get(s.url, { timeout: 15000 }))
-  );
-  const pools = [];
-  results.forEach((r, i) => {
-    if (r.status === 'fulfilled' && r.value && r.value.data) {
-      const meta = SOURCES[i];
-      (r.value.data.data || []).forEach(p => pools.push(normalize(p, meta.dex, meta.network)));
-    }
-  });
-  // 至少一个源成功才缓存，避免把空结果缓存 5 分钟
-  if (pools.length > 0) {
-    poolsCache = { data: pools, time: Date.now() };
-
-    // ─── SQL + JSON 双写（仅在成功拉到新数据时触发） ───
-    const snapshotTs = Date.now();
-    try {
-      const writeTxn = db.transaction(() => {
-        for (const p of pools) {
-          insertPool.run({
-            pool_id: p.id,
-            pool_address: p.pool_address,
-            name: p.name,
-            dex: p.dex,
-            network: p.network,
-            base: p.base,
-            quote: p.quote,
-            fee_tier: p.fee_tier,
-            price_usd: p.price_usd,
-            tvl_usd: p.tvl_usd,
-            volume_24h_usd: p.volume_24h_usd,
-            turnover: p.turnover,
-            tx_24h: p.tx_24h,
-            unique_addresses: p.unique_addresses,
-            risk_score: p.risk_score,
-            fake_liquidity: p.fake_liquidity ? 1 : 0,
-            reason: JSON.stringify(p.reason),
-            snapshot_ts: snapshotTs,
-          });
-        }
-      });
-      writeTxn();
-    } catch (e) {
-      // 双写失败不阻断 /pools 响应，仅静默跳过
-    }
-    try {
-      fs.writeFileSync(
-        path.join(__dirname, '..', 'data', 'defi-pools.json'),
-        JSON.stringify({ updated: Date.now(), total: pools.length, pools }, null, 2)
-      );
-    } catch (e) {
-      // JSON 快照失败不阻断 /pools 响应
-    }
-  }
-  return pools;
+  return snapshotNow();
 }
+
+// ─── 固定周期主动快照定时器（每 5 分钟，与请求触发完全解耦） ───
+// 无人访问 /pools 也照常拉取 + 双写落盘，保证回测所需的快照间隔稳定在 5 分钟
+// 量级，不再从 7 分钟到 7.5 小时乱跳。.unref()：不阻止一次性脚本/进程正常退出；
+// 常驻 server 进程会保持其存活。
+const _snapshotTimer = setInterval(() => {
+  snapshotNow().catch(() => {
+    // 主动快照失败静默，下个周期再试；不因单次网络抖动影响常驻进程
+  });
+}, SNAPSHOT_INTERVAL_MS);
+if (_snapshotTimer.unref) _snapshotTimer.unref();
 
 router.get('/pools', async (req, res) => {
   const dex = (req.query.dex || 'all').toLowerCase();
