@@ -87,10 +87,46 @@ db.exec(`
     FOREIGN KEY (address) REFERENCES addresses(address)
   );
 
+  -- ─── 数据对齐层：DeFi 量化（v2 需求「四、建表对齐设计」）───
+
+  -- 静态表：每池一行（身份 / 费率 / 生老病死）
+  CREATE TABLE IF NOT EXISTS pool_meta (
+    pool_id TEXT PRIMARY KEY,
+    pool_address TEXT,
+    dex TEXT,
+    network TEXT,
+    base TEXT,
+    quote TEXT,
+    fee_tier TEXT,
+    created_at INTEGER,
+    first_seen_at INTEGER,
+    last_seen_at INTEGER
+  );
+
+  -- 时变表：池 × 时间粒度，联合唯一防重复写入
+  CREATE TABLE IF NOT EXISTS pool_axis (
+    pool_id TEXT NOT NULL,
+    timeframe TEXT NOT NULL,
+    time INTEGER NOT NULL,
+    open REAL,
+    high REAL,
+    low REAL,
+    close REAL,
+    volume_usd REAL,
+    tvl_usd REAL,
+    fees_usd REAL,
+    turnover REAL,
+    FOREIGN KEY (pool_id) REFERENCES pool_meta(pool_id),
+    UNIQUE (pool_id, timeframe, time)
+  );
+
   CREATE INDEX IF NOT EXISTS idx_whale_ts ON whale_transfers(ts);
   CREATE INDEX IF NOT EXISTS idx_whale_chain ON whale_transfers(chain);
   CREATE INDEX IF NOT EXISTS idx_news_ts ON news(ts);
   CREATE INDEX IF NOT EXISTS idx_addr_ts ON addr_tx_history(ts);
+  CREATE INDEX IF NOT EXISTS idx_pool_meta_dex ON pool_meta(dex);
+  CREATE INDEX IF NOT EXISTS idx_pool_meta_network ON pool_meta(network);
+  CREATE INDEX IF NOT EXISTS idx_pool_axis_time ON pool_axis(time);
 `);
 
 // ─── 被动 WAL checkpoint 定时器：让主 .db 文件 mtime 更及时反映写入活动 ───
