@@ -4,9 +4,11 @@
 //
 // 职责（A6 清洗层，产出喂给 A6-2 正式回拉后的全量 digest）：
 //   A. raw.db.raw_ohlcv（5m，Gecko base/quote 原始方向）→ research.db.price_minute
-//      —— 按 token 地址方向归一（基准 base=WETH，quote=USDC/USDT≈$1）：
-//         Gecko base==WETH → 保留；quote==WETH → 取倒数（close→1/close, high→1/low, low→1/high）。
-//         base/quote 地址从 research.db.pool_universe 读（禁止硬编码池地址）。
+//      —— 按 token 地址方向归一（禁止硬编码池地址）：
+//         正向池 base==WETH → 保留 close/high/low（即 WETH/USD）。
+//         反向池 quote==WETH（base=稳定币，如 USDC/WETH）→ 不再取倒数，
+//         直接取「正向池 5m WETH/USD 参考价」（同时间多池取均值，缺失桶前向填充）。
+//         base/quote 地址从 research.db.pool_universe 读。
 //   B. research.db.pool_axis（1h/1d price）→ research.db.token_price（WETH/USD）
 //      —— pool_axis.price = x96ToPrice 输出 = token1/token0（The Graph 方向）：
 //         token1==WETH → 保留；token0==WETH → 取倒数。token 地址从 token_meta 读。
@@ -104,10 +106,51 @@ function loadGraphDirection(research) {
 }
 
 // ─── A. raw_ohlcv → price_minute 归一记录 ───
-// Gecko 方向：base==WETH 保留；quote==WETH 取倒数（high/low 互换）。
+// Gecko 方向（按 token 地址方向识别，禁止硬编码池地址）：
+//   正向池（base==WETH）：close/high/low 即 WETH/USD，保留。
+//   反向池（quote==WETH，base=稳定币）：不再取倒数，直接取「正向池 5m WETH/USD 参考价」。
+// 参考价表：由正向池（base==WETH）raw rows 按 5m 时间戳聚合 close/high/low 均值；
+//   反向池若该时间戳无参考，用「最近一次已知 WETH 价」前向填充。
 function buildPriceMinute(rawRows, geckoDir) {
+  // 第一遍：正向池（base==WETH）建 5m 时间戳 → WETH/USD 参考价表（多池同时间取均值）
+  const refByTime = new Map(); // time -> { closeSum, highSum, lowSum, cnt }
+  for (const r of rawRows) {
+    const dir = geckoDir[toPoolKey(r.pool_id)];
+    if (!dir || dir.base !== WETH_ADDR) continue; // 仅正向池参与参考
+    const t = alignBucket(r.time, 300);
+    let acc = refByTime.get(t);
+    if (!acc) { acc = { closeSum: 0, highSum: 0, lowSum: 0, cnt: 0 }; refByTime.set(t, acc); }
+    acc.closeSum += r.close; acc.highSum += r.high; acc.lowSum += r.low; acc.cnt += 1;
+  }
+  const refTimes = Array.from(refByTime.keys()).sort((a, b) => a - b);
+
+  const refAt = (t) => {
+    const acc = refByTime.get(t);
+    if (!acc || acc.cnt === 0) return null;
+    return {
+      close: acc.closeSum / acc.cnt,
+      high: acc.highSum / acc.cnt,
+      low: acc.lowSum / acc.cnt,
+    };
+  };
+
+  // 前向填充：最近一次已知参考价（refTime <= t）
+  const refForwardFill = (t) => {
+    let lo = 0, hi = refTimes.length - 1, idx = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (refTimes[mid] <= t) { idx = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    if (idx < 0) return null;
+    return refAt(refTimes[idx]);
+  };
+
   const records = [];
   const skipped = [];
+  let reverseExact = 0;  // 反向池：同时间戳有参考
+  let reverseFilled = 0; // 反向池：前向填充补齐
+
   for (const r of rawRows) {
     const dir = geckoDir[toPoolKey(r.pool_id)];
     let close = r.close, high = r.high, low = r.low;
@@ -115,25 +158,23 @@ function buildPriceMinute(rawRows, geckoDir) {
       skipped.push(r.pool_id);
       continue;
     }
+    const t = alignBucket(r.time, 300);
     if (dir.base === WETH_ADDR) {
       // 正向：base=WETH → close/high/low 即 WETH/USD，保留
     } else if (dir.quote === WETH_ADDR) {
-      // 反向：quote=WETH → 取倒数，high/low 互换
-      const c = invert(r.close);
-      const h = invert(r.low);   // 原 low → 倒数后为 high
-      const l = invert(r.high);  // 原 high → 倒数后为 low
-      close = c; high = h; low = l;
+      // 反向：quote=WETH → 取正向池 WETH/USD 参考价（不再取倒数）
+      let ref = refAt(t);
+      if (!ref) { ref = refForwardFill(t); reverseFilled++; }
+      else reverseExact++;
+      if (!ref) { skipped.push(r.pool_id); continue; }
+      close = ref.close; high = ref.high; low = ref.low;
     } else {
       skipped.push(r.pool_id);
       continue;
     }
-    records.push({
-      pool_id: toPoolKey(r.pool_id),
-      time: alignBucket(r.time, 300),  // 5m 桶对齐
-      close, high, low,
-    });
+    records.push({ pool_id: toPoolKey(r.pool_id), time: t, close, high, low });
   }
-  return { records, skipped };
+  return { records, skipped, refCount: refTimes.length, reverseExact, reverseFilled };
 }
 
 // ─── B. pool_axis → token_price（WETH/USD） ───
@@ -243,7 +284,7 @@ function run(opts = {}) {
 
   // ── A. raw_ohlcv → price_minute ──
   const rawRows = loadRawOhlcv(raw);
-  const { records: minuteRecords, skipped: minuteSkipped } = buildPriceMinute(rawRows, geckoDir);
+  const { records: minuteRecords, skipped: minuteSkipped, refCount, reverseExact, reverseFilled } = buildPriceMinute(rawRows, geckoDir);
 
   // ── B. pool_axis → token_price（WETH/USD）──
   const axisRows = research.prepare(`SELECT pool_id, timeframe, time, price FROM pool_axis`).all();
@@ -290,6 +331,7 @@ function run(opts = {}) {
   console.log(`  A. raw_ohlcv(5m) → price_minute（direction_normalize，Gecko base/quote）`);
   console.log(`     源行数(去重后): ${rawRows.length} | 归一写入: ${minuteRecords.length}` +
     (minuteSkipped.length ? ` | 跳过(无法归一): ${minuteSkipped.length}` : ''));
+  console.log(`     正向参考价表(5m WETH/USD): ${refCount} 桶 | 反向池同时间戳命中 ${reverseExact} / 前向填充 ${reverseFilled}`);
   console.log(`  B. pool_axis(1h/1d price) → token_price（usd_denom，WETH/USD）`);
   console.log(`     源行数: ${axisRows.length} | WETH/USD 时间桶数: ${tokenRows.length}` +
     (axisSkipped ? ` | 跳过: ${axisSkipped}` : ''));
@@ -298,7 +340,7 @@ function run(opts = {}) {
   console.log(`  落库后: price_minute=${pmCount} 行 | token_price=${tpCount} 行（WETH=${wethTpCount}）`);
   console.log('-'.repeat(64));
 
-  // 方向归一正确性自检：抽样打印 0xe055（应为倒数后的 WETH/USD 量级）
+  // 方向归一正确性自检：抽样打印 0xe055（应为 WETH/USD 量级，不再≈1.0）
   const sample = research.prepare(`
     SELECT pool_id, time, close, high, low FROM price_minute ORDER BY time DESC LIMIT 5
   `).all();
@@ -326,6 +368,9 @@ function run(opts = {}) {
     pinWritten: pinRows.length,
     priceMinuteTotal: pmCount,
     tokenPriceTotal: tpCount,
+    refCount,
+    reverseExact,
+    reverseFilled,
   };
 }
 
