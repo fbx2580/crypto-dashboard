@@ -621,53 +621,171 @@ function parseAlertsFile(filePath) {
 }
 
 // ── /api/monitor — system health endpoint ─────────────────────
+// 2026-08-18 修大看板接线：字段名对齐前端 public-quant/index.html 实际读取字段
+// 前端读: procs / freshness / marketSnapshot / archive / volumes(对象) / archVolumes / dbStats
+// 数据源: ps 进程表 + 数据文件 mtime/内容 + SQLite 计数(仅 dashboard.db, 不碰 raw.db/research.db)
 
-// Read saved volume snapshots from DATA_DIR
-function readVolumeSnapshots() {
+const MONITOR_PROC_NAMES = ['rt-daemon.js','binance-fetcher.js','jin10-scraper.js','monitor.js','price-alert.js','source-monitor.js','server.js','quant-server.js'];
+
+// 懒加载 dashboard.db（只读计数，不参与写入；失败则计数为 0，不阻塞大看板）
+let _db = null;
+try { _db = require('./db'); } catch (e) { console.error('[monitor] db load failed:', e.message); }
+
+function readJsonSafe(file, fallback) {
   try {
-    if (!fs.existsSync(DATA_DIR)) return { volumes: [], ts: null };
-    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('volume-') && f.endsWith('.json')).sort();
-    if (!files.length) return { volumes: [], ts: null };
-    // Read the newest file
-    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
-    const data = JSON.parse(content);
-    return { volumes: data.volumes || [], ts: data.period?.end || data.timestamp || null };
-  } catch (e) {
-    console.error('[volume] read failed:', e.message);
-    return { volumes: [], ts: null };
-  }
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf-8'));
+  } catch (e) { /* fall through */ }
+  return fallback;
 }
 
-// Read saved process snapshots from DATA_DIR
-function readProcessSnapshots() {
-  try {
-    if (!fs.existsSync(DATA_DIR)) return { processes: [], ts: null };
-    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('proc-') && f.endsWith('.json')).sort();
-    if (!files.length) return { processes: [], ts: null };
-    // Read the newest file
-    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
-    const data = JSON.parse(content);
-    return { processes: data.processes || data.data || [], ts: data.period?.end || data.timestamp || null };
-  } catch (e) {
-    console.error('[process] read failed:', e.message);
-    return { processes: [], ts: null };
-  }
+function dbCount(table) {
+  if (!_db) return 0;
+  try { return _db.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get().c || 0; } catch (e) { return 0; }
 }
 
-// Read saved freshness snapshots from DATA_DIR
-function readFreshnessSnapshots() {
+// 相对时间描述（用于数据源 lastSync）
+function fmtAge(ms) {
+  if (ms == null || !isFinite(ms) || ms < 0) return '未知';
+  const s = Math.floor(ms / 1000);
+  if (s < 60) return s + 's前';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + 'm前';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h前';
+  const d = Math.floor(h / 24);
+  return d + '天前';
+}
+
+// 进程列表：直接 exec ps（少加依赖，不落盘快照文件）
+function getProcessList() {
+  let lines = [];
   try {
-    if (!fs.existsSync(DATA_DIR)) return { services: [], ts: null };
-    const files = fs.readdirSync(DATA_DIR).filter(f => f.startsWith('fresh-') && f.endsWith('.json')).sort();
-    if (!files.length) return { services: [], ts: null };
-    // Read the newest file
-    const content = fs.readFileSync(path.join(DATA_DIR, files[files.length - 1]), 'utf-8');
-    const data = JSON.parse(content);
-    return { services: data.services || [], ts: data.period?.end || data.timestamp || null };
+    const out = execSync('ps -eo pid=,etime=,args=', { timeout: 3000, encoding: 'utf-8', maxBuffer: 2 * 1024 * 1024 });
+    lines = out.split('\n');
   } catch (e) {
-    console.error('[freshness] read failed:', e.message);
-    return { services: [], ts: null };
+    console.error('[monitor] ps failed:', e.message);
   }
+  return MONITOR_PROC_NAMES.map(name => {
+    const line = lines.find(l => {
+      const parts = l.trim().split(/\s+/);
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (parts[i] === 'node' && (parts[i + 1] === name || parts[i + 1].endsWith('/' + name))) return true;
+      }
+      return false;
+    });
+    if (line) {
+      const parts = line.trim().split(/\s+/);
+      return { name, status: 'alive', pid: parseInt(parts[0], 10), uptime: parts[1] };
+    }
+    return { name, status: 'dead', pid: null, uptime: null };
+  });
+}
+
+// 新鲜度：读数据文件 mtime，计算 delay（秒）并分级 fresh/stale/dead
+const FRESHNESS_FILES = {
+  '金十': path.join(DATA_DIR, 'news', 'jin10.json'),
+  'RSS': path.join(DATA_DIR, 'news', 'latest.json'),
+  '鲸鱼': path.join(DATA_DIR, 'whale', 'transfers.json'),
+  'ETH': path.join(DATA_DIR, 'analysis', 'eth_whales.json'),
+  '异动': path.join(DATA_DIR, 'alerts', 'price_alerts.json'),
+  '快照': path.join(DATA_DIR, 'market_data', 'latest.json'),
+};
+
+function getFreshness() {
+  const now = Date.now();
+  return Object.entries(FRESHNESS_FILES).map(([name, file]) => {
+    try {
+      if (!fs.existsSync(file)) return { name, status: 'dead', delay: null };
+      const delay = Math.max(0, Math.round((now - fs.statSync(file).mtimeMs) / 1000));
+      const status = delay <= 30 ? 'fresh' : (delay <= 180 ? 'stale' : 'dead');
+      return { name, status, delay };
+    } catch (e) {
+      return { name, status: 'dead', delay: null };
+    }
+  });
+}
+
+// 市场快照：读 market_data/latest.json（含 btc/eth/coingecko 汇总）
+function getMarketSnapshot() {
+  const latest = readJsonSafe(path.join(DATA_DIR, 'market_data', 'latest.json'), {});
+  const btc = latest.btc || {};
+  const eth = latest.eth || {};
+  const cg = latest.coingecko || {};
+  return {
+    btc: { price: btc.price ?? null, change24h: btc.change24h ?? null },
+    eth: { price: eth.price ?? null, change24h: eth.change24h ?? null },
+    btcDominance: cg.btcDominance ?? null,
+    totalMarketCap: cg.totalMarketCap ?? null,
+    updated: latest.timestamp || null,
+  };
+}
+
+// 归档汇总：public/data/archive/<type>/ 下每天一个 JSON，统计 total 和文件数
+function getArchiveSummary() {
+  const types = ['jin10', 'news', 'whale', 'eth', 'alerts'];
+  const out = {};
+  for (const type of types) {
+    const dir = path.join(DATA_DIR, 'archive', type);
+    let files = 0, total = 0;
+    try {
+      if (fs.existsSync(dir)) {
+        const list = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+        files = list.length;
+        for (const f of list) {
+          const j = readJsonSafe(path.join(dir, f), {});
+          total += (typeof j.total === 'number') ? j.total : (Array.isArray(j.records) ? j.records.length : 0);
+        }
+      }
+    } catch (e) { /* keep zeros */ }
+    out[type] = { total, files };
+  }
+  return out;
+}
+
+// 直播数据量（对象，前端期望对象而非数组）
+function getLiveVolumes() {
+  const jin10 = readJsonSafe(path.join(DATA_DIR, 'news', 'jin10.json'), {});
+  const rss = readJsonSafe(path.join(DATA_DIR, 'news', 'latest.json'), {});
+  const whale = readJsonSafe(path.join(DATA_DIR, 'whale', 'transfers.json'), {});
+  return {
+    jin10: Array.isArray(jin10.items) ? jin10.items.length : 0,
+    rss: Array.isArray(rss.items) ? rss.items.length : 0,
+    whale: Array.isArray(whale.transfers) ? whale.transfers.length : 0,
+    eth: dbCount('addresses'),
+  };
+}
+
+// 数据库统计（dashboard.db 只读计数；today 字段按 UTC 自然日统计）
+function getDbStats(archive, volumes) {
+  const todayStartMs = new Date().setHours(0, 0, 0, 0);
+  const todayStartSec = Math.floor(todayStartMs / 1000);
+
+  // 从直播文件里统计"今日"条数（_ts 为毫秒）
+  const countToday = (items) => {
+    if (!Array.isArray(items)) return 0;
+    return items.filter(it => it && typeof it._ts === 'number' && it._ts >= todayStartMs).length;
+  };
+  const jin10 = readJsonSafe(path.join(DATA_DIR, 'news', 'jin10.json'), {});
+  const rss = readJsonSafe(path.join(DATA_DIR, 'news', 'latest.json'), {});
+
+  const whaleTotal = dbCount('whale_transfers');
+  const addrTotal = dbCount('addresses');
+  let whaleToday = 0, addrToday = 0;
+  if (_db) {
+    try { whaleToday = _db.prepare('SELECT COUNT(*) AS c FROM whale_transfers WHERE ts >= ?').get(todayStartSec).c || 0; } catch (e) {}
+    try { addrToday = _db.prepare('SELECT COUNT(*) AS c FROM addresses WHERE created_at >= ?').get(todayStartSec).c || 0; } catch (e) {}
+  }
+
+  return {
+    _jin10_db: (archive.jin10 && archive.jin10.total) || volumes.jin10 || 0,
+    _jin10_today: countToday(jin10.items),
+    _rss_db: (archive.news && archive.news.total) || 0,
+    _rss_today: countToday(rss.items),
+    whale_transfers: whaleTotal,
+    _whale_today: whaleToday,
+    addresses: addrTotal,
+    _eth_today: addrToday,
+  };
 }
 
 // ── File-based cache helpers ──────────────────────────────────
@@ -854,25 +972,80 @@ async function handleRequest(req, res) {
       return;
     }
 
-    // ── /api/monitor ── system monitor JSON (non-blocking, cached data)
+    // ── /api/data-quality ── 数据质量（读 market_data/data_quality.json + alerts_log.json）
+    if (req.method === 'GET' && url.pathname === '/api/data-quality') {
+      try {
+        const dqPath = path.join(DATA_DIR, 'market_data', 'data_quality.json');
+        const alertsPath = path.join(DATA_DIR, 'market_data', 'alerts_log.json');
+        const dq = readJsonSafe(dqPath, { checks: {}, alerts: [] });
+        const alertsLog = readJsonSafe(alertsPath, {});
+        dq.alerts = Array.isArray(alertsLog.alerts) ? alertsLog.alerts : [];
+        res.writeHead(200, headers);
+        res.end(JSON.stringify(dq, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/datacenter ── 数据中心（读 data/source_state.json + klines_cache 覆盖）
+    if (req.method === 'GET' && url.pathname === '/api/datacenter') {
+      try {
+        const statePath = path.join(__dirname, 'data', 'source_state.json');
+        const state = readJsonSafe(statePath, {});
+        const now = Date.now();
+        const sources = Object.entries(state).map(([name, v]) => {
+          const ageMs = (v && typeof v.time === 'number') ? (now - v.time) : null;
+          const ok = v && v.status === 'ok' && ageMs != null && ageMs < 3600000;
+          return { name, ok, lastSync: fmtAge(ageMs), status: v ? v.status : 'unknown' };
+        });
+
+        const klineDir = path.join(DATA_DIR, 'klines_cache');
+        let cached = 0;
+        try { cached = fs.readdirSync(klineDir).filter(f => f.endsWith('.json')).length; } catch (e) {}
+        const summary = readJsonSafe(path.join(DATA_DIR, 'market_data', 'coin_summary_latest.json'), {});
+        const target = (summary && summary.summary && summary.summary.totalCoins) || 528;
+        const pct = target > 0 ? Math.round(cached / target * 100) : 0;
+
+        res.writeHead(200, headers);
+        res.end(JSON.stringify({
+          sources,
+          coverage: { kline: { pct, cached, target } },
+          archive: getArchiveSummary(),
+          updated_at: new Date().toISOString(),
+        }, null, 2));
+      } catch (err) {
+        res.writeHead(500, headers);
+        res.end(JSON.stringify({ error: err.message }));
+      }
+      return;
+    }
+
+    // ── /api/monitor ── system monitor JSON（字段名对齐前端）
     if (req.method === 'GET' && url.pathname === '/api/monitor') {
       try {
-        const volumes = readVolumeSnapshots();
-        const processes = readProcessSnapshots();
-        const services = readFreshnessSnapshots();
+        const procs = getProcessList();
+        const freshness = getFreshness();
+        const marketSnapshot = getMarketSnapshot();
+        const archive = getArchiveSummary();
+        const volumes = getLiveVolumes();
+        const archVolumes = { news: (archive.news && archive.news.total) || 0, whale: (archive.whale && archive.whale.total) || 0 };
+        const dbStats = getDbStats(archive, volumes);
 
         res.writeHead(200, headers);
         res.end(JSON.stringify({
           timestamp: new Date().toISOString(),
           uptime: process.uptime(),
           pid: process.pid,
-          volumes: volumes.volumes,
-          volume_ts: volumes.ts,
-          processes: processes.processes,
-          process_ts: processes.ts,
-          services: services.services,
-          service_ts: services.ts,
-          source: 'data-dir',
+          procs,
+          freshness,
+          marketSnapshot,
+          archive,
+          volumes,
+          archVolumes,
+          dbStats,
+          source: 'live-ps-files-db',
         }, null, 2));
       } catch (err) {
         res.writeHead(500, headers);
@@ -939,6 +1112,8 @@ server.listen(PORT, () => {
   console.log(`[quant-server] endpoints:`);
   console.log(`  GET /                   (monitor dashboard)`);
   console.log(`  GET /api/monitor        (system monitor JSON)`);
+  console.log(`  GET /api/data-quality   (data quality JSON)`);
+  console.log(`  GET /api/datacenter     (datacenter JSON)`);
   console.log(`  GET /api/agent/list`);
   console.log(`  GET /api/agent/tasks`);
   console.log(`  GET /api/agent/roi     (Phase 3)`);

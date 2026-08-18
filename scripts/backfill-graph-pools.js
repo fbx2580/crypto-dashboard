@@ -1,58 +1,80 @@
 #!/usr/bin/env node
 // =====================================================================
-// The Graph (Uniswap V3 / Ethereum) 历史数据回补
+// The Graph (Uniswap V3 / Ethereum) 历史数据回补 → raw.db 追加表
 //
-// 职责（方案 1，见 DEFI_QUANT_DATA_INGESTION_PLAN.md）：
+// 职责（P2-A4-2a，方案 1，见 DEFI_QUANT_DATA_INGESTION_PLAN.md）：
 //   - 从 defi.db.defi_pools 取 dex='uniswap_v3' AND network='ethereum' 的
-//     distinct 池地址清单（仅作池清单来源，defi_pools 保留不动）。
+//     distinct 池地址清单（仅作池清单来源，defi_pools 保留不动，只读）。
 //   - 逐池拉 The Graph poolDayDatas（日级，全历史）+ poolHourDatas（小时级，近 N 天）
-//   - UPSERT 到 dashboard.db 的 pool_axis（时变历史）+ pool_meta（静态身份）。
+//   - append-only INSERT 到 raw.db 的 raw_pool_day_data（日级）与
+//     raw_pool_hour_data（小时级），带 4 个来源锚点：
+//       source='thegraph' / source_ts=该桶时间戳 / ingested_at=Date.now() /
+//       raw_payload_hash=对拉取行 JSON 做 sha256 取前 16 位。
 //
-// 幂等：pool_axis 有 UNIQUE(pool_id, timeframe, time)，重复回补不会产生重复行。
-// 只改 crypto-dashboard 项目内文件，不碰 defi.db 其它表、不碰 dashboard.db 其它表。
+// append-only：只 INSERT，绝不 UPSERT / DELETE / UPDATE（原始数据不可变）。
+// liquidity / sqrt_price 为 X96 定点数（BigInt 序列化字符串），存 TEXT 原样，
+// 禁止 parseFloat / Number（会精度丢失）。
+// 只改 crypto-dashboard 项目内文件，不写 defi.db、不写 dashboard.db。
 // =====================================================================
 
 const path = require('path');
+const crypto = require('crypto');
 const Database = require('better-sqlite3');
 const graph = require('../modules/thegraph');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
-const DEFI_DB_PATH = path.join(DATA_DIR, 'defi.db');
-
-// 复用 db/index.js（dashboard.db 主库连接 + 建表 + WAL + 被动 checkpoint）
-const db = require('../db');
+const DEFI_DB_PATH = path.join(DATA_DIR, 'defi.db');   // 只读池清单来源
+const RAW_DB_PATH = path.join(DATA_DIR, 'raw.db');     // append-only 落库目标
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ─── 预编译 UPSERT 语句 ───
-const upsertMeta = db.prepare(`
-  INSERT INTO pool_meta (pool_id, pool_address, dex, network, base, quote, fee_tier, created_at, first_seen_at, last_seen_at)
-  VALUES (@pool_id, @pool_address, @dex, @network, @base, @quote, @fee_tier, @now, @now, @now)
-  ON CONFLICT(pool_id) DO UPDATE SET
-    pool_address = excluded.pool_address,
-    dex = excluded.dex,
-    network = excluded.network,
-    base = excluded.base,
-    quote = excluded.quote,
-    fee_tier = excluded.fee_tier,
-    last_seen_at = excluded.last_seen_at
-`);
+// 来源锚点常量
+const SOURCE = 'thegraph';
 
-const upsertAxis = db.prepare(`
-  INSERT INTO pool_axis (pool_id, timeframe, time, open, high, low, close, volume_usd, tvl_usd, fees_usd, turnover)
-  VALUES (@pool_id, @timeframe, @time, @open, @high, @low, @close, @volume_usd, @tvl_usd, @fees_usd, @turnover)
-  ON CONFLICT(pool_id, timeframe, time) DO UPDATE SET
-    open = excluded.open,
-    high = excluded.high,
-    low = excluded.low,
-    close = excluded.close,
-    volume_usd = excluded.volume_usd,
-    tvl_usd = excluded.tvl_usd,
-    fees_usd = excluded.fees_usd,
-    turnover = excluded.turnover
-`);
+// raw.db 连接与预编译 INSERT 语句（懒加载：dry-run 不打开 raw.db，避免任何写副作用）
+let _rawDb = null;
+let _insertHour = null;
+let _insertDay = null;
 
-// ─── 池清单来源：defi_pools 最新快照（每池取最新一行） ───
+function rawConn() {
+  if (!_rawDb) {
+    _rawDb = new Database(RAW_DB_PATH);
+    _rawDb.pragma('journal_mode = WAL');
+    _rawDb.pragma('synchronous = NORMAL');
+
+    // append-only：纯 INSERT，无 ON CONFLICT / UPDATE / DELETE
+    _insertHour = _rawDb.prepare(`
+      INSERT INTO raw_pool_hour_data (
+        pool_id, period_start_unix, open, high, low, close, volume_usd, tvl_usd, fees_usd,
+        liquidity, sqrt_price, source, source_ts, raw_payload_hash, ingested_at
+      ) VALUES (
+        @pool_id, @period_start_unix, @open, @high, @low, @close, @volume_usd, @tvl_usd, @fees_usd,
+        @liquidity, @sqrt_price, @source, @source_ts, @raw_payload_hash, @ingested_at
+      )
+    `);
+
+    _insertDay = _rawDb.prepare(`
+      INSERT INTO raw_pool_day_data (
+        pool_id, date, open, high, low, close, volume_usd, tvl_usd, fees_usd,
+        liquidity, sqrt_price, source, source_ts, raw_payload_hash, ingested_at
+      ) VALUES (
+        @pool_id, @date, @open, @high, @low, @close, @volume_usd, @tvl_usd, @fees_usd,
+        @liquidity, @sqrt_price, @source, @source_ts, @raw_payload_hash, @ingested_at
+      )
+    `);
+  }
+  return { db: _rawDb, insertHour: _insertHour, insertDay: _insertDay };
+}
+
+// 原始行 JSON → sha256 前 16 位（hex）
+// 说明：thegraph.js 已把 BigInt 定点数 liquidity/sqrt_price 原样保留为字符串、
+// 其余数值 parseFloat 归一化；此处对「落库前拿到的行对象」做哈希，作为该桶
+// 来源 payload 的稳定指纹（同桶同内容 → 同 hash）。
+function hashPayload(obj) {
+  return crypto.createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16);
+}
+
+// ─── 池清单来源：defi_pools 最新快照（每池取最新一行，只读） ───
 function getPoolList() {
   const ddb = new Database(DEFI_DB_PATH, { readonly: true, fileMustExist: true });
   try {
@@ -83,6 +105,7 @@ function getPoolList() {
 async function backfillOne(pool, opts) {
   const poolKey = graph.toPoolKey(pool.pool_address);
   const now = Math.floor(Date.now() / 1000);
+  const ingestedAt = Date.now();
   const hourGte = now - (opts.hoursDays || 7) * 86400;
 
   // 日级：全历史（gte=0）
@@ -90,40 +113,38 @@ async function backfillOne(pool, opts) {
   // 小时级：近 N 天
   const hourRows = await graph.fetchPoolHourDatas(poolKey, hourGte, {});
 
+  const { db, insertHour, insertDay } = rawConn();
   const write = db.transaction(() => {
-    upsertMeta.run({
-      pool_id: poolKey,
-      pool_address: poolKey,          // 带 0x 前缀的小写地址，展示友好
-      dex: 'uniswap_v3',
-      network: 'ethereum',
-      base: pool.base || '',
-      quote: pool.quote || '',
-      fee_tier: pool.fee_tier || null,
-      now,
-    });
-
     for (const r of dayRows) {
-      upsertAxis.run({
+      insertDay.run({
         pool_id: poolKey,
-        timeframe: '1d',
-        time: r.time,
+        date: r.time,
         open: r.open, high: r.high, low: r.low, close: r.close,
         volume_usd: r.volume_usd,
         tvl_usd: r.tvl_usd,
         fees_usd: r.fees_usd,
-        turnover: (r.tvl_usd && r.tvl_usd > 0) ? r.volume_usd / r.tvl_usd : null,
+        liquidity: r.liquidity,      // 字符串，原样（禁止 parseFloat）
+        sqrt_price: r.sqrt_price,    // 字符串，原样（禁止 parseFloat）
+        source: SOURCE,
+        source_ts: r.time,           // 该桶时间戳（date）
+        raw_payload_hash: hashPayload(r),
+        ingested_at: ingestedAt,
       });
     }
     for (const r of hourRows) {
-      upsertAxis.run({
+      insertHour.run({
         pool_id: poolKey,
-        timeframe: '1h',
-        time: r.time,
+        period_start_unix: r.time,
         open: r.open, high: r.high, low: r.low, close: r.close,
         volume_usd: r.volume_usd,
         tvl_usd: r.tvl_usd,
         fees_usd: r.fees_usd,
-        turnover: (r.tvl_usd && r.tvl_usd > 0) ? r.volume_usd / r.tvl_usd : null,
+        liquidity: r.liquidity,      // 字符串，原样（禁止 parseFloat）
+        sqrt_price: r.sqrt_price,    // 字符串，原样（禁止 parseFloat）
+        source: SOURCE,
+        source_ts: r.time,           // 该桶时间戳（periodStartUnix）
+        raw_payload_hash: hashPayload(r),
+        ingested_at: ingestedAt,
       });
     }
   });
@@ -137,7 +158,7 @@ async function run(opts = {}) {
   const sleepMs = Number.isFinite(opts.sleep) ? opts.sleep : 300;
   const hoursDays = Number.isFinite(opts.hoursDays) && opts.hoursDays > 0 ? opts.hoursDays : 7;
 
-  // 1) 池清单
+  // 1) 池清单（只读 defi.db）
   let pools = getPoolList();
   if (opts.pools) {
     const wanted = new Set(
@@ -146,12 +167,13 @@ async function run(opts = {}) {
     pools = pools.filter((p) => wanted.has(graph.toPoolKey(p.pool_address)));
   }
 
-  console.log(`\n📡 The Graph 历史数据回补（Uniswap V3 / Ethereum）`);
+  console.log(`\n📡 The Graph 历史数据回补（Uniswap V3 / Ethereum）→ raw.db 追加`);
   console.log('-'.repeat(60));
-  console.log(`  池清单来源: defi.db.defi_pools (dex=uniswap_v3 AND network=ethereum)`);
+  console.log(`  池清单来源: defi.db.defi_pools (dex=uniswap_v3 AND network=ethereum, 只读)`);
   console.log(`  待回补池数: ${pools.length}`);
   console.log(`  日级: 全历史 (gte=0) | 小时级: 近 ${hoursDays} 天`);
-  console.log(`  落库: dashboard.db.pool_meta + pool_axis (UPSERT 幂等)`);
+  console.log(`  落库: raw.db.raw_pool_day_data + raw_pool_hour_data (append-only INSERT)`);
+  console.log(`  来源锚点: source=${SOURCE} | source_ts=桶时间戳 | ingested_at=Date.now() | raw_payload_hash=sha256前16位`);
   console.log(`  请求间隔: ${sleepMs}ms`);
   console.log('-'.repeat(60));
 
@@ -164,11 +186,14 @@ async function run(opts = {}) {
     pools.forEach((p) => {
       console.log(`  [dry-run] ${graph.toPoolKey(p.pool_address)}  ${(p.name || '')}  fee=${p.fee_tier || '?'}  ${p.base || ''}/${p.quote || ''}`);
     });
+    console.log(`\n[dry-run] 未打开 raw.db、未拉取、未写入。`);
     return { pools, results: [] };
   }
 
   // 2) 逐池回补
-  const before = db.prepare('SELECT COUNT(*) c FROM pool_axis').get().c;
+  const { db } = rawConn();
+  const beforeDay = db.prepare('SELECT COUNT(*) c FROM raw_pool_day_data').get().c;
+  const beforeHour = db.prepare('SELECT COUNT(*) c FROM raw_pool_hour_data').get().c;
   const t0 = Date.now();
   const results = [];
 
@@ -186,7 +211,8 @@ async function run(opts = {}) {
     await sleep(sleepMs);
   }
 
-  const after = db.prepare('SELECT COUNT(*) c FROM pool_axis').get().c;
+  const afterDay = db.prepare('SELECT COUNT(*) c FROM raw_pool_day_data').get().c;
+  const afterHour = db.prepare('SELECT COUNT(*) c FROM raw_pool_hour_data').get().c;
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
 
   const okCount = results.filter((x) => !x.error).length;
@@ -198,11 +224,12 @@ async function run(opts = {}) {
   console.log(`✅ 回补完成`);
   console.log(`  成功池: ${okCount} | 失败池: ${failCount}`);
   console.log(`  日级条数: ${totalDay} | 小时级条数: ${totalHour} | 合计: ${totalDay + totalHour}`);
-  console.log(`  pool_axis 行数: ${before} → ${after}（净增 ${after - before}）`);
+  console.log(`  raw_pool_day_data 行数: ${beforeDay} → ${afterDay}（净增 ${afterDay - beforeDay}）`);
+  console.log(`  raw_pool_hour_data 行数: ${beforeHour} → ${afterHour}（净增 ${afterHour - beforeHour}）`);
   console.log(`  耗时: ${elapsed}s`);
   console.log('-'.repeat(60) + '\n');
 
-  return { pools, results, before, after, elapsed };
+  return { pools, results, beforeDay, afterDay, beforeHour, afterHour, elapsed };
 }
 
 // ─── CLI ───
@@ -231,7 +258,7 @@ function printHelp() {
   --pools 0x88e6...,0x11b8...  仅回补指定池（逗号分隔，可带/不带 0x），缺省=全部 uniswap_v3/ethereum 池
   --hours-days 7               小时级回补近 N 天，缺省 7
   --sleep 300                  每池之间的请求间隔毫秒，缺省 300
-  --dry-run                    只打印池清单与计划，不实际拉取
+  --dry-run                    只打印池清单与计划，不打开 raw.db、不拉取、不写入
   --help                       显示本帮助
 
 示例:
@@ -252,4 +279,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { run, getPoolList, backfillOne };
+module.exports = { run, getPoolList, backfillOne, hashPayload };

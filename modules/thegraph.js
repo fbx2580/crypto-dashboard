@@ -13,6 +13,8 @@
 //      （BigDecimal/BigInt 序列化），需 parseFloat 归一化。
 //   4. Pool.feeTier 是字符串整数（"100"/"500"/"3000"/"10000"，单位 1e-6），
 //      入库 pool_meta.fee_tier 需 feeTierToPct() 转为 "0.01%"/"0.05%"/"0.3%"/"1%"。
+//   5. liquidity / sqrtPrice 是 BigInt 序列化字符串（sqrtPrice 为 Q64.96 定点数），
+//      必须原样保留字符串（TEXT）入库，禁止 parseFloat/Number（会精度丢失）。
 //
 // 免责：本模块只封装查询/分页/退避，不持有长连接、不启动定时器，一次进程即用即走。
 const axios = require('axios');
@@ -52,6 +54,12 @@ function num(v) {
   if (v == null || v === '') return null;
   const n = parseFloat(v);
   return Number.isFinite(n) ? n : null;
+}
+
+// 大整数定点数（liquidity / sqrtPrice）→ 原样字符串（null/空 保持 null），禁止转 number
+function str(v) {
+  if (v == null || v === '') return null;
+  return String(v);
 }
 
 // ─── 密钥读取 ───
@@ -114,10 +122,12 @@ function normalizeRow(r) {
     volume_usd: num(r.volumeUSD),
     tvl_usd: num(r.tvlUSD),
     fees_usd: num(r.feesUSD),
+    liquidity: str(r.liquidity),       // BigInt 字符串，保持原样（X96 相关精度），禁止转 number
+    sqrt_price: str(r.sqrtPrice),      // Q64.96 定点数字符串，保持原样，禁止转 number
   };
 }
 
-// 通用分页拉取：field=时间字段名，返回 [{time, open, high, low, close, volume_usd, tvl_usd, fees_usd}]
+// 通用分页拉取：field=时间字段名，返回 [{time, open, high, low, close, volume_usd, tvl_usd, fees_usd, liquidity, sqrt_price}]
 async function fetchByField(entity, field, poolKey, gte, opts = {}) {
   const out = [];
   let cursor = gte || 0;
@@ -128,7 +138,7 @@ async function fetchByField(entity, field, poolKey, gte, opts = {}) {
     const query = `
       query($pool: String!, $gte: Int!, $first: Int!) {
         ${entity}(first: $first, where: { pool: $pool, ${field}_gte: $gte }, orderBy: ${field}, orderDirection: asc) {
-          ${field} tvlUSD feesUSD volumeUSD open close high low
+          ${field} tvlUSD feesUSD volumeUSD open close high low liquidity sqrtPrice
         }
       }`;
     const data = await post(query, { pool: poolKey, gte: cursor, first: pageSize });
@@ -164,7 +174,14 @@ async function fetchPoolDayDatas(poolKey, gte = 0, opts = {}) {
 async function fetchPool(poolKey) {
   const query = `
     query($id: String!) {
-      pool(id: $id) { id feeTier token0 { symbol } token1 { symbol } totalValueLockedUSD }
+      pool(id: $id) {
+        id
+        feeTier
+        createdAtTimestamp
+        token0 { id symbol decimals }
+        token1 { id symbol decimals }
+        totalValueLockedUSD
+      }
     }`;
   const data = await post(query, { id: toPoolKey(poolKey) });
   return data.pool || null;
