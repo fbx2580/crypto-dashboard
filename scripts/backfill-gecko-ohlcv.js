@@ -1,30 +1,39 @@
 #!/usr/bin/env node
 // =====================================================================
-// GeckoTerminal OHLCV 历史回补（价格/量层）
+// GeckoTerminal OHLCV minute 历史回补 → raw.db.raw_ohlcv（append-only）
+// （P2-A6 第 1 步：分钟线唯一免费源 = Gecko OHLCV minute，aggregate=5）
 //
-// 职责（数据层最后一块，见 DEFI_QUANT_DATA_INGESTION_PLAN.md）：
-//   - 从 dashboard.db.pool_meta 取 33 个 uniswap_v3/ethereum 池（同一批
-//     The Graph 已回补 tvl/fees 的池，pool_id 严格对齐，可直接 join）。
-//   - 逐池拉 Gecko OHLCV：
-//       日级 day   → 近 180 天（用 before_timestamp 向后翻页）
-//       小时级 hour → 近 30 天（控制请求量，避免刷爆限流）
-//   - UPSERT 到 dashboard.db.pool_axis，但【只更新】open/high/low/close/volume_usd，
-//     绝不覆盖 tvl_usd/fees_usd/turnover（保留 The Graph 已写值）。
+// 职责：
+//   - 从 research.db.pool_universe 取 MVP 池清单（uniswap_v3/ethereum，3 池），
+//     地址从库读，禁止硬编码池地址。
+//   - 逐池拉 Gecko OHLCV minute（aggregate=5 → 5m 桶），before_timestamp 向后翻页。
+//   - append-only INSERT 到 raw.db.raw_ohlcv，存「原始 Gecko 方向」（base/quote），
+//     方向归一放到 digest 层（digest-a6-price.js），绝不在回拉层归一。
+//   - 四锚点：source='gecko' / source_ts=桶时间戳 / ingested_at=Date.now() /
+//     raw_payload_hash=对拉取行 JSON 做 sha256 取前 16 位（照抄 backfill-graph-pools.js 模式）。
 //
-// 幂等：pool_axis 有 UNIQUE(pool_id,timeframe,time)，重复回补不会产生重复行。
-// 只改 crypto-dashboard 项目内文件，不碰 defi.db、不碰部署/nginx/cron。
+// append-only：只 INSERT，绝不 UPSERT / DELETE / UPDATE（原始数据不可变）。
+// 限流：Gecko 约 5-6 req/min → 每页请求间 sleep（--sleep，缺省 11000ms）。
+// 只改 crypto-dashboard 项目内文件，不写 dashboard.db / defi.db / research.db 其它表。
 // =====================================================================
 
 const axios = require('axios');
 const path = require('path');
+const crypto = require('crypto');
+const Database = require('better-sqlite3');
 
-// 复用 db/index.js（dashboard.db 主库连接 + WAL + 被动 checkpoint）
-const db = require('../db');
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const RESEARCH_DB_PATH = path.join(DATA_DIR, 'research.db'); // 只读池清单来源
+const RAW_DB_PATH = path.join(DATA_DIR, 'raw.db');           // append-only 落库目标
+
+const SOURCE = 'gecko';
+const TIMEFRAME = '5m';
+const AGGREGATE = 5;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ─── 归一化工具 ───
-// join key：小写 + 补 0x 前缀（与 pool_meta.pool_id / The Graph Pool.id 对齐）
+// join key：小写 + 补 0x 前缀（与 pool_universe.pool_id / Gecko pool address 对齐）
 function toPoolKey(address) {
   if (!address) return '';
   let a = String(address).trim().toLowerCase();
@@ -32,7 +41,7 @@ function toPoolKey(address) {
   return a;
 }
 
-// Gecko 网络名：pool_meta.network 用 'ethereum'，Gecko 端点用 'eth'
+// Gecko 网络名：pool_universe.network 用 'ethereum'，Gecko 端点用 'eth'
 function toGeckoNetwork(network) {
   const n = String(network || '').toLowerCase();
   return n === 'ethereum' || n === 'eth' ? 'eth' : n;
@@ -44,26 +53,48 @@ function num(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-// ─── UPSERT（只动 OHLCV 五列，绝不碰 tvl/fees/turnover） ───
-const upsertOhlcv = db.prepare(`
-  INSERT INTO pool_axis (pool_id, timeframe, time, open, high, low, close, volume_usd)
-  VALUES (@pool_id, @timeframe, @time, @open, @high, @low, @close, @volume_usd)
-  ON CONFLICT(pool_id, timeframe, time) DO UPDATE SET
-    open = excluded.open,
-    high = excluded.high,
-    low = excluded.low,
-    close = excluded.close,
-    volume_usd = excluded.volume_usd
-`);
+// 原始行 JSON → sha256 前 16 位（hex）。同桶同内容 → 同 hash。
+function hashPayload(obj) {
+  return crypto.createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16);
+}
 
-// ─── 池清单来源：pool_meta（与 The Graph 同一批 33 池） ───
+// raw.db 连接与预编译 INSERT（懒加载：dry-run 不打开 raw.db，避免任何写副作用）
+let _rawDb = null;
+let _insertOhlcv = null;
+function rawConn() {
+  if (!_rawDb) {
+    _rawDb = new Database(RAW_DB_PATH);
+    _rawDb.pragma('journal_mode = WAL');
+    _rawDb.pragma('synchronous = NORMAL');
+
+    // append-only：纯 INSERT，无 ON CONFLICT / UPDATE / DELETE
+    _insertOhlcv = _rawDb.prepare(`
+      INSERT INTO raw_ohlcv (
+        pool_id, timeframe, time, open, high, low, close, volume_usd,
+        source, source_ts, raw_payload_hash, ingested_at
+      ) VALUES (
+        @pool_id, @timeframe, @time, @open, @high, @low, @close, @volume_usd,
+        @source, @source_ts, @raw_payload_hash, @ingested_at
+      )
+    `);
+  }
+  return { db: _rawDb, insertOhlcv: _insertOhlcv };
+}
+
+// ─── 池清单来源：research.db.pool_universe（MVP 3 池，只读） ───
 function getPoolList() {
-  return db.prepare(`
-    SELECT pool_id, pool_address, dex, network, base, quote, fee_tier
-    FROM pool_meta
-    WHERE dex = 'uniswap_v3' AND network = 'ethereum'
-    ORDER BY pool_id
-  `).all();
+  const rdb = new Database(RESEARCH_DB_PATH, { readonly: true, fileMustExist: true });
+  try {
+    return rdb.prepare(`
+      SELECT pool_id, pool_address, dex, network, base, quote, fee_tier,
+             base_address, quote_address
+      FROM pool_universe
+      WHERE dex = 'uniswap_v3' AND network = 'ethereum'
+      ORDER BY pool_id
+    `).all();
+  } finally {
+    try { rdb.close(); } catch (e) {}
+  }
 }
 
 // ─── Gecko OHLCV 单次请求 + 429/5xx 退避 ───
@@ -129,16 +160,19 @@ function normalizeList(list) {
 // 拉取单池单粒度的 OHLCV，向后翻页直到覆盖 maxDepthSeconds 或数据耗尽。
 // Gecko 返回降序（最新在前），before_timestamp 语义为「<= 该 ts」（含边界），
 // 翻页用 before = 本页最老 ts - 1 取严格更老，配合 Map 去重防御边界重复。
+// minute 分支：tf='minute' → aggregate=5（5m 桶）。页间 sleep 对齐 ~5-6 req/min 限流。
 async function fetchOhlcv(poolKey, network, tf, maxDepthSeconds, opts = {}) {
   const limit = Math.min(opts.limit || 1000, 1000);
+  const aggregate = tf === 'minute' ? String(opts.aggregate || AGGREGATE) : '1';
+  const sleepMs = Number.isFinite(opts.sleepMs) ? opts.sleepMs : 0;
   const now = Math.floor(Date.now() / 1000);
   const cutoff = now - maxDepthSeconds;
   const map = new Map();
   let before = null;
-  const maxPages = opts.maxPages || 100;
+  const maxPages = opts.maxPages || 1000;
 
   for (let p = 0; p < maxPages; p++) {
-    const params = { aggregate: '1', limit: String(limit) };
+    const params = { aggregate, limit: String(limit) };
     if (before != null) params.before_timestamp = String(before);
 
     const data = await geckoGet(ohlcvUrl(poolKey, network, tf), params);
@@ -161,6 +195,9 @@ async function fetchOhlcv(poolKey, network, tf, maxDepthSeconds, opts = {}) {
     if (oldest <= cutoff) break;            // 已覆盖所需窗口，提前结束
     if (before != null && oldest >= before) break; // 游标未前进，防御死循环
     before = oldest - 1;
+
+    // 页间限流（~5-6 req/min）
+    if (sleepMs > 0) await sleep(sleepMs);
   }
 
   // 只保留窗口内（time >= cutoff）的桶，按时间升序返回
@@ -169,42 +206,41 @@ async function fetchOhlcv(poolKey, network, tf, maxDepthSeconds, opts = {}) {
     .sort((a, b) => a.time - b.time);
 }
 
-// 单池回补：日级 + 小时级
+// 单池回补：minute 级（aggregate=5）→ raw_ohlcv append-only
 async function backfillOne(pool, opts) {
   const poolKey = toPoolKey(pool.pool_id || pool.pool_address);
   const network = pool.network || 'ethereum';
-  const dayDepth = (opts.days || 180) * 86400;
-  const hourDepth = (opts.hoursDays || 30) * 86400;
+  const minuteDepth = (opts.minutesDays || 180) * 86400;
 
-  const dayRows = await fetchOhlcv(poolKey, network, 'day', dayDepth, opts);
-  const hourRows = await fetchOhlcv(poolKey, network, 'hour', hourDepth, opts);
+  const rows = await fetchOhlcv(poolKey, network, 'minute', minuteDepth, opts);
+  const ingestedAt = Date.now();
 
+  const { db, insertOhlcv } = rawConn();
   const write = db.transaction(() => {
-    for (const r of dayRows) {
-      upsertOhlcv.run({
-        pool_id: poolKey, timeframe: '1d', time: r.time,
+    for (const r of rows) {
+      insertOhlcv.run({
+        pool_id: poolKey,
+        timeframe: TIMEFRAME,
+        time: r.time,
         open: r.open, high: r.high, low: r.low, close: r.close,
         volume_usd: r.volume_usd,
-      });
-    }
-    for (const r of hourRows) {
-      upsertOhlcv.run({
-        pool_id: poolKey, timeframe: '1h', time: r.time,
-        open: r.open, high: r.high, low: r.low, close: r.close,
-        volume_usd: r.volume_usd,
+        source: SOURCE,
+        source_ts: r.time,                 // 该桶时间戳
+        raw_payload_hash: hashPayload(r),
+        ingested_at: ingestedAt,
       });
     }
   });
   write();
 
-  return { poolKey, dayCount: dayRows.length, hourCount: hourRows.length };
+  return { poolKey, minuteCount: rows.length };
 }
 
 // ─── 主流程 ───
 async function run(opts = {}) {
-  const sleepMs = Number.isFinite(opts.sleep) ? opts.sleep : 1200;
-  const days = Number.isFinite(opts.days) && opts.days > 0 ? opts.days : 180;
-  const hoursDays = Number.isFinite(opts.hoursDays) && opts.hoursDays > 0 ? opts.hoursDays : 30;
+  const sleepMs = Number.isFinite(opts.sleep) ? opts.sleep : 11000;
+  const minutesDays = Number.isFinite(opts.minutesDays) && opts.minutesDays > 0 ? opts.minutesDays : 180;
+  const aggregate = Number.isFinite(opts.aggregate) && opts.aggregate > 0 ? opts.aggregate : AGGREGATE;
 
   let pools = getPoolList();
   if (opts.pools) {
@@ -214,17 +250,18 @@ async function run(opts = {}) {
     pools = pools.filter((p) => wanted.has(toPoolKey(p.pool_id)));
   }
 
-  console.log(`\n📡 GeckoTerminal OHLCV 历史回补（价格/量层）`);
+  console.log(`\n📡 GeckoTerminal OHLCV minute 历史回补（分钟线层）→ raw.db.raw_ohlcv`);
   console.log('-'.repeat(60));
-  console.log(`  池清单来源: dashboard.db.pool_meta (uniswap_v3/ethereum)`);
+  console.log(`  池清单来源: research.db.pool_universe (uniswap_v3/ethereum)`);
   console.log(`  待回补池数: ${pools.length}`);
-  console.log(`  日级 day: 近 ${days} 天 | 小时级 hour: 近 ${hoursDays} 天`);
-  console.log(`  落库: dashboard.db.pool_axis（UPSERT 仅更新 OHLCV，保留 tvl/fees）`);
-  console.log(`  请求间隔: ${sleepMs}ms`);
+  console.log(`  分钟级: 近 ${minutesDays} 天 | aggregate=${aggregate}（5m 桶）`);
+  console.log(`  落库: raw.db.raw_ohlcv（append-only INSERT，存原始 Gecko 方向）`);
+  console.log(`  来源锚点: source=${SOURCE} | source_ts=桶时间戳 | ingested_at=Date.now() | raw_payload_hash=sha256前16位`);
+  console.log(`  请求间隔: ${sleepMs}ms（~${(60000 / Math.max(sleepMs, 1)).toFixed(1)} req/min）`);
   console.log('-'.repeat(60));
 
   if (pools.length === 0) {
-    console.log('⚠ 未找到任何 uniswap_v3/ethereum 池（pool_meta 为空或过滤条件无命中）');
+    console.log('⚠ 未找到任何 uniswap_v3/ethereum 池（pool_universe 为空或过滤条件无命中）');
     return { pools: [], results: [] };
   }
 
@@ -232,10 +269,12 @@ async function run(opts = {}) {
     pools.forEach((p) => {
       console.log(`  [dry-run] ${toPoolKey(p.pool_id)}  ${p.base || ''}/${p.quote || ''}  fee=${p.fee_tier || '?'}`);
     });
+    console.log(`\n[dry-run] 未打开 raw.db、未拉取、未写入。`);
     return { pools, results: [] };
   }
 
-  const before = db.prepare('SELECT COUNT(*) c FROM pool_axis').get().c;
+  const { db } = rawConn();
+  const before = db.prepare('SELECT COUNT(*) c FROM raw_ohlcv').get().c;
   const t0 = Date.now();
   const results = [];
 
@@ -243,8 +282,8 @@ async function run(opts = {}) {
     let r = null;
     let error = null;
     try {
-      r = await backfillOne(pool, { days, hoursDays, limit: opts.limit });
-      console.log(`  ✓ ${r.poolKey}  day=${r.dayCount}  hour=${r.hourCount}  (${pool.base || ''}/${pool.quote || ''})`);
+      r = await backfillOne(pool, { minutesDays, limit: opts.limit, sleepMs, aggregate });
+      console.log(`  ✓ ${r.poolKey}  minute=${r.minuteCount}  (${pool.base || ''}/${pool.quote || ''})`);
     } catch (e) {
       error = e.message;
       console.log(`  ✗ ${toPoolKey(pool.pool_id)}  ${error}`);
@@ -253,19 +292,18 @@ async function run(opts = {}) {
     await sleep(sleepMs);
   }
 
-  const after = db.prepare('SELECT COUNT(*) c FROM pool_axis').get().c;
+  const after = db.prepare('SELECT COUNT(*) c FROM raw_ohlcv').get().c;
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
 
   const okCount = results.filter((x) => !x.error).length;
   const failCount = results.filter((x) => x.error).length;
-  const totalDay = results.reduce((s, x) => s + (x.dayCount || 0), 0);
-  const totalHour = results.reduce((s, x) => s + (x.hourCount || 0), 0);
+  const totalMinute = results.reduce((s, x) => s + (x.minuteCount || 0), 0);
 
   console.log('\n' + '-'.repeat(60));
   console.log(`✅ 回补完成`);
   console.log(`  成功池: ${okCount} | 失败池: ${failCount}`);
-  console.log(`  日级条数: ${totalDay} | 小时级条数: ${totalHour} | 合计: ${totalDay + totalHour}`);
-  console.log(`  pool_axis 行数: ${before} → ${after}（净增 ${after - before}）`);
+  console.log(`  分钟级条数: ${totalMinute}`);
+  console.log(`  raw_ohlcv 行数: ${before} → ${after}（净增 ${after - before}）`);
   console.log(`  耗时: ${elapsed}s`);
   console.log('-'.repeat(60) + '\n');
 
@@ -286,9 +324,9 @@ function parseArgs() {
   };
   return {
     pools: get('pools'),
-    sleep: int(get('sleep'), 1200),
-    days: int(get('days'), 180),
-    hoursDays: int(get('hours-days'), 30),
+    sleep: int(get('sleep'), 11000),
+    minutesDays: int(get('minutes-days'), 180),
+    aggregate: int(get('aggregate'), AGGREGATE),
     limit: int(get('limit'), 1000),
     dryRun: has('dry-run'),
   };
@@ -299,17 +337,17 @@ function printHelp() {
 用法: node scripts/backfill-gecko-ohlcv.js [选项]
 
 选项:
-  --pools 0x88e6...,0x11b8...  仅回补指定池（逗号分隔，可带/不带 0x），缺省=全部 pool_meta 池
-  --days 180                   日级回补近 N 天，缺省 180
-  --hours-days 30              小时级回补近 N 天，缺省 30
+  --pools 0x88e6...,0xe055...  仅回补指定池（逗号分隔，可带/不带 0x），缺省=全部 pool_universe 池
+  --minutes-days 180           分钟级回补近 N 天，缺省 180
+  --aggregate 5                OHLCV aggregate 分钟数（5 → 5m 桶），缺省 5
   --limit 1000                 单页条数（<=1000），缺省 1000
-  --sleep 1200                 每池之间的请求间隔毫秒，缺省 1200
-  --dry-run                    只打印池清单与计划，不实际拉取
+  --sleep 11000                每页请求间隔毫秒（对齐 ~5-6 req/min），缺省 11000
+  --dry-run                    只打印池清单与计划，不打开 raw.db、不拉取、不写入
   --help                       显示本帮助
 
 示例:
   node scripts/backfill-gecko-ohlcv.js --dry-run
-  node scripts/backfill-gecko-ohlcv.js --pools 0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640,0xe0554a476a092703abdb3ef35c80e0d76d32939f
+  node scripts/backfill-gecko-ohlcv.js --pools 0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640 --limit 5
 `);
 }
 
@@ -325,4 +363,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { run, getPoolList, backfillOne, fetchOhlcv, toPoolKey };
+module.exports = { run, getPoolList, backfillOne, fetchOhlcv, toPoolKey, hashPayload };

@@ -14,7 +14,7 @@
 //   a. 时间归一：1h 取 period_start_unix，1d 取 date（两列均已秒级），timeframe 标 '1h'/'1d'。
 //      ingested_at 是毫秒级来源锚点，不进定稿表。
 //   b. sqrt_price 转价格：sqrtPriceX96 是 Q64.96 定点数，price = 10^(d1-d0) / (sqrtPriceX96 / 2^96)^2
-//      （= token0/token1 人类可读池价，与 The Graph close 字段同向、量级一致）。
+//      （= token1/token0 人类可读池价，与 The Graph close 字段同向、量级一致）。
 //      用 BigInt 精确除（禁 parseFloat，会爆精度）。sqrt_price 列保留 Q64.96 原值字符串。
 //   c. liquidity：L 大整数存 TEXT 保精度，禁 parseFloat/Number。
 //   d. 去重：同 (pool_id, timeframe, time) 保留最新 ingested_at 的一行，UNIQUE 兜底。
@@ -40,12 +40,12 @@ const SCALE = 10n ** 18n; // price 转 float 前放大 1e18，保留足够小数
 const DS_ID = 'DS-v1';
 const TRANSFORM_VER = 'v1';
 
-// ─── 价格换算：sqrtPriceX96（BigInt 字符串）→ token0/token1 人类可读价（REAL） ───
+// ─── 价格换算：sqrtPriceX96（BigInt 字符串）→ token1/token0 人类可读价（REAL） ───
 // 公式：price = 10^(d1-d0) / (sqrtPriceX96 / 2^96)^2
 //       = 10^(d1-d0) * 2^192 / sqrtPriceX96^2
 // 说明：sqrtPriceX96 = sqrt(token1_raw/token0_raw) * 2^96（Uniswap V3 Q64.96）。
 //       (sp/2^96)^2 = token1_raw/token0_raw（wei 级比值，含精度差）；
-//       乘 10^(d1-d0) 后取倒数 = token0/token1 的人类价格，与 The Graph close 同向。
+//       乘 10^(d1-d0) 后取倒数 = token1/token0 的人类价格，与 The Graph close 同向。
 //       全程 BigInt 精确除，仅在最后一步转 Number 存 REAL 列（相对误差 ~1e-16，可忽略）。
 function x96ToPrice(spStr, d0, d1) {
   if (spStr == null || spStr === '') return null;
