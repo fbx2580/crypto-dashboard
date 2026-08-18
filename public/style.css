@@ -196,7 +196,7 @@ html, body {
 
 .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .header-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.header-right .btn { font-size: 12px; padding: 6px 10px; }
+.header-right .btn { font-size: 12px; padding: 6px 10px; text-decoration: none; }
 
 .theme-picker { display: flex; gap: 2px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; }
 .theme-dot { cursor: pointer; font-size: 13px; padding: 1px 5px; border-radius: var(--radius-sm); opacity: 0.4; transition: opacity 0.15s; }
