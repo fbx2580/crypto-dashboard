@@ -31,21 +31,34 @@ CREATE TABLE IF NOT EXISTS `token_price` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `pool_universe` (
-  `pool_id` VARCHAR(255) NOT NULL,
-  `pool_address` TEXT,
-  `dex` TEXT,
-  `network` TEXT,
-  `base` TEXT,
-  `quote` TEXT,
+  `chain` VARCHAR(255) NOT NULL,
+  `canonical_address` VARCHAR(255) NOT NULL,
+  `protocol` TEXT,
   `fee_tier` TEXT,
-  `first_snapshot_ts` BIGINT,
-  `last_snapshot_ts` BIGINT,
+  `token0` TEXT,
+  `token1` TEXT,
+  `token0_symbol` TEXT,
+  `token1_symbol` TEXT,
+  `token0_decimals` BIGINT,
+  `token1_decimals` BIGINT,
+  `volume_usd` DOUBLE,
+  `fees_usd` DOUBLE,
+  `tvl_usd` DOUBLE,
+  `volume_token0` TEXT,
+  `volume_token1` TEXT,
+  `tvl_token0` TEXT,
+  `tvl_token1` TEXT,
+  `fees_token0` TEXT,
+  `fees_token1` TEXT,
+  `tx_count` BIGINT,
+  `liquidity` TEXT,
+  `sqrt_price` TEXT,
+  `stage` BIGINT,
   `status` TEXT,
-  `base_address` TEXT,
-  `base_decimals` BIGINT,
-  `quote_address` TEXT,
-  `quote_decimals` BIGINT,
-  PRIMARY KEY (`pool_id`)
+  `drop_reason` TEXT,
+  `created_at_timestamp` BIGINT,
+  `ingested_at` BIGINT,
+  PRIMARY KEY (`chain`, `canonical_address`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `dataset_version` (

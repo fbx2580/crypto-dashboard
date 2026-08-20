@@ -14,6 +14,12 @@
 //   ④ 断点续跑：data/pull_bsc_state.json 记录已拉 cursor（last_id），
 //      重启后 id_gt 续跑，不重不漏。
 //
+// 方案1（2026-08-20）：子图 derivedUSD 虚高（1e9~1e13）导致 volume_usd/
+//   tvl_usd/fees_usd 为坏价。新增 6 个「原始 token 量」字段（子图已除 decimals，
+//   值为正确数量）：volumeToken0/1、totalValueLockedToken0/1、collectedFeesToken0/1。
+//   落库为 volume_token0/1、tvl_token0/1、fees_token0/1（TEXT 保精度）。
+//   旧 volume_usd/tvl_usd/fees_usd 坏价列【保留不动】，只加列不删列。
+//
 // 用法：
 //   node pull_bsc.js                  # 全量拉（默认，直到拉空）
 //   node pull_bsc.js --pages 1        # 只拉 1 页（试跑验证）
@@ -48,6 +54,16 @@ const STABLE_WHITELIST = new Set([
   '0x1af3f329e8be154074d8769d1ffa4ee058b1dbc3', // DAI
   '0x14016e85a25aeb13065688cafb43044c2ef86784', // TUSD
 ]);
+
+// 6 个原始 token 量字段（方案1）：子图已除 decimals，TEXT 原样保精度
+const RAW_TOKEN_COLS = [
+  ['volume_token0', 'TEXT'],
+  ['volume_token1', 'TEXT'],
+  ['tvl_token0', 'TEXT'],
+  ['tvl_token1', 'TEXT'],
+  ['fees_token0', 'TEXT'],
+  ['fees_token1', 'TEXT'],
+];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -84,6 +100,7 @@ async function fetchPage(lastId) {
     query($lastId: String, $first: Int!) {
       pools(first: $first, ${whereClause}, orderBy: id, orderDirection: asc) {
         id feeTier liquidity sqrtPrice volumeUSD feesUSD totalValueLockedUSD txCount createdAtTimestamp
+        volumeToken0 volumeToken1 totalValueLockedToken0 totalValueLockedToken1 collectedFeesToken0 collectedFeesToken1
         token0 { id symbol decimals }
         token1 { id symbol decimals }
       }
@@ -164,6 +181,61 @@ function isDualStable(token0, token1) {
   return STABLE_WHITELIST.has(token0) && STABLE_WHITELIST.has(token1);
 }
 
+// ─── 幂等补列：6 个原始 token 量字段（TEXT 保精度） ───
+function ensureRawTokenColumns(db) {
+  const existing = new Set(
+    db.prepare(`PRAGMA table_info(pool_universe)`).all().map((c) => c.name)
+  );
+  const added = [];
+  for (const [col, type] of RAW_TOKEN_COLS) {
+    if (!existing.has(col)) {
+      db.exec(`ALTER TABLE pool_universe ADD COLUMN ${col} ${type}`);
+      added.push(col);
+    }
+  }
+  if (added.length > 0) {
+    console.log(`  [ALTER TABLE] pool_universe 新增列: ${added.join(', ')}`);
+    recordRawTokenSchema(db, added);
+  } else {
+    console.log(`  [ALTER TABLE] 6 个原始量列均已存在，无需新增`);
+  }
+  return added;
+}
+
+function recordRawTokenSchema(db, addedCols) {
+  const appliedAt = Math.floor(Date.now() / 1000);
+  const exists = db.prepare(
+    `SELECT COUNT(*) AS c FROM schema_version
+     WHERE table_name='pool_universe' AND schema_ver='4' AND change_type='add_column'`
+  ).get().c;
+  if (exists > 0) {
+    console.log('  [schema_version] pool_universe v4 add_column 已记录，跳过重复写入');
+    return;
+  }
+  const ddl = addedCols.map((c) => `ALTER TABLE pool_universe ADD COLUMN ${c} TEXT`).join(';\n');
+  const snapshot = {
+    schema_ver: '4',
+    scope: '方案1：pool_universe 增加 6 个原始 token 量字段（子图 volumeToken0/1、totalValueLockedToken0/1、collectedFeesToken0/1，已除 decimals）',
+    db: DB_PATH,
+    ddl,
+  };
+  db.prepare(
+    `INSERT INTO schema_version
+       (table_name, schema_ver, prev_ver, change_type, change_detail, ddl_snapshot, applied_at, applied_by)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    'pool_universe',
+    '4',
+    '3',
+    'add_column',
+    `方案1：pool_universe 新增原始量字段 ${addedCols.join(', ')}（TEXT，替代坏价 derivedUSD 的判断依据；旧 volume_usd/tvl_usd/fees_usd 保留）`,
+    JSON.stringify(snapshot, null, 2),
+    appliedAt,
+    'pull_bsc'
+  );
+  console.log(`  [schema_version] pool_universe :: v4 add_column (${addedCols.join(', ')}) ✓`);
+}
+
 // ─── 主流程 ───
 async function main(opts) {
   if (opts.help) {
@@ -182,7 +254,7 @@ async function main(opts) {
   db.pragma('journal_mode = WAL');
   db.pragma('synchronous = NORMAL');
 
-  // 幂等建表（表已存在则跳过；字段与 18 号数据契约对齐）
+  // 幂等建表（表已存在则跳过；字段与 18 号数据契约对齐 + 方案1 6 原始量列）
   db.exec(`
     CREATE TABLE IF NOT EXISTS pool_universe (
       chain TEXT NOT NULL,
@@ -198,6 +270,12 @@ async function main(opts) {
       volume_usd REAL,
       fees_usd REAL,
       tvl_usd REAL,
+      volume_token0 TEXT,
+      volume_token1 TEXT,
+      tvl_token0 TEXT,
+      tvl_token1 TEXT,
+      fees_token0 TEXT,
+      fees_token1 TEXT,
       tx_count INTEGER,
       liquidity TEXT,
       sqrt_price TEXT,
@@ -210,16 +288,23 @@ async function main(opts) {
     );
   `);
 
+  // 已有表补 6 列（幂等，只加列不删列）
+  ensureRawTokenColumns(db);
+
   const upsert = db.prepare(`
     INSERT INTO pool_universe (
       chain, canonical_address, protocol, fee_tier, token0, token1,
       token0_symbol, token1_symbol, token0_decimals, token1_decimals,
-      volume_usd, fees_usd, tvl_usd, tx_count, liquidity, sqrt_price,
+      volume_usd, fees_usd, tvl_usd,
+      volume_token0, volume_token1, tvl_token0, tvl_token1, fees_token0, fees_token1,
+      tx_count, liquidity, sqrt_price,
       stage, status, drop_reason, created_at_timestamp, ingested_at
     ) VALUES (
       @chain, @canonical_address, @protocol, @fee_tier, @token0, @token1,
       @token0_symbol, @token1_symbol, @token0_decimals, @token1_decimals,
-      @volume_usd, @fees_usd, @tvl_usd, @tx_count, @liquidity, @sqrt_price,
+      @volume_usd, @fees_usd, @tvl_usd,
+      @volume_token0, @volume_token1, @tvl_token0, @tvl_token1, @fees_token0, @fees_token1,
+      @tx_count, @liquidity, @sqrt_price,
       @stage, @status, @drop_reason, @created_at_timestamp, @ingested_at
     )
     ON CONFLICT(chain, canonical_address) DO UPDATE SET
@@ -234,6 +319,12 @@ async function main(opts) {
       volume_usd = excluded.volume_usd,
       fees_usd = excluded.fees_usd,
       tvl_usd = excluded.tvl_usd,
+      volume_token0 = excluded.volume_token0,
+      volume_token1 = excluded.volume_token1,
+      tvl_token0 = excluded.tvl_token0,
+      tvl_token1 = excluded.tvl_token1,
+      fees_token0 = excluded.fees_token0,
+      fees_token1 = excluded.fees_token1,
       tx_count = excluded.tx_count,
       liquidity = excluded.liquidity,
       sqrt_price = excluded.sqrt_price,
@@ -263,6 +354,7 @@ async function main(opts) {
   console.log(`📡 BSC 全量池枚举 → research.db.pool_universe`);
   console.log(`  chain=${CHAIN}  protocol=${PROTOCOL}  subgraph=${SUBGRAPH_ID}`);
   console.log(`  分页=${PAGE_SIZE}/页 | 429 指数退避 | UPSERT 幂等 | 断点续跑`);
+  console.log(`  方案1：新增 6 原始 token 量字段（volume/tvl/fees Token0+Token1，TEXT）`);
   console.log(`  稳定币白名单(${STABLE_WHITELIST.size} 个): ${[...STABLE_WHITELIST].join(', ')}`);
   console.log(`  续跑起点: ${lastId ? lastId : '(从头开始)'} | 已拉 ${pulled} 池 | 已标双稳定币 ${dualStableCount}`);
   console.log('='.repeat(70));
@@ -308,6 +400,12 @@ async function main(opts) {
           volume_usd: num(p.volumeUSD),
           fees_usd: num(p.feesUSD),
           tvl_usd: num(p.totalValueLockedUSD),
+          volume_token0: str(p.volumeToken0),
+          volume_token1: str(p.volumeToken1),
+          tvl_token0: str(p.totalValueLockedToken0),
+          tvl_token1: str(p.totalValueLockedToken1),
+          fees_token0: str(p.collectedFeesToken0),
+          fees_token1: str(p.collectedFeesToken1),
           tx_count: int(p.txCount),
           liquidity: str(p.liquidity),
           sqrt_price: str(p.sqrtPrice),
