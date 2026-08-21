@@ -49,6 +49,8 @@ const MAX_RETRIES = 6;
 const HTTP_TIMEOUT_MS = 30000;
 // 漏池留痕：Gecko multi 对未收录地址会静默忽略，把每批没回来的地址追加记到这里
 const MISSING_LOG_PATH = path.join(__dirname, 'missing_pools.txt');
+// tvl 合理性上限：超过此值视为蜜罐假流动性（Gecko reserve_in_usd 原样抄会引入天文数）
+const TVL_SANITY_MAX = 1e12;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -164,12 +166,11 @@ async function main(opts) {
 
   // ── 读取待处理头部池（跳过已打标 source='gecko'，支持断点续跑）──
   const headRows = db.prepare(`
-    SELECT p.canonical_address, p.fee_tier, p.volume_usd, p.fees_usd, p.tvl_usd, p.tx_count
+    SELECT p.canonical_address, p.fee_tier, p.volume_usd, p.fees_usd, p.tvl_usd, p.tx_count, p.drop_reason
     FROM pool_universe p
     LEFT JOIN pool_usd_price_source s
       ON s.chain = p.chain
      AND s.canonical_address = p.canonical_address
-     AND s.volume_src = 'gecko'
     WHERE p.chain = ?
       AND p.tx_count >= 100
       AND s.canonical_address IS NULL
@@ -182,7 +183,7 @@ async function main(opts) {
   const alreadyDone = db.prepare(
     `SELECT COUNT(*) c FROM pool_universe p
      JOIN pool_usd_price_source s ON s.chain = p.chain AND s.canonical_address = p.canonical_address
-     WHERE s.volume_src = 'gecko' AND p.chain = ? AND p.tx_count >= 100`
+     WHERE p.chain = ? AND p.tx_count >= 100`
   ).get(CHAIN).c;
 
   const rows = opts.limit ? headRows.slice(0, opts.limit) : headRows;
@@ -212,13 +213,17 @@ async function main(opts) {
       fixed_at = excluded.fixed_at
   `);
   const updateRow = db.prepare(
-    'UPDATE pool_universe SET volume_usd = ?, fees_usd = ?, tvl_usd = ? WHERE chain = ? AND canonical_address = ?'
+    'UPDATE pool_universe SET volume_usd = ?, fees_usd = ?, tvl_usd = ?, drop_reason = ? WHERE chain = ? AND canonical_address = ?'
   );
 
-  const writeOne = db.transaction((addr, volume, tvl, fees, oldVolume, oldFees, oldTvl) => {
+  const zeroMissingRow = db.prepare(
+    'UPDATE pool_universe SET volume_usd = 0, fees_usd = 0, tvl_usd = 0, drop_reason = ? WHERE chain = ? AND canonical_address = ?'
+  );
+
+  const writeOne = db.transaction((addr, volume, tvl, fees, oldVolume, oldFees, oldTvl, dropReason) => {
     if (!opts.dryRun) {
       backupStmt.run(CHAIN, addr, oldVolume, oldFees, oldTvl, now());
-      updateRow.run(volume, fees, tvl, CHAIN, addr);
+      updateRow.run(volume, fees, tvl, dropReason, CHAIN, addr);
       tagStmt.run({
         chain: CHAIN,
         canonical_address: addr,
@@ -230,13 +235,28 @@ async function main(opts) {
     }
   });
 
-  const stats = { requests: 0, fetched: 0, written: 0, missing: 0, errors: 0 };
+  // 缺失池（Gecko 未收录）：显式清零三字段 + 打标，堵「只留痕不写库」漏网根因
+  const writeMissing = db.transaction((addr) => {
+    if (!opts.dryRun) {
+      zeroMissingRow.run('Gecko未收录', CHAIN, addr);
+      tagStmt.run({
+        chain: CHAIN,
+        canonical_address: addr,
+        volume_src: 'missing',
+        tvl_src: 'missing',
+        fees_src: 'missing',
+        fixed_at: now(),
+      });
+    }
+  });
+
+  const stats = { requests: 0, fetched: 0, written: 0, missing: 0, zeroedMissing: 0, errors: 0 };
   const writtenAddrs = new Set();
 
   console.log('='.repeat(72));
   console.log('🔧 fix-pool-usd-v2 — P2-B2-2 抄 Gecko 真价（干净版）');
   console.log(`  DB=${DB_PATH}`);
-  console.log(`  头部池(tx_count>=100) 总数: ${totalHead} | 已打标 gecko: ${alreadyDone}`);
+  console.log(`  头部池(tx_count>=100) 总数: ${totalHead} | 已打标(任意来源): ${alreadyDone}`);
   console.log(`  本轮处理: ${rows.length} 个池（按 tx_count 降序）`);
   console.log(`  模式: ${opts.dryRun ? 'DRY-RUN(不写库)' : 'WRITE'}`);
   console.log('='.repeat(72));
@@ -271,7 +291,10 @@ async function main(opts) {
       found.add(addr);
 
       const volume = toNum(a.volume_usd && a.volume_usd.h24) ?? 0;
-      const tvl = toNum(a.reserve_in_usd) ?? 0;
+      const tvlRaw = toNum(a.reserve_in_usd) ?? 0;
+      // tvl 合理性校验：> TVL_SANITY_MAX 视为蜜罐假流动性，记 0 并打标 drop_reason
+      const tvlIsFake = tvlRaw > TVL_SANITY_MAX;
+      const tvl = tvlIsFake ? 0 : tvlRaw;
       const fee = feeRate(feeByAddr.get(addr));
       const fees = volume * fee;
 
@@ -279,20 +302,25 @@ async function main(opts) {
       const r = rows.find((x) => x.canonical_address.toLowerCase() === addr);
       if (!r) continue;
 
-      writeOne(addr, volume, tvl, fees, r.volume_usd, r.fees_usd, r.tvl_usd);
+      const dropReason = tvlIsFake ? '假流动性' : (r.drop_reason || '');
+      writeOne(addr, volume, tvl, fees, r.volume_usd, r.fees_usd, r.tvl_usd, dropReason);
       writtenAddrs.add(addr);
       stats.written++;
     }
 
-    // 本批中 Gecko 没回但我们在等它的池（404/无数据）→ 跳过，不写坏值
+    // 本批中 Gecko 没回但我们在等它的池（404/无数据）→ 显式清零三字段 + 打标（堵漏网根因）
     const missingAddrs = batch
       .filter((r) => !found.has(r.canonical_address.toLowerCase()))
       .map((r) => r.canonical_address);
     const missCount = missingAddrs.length;
     stats.missing += missCount;
 
-    // 静默漏池留痕：把没回来的地址追加写文件，避免漏池不知情
     if (missingAddrs.length > 0) {
+      for (const addr of missingAddrs) {
+        writeMissing(addr);
+        if (!opts.dryRun) stats.zeroedMissing++;
+      }
+      // 静默漏池留痕：把没回来的地址追加写文件，避免漏池不知情
       const ts = now();
       const lines = missingAddrs.map((a) => `${ts}\t${a}`).join('\n') + '\n';
       fs.appendFileSync(MISSING_LOG_PATH, lines, 'utf8');
@@ -310,20 +338,25 @@ async function main(opts) {
   const backupCount = db.prepare('SELECT COUNT(*) c FROM pool_universe_usd_backup_bad').get().c;
   const sourceCount = db.prepare('SELECT COUNT(*) c FROM pool_usd_price_source').get().c;
 
-  let maxWrittenVolume = null;
-  if (!opts.dryRun && writtenAddrs.size > 0) {
-    const all = Array.from(writtenAddrs);
-    let mx = -Infinity;
-    for (let i = 0; i < all.length; i += 900) {
-      const b = all.slice(i, i + 900);
-      const r = db.prepare(
-        `SELECT MAX(volume_usd) m FROM pool_universe WHERE chain='bsc' AND canonical_address IN (${b.map(() => '?').join(',')})`
-      ).get(...b);
-      if (r.m != null) mx = Math.max(mx, r.m);
+  const maxOfField = (field) => {
+    if (!opts.dryRun && writtenAddrs.size > 0) {
+      const all = Array.from(writtenAddrs);
+      let mx = -Infinity;
+      for (let i = 0; i < all.length; i += 900) {
+        const b = all.slice(i, i + 900);
+        const r = db.prepare(
+          `SELECT MAX(${field}) m FROM pool_universe WHERE chain='bsc' AND canonical_address IN (${b.map(() => '?').join(',')})`
+        ).get(...b);
+        if (r.m != null) mx = Math.max(mx, r.m);
+      }
+      return mx === -Infinity ? null : mx;
     }
-    maxWrittenVolume = mx === -Infinity ? null : mx;
-  }
+    return null;
+  };
+  const maxWrittenVolume = maxOfField('volume_usd');
+  const maxWrittenTvl = maxOfField('tvl_usd');
   const overallMax = db.prepare("SELECT MAX(volume_usd) m FROM pool_universe WHERE chain='bsc'").get().m;
+  const overallMaxTvl = db.prepare("SELECT MAX(tvl_usd) m FROM pool_universe WHERE chain='bsc'").get().m;
 
   console.log('\n' + '-'.repeat(72));
   console.log('📋 汇总');
@@ -335,10 +368,17 @@ async function main(opts) {
   console.log(`  备份表总行数: ${backupCount} | 打标表总行数: ${sourceCount}`);
   console.log(`  本轮写入池 max(volume_usd): ${maxWrittenVolume === null ? 'n/a(dry-run)' : maxWrittenVolume}`);
   console.log(`  全表 bsc max(volume_usd): ${overallMax}`);
+  console.log(`  本轮写入池 max(tvl_usd): ${maxWrittenTvl === null ? 'n/a(dry-run)' : maxWrittenTvl}`);
+  console.log(`  全表 bsc max(tvl_usd): ${overallMaxTvl}`);
   if (maxWrittenVolume != null && maxWrittenVolume >= 1e15) {
-    console.log('  ⚠ 仍存在 1e15+ 坏值，需检查！');
+    console.log('  ⚠ 仍存在 volume 1e15+ 坏值，需检查！');
   } else if (maxWrittenVolume != null) {
-    console.log('  ✅ 本轮写入池无 1e15+ 天文数字');
+    console.log('  ✅ 本轮写入池 volume 无 1e15+ 天文数字');
+  }
+  if (maxWrittenTvl != null && maxWrittenTvl >= TVL_SANITY_MAX) {
+    console.log(`  ⚠ 仍存在 tvl >= ${TVL_SANITY_MAX} 假流动性，需检查！`);
+  } else if (maxWrittenTvl != null) {
+    console.log(`  ✅ 本轮写入池 tvl 无 >= ${TVL_SANITY_MAX} 天文数`);
   }
   console.log('-'.repeat(72));
 
