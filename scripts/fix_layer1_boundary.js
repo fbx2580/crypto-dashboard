@@ -187,12 +187,16 @@ async function main(opts) {
   // ════════════════════════════════════════════════════════════════
   // STEP 0：读取目标集合（负值 + 零值有量）
   // ════════════════════════════════════════════════════════════════
+  // 目标集合（幂等）：负值 + 零值有量 + 已由本脚本打过标的池（volume_src IS NULL）。
+  // 首次运行靠「负值/零值有量」命中；重跑时 tvl 已修正，靠「volume_src IS NULL」标签识别，避免漏重判。
   const targetRows = db.prepare(`
-    SELECT chain, canonical_address, protocol, fee_tier, token0, token1,
-           volume_usd, fees_usd, tvl_usd, tx_count, status, drop_reason
-    FROM pool_universe
-    WHERE (tvl_usd < 0) OR (tvl_usd = 0 AND volume_usd > 0)
-    ORDER BY chain, canonical_address
+    SELECT DISTINCT p.chain, p.canonical_address, p.protocol, p.fee_tier, p.token0, p.token1,
+           p.volume_usd, p.fees_usd, p.tvl_usd, p.tx_count, p.status, p.drop_reason
+    FROM pool_universe p
+    LEFT JOIN pool_usd_price_source s ON s.chain = p.chain AND s.canonical_address = p.canonical_address
+    WHERE (p.tvl_usd < 0) OR (p.tvl_usd = 0 AND p.volume_usd > 0)
+       OR (s.canonical_address IS NOT NULL AND s.volume_src IS NULL)
+    ORDER BY p.chain, p.canonical_address
   `).all();
 
   const alreadyTagged = db.prepare(`
@@ -390,7 +394,7 @@ async function main(opts) {
 
   // 用 temp 表做重新判定（显式 SQL，可独立复核）
   db.exec(`DROP TABLE IF EXISTS _boundary_rejudge`);
-  db.exec(`CREATE TEMP TABLE _boundary_rejudge (chain TEXT, canonical_address TEXT)`);
+  db.exec(`CREATE TEMP TABLE _boundary_rejudge (chain TEXT, canonical_address TEXT, PRIMARY KEY(chain, canonical_address))`);
   const insTmp = db.prepare(`INSERT INTO _boundary_rejudge (chain, canonical_address) VALUES (?, ?)`);
   const insTmpTx = db.transaction((rows) => { for (const r of rows) insTmp.run(r.chain, r.canonical_address); });
   insTmpTx(finalTarget);
