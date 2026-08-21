@@ -399,7 +399,7 @@ async function main(opts) {
   const dualStableCond = `( (p.chain='bsc' AND LOWER(COALESCE(p.token0,'')) IN (${sqlList(STABLE.bsc)}) AND LOWER(COALESCE(p.token1,'')) IN (${sqlList(STABLE.bsc)})) OR (p.chain='eth' AND LOWER(COALESCE(p.token0,'')) IN (${sqlList(STABLE.eth)}) AND LOWER(COALESCE(p.token1,'')) IN (${sqlList(STABLE.eth)})) )`;
 
   const rejudgeSql = `
-    UPDATE pool_universe SET
+    UPDATE pool_universe AS p SET
       status = CASE
         WHEN tvl_usd < ${TVL_DUST} THEN '剔除'
         WHEN volume_usd < ${VOL_ZERO} THEN '剔除'
@@ -414,7 +414,7 @@ async function main(opts) {
       END
     WHERE EXISTS (
       SELECT 1 FROM _boundary_rejudge t
-      WHERE t.chain = pool_universe.chain AND t.canonical_address = pool_universe.canonical_address
+      WHERE t.chain = p.chain AND t.canonical_address = p.canonical_address
     )
   `;
 
