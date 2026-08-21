@@ -76,6 +76,14 @@ function int(v) {
   return Number.isFinite(n) ? n : null;
 }
 
+// 负 TVL 拦截（v4 子图派生坏 TVL，2026-08-21 CEO 拍板）：负值物理上不可能，
+// 置 NULL 标记缺失（不置 0、不插值），防止落库污染下游筛选/回测。
+function sanitizeTvlUsd(v) {
+  const n = num(v);
+  if (n != null && n < 0) return null;
+  return n;
+}
+
 // ─── 日志：实时落盘 + 镜像 console ───
 let LOG_PATH = null;
 function log(line) {
@@ -349,7 +357,7 @@ async function main(opts) {
               date: int(d.date),
               volume_usd: num(d.volumeUSD),
               fees_usd: num(d.feesUSD),
-              tvl_usd: num(d.tvlUSD),
+              tvl_usd: sanitizeTvlUsd(d.tvlUSD),
               close: num(d.close),
               open: num(d.open),
               high: num(d.high),
