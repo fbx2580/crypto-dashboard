@@ -100,6 +100,21 @@ const SOURCES = [
     url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap_v3/pools?per_page=100',
   },
   {
+    dex: 'uniswap-v4-ethereum',
+    network: 'ethereum',
+    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap-v4-ethereum/pools?per_page=100',
+  },
+  {
+    dex: 'pancakeswap-v3-ethereum',
+    network: 'ethereum',
+    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/pancakeswap-v3-ethereum/pools?per_page=100',
+  },
+  {
+    dex: 'uniswap-bsc',
+    network: 'bsc',
+    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/uniswap-bsc/pools?per_page=100',
+  },
+  {
     dex: 'pancakeswap-v3-bsc',
     network: 'bsc',
     url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/pancakeswap-v3-bsc/pools?per_page=100',
