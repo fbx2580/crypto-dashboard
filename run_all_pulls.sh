@@ -7,6 +7,10 @@
 # 串行执行：一个组合拉完（含全部退避）再拉下一个，避免 5 路并发
 # 同时轰 The Graph 网关触发海量 bad indexers。
 # 每个组合 --reset 从头干净枚举（UPSERT 幂等，不删既有行）。
+#
+# DQ 门接入（2026-08-24）：所有 pull 完成后、冻结（a7b-freeze-main.js）之前，
+# 跑 node scripts/dq-gate.js；任一 FAIL 则非零退出中断后续（等价 set -e 语义，
+# 但只对门这一步生效，不改变既有 pull 的容错行为）。
 # =====================================================================
 set -u
 cd /root/.openclaw/workspace/crypto-dashboard || exit 1
@@ -31,5 +35,16 @@ run bsc uniswap-v4    EAq1nJKgjnuKH6Gj4RFjCW7LcL7E2uipbncdwV7TTWkX "$BSC"
 run eth uniswap-v3    5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV "$ETH"
 run eth uniswap-v4    DiYPVdygkfjDWhbxGSqAQxwBKmfKnkWQojqeM2rkLb3G "$ETH"
 run eth pancakeswap-v3 CJYGNhb7RvnhfBDjqpRnD3oxgyhibzc7fkAMa38YV3oS "$ETH"
+
+# ─── DQ 门：pull 之后、冻结（a7b-freeze-main.js）之前 ───
+echo "[launcher] $(date '+%F %T %z') 跑 DQ 门 node scripts/dq-gate.js ..."
+node scripts/dq-gate.js
+gate_rc=$?
+if [ "$gate_rc" -ne 0 ]; then
+  echo "[launcher] $(date '+%F %T %z') ❌ DQ 门未通过 (exit=$gate_rc)，中断后续冻结。" >&2
+  echo "[launcher] 见 data/dq_gate_result.json 与 dq_check_result(status=fail)；清理脏数据后重跑。" >&2
+  exit "$gate_rc"
+fi
+echo "[launcher] $(date '+%F %T %z') ✅ DQ 门通过，可继续冻结：node scripts/a7b-freeze-main.js"
 
 echo "[launcher] $(date '+%F %T %z') 全部完成"

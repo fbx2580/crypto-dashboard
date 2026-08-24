@@ -3,6 +3,7 @@
 // a7b-freeze-main.js — P0-2 主数据版本化 + checksum + 冻结（方案 1 执行）
 //
 // 职责（对 pool_daily / pool_hourly / pool_universe 三张生产主表）：
+//   0) 【DQ 门闩前置】冻结前先读 data/dq_gate_result.json，若 ok!=true 则拒绝冻结并 exit 1。
 //   1) 按主键排序导出「内容字段」（排除 ingested_at / dq_flag 落库元数据列）
 //      → 管道 sha256sum 算内容指纹（SHA-256，64 hex）。
 //   2) 写 dataset_version 3 行（ds_id = 'DS-main:{table_name}'，kind='freeze'，
@@ -15,16 +16,18 @@
 //       重跑安全；checksum 由「外部 sqlite3 CLI 排序导出 → sha256sum」实时计算，可复现。
 //
 // 用法：
-//   node scripts/a7b-freeze-main.js            # 完整冻结：算 checksum + 写版本 + 建快照
-//   node scripts/a7b-freeze-main.js --verify   # 只重算 checksum，与 dataset_version 比对
+//   node scripts/a7b-freeze-main.js            # 完整冻结：DQ 门闩前置 + 算 checksum + 写版本 + 建快照
+//   node scripts/a7b-freeze-main.js --verify   # 只重算 checksum，与 dataset_version 比对（不触发门闩）
 // =====================================================================
 
 const { execSync } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const RESEARCH_DB = path.join(DATA_DIR, 'research.db');
+const GATE_RESULT_FILE = path.join(DATA_DIR, 'dq_gate_result.json');
 
 const FROZEN_BY = 'developer';
 const KIND = 'freeze';
@@ -65,6 +68,28 @@ const TABLES = {
     ],
   },
 };
+
+// ─── DQ 门闩前置：冻结前必须读到「DQ 门已通过」的结论，否则拒绝冻结 ───
+function checkGateLatch() {
+  let gate;
+  try {
+    gate = JSON.parse(fs.readFileSync(GATE_RESULT_FILE, 'utf8'));
+  } catch (e) {
+    console.error(`❌ 拒绝冻结：未找到 DQ 门结论文件 ${GATE_RESULT_FILE}`);
+    console.error(`   请先运行 node scripts/dq-gate.js 生成门闩结论（跑在 pull 之后、冻结之前）。`);
+    process.exit(1);
+  }
+  if (gate.ok !== true) {
+    console.error(`❌ 拒绝冻结：DQ 门未通过（ok=${gate.ok}）`);
+    const fails = (gate.failed || [])
+      .map((f) => `${f.check_type}=${f.metric_value}（threshold=${f.threshold}）`)
+      .join('; ');
+    console.error(`   阻断项：${fails || '（见 dq_gate_result.json）'}`);
+    console.error(`   请先用独立清脏脚本清理脏数据，再重跑 dq-gate.js 直到 ok=true 才能冻结。`);
+    process.exit(1);
+  }
+  console.log(`✅ DQ 门已通过（run_id=${gate.run_id}，checked_at=${gate.checked_at}），允许冻结。`);
+}
 
 // ─── 构造可复现 hash_cmd（与 a7-freeze 同款：.mode tabs + .nullvalue NULL + 排序 SELECT → sha256sum） ───
 function buildHashCmd(table, meta) {
@@ -124,6 +149,9 @@ function main() {
   // ─── 完整冻结流程 ───
   console.log(`=== a7b-freeze-main 冻结开始 ${new Date().toISOString()} ===`);
   console.log(`db = ${RESEARCH_DB}`);
+
+  // 0) DQ 门闩前置：读 data/dq_gate_result.json，ok!=true 则拒绝冻结并 exit 1
+  checkGateLatch();
 
   // 1) 先算三表 checksum（只读顺序扫描，约 2 分钟）
   const checksums = {};
