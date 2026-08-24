@@ -274,6 +274,16 @@ async function main(opts) {
   const db = new Database(DB_PATH);
   db.pragma('journal_mode = WAL');
   db.pragma('synchronous = NORMAL');
+  // ─── 冻结守卫（P0-2）：pool_universe 处于 freeze 态则中止，避免 DO UPDATE 静默覆盖 ───
+  {
+    let _frozen = null;
+    try { _frozen = db.prepare("SELECT checksum, created_at FROM dataset_version WHERE ds_id = ? AND kind = 'freeze'").get('DS-main:pool_universe'); } catch (_e) {}
+    if (_frozen) {
+      console.error('🛑 [freeze-guard] pool_universe 处于冻结态（DS-main:pool_universe，checksum=' + _frozen.checksum.slice(0, 16) + '…）。禁止 UPSERT/DO UPDATE 静默覆盖冻结数据。请先 node scripts/a7b-unfreeze.js --table pool_universe 解冻。');
+      process.exit(3);
+    }
+  }
+
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS pool_universe (

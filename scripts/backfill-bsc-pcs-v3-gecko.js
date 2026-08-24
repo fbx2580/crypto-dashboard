@@ -225,6 +225,16 @@ async function main(opts) {
   const db = new Database(DB_PATH);
   db.pragma('journal_mode = WAL');
   db.pragma('synchronous = NORMAL');
+  // ─── 冻结守卫（P0-2）：pool_daily 处于 freeze 态则中止，避免 DO UPDATE 静默覆盖 ───
+  {
+    let _frozen = null;
+    try { _frozen = db.prepare("SELECT checksum, created_at FROM dataset_version WHERE ds_id = ? AND kind = 'freeze'").get('DS-main:pool_daily'); } catch (_e) {}
+    if (_frozen) {
+      console.error('🛑 [freeze-guard] pool_daily 处于冻结态（DS-main:pool_daily，checksum=' + _frozen.checksum.slice(0, 16) + '…）。禁止 UPSERT/DO UPDATE 静默覆盖冻结数据。请先 node scripts/a7b-unfreeze.js --table pool_daily 解冻。');
+      process.exit(3);
+    }
+  }
+
 
   // 联合主键 (chain, canonical_address, date)；只写 volume_usd，其余显式 NULL。
   // ON CONFLICT 只更新 volume_usd + ingested_at（不动其它字段，避免污染已有行）。

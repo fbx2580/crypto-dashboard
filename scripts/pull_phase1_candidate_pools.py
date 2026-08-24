@@ -154,6 +154,17 @@ def main():
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
 
+    # ─── 冻结守卫（P0-2）：pool_universe 处于 freeze 态则中止，避免 INSERT OR REPLACE 静默覆盖 ───
+    try:
+        cur.execute("SELECT checksum FROM dataset_version WHERE ds_id = 'DS-main:pool_universe' AND kind = 'freeze'")
+        _frozen = cur.fetchone()
+    except sqlite3.OperationalError:
+        _frozen = None  # dataset_version 表不存在则视为未冻结
+    if _frozen:
+        print('🛑 [freeze-guard] pool_universe 处于冻结态（DS-main:pool_universe，checksum=' + str(_frozen[0])[:16] + '…）。禁止 INSERT OR REPLACE 静默覆盖冻结数据。请先解冻。', flush=True)
+        conn.close()
+        sys.exit(3)
+
     total_summary = {}
     for chain, cfg in SUBGRAPHS.items():
         url = f"https://gateway.thegraph.com/api/{KEY}/subgraphs/id/{cfg['subgraph_id']}"
