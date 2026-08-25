@@ -249,6 +249,13 @@
                 <option value="ETH">ETH</option>
                 <option value="USDT/C">USDT/C</option>
               </select>
+              <select id="whaleDirFilter" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:2px;font-size:11px;padding:1px 4px;font-family:var(--font);vertical-align:middle;" onchange="applyWhaleFilter()">
+                <option value="all">全部方向</option>
+                <option value="in">转入交易所</option>
+                <option value="out">转出交易所</option>
+                <option value="exchange-exchange">交易所互转</option>
+                <option value="wallet-wallet">钱包互转</option>
+              </select>
               <span class="sig-count" id="whaleCount"></span>
             <span id="whaleLiveDot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);animation:whale-pulse 2s infinite;margin-left:4px;"></span></span>
             <span style="display:flex;align-items:center;">

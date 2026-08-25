@@ -618,7 +618,7 @@ function setupChartMore() {
 
 // ─── 分页状态（替代无限 Set，上限 200 条 DOM）───
 const MAX_DOM = 200;
-let _whaleState = { items: [], hasMore: true, latestTs: 0, oldestTs: 0, filter: 'all', loading: false };
+let _whaleState = { items: [], hasMore: true, latestTs: 0, oldestTs: 0, filter: 'all', direction: 'all', loading: false };
 let _jin10State = { items: [], hasMore: true, latestId: '', oldestId: '', loading: false };
 let _rssState = { items: [], hasMore: true, latestId: '', oldestId: '', loading: false };
 
@@ -626,6 +626,16 @@ let _newsVersion = 0;
 
 // ─── 币圈强信号 ───
 function dirLabel(t) {
+  // 单一事实源：后端返回的 direction；老数据无 direction 时 fallback 到 exFrom/exTo 推导
+  const d = t.direction;
+  if (d) {
+    const fEx = t.exFrom || '';
+    const tEx = t.exTo || '';
+    if (d === 'out') return { icon: '🟢', text: '提币离开' + (fEx || '交易所'), cls: 'whale-bull' };
+    if (d === 'in') return { icon: '🔴', text: '转入' + (tEx || '交易所'), cls: 'whale-bear' };
+    if (d === 'exchange-exchange') return { icon: '🔄', text: (fEx || '交易所') + '→' + (tEx || '交易所'), cls: '' };
+    return { icon: '⚪', text: '钱包互转', cls: '' };
+  }
   const fEx = t.exFrom || '';
   const tEx = t.exTo || '';
   if (fEx && !tEx) return { icon: '🟢', text: '提币离开' + fEx, cls: 'whale-bull' };
@@ -662,26 +672,32 @@ function renderWhaleItem(t, isNew) {
   return div.firstChild;
 }
 
-function applyWhaleFilter() {
-  const sel = document.getElementById('whaleFilter');
-  const f = sel ? sel.value : _whaleState.filter;
-  _whaleState.filter = f;
-  const items = _whaleState.items;
-  const filtered = f === 'all' ? items : f === 'USDT/C' ? items.filter(t => t.c === 'USDT' || t.c === 'USDC') : items.filter(t => t.c === f);
+function whaleDirectionParam() {
+  const d = _whaleState.direction;
+  return (d && d !== 'all') ? `&direction=${encodeURIComponent(d)}` : '';
+}
+
+function whaleChainParam() {
+  const f = _whaleState.filter;
+  if (f === 'all') return '';
+  if (f === 'USDT/C') return '&chain=USDT,USDC';
+  return `&chain=${encodeURIComponent(f)}`;
+}
+
+// 纯渲染：链与方向均已由后端过滤，这里直接渲染 _whaleState.items
+function renderWhaleList() {
   const el = document.getElementById('whaleTransfers');
   if (!el) return;
-
-  // 全量重建（filter 切换时）
+  const items = _whaleState.items;
   el.innerHTML = '';
-  if (!filtered.length) {
+  if (!items.length) {
     el.innerHTML = '<div style="color:var(--text-dim);padding:10px;">暂无数据</div>';
     return;
   }
-  const show = filtered.slice(0, MAX_DOM);
+  const show = items.slice(0, MAX_DOM);
   show.forEach(t => el.appendChild(renderWhaleItem(t, false)));
 
-  // 翻页提示
-  if (_whaleState.hasMore && filtered.length >= MAX_DOM) {
+  if (_whaleState.hasMore && items.length >= MAX_DOM) {
     const hint = document.createElement('div');
     hint.id = 'whaleLoadMore';
     hint.style.cssText = 'text-align:center;padding:8px;color:var(--text-dim);cursor:pointer;font-size:11px;';
@@ -689,6 +705,47 @@ function applyWhaleFilter() {
     hint.onclick = () => loadMoreWhales();
     el.appendChild(hint);
   }
+}
+
+// 拉第一页（带方向后端过滤）
+async function loadWhalesFirstPage() {
+  if (_whaleState.loading) return;
+  _whaleState.loading = true;
+  try {
+    const url = `/api/whale/transfers?limit=50${whaleChainParam()}${whaleDirectionParam()}`;
+    const resp = await fetch(url);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const newItems = data.transfers || [];
+    _whaleState.items = newItems;
+    _whaleState.latestTs = newItems[0]?.ts || 0;
+    _whaleState.oldestTs = newItems[newItems.length - 1]?.ts || 0;
+    _whaleState.hasMore = data.hasMore !== false;
+    renderWhaleList();
+  } catch(e) {}
+  _whaleState.loading = false;
+}
+
+function applyWhaleFilter() {
+  const sel = document.getElementById('whaleFilter');
+  const dirSel = document.getElementById('whaleDirFilter');
+  const f = sel ? sel.value : _whaleState.filter;
+  const d = dirSel ? dirSel.value : _whaleState.direction;
+  const chainChanged = f !== _whaleState.filter;
+  const dirChanged = d !== _whaleState.direction;
+  _whaleState.filter = f;
+  _whaleState.direction = d;
+
+  if (chainChanged || dirChanged) {
+    // 链与方向都走后端过滤：重置分页状态并重新拉第一页
+    _whaleState.items = [];
+    _whaleState.latestTs = 0;
+    _whaleState.oldestTs = 0;
+    _whaleState.hasMore = true;
+    loadWhalesFirstPage();
+    return;
+  }
+  renderWhaleList();
 }
 
 let _altcoinData = null;
@@ -699,7 +756,7 @@ async function loadMoreWhales() {
   const hint = document.getElementById('whaleLoadMore');
   if (hint) hint.textContent = '加载中...';
   try {
-    const url = `/api/whale/transfers?limit=50&before=${_whaleState.oldestTs}`;
+    const url = `/api/whale/transfers?limit=50&before=${_whaleState.oldestTs}${whaleChainParam()}${whaleDirectionParam()}`;
     const resp = await fetch(url);
     if (!resp.ok) return;
     const data = await resp.json();
@@ -711,7 +768,7 @@ async function loadMoreWhales() {
       if (_whaleState.items.length > MAX_DOM * 2) {
         _whaleState.items = _whaleState.items.slice(-MAX_DOM * 2);
       }
-      applyWhaleFilter();
+      renderWhaleList();
     } else {
       _whaleState.hasMore = false;
       if (hint) hint.textContent = '— 已加载全部 —';
@@ -730,9 +787,9 @@ async function refreshAltcoinSignals() {
     // 巨鲸：首次全量 or 增量轮询
     let url;
     if (_whaleState.latestTs) {
-      url = `/api/whale/transfers?limit=20&after=${_whaleState.latestTs}`;
+      url = `/api/whale/transfers?limit=20&after=${_whaleState.latestTs}${whaleChainParam()}${whaleDirectionParam()}`;
     } else {
-      url = '/api/whale/transfers?limit=50';
+      url = `/api/whale/transfers?limit=50${whaleChainParam()}${whaleDirectionParam()}`;
     }
     const whaleRes = await fetch(url);
     if (!whaleRes.ok) return;
@@ -744,12 +801,10 @@ async function refreshAltcoinSignals() {
         // 增量：新数据插到前面
         _whaleState.items = newItems.concat(_whaleState.items);
         _whaleState.latestTs = newItems[0].ts;
-        // 只在当前 filter 匹配时插 DOM，避免全量重建
-        const f = _whaleState.filter;
+        // 链与方向均已由后端过滤，增量直接插入，避免全量重建
         const el = document.getElementById('whaleTransfers');
         if (el && el.firstChild && el.firstChild.className !== '') {
-          const matched = f === 'all' ? newItems : f === 'USDT/C' ? newItems.filter(t => t.c === 'USDT' || t.c === 'USDC') : newItems.filter(t => t.c === f);
-          matched.slice(0, 10).reverse().forEach(t => {
+          newItems.slice(0, 10).reverse().forEach(t => {
             el.insertBefore(renderWhaleItem(t, true), el.firstChild);
           });
         }
@@ -766,7 +821,7 @@ async function refreshAltcoinSignals() {
         _whaleState.latestTs = newItems[0]?.ts || 0;
         _whaleState.oldestTs = newItems[newItems.length - 1]?.ts || 0;
         _whaleState.hasMore = whaleData.hasMore !== false;
-        applyWhaleFilter();
+        renderWhaleList();
       }
     }
   } catch(e) {}

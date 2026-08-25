@@ -16,11 +16,19 @@ const CACHE_FILE = path.join(DATA_DIR, 'transfers.json');
 let ETHERSCAN_KEY = '';
 try { ETHERSCAN_KEY = fs.readFileSync(path.join(__dirname, 'secrets', 'etherscan.key'), 'utf8').trim().split('\n').filter(l => !l.startsWith('#') && l.trim())[0] || ''; } catch(e) {}
 
-const EX = { '3ddf':'币安', '28c6':'币安', '1db2':'币安', 'f977':'Coinbase', '6a2d':'OKX', '5a52':'Bitfinex', '7a16':'Kraken', 'db0a':'Upbit' };
+// P0：交易所识别改为完整地址精确匹配（lib/exchange-labels.js），替代原 8 前缀模糊匹配
+const { lookupEx } = require('./lib/exchange-labels');
+// 兼容旧 getEx(addr)：返回交易所名（字符串）或 null（ETH/USDT/USDC 共用 eth 桶）
 function getEx(addr) {
-  if (!addr) return null;
-  const pre = addr.toLowerCase().slice(2, 6);
-  return EX[pre] || null;
+  const hit = lookupEx(addr, 'eth');
+  return hit ? hit.name : null;
+}
+// 方向判定：from/to 两侧是否命中交易所的笛卡尔积
+function deriveDirection(exFrom, exTo) {
+  if (exFrom && exTo) return 'exchange-exchange';
+  if (exFrom) return 'out';
+  if (exTo) return 'in';
+  return 'wallet-wallet';
 }
 
 const ETHERSCAN_V2 = 'https://api.etherscan.io/v2/api';
@@ -64,7 +72,9 @@ async function fetchTokenTxs(contract, decimals, minVal, chain) {
       for (const tx of r.data.result) {
         const val = parseFloat(tx.value) / Math.pow(10, decimals);
         if (val > minVal) {
-          txs.push({c:chain, val:parseFloat(val.toFixed(2)), hash:tx.hash, ts:parseInt(tx.timeStamp)||Math.floor(Date.now()/1000), from:tx.from, to:tx.to, exFrom:getEx(tx.from), exTo:getEx(tx.to)});
+          const exFrom = getEx(tx.from);
+          const exTo = getEx(tx.to);
+          txs.push({c:chain, val:parseFloat(val.toFixed(2)), hash:tx.hash, ts:parseInt(tx.timeStamp)||Math.floor(Date.now()/1000), from:tx.from, to:tx.to, exFrom, exTo, direction:deriveDirection(exFrom, exTo)});
         }
       }
     }
@@ -87,7 +97,9 @@ async function scanEthBlock() {
     for (const t of (block.transactions || [])) {
       const val = parseInt(t.value, 16) / 1e18;
       if (val > 800 && t.from && t.to) {
-        txs.push({c:'ETH', val:parseFloat(val.toFixed(0)), hash:t.hash, ts, from:t.from, to:t.to, exFrom:getEx(t.from), exTo:getEx(t.to)});
+        const exFrom = getEx(t.from);
+        const exTo = getEx(t.to);
+        txs.push({c:'ETH', val:parseFloat(val.toFixed(0)), hash:t.hash, ts, from:t.from, to:t.to, exFrom, exTo, direction:deriveDirection(exFrom, exTo)});
       }
     }
   } catch(e) { console.error('[whale] ETH区块扫描失败:', e.message?.slice(0,60)||e); }
@@ -110,10 +122,17 @@ async function scanBtcBlock() {
       val = val / 1e8;
       if (val <= 25) continue;
       
-      const from = tx.vin?.[0]?.prevout?.scriptpubkey_address || 'unknown';
-      const to = tx.vout?.[0]?.scriptpubkey_address || 'unknown';
+      // P2：遍历完整 vin/vout，任一输入/输出命中交易所即判定侧属交易所
+      const inputs = (tx.vin || []).map(v => v.prevout?.scriptpubkey_address).filter(Boolean);
+      const outputs = (tx.vout || []).map(o => o.scriptpubkey_address).filter(Boolean);
+      const fromSide = inputs.find(a => lookupEx(a, 'btc')) || null;
+      const toSide = outputs.find(a => lookupEx(a, 'btc')) || null;
+      const exFrom = fromSide ? fromSide.name : '';
+      const exTo = toSide ? toSide.name : '';
+      const from = inputs[0] || 'unknown';   // 展示仍取第一个
+      const to = outputs[0] || 'unknown';
       const ts = tx.status?.block_time || Math.floor(Date.now()/1000);
-      txs.push({c:'BTC', val:parseFloat(val.toFixed(5)), hash:tx.txid, ts, from, to, exFrom:'', exTo:''});
+      txs.push({c:'BTC', val:parseFloat(val.toFixed(5)), hash:tx.txid, ts, from, to, exFrom, exTo, direction:deriveDirection(exFrom, exTo)});
     }
   } catch(e) { /* rate limit - wait for next cycle */ }
   return txs;
@@ -137,10 +156,10 @@ function updateCache(fresh) {
   // 同步写 SQLite（主存储）
   try {
     const db = require('./db');
-    const insert = db.prepare('INSERT OR IGNORE INTO whale_transfers (chain, value, hash, ts, from_addr, to_addr, ex_from, ex_to) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    const insert = db.prepare('INSERT OR IGNORE INTO whale_transfers (chain, value, hash, ts, from_addr, to_addr, ex_from, ex_to, direction) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
     const tx = db.transaction((items) => {
       for (const t of items) {
-        insert.run(t.c || '', t.val || 0, t.hash, t.ts || Math.floor(Date.now()/1000), t.from || '', t.to || '', t.exFrom || '', t.exTo || '');
+        insert.run(t.c || '', t.val || 0, t.hash, t.ts || Math.floor(Date.now()/1000), t.from || '', t.to || '', t.exFrom || '', t.exTo || '', t.direction || deriveDirection(t.exFrom, t.exTo));
       }
     });
     tx(fresh);

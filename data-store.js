@@ -21,7 +21,7 @@ const inserters = {
   // RSS 新闻
   news: db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts, news_time, imp) VALUES (?, ?, ?, ?, ?, ?, ?)'),
   // 鲸鱼转账
-  whale: db.prepare('INSERT OR IGNORE INTO whale_transfers (chain, value, hash, ts, from_addr, to_addr, ex_from, ex_to) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
+  whale: db.prepare('INSERT OR IGNORE INTO whale_transfers (chain, value, hash, ts, from_addr, to_addr, ex_from, ex_to, direction) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
   // 异动告警 (实际schema: type, message, data, ts)
   alerts: db.prepare('INSERT OR IGNORE INTO alerts (type, message, data, ts) VALUES (?, ?, ?, ?)'),
   // ETH 大户 (实际schema: address, chain, tags, balance, last_seen)
@@ -65,11 +65,18 @@ function save(type, records, idField, sortNewest) {
           inserter.run(src, title, content, url, ts, newsTime, imp);
           sqlCount++;
         } else if (type === 'whale') {
+          const _dir = r.direction || (() => {
+            const f = r.exFrom || '', t = r.exTo || '';
+            if (f && t) return 'exchange-exchange';
+            if (f) return 'out';
+            if (t) return 'in';
+            return 'wallet-wallet';
+          })();
           inserter.run(
             r.c || '', r.val || 0, r.hash || '',
             r.ts || Math.floor(Date.now()/1000),
             r.from || '', r.to || '',
-            r.exFrom || '', r.exTo || ''
+            r.exFrom || '', r.exTo || '', _dir
           );
           sqlCount++;
         } else if (type === 'alerts') {

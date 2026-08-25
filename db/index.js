@@ -43,6 +43,7 @@ db.exec(`
     to_addr TEXT,
     ex_from TEXT,
     ex_to TEXT,
+    direction TEXT,
     created_at INTEGER DEFAULT (strftime('%s','now'))
   );
 
@@ -128,6 +129,21 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_pool_meta_network ON pool_meta(network);
   CREATE INDEX IF NOT EXISTS idx_pool_axis_time ON pool_axis(time);
 `);
+
+// ─── 自愈式 schema 迁移：旧库补 whale_transfers.direction 列（幂等，可重跑）───
+// 说明：CREATE TABLE IF NOT EXISTS 对已存在的表不生效，故在此对旧库显式补列，
+// 再建 idx_whale_direction。这样 server.js / whale-monitor.js / data-store.js
+// 任一进程 require('./db') 时都会自动保证列与索引就绪，无需额外人工迁移。
+try {
+  const _whaleCols = db.prepare('PRAGMA table_info(whale_transfers)').all();
+  if (!_whaleCols.some(c => c.name === 'direction')) {
+    db.exec('ALTER TABLE whale_transfers ADD COLUMN direction TEXT');
+    console.log('[db] ✅ whale_transfers 已补 direction 列');
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS idx_whale_direction ON whale_transfers(direction)');
+} catch(e) {
+  console.error('[db] ⚠ direction 迁移失败:', e.message);
+}
 
 // ─── 被动 WAL checkpoint 定时器：让主 .db 文件 mtime 更及时反映写入活动 ───
 // PASSIVE 模式：不会中断/阻塞其它正在进行的连接，没有可 checkpoint 的内容
