@@ -115,11 +115,18 @@ async function scanBtcBlock() {
     const hash = blk.data.trim();
     // P1：翻页拉前 4 页（start_index 0/25/50/75，每页 25 条）合并约 100 笔，避免单页 25 条漏扫大额转账
     const blockTxs = [];
+    const seenTxids = new Set();        // 跨页去重：4 页之间可能存在重叠，同一 txid 只保留第一条
     for (const start of [0, 25, 50, 75]) {
       const pageRes = await fetchWithRetry('https://mempool.space/api/block/' + hash + '/txs/' + start, { timeout: 10000 });
-      const page = pageRes.data || [];
-      if (!Array.isArray(page)) break;  // 端点格式异常（非数组），立即停止翻页
-      blockTxs.push(...page);
+      // 明确判断响应是否为数组：是数组才继续，否则视为端点异常，立即停止翻页
+      const page = Array.isArray(pageRes?.data) ? pageRes.data : null;
+      if (!page) break;                 // 端点格式异常（非数组），立即停止翻页
+      for (const tx of page) {
+        if (!seenTxids.has(tx.txid)) {  // 去重：跳过与前面页重复的交易
+          seenTxids.add(tx.txid);
+          blockTxs.push(tx);
+        }
+      }
       if (page.length < 25) break;      // 最后一页不足 25 条，说明已到区块末尾
     }
     
