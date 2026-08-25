@@ -20,9 +20,15 @@
   }
 
   function dexLabel(dex) {
-    if (dex === 'uniswap_v3') return 'Uniswap V3';
-    if (dex === 'pancakeswap-v3-bsc') return 'Pancake V3';
-    return '全部';
+    var map = {
+      'uniswap_v3': 'Uniswap V3',
+      'uniswap-v4-ethereum': 'Uniswap V4 (ETH)',
+      'pancakeswap-v3-ethereum': 'Pancake V3 (ETH)',
+      'uniswap-bsc': 'Uniswap (BSC)',
+      'pancakeswap-v3-bsc': 'Pancake V3 (BSC)',
+      'uniswap-v4-bsc': 'Uniswap V4 (BSC)'
+    };
+    return map[dex] || dex;
   }
 
   function getFilters() {
@@ -49,7 +55,7 @@
         '&minTvl=' + f.minTvl +
         '&minTurnover=' + f.minTurnover +
         '&fakeOnly=' + (f.fakeOnly ? 'true' : 'false') +
-        '&limit=50';
+        '&limit=120';
       var resp = await fetch('/api/defi/pools?' + qs);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var data = await resp.json();
@@ -134,8 +140,5 @@
     bind();
     refreshDefiPools();
   }
-  setInterval(function () {
-    var t = document.getElementById('tabDefi');
-    if (t && t.classList.contains('active')) refreshDefiPools();
-  }, 180000);
+  setInterval(refreshDefiPools, 30000);
 })();

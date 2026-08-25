@@ -45,11 +45,12 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_defi_pools_poolid ON defi_pools(pool_id);
   CREATE INDEX IF NOT EXISTS idx_defi_pools_snapshot ON defi_pools(snapshot_ts);
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_defi_pools_dedup ON defi_pools(pool_address, network, snapshot_ts);
 `);
 
 // 批量 INSERT 预编译语句（历史快照：每次拉取新增一行）
 const insertPool = db.prepare(`
-  INSERT INTO defi_pools (
+  INSERT OR IGNORE INTO defi_pools (
     pool_id, pool_address, name, dex, network, base, quote, fee_tier,
     price_usd, tvl_usd, volume_24h_usd, turnover, tx_24h, unique_addresses,
     risk_score, fake_liquidity, reason, snapshot_ts
@@ -83,8 +84,8 @@ router.get('/llama', async (req, res) => {
 
 // ─── /pools 新增路由（DeFi 池筛选数据接入 P1） ───
 // 假流动性评分阈值（模块顶部常量，方便后续调）
-const CACHE_TTL_MS = 5 * 60 * 1000;   // 5 分钟 TTL
-const SNAPSHOT_INTERVAL_MS = 5 * 60 * 1000;  // 固定 5 分钟主动快照周期
+const CACHE_TTL_MS = 60 * 1000;        // 60 秒 TTL
+const SNAPSHOT_INTERVAL_MS = 60 * 1000;       // 固定 60 秒主动快照周期
 const TURNOVER_HIGH = 10;             // 换手率 > 10x
 const TURNOVER_EXTREME = 20;          // 换手率 > 20x
 const AVG_TX_HIGH = 10000;            // 平均单笔 > $10,000
@@ -97,27 +98,32 @@ const SOURCES = [
   {
     dex: 'uniswap_v3',
     network: 'ethereum',
-    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap_v3/pools?per_page=100',
+    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap_v3/pools?per_page=20',
   },
   {
     dex: 'uniswap-v4-ethereum',
     network: 'ethereum',
-    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap-v4-ethereum/pools?per_page=100',
+    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/uniswap-v4-ethereum/pools?per_page=20',
   },
   {
     dex: 'pancakeswap-v3-ethereum',
     network: 'ethereum',
-    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/pancakeswap-v3-ethereum/pools?per_page=100',
+    url: 'https://api.geckoterminal.com/api/v2/networks/eth/dexes/pancakeswap-v3-ethereum/pools?per_page=20',
   },
   {
     dex: 'uniswap-bsc',
     network: 'bsc',
-    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/uniswap-bsc/pools?per_page=100',
+    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/uniswap-bsc/pools?per_page=20',
   },
   {
     dex: 'pancakeswap-v3-bsc',
     network: 'bsc',
-    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/pancakeswap-v3-bsc/pools?per_page=100',
+    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/pancakeswap-v3-bsc/pools?per_page=20',
+  },
+  {
+    dex: 'uniswap-v4-bsc',
+    network: 'bsc',
+    url: 'https://api.geckoterminal.com/api/v2/networks/bsc/dexes/uniswap-v4-bsc/pools?per_page=20',
   },
 ];
 
@@ -210,7 +216,7 @@ async function snapshotNow() {
         (r.value.data.data || []).forEach(p => pools.push(normalize(p, meta.dex, meta.network)));
       }
     });
-    // 至少一个源成功才缓存，避免把空结果缓存 5 分钟
+    // 至少一个源成功才缓存，避免把空结果缓存 60 秒
     if (pools.length > 0) {
       poolsCache = { data: pools, time: Date.now() };
 
@@ -263,14 +269,14 @@ async function snapshotNow() {
   }
 }
 
-// 请求路径：先走 5 分钟内存缓存，缓存过期才触发一次快照
+// 请求路径：先走 60 秒内存缓存，缓存过期才触发一次快照
 async function getPools() {
   if (poolsCache.data && Date.now() - poolsCache.time < CACHE_TTL_MS) return poolsCache.data;
   return snapshotNow();
 }
 
-// ─── 固定周期主动快照定时器（每 5 分钟，与请求触发完全解耦） ───
-// 无人访问 /pools 也照常拉取 + 双写落盘，保证回测所需的快照间隔稳定在 5 分钟
+// ─── 固定周期主动快照定时器（每 60 秒，与请求触发完全解耦） ───
+// 无人访问 /pools 也照常拉取 + 双写落盘，保证回测所需的快照间隔稳定在 60 秒
 // 量级，不再从 7 分钟到 7.5 小时乱跳。.unref()：不阻止一次性脚本/进程正常退出；
 // 常驻 server 进程会保持其存活。
 const _snapshotTimer = setInterval(() => {
