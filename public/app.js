@@ -787,7 +787,7 @@ async function refreshAltcoinSignals() {
     // 巨鲸：首次全量 or 增量轮询
     let url;
     if (_whaleState.latestTs) {
-      url = `/api/whale/transfers?limit=20&after=${_whaleState.latestTs}${whaleChainParam()}${whaleDirectionParam()}`;
+      url = `/api/whale/transfers?limit=100&after=${_whaleState.latestTs}${whaleChainParam()}${whaleDirectionParam()}`;
     } else {
       url = `/api/whale/transfers?limit=50${whaleChainParam()}${whaleDirectionParam()}`;
     }

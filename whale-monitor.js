@@ -113,8 +113,15 @@ async function scanBtcBlock() {
     const h = await fetchWithRetry('https://mempool.space/api/blocks/tip/height', { timeout: 5000 });
     const blk = await fetchWithRetry('https://mempool.space/api/block-height/' + parseInt(h.data), { timeout: 8000 });
     const hash = blk.data.trim();
-    const txRes = await fetchWithRetry('https://mempool.space/api/block/' + hash + '/txs', { timeout: 10000 });
-    const blockTxs = txRes.data || [];
+    // P1：翻页拉前 4 页（start_index 0/25/50/75，每页 25 条）合并约 100 笔，避免单页 25 条漏扫大额转账
+    const blockTxs = [];
+    for (const start of [0, 25, 50, 75]) {
+      const pageRes = await fetchWithRetry('https://mempool.space/api/block/' + hash + '/txs/' + start, { timeout: 10000 });
+      const page = pageRes.data || [];
+      if (!Array.isArray(page)) break;  // 端点格式异常（非数组），立即停止翻页
+      blockTxs.push(...page);
+      if (page.length < 25) break;      // 最后一页不足 25 条，说明已到区块末尾
+    }
     
     for (const tx of blockTxs.slice(0, 100)) {
       let val = 0;
