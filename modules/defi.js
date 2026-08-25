@@ -34,7 +34,9 @@ db.exec(`
     price_usd REAL,
     tvl_usd REAL,
     volume_24h_usd REAL,
+    volume_6h_usd REAL,
     turnover REAL,
+    annualized REAL,
     tx_24h INTEGER,
     unique_addresses INTEGER,
     risk_score INTEGER,
@@ -48,15 +50,20 @@ db.exec(`
   CREATE UNIQUE INDEX IF NOT EXISTS idx_defi_pools_dedup ON defi_pools(pool_address, network, snapshot_ts);
 `);
 
+// ─── 迁移：旧库补列（幂等，列已存在则静默跳过） ───
+for (const [col, type] of [['volume_6h_usd', 'REAL'], ['annualized', 'REAL']]) {
+  try { db.exec(`ALTER TABLE defi_pools ADD COLUMN ${col} ${type}`); } catch (e) { /* 已存在 */ }
+}
+
 // 批量 INSERT 预编译语句（历史快照：每次拉取新增一行）
 const insertPool = db.prepare(`
   INSERT OR IGNORE INTO defi_pools (
     pool_id, pool_address, name, dex, network, base, quote, fee_tier,
-    price_usd, tvl_usd, volume_24h_usd, turnover, tx_24h, unique_addresses,
+    price_usd, tvl_usd, volume_24h_usd, volume_6h_usd, turnover, annualized, tx_24h, unique_addresses,
     risk_score, fake_liquidity, reason, snapshot_ts
   ) VALUES (
     @pool_id, @pool_address, @name, @dex, @network, @base, @quote, @fee_tier,
-    @price_usd, @tvl_usd, @volume_24h_usd, @turnover, @tx_24h, @unique_addresses,
+    @price_usd, @tvl_usd, @volume_24h_usd, @volume_6h_usd, @turnover, @annualized, @tx_24h, @unique_addresses,
     @risk_score, @fake_liquidity, @reason, @snapshot_ts
   )
 `);
@@ -83,16 +90,27 @@ router.get('/llama', async (req, res) => {
 });
 
 // ─── /pools 新增路由（DeFi 池筛选数据接入 P1） ───
-// 假流动性评分阈值（模块顶部常量，方便后续调）
+// 缓存 / 快照常量（模块顶部，方便调）
 const CACHE_TTL_MS = 60 * 1000;        // 60 秒 TTL
 const SNAPSHOT_INTERVAL_MS = 60 * 1000;       // 固定 60 秒主动快照周期
-const TURNOVER_HIGH = 10;             // 换手率 > 10x
-const TURNOVER_EXTREME = 20;          // 换手率 > 20x
-const AVG_TX_HIGH = 10000;            // 平均单笔 > $10,000
-const MIN_ADDR_BIG = 50;              // 独立地址 < 50
-const MIN_ADDR_TINY = 10;             // 独立地址 < 10
-const VOL_TINY_ADDR = 100000;         // volume > $100,000
-const RISK_THRESHOLD = 50;            // 合计 >= 50 判假流动性
+
+// ─── 假量 F1~F5 五 flag（对齐量化研究侧口径，替代旧"高换手=假量"启发式） ───
+// 出口：命中 ≥2 flag = 疑似假量（fake_liquidity=true）；≥3 flag = 确认假量。
+// 高换手是热度中性信号（CEO 08-16 定），不再单独判假。
+const F1_TURNOVER_MIN = 20;      // F1 自成交：turnover>20
+const F1_ADDR_MAX = 50;          // F1：unique_addresses<50
+const F1_AVG_TX_MIN = 3000;      // F1：avg_trade_size>$3000
+const F2_TX_ADDR_MIN = 20;       // F2 机器人对倒：tx/addr>20
+const F2_AVG_TX_MAX = 500;       // F2：avg_trade_size<$500
+const F2_TURNOVER_MIN = 5;       // F2：turnover>5
+const F3_H6_RATIO_MAX = 0.1;     // F3 单日脉冲：volume_h6/h24<0.1（需 h6）
+const F3_TURNOVER_MIN = 10;      // F3：turnover>10
+const F4_VOL_ADDR_MIN = 100000;  // F4 大单集中：vol/addr>$100k
+const F4_ADDR_MAX = 30;          // F4：unique_addresses<30
+const F5_IMBALANCE_MIN = 0.7;    // F5 单边失衡：|buys−sells|/(buys+sells)>0.7
+const F5_VOL_MIN = 500000;       // F5：volume_h24>$500k
+const FAKE_SUSPECT_FLAGS = 2;    // 疑似假量阈值（fake_liquidity=true）
+const FAKE_CONFIRM_FLAGS = 3;    // 确认假量阈值（前端按 reason.length 分档展示）
 
 const SOURCES = [
   {
@@ -128,6 +146,7 @@ const SOURCES = [
 ];
 
 const SORT_KEY = {
+  annualized: 'annualized',
   turnover: 'turnover',
   volume: 'volume_24h_usd',
   tvl: 'tvl_usd',
@@ -141,6 +160,17 @@ let snapshotInFlight = null;   // 并发去重：同一时刻只允许一个「�
 const r2 = n => Math.round(n * 100) / 100;
 const r4 = n => Math.round(n * 10000) / 10000;
 const r6 = n => Math.round(n * 1000000) / 1000000;
+
+// fee_tier "0.01%" → 0.0001（小数）。
+// V4 动态费 / 脏值（8388608、0、1、2 等裸整数，或 >100% 的异常百分比）→ null（前端标 —）。
+function feeTierToDecimal(feeTier) {
+  if (feeTier == null) return null;
+  const m = String(feeTier).trim().match(/^(\d+(?:\.\d+)?)%$/);
+  if (!m) return null;
+  const pct = parseFloat(m[1]);
+  if (!isFinite(pct) || pct <= 0 || pct > 100) return null;
+  return pct / 100;
+}
 
 // 从 name（形如 "USDC / WETH 0.01%"）解析费率与 base/quote
 function normalize(pool, dex, network) {
@@ -158,25 +188,30 @@ function normalize(pool, dex, network) {
   const quote = parts[1] || '';
 
   const vol = parseFloat(a.volume_usd && a.volume_usd.h24) || 0;
+  const h6 = parseFloat(a.volume_usd && a.volume_usd.h6) || 0;   // F3 需要
   const tvl = parseFloat(a.reserve_in_usd) || 0;
   const t = (a.transactions && a.transactions.h24) || {};
-  const tx = (t.buys || 0) + (t.sells || 0);
+  const buys = t.buys || 0;
+  const sells = t.sells || 0;
+  const tx = buys + sells;
   const addr = (t.buyers || 0) + (t.sellers || 0);
   const turnover = tvl > 0 ? vol / tvl : 0;
-
-  // 自研假流动性启发式评分
-  let risk = 0;
-  const reason = [];
-  if (turnover > TURNOVER_EXTREME) { risk += 50; reason.push('换手率异常'); }
-  else if (turnover > TURNOVER_HIGH) { risk += 30; reason.push('换手率异常'); }
-
   const avgTx = tx > 0 ? vol / tx : 0;
-  if (tx > 0 && avgTx > AVG_TX_HIGH && addr < MIN_ADDR_BIG) { risk += 30; reason.push('大单刷量'); }
 
-  if (addr < MIN_ADDR_TINY && vol > VOL_TINY_ADDR) { risk += 30; reason.push('极少地址对倒'); }
+  // 年化（费收 APR）= fee_tier(小数) × 24h换手 × 365；动态费/脏值 → null（标 —）
+  const feeDec = feeTierToDecimal(fee_tier);
+  const annualized = feeDec == null ? null : r6(feeDec * turnover * 365);
 
-  risk = Math.min(risk, 100);
-  const fake_liquidity = risk >= RISK_THRESHOLD;
+  // ─── 假量 F1~F5 五 flag（能跑全跑，缺字段的见报告；此处 Gecko 快照字段全覆盖） ───
+  const flags = [];
+  if (turnover > F1_TURNOVER_MIN && addr < F1_ADDR_MAX && avgTx > F1_AVG_TX_MIN) flags.push('F1自成交');
+  if (addr > 0 && tx > 0 && (tx / addr) > F2_TX_ADDR_MIN && avgTx < F2_AVG_TX_MAX && turnover > F2_TURNOVER_MIN) flags.push('F2机器人对倒');
+  if (h6 > 0 && vol > 0 && (h6 / vol) < F3_H6_RATIO_MAX && turnover > F3_TURNOVER_MIN) flags.push('F3单日脉冲');
+  if (addr > 0 && (vol / addr) > F4_VOL_ADDR_MIN && addr < F4_ADDR_MAX) flags.push('F4大单集中');
+  if (tx > 0 && Math.abs(buys - sells) / tx > F5_IMBALANCE_MIN && vol > F5_VOL_MIN) flags.push('F5单边失衡');
+
+  const fake_liquidity = flags.length >= FAKE_SUSPECT_FLAGS;   // ≥2 = 疑似假量
+  const risk_score = flags.length;                             // 命中 flag 数 0~5
 
   return {
     id: pool.id || '',
@@ -190,12 +225,14 @@ function normalize(pool, dex, network) {
     price_usd: r6(parseFloat(a.base_token_price_usd) || 0),
     tvl_usd: r2(tvl),
     volume_24h_usd: r2(vol),
+    volume_6h_usd: r2(h6),
     turnover: r4(turnover),
+    annualized,
     tx_24h: tx,
     unique_addresses: addr,
-    risk_score: risk,
+    risk_score,
     fake_liquidity,
-    reason,
+    reason: flags,
   };
 }
 
@@ -237,7 +274,9 @@ async function snapshotNow() {
               price_usd: p.price_usd,
               tvl_usd: p.tvl_usd,
               volume_24h_usd: p.volume_24h_usd,
+              volume_6h_usd: p.volume_6h_usd,
               turnover: p.turnover,
+              annualized: p.annualized,
               tx_24h: p.tx_24h,
               unique_addresses: p.unique_addresses,
               risk_score: p.risk_score,
@@ -288,11 +327,12 @@ if (_snapshotTimer.unref) _snapshotTimer.unref();
 
 router.get('/pools', async (req, res) => {
   const dex = (req.query.dex || 'all').toLowerCase();
-  const sort = (req.query.sort || 'turnover').toLowerCase();
+  const sort = (req.query.sort || 'annualized').toLowerCase();
   const minTvl = parseFloat(req.query.minTvl != null ? req.query.minTvl : '10000') || 0;
   const minTurnover = parseFloat(req.query.minTurnover != null ? req.query.minTurnover : '0') || 0;
   const limit = Math.max(1, Math.min(parseInt(req.query.limit || '50') || 50, 200));
-  const fakeOnly = req.query.fakeOnly === 'true' || req.query.fakeOnly === '1';
+  // 语义反转：「只看真量」勾选后 fakeOnly=true → 排除 fake_liquidity=true（疑似+确认假量），只显示真量
+  const realOnly = req.query.fakeOnly === 'true' || req.query.fakeOnly === '1';
 
   let pools;
   try {
@@ -304,9 +344,9 @@ router.get('/pools', async (req, res) => {
   let filtered = pools;
   if (dex !== 'all') filtered = filtered.filter(p => p.dex === dex);
   filtered = filtered.filter(p => p.tvl_usd >= minTvl && p.turnover >= minTurnover);
-  if (fakeOnly) filtered = filtered.filter(p => p.fake_liquidity === true);
+  if (realOnly) filtered = filtered.filter(p => p.fake_liquidity !== true);
 
-  const sortKey = SORT_KEY[sort] || 'turnover';
+  const sortKey = SORT_KEY[sort] || 'annualized';
   filtered.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
 
   const sliced = filtered.slice(0, limit);

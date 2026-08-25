@@ -13,6 +13,17 @@
     return '$' + n.toFixed(0);
   }
 
+  // 年化（费收 APR）格式化：入参为小数（0.0365 = 3.65%），null/NaN → —
+  function fmtApy(v) {
+    if (v == null) return '—';
+    var n = parseFloat(v);
+    if (isNaN(n)) return '—';
+    var pct = n * 100;
+    if (pct >= 100) return pct.toFixed(0) + '%';
+    if (pct >= 10) return pct.toFixed(1) + '%';
+    return pct.toFixed(2) + '%';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -21,10 +32,10 @@
 
   function dexLabel(dex) {
     var map = {
-      'uniswap_v3': 'Uniswap V3',
+      'uniswap_v3': 'Uniswap V3 (ETH)',
       'uniswap-v4-ethereum': 'Uniswap V4 (ETH)',
       'pancakeswap-v3-ethereum': 'Pancake V3 (ETH)',
-      'uniswap-bsc': 'Uniswap (BSC)',
+      'uniswap-bsc': 'Uniswap V3 (BSC)',
       'pancakeswap-v3-bsc': 'Pancake V3 (BSC)',
       'uniswap-v4-bsc': 'Uniswap V4 (BSC)'
     };
@@ -35,9 +46,10 @@
     var dexBtn = document.querySelector('.defi-dex-group .btn-sm.active');
     var dex = dexBtn && dexBtn.dataset.dex ? dexBtn.dataset.dex : 'all';
     var sortEl = document.getElementById('defiSort');
-    var sort = (sortEl && sortEl.value) || 'turnover';
+    var sort = (sortEl && sortEl.value) || 'annualized';
     var minTvl = parseFloat((document.getElementById('defiMinTvl') || {}).value);
     var minTurnover = parseFloat((document.getElementById('defiMinTurnover') || {}).value);
+    // 「只看真量」：勾选后 fakeOnly=true → 后端排除 fake_liquidity=true，只显示真量
     var fakeOnly = !!(document.getElementById('defiFakeOnly') && document.getElementById('defiFakeOnly').checked);
     if (isNaN(minTvl)) minTvl = 10000;
     if (isNaN(minTurnover)) minTurnover = 0;
@@ -62,18 +74,24 @@
       var pools = data.pools || [];
 
       if (!pools.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="defi-empty">无匹配池</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="defi-empty">无匹配池</td></tr>';
         if (meta) meta.textContent = '共 0 池 · 无匹配';
         return;
       }
 
       tbody.innerHTML = pools.map(function (p) {
         var turnover = parseFloat(p.turnover) || 0;
-        var fake = p.fake_liquidity === true;
+        var flagCount = (p.reason && p.reason.length) ? p.reason.length : 0;
+        var fake = p.fake_liquidity === true;          // ≥2 flag（疑似假量及以上）
+        var confirmed = flagCount >= 3;                // ≥3 flag（确认假量）
         var reason = (p.reason && p.reason.length) ? p.reason.join('、') : '';
-        var badge = fake ? '<span class="fake-liquidity-badge" title="' + esc(reason) + '">⚠ 假量</span>' : '—';
+        var badge;
+        if (confirmed) badge = '<span class="fake-liquidity-badge" title="' + esc(reason) + '">🚫 确认假量</span>';
+        else if (fake) badge = '<span class="fake-liquidity-badge" title="' + esc(reason) + '">⚠ 疑似假量</span>';
+        else badge = '—';
         var trClass = fake ? ' class="fake"' : '';
-        var turnoverHtml = parseFloat(p.risk_score) > 0
+        // 高换手 = 热度中性信号（CEO 08-16），仅高亮不判假
+        var turnoverHtml = turnover > 10
           ? '<span class="defi-turnover-hot">' + turnover.toFixed(2) + ' 倍</span>'
           : turnover.toFixed(2) + ' 倍';
         return '<tr' + trClass + '>' +
@@ -85,20 +103,22 @@
           '<td>' + (p.tx_24h || 0) + '</td>' +
           '<td>' + (p.unique_addresses || 0) + '</td>' +
           '<td>' + esc(p.fee_tier || '—') + '</td>' +
+          '<td>' + fmtApy(p.annualized) + '</td>' +
           '<td>' + badge + '</td>' +
           '</tr>';
       }).join('');
 
       var updated = data.updated ? new Date(data.updated).toLocaleTimeString() : '—';
       var fakeCount = pools.filter(function (p) { return p.fake_liquidity === true; }).length;
+      var confirmedCount = pools.filter(function (p) { return (p.reason && p.reason.length) >= 3; }).length;
       var shown = pools.length;
       var total = data.total != null ? data.total : pools.length;
       var countText = total > shown ? '显示 ' + shown + ' / 共 ' + total + ' 池' : '共 ' + total + ' 池';
       if (meta) meta.textContent = countText +
-        (fakeCount ? ' · 假量 ' + fakeCount : '') +
+        (fakeCount ? (' · 假量 ' + fakeCount + (confirmedCount ? '（确认 ' + confirmedCount + '）' : '')) : '') +
         ' · 更新于 ' + updated + ' · GeckoTerminal';
     } catch (e) {
-      tbody.innerHTML = '<tr><td colspan="9" class="defi-empty">加载失败：' + esc(e && e.message ? e.message : e) + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" class="defi-empty">加载失败：' + esc(e && e.message ? e.message : e) + '</td></tr>';
       if (meta) meta.textContent = '加载失败';
     }
   }
