@@ -154,6 +154,13 @@ const SORT_KEY = {
   addresses: 'unique_addresses',
 };
 
+// ─── 稳健年化三道闸（CEO 2026-08-26 拍板） ───
+// 闸1：换手 winsorize 封顶 20 倍（计算年化时取 min(turnover, 20)；turnover 字段仍存真实值供展示）
+// 闸2：TVL 门槛 $50k（默认「按年化」排序时排除 <5万 小池，「含小池」开关可放开）
+// 闸3：假量排后（默认排序时 fake_liquidity=true 排到末尾）
+const TURNOVER_CAP = 20;          // 换手封顶 20 倍
+const DEFAULT_TVL_GATE = 50000;   // 默认榜 TVL 门槛 $50k
+
 let poolsCache = { data: null, time: 0 };
 let snapshotInFlight = null;   // 并发去重：同一时刻只允许一个「拉取+落盘」在飞
 
@@ -199,8 +206,10 @@ function normalize(pool, dex, network) {
   const avgTx = tx > 0 ? vol / tx : 0;
 
   // 年化（费收 APR）= fee_tier(小数) × 24h换手 × 365；动态费/脏值 → null（标 —）
+  // 稳健年化（CEO 2026-08-26 拍板）：换手 winsorize 封顶 TURNOVER_CAP，
+  // 计算时取 min(turnover, 20)，防止瞬时爆量妖池登顶；turnover 字段仍存真实值，展示层照实显示。
   const feeDec = feeTierToDecimal(fee_tier);
-  const annualized = feeDec == null ? null : r6(feeDec * turnover * 365);
+  const annualized = feeDec == null ? null : r6(feeDec * Math.min(turnover, TURNOVER_CAP) * 365);
 
   // ─── 假量 F1~F5 五 flag（能跑全跑，缺字段的见报告；此处 Gecko 快照字段全覆盖） ───
   const flags = [];
@@ -333,6 +342,8 @@ router.get('/pools', async (req, res) => {
   const limit = Math.max(1, Math.min(parseInt(req.query.limit || '50') || 50, 200));
   // 语义反转：「只看真量」勾选后 fakeOnly=true → 排除 fake_liquidity=true（疑似+确认假量），只显示真量
   const realOnly = req.query.fakeOnly === 'true' || req.query.fakeOnly === '1';
+  // 「含小池」开关（默认关）：关 → 默认榜用 $50k TVL 门槛挡小池；开 → 放开门槛看全部池
+  const includeSmall = req.query.includeSmall === 'true' || req.query.includeSmall === '1';
 
   let pools;
   try {
@@ -347,7 +358,20 @@ router.get('/pools', async (req, res) => {
   if (realOnly) filtered = filtered.filter(p => p.fake_liquidity !== true);
 
   const sortKey = SORT_KEY[sort] || 'annualized';
-  filtered.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+  if (sort === 'annualized') {
+    // 默认「稳健年化」排序三道闸（CEO 2026-08-26）：
+    // 闸2：TVL 门槛 $50k（含小池开关关闭时排除小池，挡 $351 级小壳子）
+    if (!includeSmall) filtered = filtered.filter(p => p.tvl_usd >= DEFAULT_TVL_GATE);
+    // 闸3：假量排后（真量在前、假量在后，各自按稳健年化降序）
+    filtered.sort((a, b) => {
+      const af = a.fake_liquidity === true ? 1 : 0;
+      const bf = b.fake_liquidity === true ? 1 : 0;
+      if (af !== bf) return af - bf;
+      return (b.annualized || 0) - (a.annualized || 0);
+    });
+  } else {
+    filtered.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+  }
 
   const sliced = filtered.slice(0, limit);
   res.json({ updated: Date.now(), total: filtered.length, pools: sliced });

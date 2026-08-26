@@ -51,9 +51,11 @@
     var minTurnover = parseFloat((document.getElementById('defiMinTurnover') || {}).value);
     // 「只看真量」：勾选后 fakeOnly=true → 后端排除 fake_liquidity=true，只显示真量
     var fakeOnly = !!(document.getElementById('defiFakeOnly') && document.getElementById('defiFakeOnly').checked);
+    // 「含小池」开关（默认关）：关 → 后端默认榜用 $50k TVL 门槛挡小池；开 → 放开门槛看全部池
+    var includeSmall = !!(document.getElementById('defiIncludeSmall') && document.getElementById('defiIncludeSmall').checked);
     if (isNaN(minTvl)) minTvl = 10000;
     if (isNaN(minTurnover)) minTurnover = 0;
-    return { dex: dex, sort: sort, minTvl: minTvl, minTurnover: minTurnover, fakeOnly: fakeOnly };
+    return { dex: dex, sort: sort, minTvl: minTvl, minTurnover: minTurnover, fakeOnly: fakeOnly, includeSmall: includeSmall };
   }
 
   async function refreshDefiPools() {
@@ -67,6 +69,7 @@
         '&minTvl=' + f.minTvl +
         '&minTurnover=' + f.minTurnover +
         '&fakeOnly=' + (f.fakeOnly ? 'true' : 'false') +
+        '&includeSmall=' + (f.includeSmall ? 'true' : 'false') +
         '&limit=120';
       var resp = await fetch('/api/defi/pools?' + qs);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -148,6 +151,9 @@
 
     var fake = document.getElementById('defiFakeOnly');
     if (fake) fake.addEventListener('change', refreshDefiPools);
+
+    var small = document.getElementById('defiIncludeSmall');
+    if (small) small.addEventListener('change', refreshDefiPools);
 
     document.querySelectorAll('.tab[data-tab="defi"]').forEach(function (tab) {
       tab.addEventListener('click', refreshDefiPools);
