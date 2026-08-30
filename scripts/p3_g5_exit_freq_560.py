@@ -234,6 +234,14 @@ def tvl_median_30d(chain, addr, rd):
     return float(np.median(vals)) if vals else np.nan
 
 
+def tvl_latest(chain, addr, rd):
+    """最近一次 tvl_usd>0（全历史，兜底过滤薄池用）。"""
+    row = rd.execute(
+        'SELECT tvl_usd FROM pool_daily WHERE chain=? AND canonical_address=? AND tvl_usd IS NOT NULL AND tvl_usd>0 ORDER BY date DESC LIMIT 1',
+        (chain, addr)).fetchone()
+    return float(row[0]) if row else np.nan
+
+
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
     pools = load_pools()
@@ -287,6 +295,7 @@ def main():
         else:
             rec['net_A_30d_measured'] = rec['net_A_30d_measured_adj'] = np.nan
         rec['tvl_median_30d'] = tvl_median_30d(chain, addr, rd)
+        rec['tvl_latest'] = tvl_latest(chain, addr, rd)
         rec['degraded_flag'] = 'daily_degraded' if scheme == 'daily' else ''
         out_rows.append(rec)
 
@@ -303,7 +312,7 @@ def main():
                   'fee_sat_days_d1', 'n_exit_30d_d1', 'exit_rate_d1', 'exit_rate_annual_d1',
                   'fee_ceil_daily_d1', 'E_il_1d', 'E_il_30d',
                   'net_A_30d_lo', 'net_A_30d_hi', 'net_A_30d_measured', 'net_A_30d_measured_adj',
-                  'tvl_median_30d', 'is_main']
+                  'tvl_median_30d', 'tvl_latest', 'is_main']
     with open(OUT_CSV, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
         w.writeheader()
