@@ -40,7 +40,7 @@ GAS_PRICE_GWEI = {'bsc': 3.0, 'eth': 10.0}   # 假设：链 gas 均值常数（�
 NATIVE_USD = {'bsc': 694.92, 'eth': 2506.0}  # 实测：ETH/BNB 市价 2026-08-30（仅折 USD）
 SLIPPAGE_BPS = 0.001           # 假设：滑点 10 bps
 SWAP_FRACTION = 0.5            # 假设：再平衡 swap 名义 = 50% 仓位
-REF_CAPITAL = 10_000.0         # 假设：参考投入资本（gas 折算成分数用）
+REF_CAPITAL = 100.0         # 假设：参考投入资本（gas 折算成分数用）
 TVL_MIN = 50_000.0             # 假设：绝对 TVL 过滤阈值（46 号建议③）
 IL_FALLBACK = 1.26             # 兜底：无 emp 的池用全局 26%（46 号旧口径，仅 26 个日线降级池）
 CALIB_CLIP = (0.5, 3.0)        # 稳健性：校准因子裁剪区间
