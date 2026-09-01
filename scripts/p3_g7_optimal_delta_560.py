@@ -55,6 +55,9 @@ def epsilon(d):
 
 EPS = {k: epsilon(d) for k, d in DELTAS}
 
+# ε 捕获率折扣（返工第 1 批第 2 条：fee 按 Δ 档打折，模拟实际捕获不足）
+CAPTURE = {0.005: 0.18, 0.01: 0.45, 0.02: 0.63, 0.05: 1.00}
+
 BASE = '/root/.openclaw/workspace/crypto-dashboard'
 L6_CSV = f'{BASE}/data/p3_level6_cost_net_560.csv'
 L4_CSV = f'{BASE}/data/p3_level4_fee_560_v2.csv'
@@ -155,7 +158,7 @@ def compute_row(r6, r4, r3, rx):
         e = e30[k]
 
         # fee(Δ) = y_full × ε(Δ) × pin_30d(Δ) × 30  （任务书唯一定义，单一占用，30 天）
-        fee = EPS[k] * y_full * pin * 30.0 if (np.isfinite(y_full) and np.isfinite(pin)) else np.nan
+        fee = EPS[k] * CAPTURE[d] * y_full * pin * 30.0 if (np.isfinite(y_full) and np.isfinite(pin)) else np.nan
         il = e * il_cal_mult if np.isfinite(e) else np.nan
         gas = nx * gas_per_rebal_usd / REF_CAPITAL if (np.isfinite(nx) and np.isfinite(gas_per_rebal_usd)) else np.nan
         slp = nx * SWAP_FRACTION * SLIPPAGE_BPS if np.isfinite(nx) else np.nan
@@ -295,6 +298,7 @@ def _summary(out):
             'il_calib_assumption': 'calib_factor 用 Δ=1% 口径，跨 Δ 常数外推（55 号假设）',
             'fee_formula': 'fee(Δ) = y_full × ε(Δ) × pin_30d(Δ) × 30（任务书唯一定义，单一占用；修正第6关 fee_sat_days×fee_ceil_daily 的双重占用）',
             'epsilon': {k: EPS[k] for k, _ in DELTAS},
+            'capture_discount': {k: CAPTURE[d] for k, d in DELTAS},
         },
         'n_total': len(out),
         'n_non_anomaly': len(non_anom),
