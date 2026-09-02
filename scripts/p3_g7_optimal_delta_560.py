@@ -176,6 +176,7 @@ def compute_row(r6, r4, rx):
         rec[f'il_{k}'] = il
         rec[f'gas_{k}'] = gas
         rec[f'slippage_{k}'] = slp
+        rec[f'n_exit_{k}'] = nx
         if all(np.isfinite(x) for x in (fee, il, gas, slp)):
             net = fee - il - gas - slp
             rec[f'net_{k}'] = net
@@ -194,6 +195,28 @@ def compute_row(r6, r4, rx):
         rec['optimal_delta_pct'] = np.nan
         rec['optimal_net'] = np.nan
 
+    # ---- 2026-09-02 返工第2批第4步：自洽口径净收益 A/B（在最优 Δ 上各出一版）----
+    rec['net_A'] = np.nan
+    rec['fee_B'] = np.nan
+    rec['il_B'] = np.nan
+    rec['net_B'] = np.nan
+    if rec.get('optimal_delta') in DELTA_LABEL:
+        k = rec['optimal_delta']
+        d = DELTA_LABEL[k]
+        fee_opt = rec.get(f'fee_{k}'); il_opt = rec.get(f'il_{k}')
+        gas_opt = rec.get(f'gas_{k}'); slp_opt = rec.get(f'slippage_{k}')
+        nx_opt = rec.get(f'n_exit_{k}')
+        # 口径 A 被动持有：fee - IL（去 gas/滑点）
+        rec['net_A'] = (fee_opt - il_opt) if (np.isfinite(fee_opt) and np.isfinite(il_opt)) else np.nan
+        # 口径 B 出界即再平衡：满 30 天 fee + 每次换仓结算持有期 IL
+        fee_B = y_full * EPS[k] * 30.0 if np.isfinite(y_full) else np.nan
+        il_B = np.nan
+        if np.isfinite(sigma0) and np.isfinite(nx_opt) and nx_opt > 0 and np.isfinite(il_cal_mult):
+            il_B = nx_opt * gbm_e_il(sigma0, (30.0 / nx_opt) / 365.0, d) * il_cal_mult
+        rec['fee_B'] = fee_B
+        rec['il_B'] = il_B
+        rec['net_B'] = (fee_B - il_B - gas_opt - slp_opt) if all(np.isfinite(x) for x in (fee_B, il_B, gas_opt, slp_opt)) else np.nan
+
     # 决策函数特征列
     rec['y_full_daily'] = fin(r4.get('y_full_daily')) if r4 else np.nan
     rec['sigma0_used'] = sigma0
@@ -208,7 +231,8 @@ FIELDNAMES = ['chain', 'address', 'protocol', 'method_used', 'degraded_flag',
               'sigma_final', 'sigma_pct', 'sigma_bucket', 'is_main', 'is_stable',
               'tvl_anomaly_flag', 'y_full_daily', 'calib_factor', 'il_fallback',
               'gas_per_rebal_usd', 'n_delta_ok', 'chain_ok',
-              'optimal_delta', 'optimal_delta_pct', 'optimal_net', 'slippage_bps_used']
+              'optimal_delta', 'optimal_delta_pct', 'optimal_net', 'slippage_bps_used',
+              'net_A', 'fee_B', 'il_B', 'net_B']
 
 
 def fmt(v):
@@ -312,6 +336,9 @@ def _summary(out):
             'fee_formula': 'fee(Δ) = y_full × ε(Δ) × pin_30d(Δ) × 30（任务书唯一定义，单一占用；修正第6关 fee_sat_days×fee_ceil_daily 的双重占用）',
             'epsilon': {k: EPS[k] for k, _ in DELTAS},
             'capture_discount': {k: CAPTURE[d] for k, d in DELTAS},
+            'net_A_formula': '被动持有口径A（最优Δ上）：net_A = fee(Δ) - il(Δ)，去 gas/滑点',
+            'net_B_formula': '出界即再平衡口径B（最优Δ上）：fee_B = y_full × ε(Δ) × 30（满30天）；IL_B = n_exit(Δ) × gbm_e_il(σ0, (30/n_exit)/365, Δ) × calib_factor；gas_B=gas(Δ)；slippage_B=slippage(Δ)；net_B = fee_B - IL_B - gas_B - slippage_B',
+            'net_30d_note': 'net(Δ)=fee(Δ)-il(Δ)-gas(Δ)-slippage(Δ) 为旧混搭口径，仅用于选最优 Δ、作对照；A/B 为自洽口径',
         },
         'n_total': len(out),
         'n_non_anomaly': len(non_anom),
@@ -326,6 +353,13 @@ def _summary(out):
         'all_non_anomaly': _delta_dist(non_anom),
         'main_non_anomaly': _delta_dist(main_non_anom),
     }
+    s['net_by_caliber'] = {
+        'main_non_anomaly': {
+            'optimal_net': _med(main_non_anom, 'optimal_net'),
+            'net_A': _med(main_non_anom, 'net_A'),
+            'net_B': _med(main_non_anom, 'net_B'),
+        },
+    }
 
     # 按 σ 分档：最优 Δ 分布 + 最优 net 中位
     buckets = ['<50%', '50-100%', '100-200%', '>=200%']
@@ -336,7 +370,9 @@ def _summary(out):
         s['by_sigma'][b] = dict(
             n=len(g), n_full=len(gf),
             delta_dist=_delta_dist(g),
-            optimal_net=_med(g, 'optimal_net'))
+            optimal_net=_med(g, 'optimal_net'),
+            net_A=_med(g, 'net_A'),
+            net_B=_med(g, 'net_B'))
     # σ<50% 口径补丁（49 号）：纯 5m vs 含日线降级
     s50 = [r for r in main_non_anom if r.get('sigma_bucket') == '<50%']
     s['sigma_lt50_split'] = {
@@ -380,6 +416,10 @@ def _print_summary(s):
         on = v['optimal_net']
         onstr = f"net中位={on['median']*100:+.2f}%" if on and on['median'] is not None else 'net=NA'
         print(f"    σ{b:<10} n={v['n']:>3}  {onstr}  [{dist}]")
+        na = v.get('net_A'); nb = v.get('net_B')
+        sa = f"A中位={na['median']*100:+.2f}%" if na and na['median'] is not None else 'A=NA'
+        sb = f"B中位={nb['median']*100:+.2f}%" if nb and nb['median'] is not None else 'B=NA'
+        print(f"            A/B口径(最优Δ)  {sa}  |  {sb}")
     sp = s['sigma_lt50_split']
     for kk in ['all', 'pure_5m', 'daily_degraded']:
         m = sp[kk]

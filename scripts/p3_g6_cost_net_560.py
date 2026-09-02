@@ -56,7 +56,8 @@ SLIPPAGE_BPS_FALLBACK = 0.003  # 兜底：无 sigma_bucket 用保守 30bps
 # 滑点按池波动率分档（2026-09-02 返工清单第14项）：高波动币对真实滑点 20~50bps，
 # 原固定 10bps 低估 2~5 倍。映射表：σ<50%→10bps(稳定币对不变)、50-100%→20bps、100-200%→35bps、≥200%→50bps。
 SWAP_FRACTION = 0.5            # 假设：再平衡 swap 名义 = 50% 仓位
-REF_CAPITAL = 100.0         # 假设：参考投入资本（gas 折算成分数用）
+REF_CAPITAL_TIERS = [100.0, 1000.0, 10000.0]   # 2026-09-02 返工清单第9项：本金三档浮动（$100/$1k/$10k）
+REF_CAPITAL = REF_CAPITAL_TIERS[0]              # 主口径默认 $100（第1批修正后）；gas_30d_frac 随本金反比缩放
 TVL_MIN = 50_000.0             # 假设：绝对 TVL 过滤阈值（46 号建议③）
 IL_FALLBACK = 1.13             # 兜底：无有效 κ 的池用 κ 中位 1.13（纯跳跃，σ0 口径）
 CALIB_CLIP = (1.0, 3.0)        # 稳健性：κ 裁剪区间（跳跃只增不减 E[IL]，下界 1.0）
@@ -181,6 +182,21 @@ def compute_row(r, r4, l3row, prow, krow, sigma_bucket, s0_ref):
     gas_30d_frac = gas_30d_usd / REF_CAPITAL if np.isfinite(gas_30d_usd) else np.nan
     slip_bps = slippage_bps(sigma_bucket)
     slippage_30d_frac = n_exit * SWAP_FRACTION * slip_bps if np.isfinite(n_exit) else np.nan
+    # 2026-09-02 返工清单第9项：本金三档浮动 → gas 占比（随本金反比缩放）+ 对应 net_30d
+    gas_frac_c1000 = gas_30d_usd / 1000.0 if np.isfinite(gas_30d_usd) else np.nan
+    gas_frac_c10000 = gas_30d_usd / 10000.0 if np.isfinite(gas_30d_usd) else np.nan
+    net_30d_c1000 = (fee_income_30d - il_30d_cal - gas_frac_c1000 - slippage_30d_frac) if all(np.isfinite(x) for x in (fee_income_30d, il_30d_cal, gas_frac_c1000, slippage_30d_frac)) else np.nan
+    net_30d_c10000 = (fee_income_30d - il_30d_cal - gas_frac_c10000 - slippage_30d_frac) if all(np.isfinite(x) for x in (fee_income_30d, il_30d_cal, gas_frac_c10000, slippage_30d_frac)) else np.nan
+
+    # ---- 2026-09-02 返工第2批第4步：自洽口径净收益 A/B（CEO 拍板两个都要）----
+    # 口径 A「被动持有」(set-and-forget 基准)：纯 fee - IL（去掉 gas 与滑点）
+    net_A = (fee_income_30d - il_30d_cal) if (np.isfinite(fee_income_30d) and np.isfinite(il_30d_cal)) else np.nan
+    # 口径 B「出界即再平衡」：满 30 天 fee（每次出界重新居中、价格始终在区间内）+ 每次换仓结算持有期 IL
+    fee_B = y_full * EPS_D1 * 30.0 if np.isfinite(y_full) else np.nan
+    il_B = np.nan
+    if np.isfinite(sigma0) and np.isfinite(n_exit) and n_exit > 0 and np.isfinite(il_cal_mult):
+        il_B = n_exit * gbm_e_il(sigma0, (30.0 / n_exit) / 365.0, 0.01) * il_cal_mult
+    net_B = (fee_B - il_B - gas_30d_frac - slippage_30d_frac) if all(np.isfinite(x) for x in (fee_B, il_B, gas_30d_frac, slippage_30d_frac)) else np.nan
 
     net_30d = np.nan
     net_30d_gbm = np.nan
@@ -210,6 +226,9 @@ def compute_row(r, r4, l3row, prow, krow, sigma_bucket, s0_ref):
         gas_30d_usd=gas_30d_usd, gas_30d_frac=gas_30d_frac,
         slippage_30d_frac=slippage_30d_frac, slippage_bps_used=slip_bps,
         net_30d=net_30d, net_30d_gbm=net_30d_gbm, net_30d_no_gas=net_30d_no_gas,
+        net_30d_c1000=net_30d_c1000, net_30d_c10000=net_30d_c10000,
+        gas_frac_c1000=gas_frac_c1000, gas_frac_c10000=gas_frac_c10000,
+        net_A=net_A, fee_B=fee_B, il_B=il_B, net_B=net_B,
         gas_share_of_fee=gas_share_of_fee, breakeven_capital=breakeven_capital,
         tvl_used=tvl_used, tvl_src=tvl_src, tvl_filter_pass=tvl_filter_pass,
         cost_chain_ok=cost_chain_ok,
@@ -227,6 +246,8 @@ FIELDNAMES = [
     'n_exit_30d_d1', 'exit_rate_d1',
     'gas_price_gwei', 'gas_per_rebal_usd', 'gas_30d_usd', 'gas_30d_frac',
     'slippage_30d_frac', 'slippage_bps_used', 'net_30d', 'net_30d_gbm', 'net_30d_no_gas',
+    'net_A', 'fee_B', 'il_B', 'net_B',
+    'net_30d_c1000', 'net_30d_c10000', 'gas_frac_c1000', 'gas_frac_c10000',
     'gas_share_of_fee', 'breakeven_capital', 'cost_chain_ok',
 ]
 
@@ -317,13 +338,18 @@ def _summary(out):
             'slippage_bps_bucket': SLIPPAGE_BPS_BUCKET, 'slippage_bps_fallback': SLIPPAGE_BPS_FALLBACK,
             'slippage_assumption': '按 sigma_bucket 分档：σ<50%→10bps、50-100%→20bps、100-200%→35bps、≥200%→50bps（高波动币对真实滑点20~50bps，返工清单第14项）',
             'swap_fraction': SWAP_FRACTION,
-            'reference_capital_usd': REF_CAPITAL, 'tvl_min_usd': TVL_MIN,
+            'reference_capital_usd': REF_CAPITAL, 'reference_capital_tiers': REF_CAPITAL_TIERS,
+            'capital_tiers_note': '返工清单第9项：本金三档浮动；gas_30d_frac 随本金反比缩放（$100→$1k÷10→$10k÷100），slippage/IL/fee 为占比不随本金变',
+            'tvl_min_usd': TVL_MIN,
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
             'sigma_caliber': 'sigma0（5m 去跳连续扩散波动率，参数表 sigma0_annual）',
             'calib_source': 'kappa_diffusion（纯跳跃 κ，Δ=1%、t=30d，clip[1.0,3.0]）',
             'sigma0_shrinkage': 'spec Step8：低 bar 池(n_obs_bars<8640) σ0 向同 sigma_bucket OK 池中位收缩，w=n_obs_bars/8640',
             'scheme': '方案2（链gas均值常数+标注假设，量级估算）',
             'fee_formula': 'fee_income_30d = y_full × ε(1%) × pin_30d_d1 × 30（单一固定带 pin_30d，2026-09-02 修正双重占用）',
+            'net_A_formula': '被动持有口径A：net_A = fee_income_30d - il_30d_cal（去 gas/滑点，set-and-forget 基准）',
+            'net_B_formula': '出界即再平衡口径B：fee_B = y_full × ε(1%) × 30（满30天）；IL_B = n_exit × gbm_e_il(σ0_used, (30/n_exit)/365, 1%) × calib_factor；gas_B=gas_30d_frac；slippage_B=slippage_30d_frac；net_B = fee_B - IL_B - gas_B - slippage_B',
+            'net_30d_note': 'net_30d 为旧混搭口径（fee被动+gas/滑点再平衡），2026-09-02 返工第2批第4步起作废、仅作对照',
         },
         'n_total': len(out),
         'n_cost_chain_ok': sum(1 for r in out if r.get('cost_chain_ok') == 1),
@@ -346,6 +372,8 @@ def _summary(out):
         s['net'][name] = _med_frac(g, 'net_30d')
         s['net'][name]['net_30d_gbm'] = _med_frac(g, 'net_30d_gbm')
         s['net'][name]['net_30d_no_gas'] = _med_frac(g, 'net_30d_no_gas')
+        s['net'][name]['net_A'] = _med_frac(g, 'net_A')
+        s['net'][name]['net_B'] = _med_frac(g, 'net_B')
 
     # κ / σ0 生效核验（验收：calib_factor 来自 κ 表，σ 口径已切换）
     calibs = [fin(r.get('calib_factor')) for r in out if np.isfinite(fin(r.get('calib_factor')))]
@@ -372,7 +400,9 @@ def _summary(out):
         gf = [r for r in g if r.get('tvl_filter_pass') == 1]
         s['by_sigma'][b] = dict(
             n=len(g), n_filtered=len(gf),
-            net=_med_frac(g, 'net_30d'), net_filtered=_med_frac(gf, 'net_30d'))
+            net=_med_frac(g, 'net_30d'), net_filtered=_med_frac(gf, 'net_30d'),
+            net_A=_med_frac(g, 'net_A'), net_A_filtered=_med_frac(gf, 'net_A'),
+            net_B=_med_frac(g, 'net_B'), net_B_filtered=_med_frac(gf, 'net_B'))
     # σ<50% 口径补丁（49 号）：纯5m vs 含日线降级
     s50 = [r for r in out if r.get('sigma_bucket') == '<50%']
     s['sigma_lt50_split'] = {
@@ -380,6 +410,23 @@ def _summary(out):
         'pure_5m': _med_frac([r for r in s50 if r.get('method_used') == '5m'], 'net_30d'),
         'daily_degraded': _med_frac([r for r in s50 if r.get('method_used') == 'daily'], 'net_30d'),
     }
+    s['sigma_lt50_split_A'] = {
+        'all': _med_frac(s50, 'net_A'),
+        'pure_5m': _med_frac([r for r in s50 if r.get('method_used') == '5m'], 'net_A'),
+        'daily_degraded': _med_frac([r for r in s50 if r.get('method_used') == 'daily'], 'net_A'),
+    }
+    s['sigma_lt50_split_B'] = {
+        'all': _med_frac(s50, 'net_B'),
+        'pure_5m': _med_frac([r for r in s50 if r.get('method_used') == '5m'], 'net_B'),
+        'daily_degraded': _med_frac([r for r in s50 if r.get('method_used') == 'daily'], 'net_B'),
+    }
+
+    # 本金三档 → net 汇总（返工清单第9项）
+    s['net_by_capital'] = {}
+    for cap_label, cap_col in [('100', 'net_30d'), ('1000', 'net_30d_c1000'), ('10000', 'net_30d_c10000')]:
+        s['net_by_capital'][cap_label] = dict(
+            stable_filtered=_med_frac(stable_filt, cap_col),
+            all=_med_frac(out, cap_col))
 
     # gas 是否吃掉稳池利润
     sf = stable_filt
@@ -410,13 +457,21 @@ def _print_summary(s):
     for name in ['all', 'main', 'stable', 'stable_filtered']:
         n = s['net'][name]
         if n and n['median'] is not None:
-            print(f"  [{name:>16}] net_30d 中位={n['median']*100:+.2f}%  转正={n['pos_frac']*100:.1f}%  (n={n['n']})")
+            print(f"  [{name:>16}] net_30d(旧混搭,作废) 中位={n['median']*100:+.2f}%  转正={n['pos_frac']*100:.1f}%  (n={n['n']})")
+        for cal, lbl in [('net_A', 'net_A(被动持有)'), ('net_B', 'net_B(出界即再平衡)')]:
+            m = n.get(cal)
+            if m and m['median'] is not None:
+                print(f"  [{name:>16}] {lbl:>20} 中位={m['median']*100:+.2f}%  转正={m['pos_frac']*100:.1f}%  (n={m['n']})")
     print('  σ 分档（全量 / 过滤后 TVL≥$50k）:')
     for b, v in s['by_sigma'].items():
         net = v['net']; netf = v['net_filtered']
         a = f"net中位={net['median']*100:+.2f}% 转正{net['pos_frac']*100:.0f}%" if net and net['median'] is not None else "net=NA"
         af = f"net_f中位={netf['median']*100:+.2f}% 转正{netf['pos_frac']*100:.0f}%" if netf and netf['median'] is not None else "net_f=NA"
         print(f"    σ{b:<10} n={v['n']:>3}  {a}  |  {af}  (过滤n={v['n_filtered']})")
+        na = v.get('net_A'); nb = v.get('net_B')
+        sa = f"A中位={na['median']*100:+.2f}% 转正{na['pos_frac']*100:.0f}%" if na and na['median'] is not None else "A=NA"
+        sb = f"B中位={nb['median']*100:+.2f}% 转正{nb['pos_frac']*100:.0f}%" if nb and nb['median'] is not None else "B=NA"
+        print(f"            A/B口径  {sa}  |  {sb}")
     sp = s['sigma_lt50_split']
     for k in ['all', 'pure_5m', 'daily_degraded']:
         m = sp[k]
