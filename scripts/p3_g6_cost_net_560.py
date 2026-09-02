@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-P3 第 6 关「成本建模」560 池（2026-08-30）
+P3 第 6 关「成本建模」560 池（2026-08-30，σ0 端到端返工 2026-09-02）
 ================================================================
-把做市全成本链串起来：手续费收入 - 无常损失(逐池经验尾部校准) - gas 费 - 滑点
+把做市全成本链串起来：手续费收入 - 无常损失(逐池纯跳跃 κ 校准) - gas 费 - 滑点
 唯一交付数字：net_30d = fee_income_30d - IL_30d_cal - gas_30d_frac - slippage_30d_frac
 （全部折算成"占投入资本的比例"，持有期 30 天）。
 
@@ -12,9 +12,19 @@ P3 第 6 关「成本建模」560 池（2026-08-30）
 成本项：
   1. 手续费收入 fee_income_30d = fee_sat_days_d1 * fee_ceil_daily_d1 （实测，第4/5关）
   2. 无常损失   IL_30d_cal = E_il_30d * calib_factor，
-     calib_factor = clip(emp_mean_1d / E_gbm_1d, 0.5, 3.0) （第3关逐池经验尾部校准）
+     calib_factor = clip(kappa_diffusion, 1.0, 3.0) （纯跳跃 κ，Δ=1%、t=30d，σ0 口径）
   3. gas 费     gas_30d_frac = n_exit_30d * gas_cost_per_rebalance_usd / REF_CAPITAL
   4. 滑点       slippage_30d_frac = n_exit_30d * SWAP_FRACTION * SLIPPAGE_BPS
+
+【2026-09-02 返工：σ 口径 + calib_factor 两条线】见 P3返工_IL跳跃_σ口径与κ接回建议.md
+  - 下游 GBM 基线 σ 从 sigma_final 切到 σ0（5m 去跳连续扩散波动率，参数表 sigma0_annual）
+  - E_il_30d = gbm_e_il(sigma0_annual, 30/365, 0.01) 闭式重算（不再读 L5 sigma_used 口径）
+  - calib_factor = clip(kappa_diffusion, 1.0, 3.0)（κ 表，纯跳跃效应，Δ=1%、t=30d）
+  - IL_FALLBACK 1.26 → 1.13（κ 中位，无有效 κ 兜底）
+  - 低 bar 池（n_obs_bars<8640，104 池）σ0 按 spec Step8 分桶 shrinkage 后再算 E_gbm；
+    κ 是比值（分子分母同 σ0），对 σ0 水平不敏感，原样用、不 shrink。
+    shrinkage：w = n_obs_bars/8640；σ0_used = w·σ0_raw + (1-w)·σ0_ref，
+    σ0_ref = 同 sigma_bucket 内 OK 池 σ0_annual 中位（对齐现有 sigma_bucket 4 档）。
 
 防未来函数：本关不重取数，只 join 上游字段（timestamp/date <= T0=1787270400 已由
 46/49 号验收核验）。本关新输入仅 gas 价/原生币价（成本换算，非交易信号）。
@@ -30,7 +40,10 @@ P3 第 6 关「成本建模」560 池（2026-08-30）
   - 全量（560 池）： python3 scripts/p3_g6_cost_net_560.py
 """
 import csv, json, sys
+from collections import defaultdict
 import numpy as np
+
+from kou_garch_il import gbm_e_il
 
 T0 = 1787270400  # 2026-08-21 00:00:00 UTC
 
@@ -42,12 +55,15 @@ SLIPPAGE_BPS = 0.001           # 假设：滑点 10 bps
 SWAP_FRACTION = 0.5            # 假设：再平衡 swap 名义 = 50% 仓位
 REF_CAPITAL = 100.0         # 假设：参考投入资本（gas 折算成分数用）
 TVL_MIN = 50_000.0             # 假设：绝对 TVL 过滤阈值（46 号建议③）
-IL_FALLBACK = 1.26             # 兜底：无 emp 的池用全局 26%（46 号旧口径，仅 26 个日线降级池）
-CALIB_CLIP = (0.5, 3.0)        # 稳健性：校准因子裁剪区间
+IL_FALLBACK = 1.13             # 兜底：无有效 κ 的池用 κ 中位 1.13（纯跳跃，σ0 口径）
+CALIB_CLIP = (1.0, 3.0)        # 稳健性：κ 裁剪区间（跳跃只增不减 E[IL]，下界 1.0）
+SHRINK_THRESHOLD = 8640        # spec Step8：低 bar 门槛（30 天 × 288 = 8640 bar）
 
 BASE = '/root/.openclaw/workspace/crypto-dashboard'
 L5_CSV = f'{BASE}/data/p3_level5_exit_freq_560.csv'
 L3_CSV = f'{BASE}/data/p3_level3_il_560.csv'
+PARAMS_CSV = f'{BASE}/data/p3_level3b_kou_garch_params_560.csv'
+KAPPA_CSV = f'{BASE}/data/p3_level3b_kou_garch_kappa_560.csv'
 OUT_CSV = f'{BASE}/data/p3_level6_cost_net_560.csv'
 OUT_JSON = f'{BASE}/data/p3_level6_cost_net_560_summary.json'
 
@@ -78,25 +94,59 @@ def native_usd(chain):
 def load():
     l5 = list(csv.DictReader(open(L5_CSV)))
     l3 = {(r['chain'], r['address']): r for r in csv.DictReader(open(L3_CSV))}
-    return l5, l3
+    params = {r['address']: r for r in csv.DictReader(open(PARAMS_CSV))}
+    kappa = {r['address']: r for r in csv.DictReader(open(KAPPA_CSV))}
+    return l5, l3, params, kappa
 
 
-def compute_row(r, l3row):
+def build_sigma0_ref(params_by_addr, l5map_by_addr):
+    """spec Step8 档位参考：同 sigma_bucket 内 OK 池（数据充足）σ0_annual 中位。
+    分桶口径对齐现有 sigma_bucket（4 档）；只在数据充足(OK)池上聚合，避免短样本虚高污染。"""
+    buckets = defaultdict(list)
+    for addr, pr in params_by_addr.items():
+        if pr.get('sample_flag') == 'ok':
+            s0 = fin(pr.get('sigma0_annual'))
+            sb = l5map_by_addr.get(addr, {}).get('sigma_bucket', '')
+            if np.isfinite(s0) and s0 > 0 and sb:
+                buckets[sb].append(s0)
+    return {sb: float(np.median(vals)) for sb, vals in buckets.items()}
+
+
+def sigma0_used(pr, sigma_bucket, s0_ref):
+    """低 bar 池 σ0 shrinkage（spec Step8）：σ0_used = w·σ0_raw + (1-w)·σ0_ref，w=n_obs_bars/8640。"""
+    if not pr:
+        return np.nan
+    s0 = fin(pr.get('sigma0_annual'))
+    if not np.isfinite(s0) or s0 <= 0:
+        return np.nan
+    flag = pr.get('sample_flag', '')
+    nb = fin(pr.get('n_obs_bars'))
+    if flag == 'short' or (np.isfinite(nb) and nb < SHRINK_THRESHOLD):
+        w = min(max(nb / float(SHRINK_THRESHOLD), 0.0), 1.0)
+        ref = s0_ref.get(sigma_bucket, np.nan)
+        if np.isfinite(ref):
+            return w * s0 + (1.0 - w) * ref
+    return s0
+
+
+def compute_row(r, l3row, prow, krow, sigma_bucket, s0_ref):
     chain = r['chain']
     fee_ceil = fin(r.get('fee_ceil_daily_d1'))
     fee_sat = fin(r.get('fee_sat_days_d1'))
     e_il_1d = fin(r.get('E_il_1d'))
-    e_il_30d = fin(r.get('E_il_30d'))
+    # σ0 口径：E_il_30d 用 gbm_e_il(σ0, 30/365, 1%) 闭式重算（不再读 L5 sigma_used 口径）
+    sigma0_ann = fin(prow.get('sigma0_annual')) if prow else np.nan
+    sigma0 = sigma0_used(prow, sigma_bucket, s0_ref) if prow else np.nan
+    e_il_30d = gbm_e_il(sigma0, 30.0 / 365.0, 0.01) if np.isfinite(sigma0) else np.nan
     n_exit = fin(r.get('n_exit_30d_d1'))
     exit_rate = fin(r.get('exit_rate_d1'))
     tvl_med = fin(r.get('tvl_median_30d'))
     tvl_latest = fin(r.get('tvl_latest'))
 
-    # IL 逐池校准因子
-    emp1d = fin(l3row.get('emp_mean_1d')) if l3row else np.nan
-    egbm1d = fin(l3row.get('E_gbm_1d')) if l3row else np.nan
-    calib_raw = emp1d / egbm1d if (np.isfinite(emp1d) and np.isfinite(egbm1d) and egbm1d > 1e-12) else np.nan
-    calib_factor = clip(calib_raw, CALIB_CLIP[0], CALIB_CLIP[1])
+    # IL 校准因子 = 纯跳跃 κ（σ0 口径，Δ=1%、t=30d），clip[1.0, 3.0]
+    kappa = fin(krow.get('kappa_diffusion')) if krow else np.nan
+    calib_raw = kappa
+    calib_factor = clip(kappa, CALIB_CLIP[0], CALIB_CLIP[1])
     il_fallback = 0 if np.isfinite(calib_factor) else 1
     il_cal_mult = calib_factor if np.isfinite(calib_factor) else IL_FALLBACK
 
@@ -133,7 +183,8 @@ def compute_row(r, l3row):
 
     return dict(
         fee_income_30d=fee_income_30d, calib_factor=calib_factor, calib_raw=calib_raw,
-        il_fallback=il_fallback, il_30d_cal=il_30d_cal,
+        il_fallback=il_fallback, il_30d_cal=il_30d_cal, E_il_30d=e_il_30d,
+        sigma0_annual=sigma0_ann, sigma0_used=sigma0, kappa_diffusion=kappa,
         gas_price_gwei=gpg, gas_per_rebal_usd=gas_per_rebal_usd,
         gas_30d_usd=gas_30d_usd, gas_30d_frac=gas_30d_frac,
         slippage_30d_frac=slippage_30d_frac,
@@ -149,7 +200,9 @@ FIELDNAMES = [
     'sigma_final', 'sigma_pct', 'sigma_bucket', 'is_stable', 'is_main',
     'tvl_median_30d', 'tvl_latest', 'tvl_used', 'tvl_src', 'tvl_filter_pass',
     'fee_ceil_daily_d1', 'fee_sat_days_d1', 'fee_income_30d',
-    'E_il_1d', 'E_il_30d', 'emp_mean_1d', 'calib_raw', 'calib_factor', 'il_fallback', 'il_30d_cal',
+    'E_il_1d', 'E_il_30d', 'emp_mean_1d',
+    'sigma0_annual', 'sigma0_used', 'kappa_diffusion', 'calib_raw', 'calib_factor',
+    'il_fallback', 'il_30d_cal',
     'n_exit_30d_d1', 'exit_rate_d1',
     'gas_price_gwei', 'gas_per_rebal_usd', 'gas_30d_usd', 'gas_30d_frac',
     'slippage_30d_frac', 'net_30d', 'net_30d_gbm', 'net_30d_no_gas',
@@ -163,14 +216,19 @@ def fmt(v):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    l5, l3map = load()
+    l5, l3map, params, kappa = load()
     if limit:
         l5 = l5[:limit]
+
+    l5map_by_addr = {r['address']: r for r in l5}
+    s0_ref = build_sigma0_ref(params, l5map_by_addr)
 
     out = []
     for r in l5:
         key = (r['chain'], r['address'])
-        c = compute_row(r, l3map.get(key))
+        addr = r['address']
+        c = compute_row(r, l3map.get(key), params.get(addr), kappa.get(addr),
+                        r.get('sigma_bucket', ''), s0_ref)
         rec = {k: r.get(k, '') for k in ['chain', 'address', 'protocol', 'method', 'method_used',
                                           'degraded_flag', 'sigma_final', 'sigma_pct', 'sigma_bucket',
                                           'is_stable', 'is_main', 'tvl_median_30d', 'tvl_latest',
@@ -238,6 +296,9 @@ def _summary(out):
             'slippage_bps': SLIPPAGE_BPS, 'swap_fraction': SWAP_FRACTION,
             'reference_capital_usd': REF_CAPITAL, 'tvl_min_usd': TVL_MIN,
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
+            'sigma_caliber': 'sigma0（5m 去跳连续扩散波动率，参数表 sigma0_annual）',
+            'calib_source': 'kappa_diffusion（纯跳跃 κ，Δ=1%、t=30d，clip[1.0,3.0]）',
+            'sigma0_shrinkage': 'spec Step8：低 bar 池(n_obs_bars<8640) σ0 向同 sigma_bucket OK 池中位收缩，w=n_obs_bars/8640',
             'scheme': '方案2（链gas均值常数+标注假设，量级估算）',
         },
         'n_total': len(out),
@@ -261,6 +322,23 @@ def _summary(out):
         s['net'][name] = _med_frac(g, 'net_30d')
         s['net'][name]['net_30d_gbm'] = _med_frac(g, 'net_30d_gbm')
         s['net'][name]['net_30d_no_gas'] = _med_frac(g, 'net_30d_no_gas')
+
+    # κ / σ0 生效核验（验收：calib_factor 来自 κ 表，σ 口径已切换）
+    calibs = [fin(r.get('calib_factor')) for r in out if np.isfinite(fin(r.get('calib_factor')))]
+    kappas = [fin(r.get('kappa_diffusion')) for r in out if np.isfinite(fin(r.get('kappa_diffusion')))]
+    s0s = [fin(r.get('sigma0_used')) for r in out if np.isfinite(fin(r.get('sigma0_used')))]
+    s['calib_factor_dist'] = (dict(median=float(np.median(calibs)), mean=float(np.mean(calibs)),
+                                   min=float(np.min(calibs)), max=float(np.max(calibs)),
+                                   n=len(calibs)) if calibs else None)
+    s['kappa_diffusion_dist'] = (dict(median=float(np.median(kappas)), mean=float(np.mean(kappas)),
+                                      min=float(np.min(kappas)), max=float(np.max(kappas)),
+                                      n=len(kappas)) if kappas else None)
+    s['sigma0_used_dist'] = (dict(median=float(np.median(s0s)), mean=float(np.mean(s0s)),
+                                  n=len(s0s)) if s0s else None)
+    # 低 bar 池 shrinkage 生效核验
+    n_shrunk = sum(1 for r in out if np.isfinite(fin(r.get('sigma0_used'))) and np.isfinite(fin(r.get('sigma0_annual')))
+                   and abs(fin(r.get('sigma0_used')) - fin(r.get('sigma0_annual'))) > 1e-12)
+    s['n_sigma0_shrunk'] = n_shrunk
 
     # σ 分档
     buckets = ['<50%', '50-100%', '100-200%', '>=200%']
@@ -299,6 +377,12 @@ def _print_summary(s):
     print(f"总 {s['n_total']} 池 | 成本链完整 {s['n_cost_chain_ok']} | "
           f"稳池(σ<100%&main) {s['stable']['n']} 池，完整 {s['stable']['n_cost_chain_ok']} "
           f"({s['stable']['frac']*100:.1f}%) | 稳池过滤(TVL≥$50k) {s['stable_filtered']['n']} 池")
+    cd = s['calib_factor_dist'] or {}
+    kd = s['kappa_diffusion_dist'] or {}
+    sd = s['sigma0_used_dist'] or {}
+    print(f"  calib_factor(κ clip[1,3]) 中位={cd.get('median', float('nan')):.4f} "
+          f"| κ 表中位={kd.get('median', float('nan')):.4f} | σ0_used 中位={sd.get('median', float('nan')):.4f} "
+          f"| σ0 shrinkage 生效池数={s.get('n_sigma0_shrunk', 0)}")
     for name in ['all', 'main', 'stable', 'stable_filtered']:
         n = s['net'][name]
         if n and n['median'] is not None:

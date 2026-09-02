@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-P3 第 7 关「最优 Δ 决策函数」560 池（2026-08-31）
+P3 第 7 关「最优 Δ 决策函数」560 池（2026-08-31，σ0 端到端返工 2026-09-02）
 ================================================================
 把区间宽度 Δ 当变量，网格重算全成本链，找出每池净收益最高的 Δ，
 归纳决策函数 Δ*(σ, 费率强度, 成交量代理)。
@@ -15,6 +15,13 @@ P3 第 7 关「最优 Δ 决策函数」560 池（2026-08-31）
   slippage(Δ) = n_exit_30d(Δ) × 0.5 × 10bps
   net(Δ)      = fee(Δ) − IL(Δ) − gas(Δ) − slippage(Δ)
 最优 Δ = argmax net(Δ) over {0.5%,1%,2%,5%}（净收益最大；平局取更宽 Δ）。
+
+【2026-09-02 返工：σ 口径切换】见 P3返工_IL跳跃_σ口径与κ接回建议.md
+  - IL 基线 σ 从 sigma_used（sigma_final，30m/日线 despike）切到 σ0（5m 去跳）。
+  - σ0 直接读第 6 关已写 L6 的 sigma0_used（含 spec Step8 低 bar 池 shrinkage），
+    保证与 g6 口径逐池一致（单一来源）。
+  - 4 档 E_gbm_30d[Δ]（0.5/1/2/5%）全用 σ0 闭式 gbm_e_il 重算（不再读 L3 的 sigma_used 口径）。
+  - calib_factor 仍从 L6 读（现已是纯跳跃 κ = clip(kappa_diffusion, 1.0, 3.0)）。
 
 防未来函数：不重取数，只 join 上游 CSV（均 ≤T0）；5% 档的 IL 用第 3 关
 gbm_e_il 闭式补算、5% 档出界频率由 p3_g7_exit_all_deltas_560.py 复用第 5 关
@@ -40,8 +47,8 @@ NATIVE_USD = {'bsc': 694.92, 'eth': 2506.0}
 SLIPPAGE_BPS = 0.001
 SWAP_FRACTION = 0.5
 REF_CAPITAL = 100.0
-IL_FALLBACK = 1.26
-CALIB_CLIP = (0.5, 3.0)
+IL_FALLBACK = 1.13
+CALIB_CLIP = (1.0, 3.0)
 
 DELTAS = [('d05', 0.005), ('d1', 0.01), ('d2', 0.02), ('d5', 0.05)]
 DELTA_LABEL = {k: v for k, v in DELTAS}
@@ -61,7 +68,6 @@ CAPTURE = {0.005: 0.18, 0.01: 0.45, 0.02: 0.63, 0.05: 1.00}
 BASE = '/root/.openclaw/workspace/crypto-dashboard'
 L6_CSV = f'{BASE}/data/p3_level6_cost_net_560.csv'
 L4_CSV = f'{BASE}/data/p3_level4_fee_560_v2.csv'
-L3_CSV = f'{BASE}/data/p3_level3_il_560.csv'
 EXIT_CSV = f'{BASE}/data/p3_level7_exit_all_deltas_560.csv'
 OUT_CSV = f'{BASE}/data/p3_level7_optimal_delta_560.csv'
 OUT_JSON = f'{BASE}/data/p3_level7_optimal_delta_560_summary.json'
@@ -115,32 +121,26 @@ def native_usd(chain):
 def load():
     l6 = list(csv.DictReader(open(L6_CSV)))
     l4 = {(r['chain'], r['address']): r for r in csv.DictReader(open(L4_CSV))}
-    l3 = {(r['chain'], r['address']): r for r in csv.DictReader(open(L3_CSV))}
     exit_ = {(r['chain'], r['address']): r for r in csv.DictReader(open(EXIT_CSV))}
-    return l6, l4, l3, exit_
+    return l6, l4, exit_
 
 
-def compute_row(r6, r4, r3, rx):
+def compute_row(r6, r4, rx):
     chain = r6['chain']
     key = (chain, r6['address'])
 
-    # IL 校准因子（沿用第 6 关，跨 Δ 常数）
+    # IL 校准因子（沿用第 6 关，跨 Δ 常数；现已是纯跳跃 κ）
     calib = fin(r6.get('calib_factor'))
     il_fallback = 1 if (r6.get('il_fallback') in ('1', '1.0')) else 0
     il_cal_mult = calib if np.isfinite(calib) else IL_FALLBACK
 
-    # sigma（IL 用 sigma_used，与第 3 关一致）
-    sigma_used = fin(r3.get('sigma_used')) if r3 else np.nan
+    # σ0（含 spec Step8 低 bar 池 shrinkage），g6 已写 L6，单一来源保证逐池一致
+    sigma0 = fin(r6.get('sigma0_used'))
 
-    # E_gbm_30d 各档
-    e30 = {
-        'd05': fin(r3.get('E_gbm_30d_d05')) if r3 else np.nan,
-        'd1': fin(r3.get('E_gbm_30d')) if r3 else np.nan,
-        'd2': fin(r3.get('E_gbm_30d_d2')) if r3 else np.nan,
-        'd5': np.nan,
-    }
-    if np.isfinite(sigma_used):
-        e30['d5'] = gbm_e_il(sigma_used, 30.0 / 365.0, 0.05)
+    # E_gbm_30d 各档：全用 σ0 闭式重算（0.5/1/2/5%）
+    e30 = {}
+    for k, d in DELTAS:
+        e30[k] = gbm_e_il(sigma0, 30.0 / 365.0, d) if np.isfinite(sigma0) else np.nan
 
     # gas 单次成本（沿用第 6 关）
     gpg = gas_price_gwei(chain)
@@ -187,7 +187,7 @@ def compute_row(r6, r4, r3, rx):
 
     # 决策函数特征列
     rec['y_full_daily'] = fin(r4.get('y_full_daily')) if r4 else np.nan
-    rec['sigma_used'] = sigma_used
+    rec['sigma0_used'] = sigma0
     rec['calib_factor'] = calib
     rec['il_fallback'] = il_fallback
     rec['gas_per_rebal_usd'] = gas_per_rebal_usd
@@ -225,7 +225,7 @@ def _delta_dist(subset):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    l6, l4, l3, exit_ = load()
+    l6, l4, exit_ = load()
     if limit:
         l6 = l6[:limit]
 
@@ -237,7 +237,7 @@ def main():
                                            'is_main', 'is_stable', 'tvl_anomaly_flag']}
         for k in ['sigma_final', 'sigma_pct']:
             base[k] = fin(r6.get(k))
-        c = compute_row(r6, l4.get(key, {}), l3.get(key, {}), exit_.get(key, {}))
+        c = compute_row(r6, l4.get(key, {}), exit_.get(key, {}))
         base.update(c)
         out.append(base)
 
@@ -295,7 +295,8 @@ def _summary(out):
             'native_usd': NATIVE_USD, 'slippage_bps': SLIPPAGE_BPS,
             'swap_fraction': SWAP_FRACTION, 'reference_capital_usd': REF_CAPITAL,
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
-            'il_calib_assumption': 'calib_factor 用 Δ=1% 口径，跨 Δ 常数外推（55 号假设）',
+            'il_calib_assumption': 'calib_factor = 纯跳跃 κ（Δ=1% 口径，σ0 口径），跨 Δ 常数外推（55 号假设）',
+            'sigma_caliber': 'sigma0_used（5m 去跳，含 spec Step8 低 bar shrinkage），读自 L6 单一来源',
             'fee_formula': 'fee(Δ) = y_full × ε(Δ) × pin_30d(Δ) × 30（任务书唯一定义，单一占用；修正第6关 fee_sat_days×fee_ceil_daily 的双重占用）',
             'epsilon': {k: EPS[k] for k, _ in DELTAS},
             'capture_discount': {k: CAPTURE[d] for k, d in DELTAS},
