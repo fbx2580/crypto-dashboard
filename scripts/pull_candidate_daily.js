@@ -76,11 +76,15 @@ function int(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-// 负 TVL 拦截（v4 子图派生坏 TVL，2026-08-21 CEO 拍板）：负值物理上不可能，
-// 置 NULL 标记缺失（不置 0、不插值），防止落库污染下游筛选/回测。
+// 负 TVL 拦截（v4 子图派生坏 TVL，2026-08-21 CEO 拍板）+ 天文 TVL 拦截（2026-09-02 P3 返工第11项）：
+// 负值物理上不可能；天文值（>=1e13 美元，单池 TVL 超全网总市值，必为子图坏价/污染 token 价派生），
+// 一律置 NULL 标记缺失（不置 0、不插值），防止污染下游筛选/回测（g6/g7 的 tvl 过滤）。
+const TVL_SANITY_MAX = 1e13; // 单池 TVL 合理性上限：$10T（远超全网 DeFi 峰值，超此必假）
 function sanitizeTvlUsd(v) {
   const n = num(v);
-  if (n != null && n < 0) return null;
+  if (n == null) return null;
+  if (n < 0) return null;              // 负值：物理不可能
+  if (n >= TVL_SANITY_MAX) return null; // 天文值：假 TVL 池（子图坏价/污染价派生）
   return n;
 }
 
