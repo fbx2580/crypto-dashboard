@@ -9,11 +9,11 @@
 //       sanitizeTvlUsd 过去只拦负值、不拦天文值）。
 //
 // 本脚本做一次存量清洗（一次性，幂等）：
-//   把 pool_daily 与 pool_hourly 里 tvl_usd >= 1e13 的天文值置 NULL（诚实标记缺失），
+//   把 pool_daily 与 pool_hourly 里 tvl_usd >= 1e10 的天文值置 NULL（诚实标记缺失），
 //   不置 0、不插值、不删行、不动 volume/fees/OHLC/其它字段、不碰其它表。
 //   与 fix-v4-negative-tvl.js 同一套路：先导出快照 JSON → 置 NULL → dq_check_result 打标 → 验证。
 //
-// 幂等：只 UPDATE tvl_usd>=1e13 的行，重跑自然命中 0 行；dq_check_result 用固定 dq_run_id。
+// 幂等：只 UPDATE tvl_usd>=1e10 的行，重跑自然命中 0 行；dq_check_result 用固定 dq_run_id。
 //
 // 用法：
 //   node scripts/fix-astro-tvl.js            # 实际执行
@@ -26,10 +26,10 @@ const Database = require('better-sqlite3');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const DB_PATH = path.join(DATA_DIR, 'research.db');
-const SNAPSHOT_PATH = path.join(DATA_DIR, 'astro_tvl_snapshot.json');
+const SNAPSHOT_PATH = path.join(DATA_DIR, `astro_tvl_snapshot_v2_${Date.now()}.json`);
 
-const TVL_SANITY_MAX = 1e13;          // 单池 TVL 合理性上限：$10T（超此必假）
-const DQ_RUN_ID = 'astro-tvl-cleanup'; // 固定标记，幂等打标
+const TVL_SANITY_MAX = 1e10;          // 单池 TVL 合理性上限：$10B（超此必假）
+const DQ_RUN_ID = 'astro-tvl-cleanup-v2'; // 固定标记，幂等打标
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -41,7 +41,7 @@ function main(opts) {
     console.log(`
 用法: node scripts/fix-astro-tvl.js [--dry-run]
 
-  清洗 pool_daily / pool_hourly 中 tvl_usd >= 1e13 的天文脏值 → NULL。
+  清洗 pool_daily / pool_hourly 中 tvl_usd >= 1e10 的天文脏值 → NULL。
   --dry-run  只统计不写库、不生成快照
 `);
     return;
@@ -67,11 +67,11 @@ function main(opts) {
   console.log('='.repeat(72));
   console.log('🧹 天文 TVL 脏值清洗 → research.db.pool_daily + pool_hourly');
   console.log('='.repeat(72));
-  console.log(`  阈值: tvl_usd >= ${TVL_SANITY_MAX}（$10T，超此必假）`);
+  console.log(`  阈值: tvl_usd >= ${TVL_SANITY_MAX}（$10B，超此必假）`);
   console.log(`  pool_daily:  ${daily.rows_count} 行 / ${daily.pools_count} 池`);
   console.log(`  pool_hourly: ${hourly.rows_count} 行 / ${hourly.pools_count} 池`);
   console.log(`  合计: ${totalRows} 行 / ${totalPools.size} 池（去重并集）`);
-  console.log(`  动作: tvl_usd >= 1e13 → NULL（不置0、不插值、不删行、不动其它字段）`);
+  console.log(`  动作: tvl_usd >= 1e10 → NULL（不置0、不插值、不删行、不动其它字段）`);
 
   if (opts.dryRun) {
     console.log(`\n[dry-run] 未写库、未生成快照。`);
@@ -113,7 +113,7 @@ function main(opts) {
   // 3) 打标：dq_check_result（固定 dq_run_id，幂等 UPDATE/INSERT）
   const now = Math.floor(Date.now() / 1000);
   const metric = totalRows;
-  const notes = `天文tvl清洗：tvl_usd>=1e13 置 NULL；daily=${daily.rows_count}行/${daily.pools_count}池 + hourly=${hourly.rows_count}行/${hourly.pools_count}池（并集 ${totalPools.size} 池，含 P3 第6关 22 假 TVL 池）`;
+  const notes = `天文tvl清洗v2：tvl_usd>=1e10 置 NULL；daily=${daily.rows_count}行/${daily.pools_count}池 + hourly=${hourly.rows_count}行/${hourly.pools_count}池（并集 ${totalPools.size} 池，阈值收紧至 $100亿，P3 返工第11项收尾）`;
   const existing = db.prepare(`SELECT dq_id FROM dq_check_result WHERE dq_run_id = ?`).get(DQ_RUN_ID);
 
   if (existing) {
