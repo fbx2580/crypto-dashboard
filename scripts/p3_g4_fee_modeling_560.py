@@ -7,14 +7,17 @@ P3 第 4 关「fee 建模」— 560 池全量重跑（2026-08-30）
 - 主口径 fees_usd（实际手续费），不补 fee_tier；交叉校验用有效费率 fees_usd/volume_usd。
 - y_full = 池实测日费率 = median(fees_usd/tvl_usd)（日频，fees>0 且 tvl>0，且 fee/tvl<=1 剔除>100%/日极值）。
 - ε(Δ) = 2/(2 − 1/√(1+Δ) − √(1−Δ))（V3 精确；Δ=1% → ≈200.5）。
-- p_in(Δ) = |r_daily| < ln(1+Δ) 的日占比（日线口径）。
+- p_in(Δ) = 固定 30 天窗口 [T0-30d, T0]，入场价=窗口首 bar close，带 [P0(1±Δ)] set-and-forget
+  的带内 bar 占比（5m bar，与第 5/7 关 pin_30d 完全一致；5m 稀疏/日线池降级为日线固定带）。
+  【2026-09-02 返工清单第 7 项（第 2 批第 3 步）：p_in 从日线滚动口径统一到固定带口径】
 - fee_ceil = y_full × ε(Δ) × p_in(Δ)（资本效率修正，主看）；fee_floor = y_full × p_in(Δ)（保守下界）。
 - 净收益(t) = 手续费收入(t) − E[IL](t)，均为「每 $ 本金」比例。
     * 主口径（照报告公式，fee 为日费率常数）：net_ceil_t = fee_ceil_daily − E[IL]_t   (t∈1d/7d/30d)
     * 经济口径（fee 随时间线性累计）：        net_acc_ceil_t = t × fee_ceil_daily − E[IL]_t
 - E[IL] 来自第 3 关 data/p3_level3_il_560.csv（E_gbm_1d/7d/30d，Δ=1%；d05/d2 为 Δ=0.5%/2%）。
   Δ=5% 无第 3 关列 → 用与第 3 关完全一致的 GBM 闭式现算。
-- 防未来函数：日线 date <= T0 = 1787270400（2026-08-21 00:00 UTC，用 ≤ 该日）。
+- 防未来函数：日线 date <= T0 = 1787270400（2026-08-21 00:00 UTC，用 ≤ 该日）；
+  5m 固定带同样 timestamp <= T0。
 
 方案（最多 2 个）：
 - 方案 A（主）：fees_usd 实际手续费 → y_full = median(fees/tvl)。
@@ -37,18 +40,23 @@ import numpy as np
 import pandas as pd
 
 DB = '/root/.openclaw/workspace/crypto-dashboard/data/research.db'
+DB_5M = '/root/.openclaw/workspace/crypto-dashboard/data/pool_5m_birdeye.db'
 SIG_CSV = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level2_sigma_560.csv'
 IL_CSV = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level3_il_560.csv'
 OUT_POOLS = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level4_fee_560.csv'
 OUT_JSON = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level4_fee_560_summary.json'
 
 T0 = 1787270400              # 2026-08-21 00:00:00 UTC（防未来函数，date <= 该日）
+DAY = 86400
+WIN = 30 * DAY               # 固定带窗口（与第 5/7 关 pin_30d 一致）
+MIN_BARS_30D = 500           # 5m 精确门槛（与第 5/7 关一致）
 LO_SENTINEL = 1e-30
 HI_SENTINEL = 1e25
 SQRT_PI = math.sqrt(math.pi)
 GH_N = 128
 
 DELTAS = [0.005, 0.01, 0.02, 0.05]   # ±0.5% / ±1% / ±2% / ±5%
+DELTAS_MAP = {'d05': 0.005, 'd1': 0.01, 'd2': 0.02, 'd5': 0.05}
 DELTA_MAIN = 0.01
 T_DAYS = {'1d': 1.0, '7d': 7.0, '30d': 30.0}
 T_YEARS = {'1d': 1.0/365.0, '7d': 7.0/365.0, '30d': 30.0/365.0}
@@ -92,12 +100,46 @@ def gbm_e_il(sigma_ann, t_years, Delta, n=GH_N):
     return float(w @ loss) / SQRT_PI
 
 
-def p_in_emp(r_daily, delta):
-    """日线在区间时间占比：|r| < ln(1+δ)。"""
-    if len(r_daily) == 0:
-        return np.nan
-    thr = math.log(1.0 + delta)
-    return float((np.abs(r_daily) < thr).mean())
+def compute_pin_fixed(chain, addr, method, c5m, rd):
+    """固定带 p_in（与第 5/7 关 pin_30d 完全一致）。
+    30 天窗口 [T0-30d, T0]，入场价=窗口首 bar close，带 [P0(1±Δ)] set-and-forget，
+    带内 bar 占比。5m 精确（method!='daily' 且最近 30 天 5m bar>=500），否则日线降级。
+    返回 dict：pin_method_used / pin_ok / pin_bar_count_30d / pin_30d_{d05,d1,d2,d5}。"""
+    cnt = c5m.execute(
+        'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? AND timestamp>=?',
+        (chain, addr, T0, T0 - WIN)).fetchone()[0]
+    use_5m = (method != 'daily') and (cnt >= MIN_BARS_30D)
+    if use_5m:
+        rows = c5m.execute(
+            'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp',
+            (chain, addr, T0)).fetchall()
+    else:
+        rows = rd.execute(
+            'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date',
+            (chain, addr, T0)).fetchall()
+        rows = [(d, c) for d, c in rows if c is not None and np.isfinite(c) and c > 0]
+    res = {'pin_method_used': ('5m' if use_5m else ('daily' if rows else 'none')),
+           'pin_ok': False, 'pin_bar_count_30d': np.nan}
+    if not rows:
+        return res
+    ts = np.array([r[0] for r in rows], dtype=np.int64)
+    cl = np.array([r[1] for r in rows], dtype=np.float64)
+    valid = np.isfinite(cl) & (cl > 0)
+    ts, cl = ts[valid], cl[valid]
+    if len(cl) < 2:
+        return res
+    wm = ts >= (T0 - WIN)
+    ts_w, cl_w = ts[wm], cl[wm]
+    res['pin_bar_count_30d'] = int(len(ts_w))
+    if len(ts_w) < 2:
+        return res
+    P0 = float(cl_w[0])
+    res['pin_ok'] = True
+    for k, d in DELTAS_MAP.items():
+        lo, hi = P0 * (1 - d), P0 * (1 + d)
+        inb = (cl_w >= lo) & (cl_w <= hi)
+        res[f'pin_30d_{k}'] = float(inb.mean())
+    return res
 
 
 def med(x):
@@ -108,7 +150,7 @@ def med(x):
 
 
 def load_daily(con, chain, addr):
-    """拉单池日线（date<=T0），升序。返回 dict of numpy arrays。"""
+    """拉单池日线（date<=T0），升序。返回 DataFrame。"""
     df = pd.read_sql_query(
         'SELECT date, volume_usd, fees_usd, tvl_usd, close FROM pool_daily '
         'WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date ASC',
@@ -116,8 +158,8 @@ def load_daily(con, chain, addr):
     return df
 
 
-def compute_pool(df, r_il, sigma_used):
-    """单池全套计算。r_il: dict with E_il columns. 返回 rec dict。"""
+def compute_pool(df, r_il, sigma_used, pin_res):
+    """单池全套计算。r_il: dict with E_il columns. pin_res: 固定带 p_in dict。返回 rec dict。"""
     rec = {}
     n_rows = len(df)
     rec['n_days'] = n_rows
@@ -125,13 +167,8 @@ def compute_pool(df, r_il, sigma_used):
     rec['n_days_fee_null'] = int(df['fees_usd'].isna().sum()) if n_rows else 0
     rec['tvl_null_rate'] = float(df['tvl_usd'].isna().mean()) if n_rows else np.nan
     rec['fee_null_rate'] = float(df['fees_usd'].isna().mean()) if n_rows else np.nan
-
-    # ---- close 日收益（p_in） ----
-    close = df['close'].to_numpy(dtype=float)
-    valid = np.isfinite(close) & (close > LO_SENTINEL) & (close < HI_SENTINEL)
-    c = close[valid]
-    r_daily = np.diff(np.log(c)) if len(c) >= 2 else np.array([])
-    r_daily = r_daily[np.isfinite(r_daily)]
+    rec['pin_method_used'] = pin_res.get('pin_method_used', 'none')
+    rec['pin_bar_count_30d'] = pin_res.get('pin_bar_count_30d', np.nan)
 
     # ---- y_full = median(fees/tvl)，fee>0 & tvl>0 & fee/tvl<=1 ----
     fees = df['fees_usd'].to_numpy(dtype=float)
@@ -155,13 +192,13 @@ def compute_pool(df, r_il, sigma_used):
     rec['fees_over_vol_med'] = float(np.median(fv_sel)) if len(fv_sel) else np.nan
     rec['fees_gt_vol_frac'] = float((fv_sel > 1.0).mean()) if len(fv_sel) else np.nan
 
-    # ---- 各 Δ 的 p_in / ε / fee_ceil / fee_floor ----
+    # ---- 各 Δ 的 p_in（固定带 pin_30d） / ε / fee_ceil / fee_floor ----
     yf = rec['y_full_daily']
     for delta in DELTAS:
         tag = 'd1' if abs(delta - 0.01) < 1e-9 else ('d05' if abs(delta - 0.005) < 1e-9 else ('d2' if abs(delta - 0.02) < 1e-9 else 'd5'))
-        pin = p_in_emp(r_daily, delta)
+        pin = pin_res.get(f'pin_30d_{tag}', np.nan)
         eps = epsilon_v3(delta)
-        rec[f'pin_{tag}'] = pin
+        rec[f'pin_30d_{tag}'] = pin
         rec[f'eps_{tag}'] = eps
         if np.isfinite(yf) and np.isfinite(pin):
             rec[f'fee_ceil_daily_{tag}'] = yf * eps * pin
@@ -213,9 +250,10 @@ def main():
     n_pools = len(sig)
 
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
+    c5m = sqlite3.connect(f'file:{DB_5M}?mode=ro', uri=True)
 
     print("=" * 100)
-    print(f"P3 第4关 fee 建模 — 560 池（本次跑 {n_pools} 池，日线，date<=T0={T0}）")
+    print(f"P3 第4关 fee 建模 — 560 池（本次跑 {n_pools} 池，日线+5m固定带 p_in，date<=T0={T0}）")
     print("=" * 100)
     print("ε(Δ): " + ", ".join(f"±{d*100:.1f}%→{epsilon_v3(d):.1f}" for d in DELTAS))
 
@@ -246,7 +284,8 @@ def main():
             rec['note'] = 'NO_DATA'
             pool_rows.append(rec)
             continue
-        rec.update(compute_pool(df, r_il, sigma_used))
+        pin_res = compute_pin_fixed(chain, addr, rec.get('method'), c5m, con)
+        rec.update(compute_pool(df, r_il, sigma_used, pin_res))
         pool_rows.append(rec)
         if len(pool_rows) % 100 == 0:
             print(f"  ... {len(pool_rows)}/{n_pools} 池完成  ({time.time()-t0:.0f}s)", flush=True)
@@ -264,12 +303,13 @@ def main():
 
     cols = ['chain', 'address', 'protocol', 'method', 'sigma_used', 'degraded_flag',
             'n_days', 'n_days_tvl_null', 'n_days_fee_null', 'tvl_null_rate', 'fee_null_rate',
+            'pin_method_used', 'pin_bar_count_30d',
             'n_fee_tvl_days', 'y_full_daily', 'y_full_daily_p90', 'fee_tvl_gt_cap_frac',
             'fees_over_vol_med', 'fees_gt_vol_frac',
-            'eps_d1', 'pin_d1', 'fee_ceil_daily_d1', 'fee_floor_daily_d1',
-            'eps_d05', 'pin_d05', 'fee_ceil_daily_d05',
-            'eps_d2', 'pin_d2', 'fee_ceil_daily_d2',
-            'eps_d5', 'pin_d5', 'fee_ceil_daily_d5',
+            'eps_d1', 'pin_30d_d1', 'fee_ceil_daily_d1', 'fee_floor_daily_d1',
+            'eps_d05', 'pin_30d_d05', 'fee_ceil_daily_d05',
+            'eps_d2', 'pin_30d_d2', 'fee_ceil_daily_d2',
+            'eps_d5', 'pin_30d_d5', 'fee_ceil_daily_d5',
             'E_il_1d', 'E_il_7d', 'E_il_30d',
             'net_ceil_1d', 'net_ceil_7d', 'net_ceil_30d',
             'net_floor_1d', 'net_floor_7d', 'net_floor_30d',
@@ -290,6 +330,9 @@ def main():
     n_daily_deg = int(pools['is_daily_degraded'].sum())
     n_tvl_miss = int(pools['tvl_missing_gt50'].sum())
     n_fee_tvl_pos = int(pools['fee_tvl_pos'].sum())
+    n_pin_5m = int((pools['pin_method_used'] == '5m').sum())
+    n_pin_daily = int((pools['pin_method_used'] == 'daily').sum())
+    n_pin_none = int((pools['pin_method_used'] == 'none').sum())
 
     def stat(df, col):
         s = df[col].dropna()
@@ -308,7 +351,7 @@ def main():
     for d, tag in [(0.005, 'd05'), (0.01, 'd1'), (0.02, 'd2'), (0.05, 'd5')]:
         delta_summary[tag] = dict(
             eps=float(main[f'eps_{tag}'].median()),
-            pin=float(main[f'pin_{tag}'].median()),
+            pin=float(main[f'pin_30d_{tag}'].median()),
             fee_ceil_daily_med=float(main[f'fee_ceil_daily_{tag}'].median()),
             net_acc_ceil_30d_pos_frac=float((main[f'net_acc_ceil_30d_{tag}'] > 0).mean()) if f'net_acc_ceil_30d_{tag}' in main else np.nan,
         )
@@ -354,6 +397,8 @@ def main():
         T0=T0, n_pools=int(len(pools)),
         n_main=n_main, n_daily_degraded=n_daily_deg, n_tvl_missing_gt50=n_tvl_miss,
         n_fee_tvl_pos=n_fee_tvl_pos,
+        p_in_caliber='fixed_band_30d_5m（与第5/7关 pin_30d 一致；2026-09-02 返工清单第7项）',
+        n_pin_5m=n_pin_5m, n_pin_daily=n_pin_daily, n_pin_none=n_pin_none,
         y_full_daily_median=float(main['y_full_daily'].median()),
         y_full_daily_mean=float(main['y_full_daily'].mean()),
         y_full_daily_p90=float(main['y_full_daily'].quantile(0.9)),
@@ -379,6 +424,7 @@ def main():
     print("汇总（主流池）")
     print("=" * 100)
     print(f"  池数 {len(pools)}；主流 {n_main}；日线降级 {n_daily_deg}；tvl缺失>50% {n_tvl_miss}；fee+tvl双正值 {n_fee_tvl_pos}")
+    print(f"  p_in 口径=固定带30d：5m精确 {n_pin_5m} / 日线降级 {n_pin_daily} / 无数据 {n_pin_none}")
     print(f"  y_full 日费率 中位={summary['y_full_daily_median']*100:.4f}%/d  均值={summary['y_full_daily_mean']*100:.4f}%/d  p90={summary['y_full_daily_p90']*100:.4f}%/d")
     print(f"  有效费率 fees/vol 中位={summary['fees_over_vol_median']*100:.3f}%  均值={summary['fees_over_vol_mean']*100:.3f}%  fees>vol日占比中位={summary['fees_gt_vol_frac_median']*100:.3f}%")
     print(f"  ε(1%)={summary['eps_d1']:.1f}  ε(0.5%)/ε(1%)={summary['eps_half_over_1']:.4f}  ε(2%)/ε(1%)={summary['eps_d2_over_1']:.4f}")
@@ -387,6 +433,10 @@ def main():
     for prefix in ['net_ceil', 'net_floor', 'net_acc_ceil', 'net_acc_floor']:
         row = net_summary[prefix]
         print(f"    {prefix:>14}: " + "  ".join(f"{t}={row[t]['median']*100:+.3f}% (转正{row[t]['pos_frac']*100:.1f}%)" for t in ['1d','7d','30d']))
+    print("\n  按 Δ 的 p_in(固定带) 中位 + fee_ceil 中位：")
+    for d, tag in [(0.005, 'd05'), (0.01, 'd1'), (0.02, 'd2'), (0.05, 'd5')]:
+        v = delta_summary[tag]
+        print(f"    ±{d*100:.1f}% ({tag}): p_in中位={v['pin']*100:.2f}%  fee_ceil中位={v['fee_ceil_daily_med']*100:.4f}%/d")
     print("\n  按 protocol（经济口径 net_acc_ceil）：")
     for p, v in proto_summary.items():
         print(f"    {p:<16} n={v['n']:>3}  y_full={v['y_full_med']*100:.4f}%/d  1d净={v['net_acc_ceil_1d_med']*100:+.3f}%  30d净={v['net_acc_ceil_30d_med']*100:+.3f}%  30d转正{v['net_acc_ceil_30d_pos']*100:.1f}%")

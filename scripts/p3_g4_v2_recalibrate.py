@@ -208,7 +208,7 @@ def main():
     short_cols = ['rank', 'chain', 'address', 'protocol', 'method', 'sigma_pct',
                   'y_full_daily', 'fee_ceil_daily_d1', 'E_il_1d', 'E_il_7d', 'E_il_30d',
                   'net_1d', 'net_1d_adj', 'fee_cover', 'net_A_30d_lo', 'net_A_30d_hi',
-                  'net_B_30d', 'pin_d1', 'n_days', 'n_fee_tvl_days', 'tvl_null_rate', 'fee_null_rate']
+                  'net_B_30d', 'pin_30d_d1', 'n_days', 'n_fee_tvl_days', 'tvl_null_rate', 'fee_null_rate']
     with open(OUT_SHORT, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=short_cols, extrasaction='ignore')
         w.writeheader()

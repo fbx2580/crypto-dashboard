@@ -10,7 +10,7 @@ P3 第 6 关「成本建模」560 池（2026-08-30，σ0 端到端返工 2026-09
 唯一定义见 50 号范围清单，本脚本与之一一对应，不允许第二口径。
 
 成本项：
-  1. 手续费收入 fee_income_30d = fee_sat_days_d1 * fee_ceil_daily_d1 （实测，第4/5关）
+  1. 手续费收入 fee_income_30d = y_full_daily × ε(1%) × pin_30d_d1 × 30 （实测，第4/5关；单一固定带 pin_30d 口径，与 g7 一致）
   2. 无常损失   IL_30d_cal = E_il_30d * calib_factor，
      calib_factor = clip(kappa_diffusion, 1.0, 3.0) （纯跳跃 κ，Δ=1%、t=30d，σ0 口径）
   3. gas 费     gas_30d_frac = n_exit_30d * gas_cost_per_rebalance_usd / REF_CAPITAL
@@ -39,7 +39,7 @@ P3 第 6 关「成本建模」560 池（2026-08-30，σ0 端到端返工 2026-09
   - 冒烟（前 N 池）：python3 scripts/p3_g6_cost_net_560.py 25
   - 全量（560 池）： python3 scripts/p3_g6_cost_net_560.py
 """
-import csv, json, sys
+import csv, json, math, sys
 from collections import defaultdict
 import numpy as np
 
@@ -51,7 +51,10 @@ T0 = 1787270400  # 2026-08-21 00:00:00 UTC
 GAS_UNITS = 300_000            # 假设：gas 消耗量/次再平衡（swap~150k + mint~168k ≈ 320k，取 300k）
 GAS_PRICE_GWEI = {'bsc': 3.0, 'eth': 10.0}   # 假设：链 gas 均值常数（方案 2）
 NATIVE_USD = {'bsc': 694.92, 'eth': 2506.0}  # 实测：ETH/BNB 市价 2026-08-30（仅折 USD）
-SLIPPAGE_BPS = 0.001           # 假设：滑点 10 bps
+SLIPPAGE_BPS_BUCKET = {'<50%': 0.001, '50-100%': 0.002, '100-200%': 0.0035, '>=200%': 0.005}
+SLIPPAGE_BPS_FALLBACK = 0.003  # 兜底：无 sigma_bucket 用保守 30bps
+# 滑点按池波动率分档（2026-09-02 返工清单第14项）：高波动币对真实滑点 20~50bps，
+# 原固定 10bps 低估 2~5 倍。映射表：σ<50%→10bps(稳定币对不变)、50-100%→20bps、100-200%→35bps、≥200%→50bps。
 SWAP_FRACTION = 0.5            # 假设：再平衡 swap 名义 = 50% 仓位
 REF_CAPITAL = 100.0         # 假设：参考投入资本（gas 折算成分数用）
 TVL_MIN = 50_000.0             # 假设：绝对 TVL 过滤阈值（46 号建议③）
@@ -62,6 +65,7 @@ SHRINK_THRESHOLD = 8640        # spec Step8：低 bar 门槛（30 天 × 288 = 8
 BASE = '/root/.openclaw/workspace/crypto-dashboard'
 L5_CSV = f'{BASE}/data/p3_level5_exit_freq_560.csv'
 L3_CSV = f'{BASE}/data/p3_level3_il_560.csv'
+L4_CSV = f'{BASE}/data/p3_level4_fee_560_v2.csv'
 PARAMS_CSV = f'{BASE}/data/p3_level3b_kou_garch_params_560.csv'
 KAPPA_CSV = f'{BASE}/data/p3_level3b_kou_garch_kappa_560.csv'
 OUT_CSV = f'{BASE}/data/p3_level6_cost_net_560.csv'
@@ -90,13 +94,27 @@ def gas_price_gwei(chain):
 def native_usd(chain):
     return NATIVE_USD.get(chain, np.nan)
 
+def slippage_bps(sigma_bucket):
+    return SLIPPAGE_BPS_BUCKET.get(sigma_bucket, SLIPPAGE_BPS_FALLBACK)
+
+
+# ε(Δ) 资本效率（= 第 4 关 epsilon_v3 / g7 EPS），g6 只用 Δ=1% 固定带
+def epsilon(d):
+    pa, pb = 1.0 - d, 1.0 + d
+    denom = 2.0 - 1.0 / math.sqrt(pb) - math.sqrt(pa)
+    return 2.0 / denom if denom > 0 else np.nan
+
+
+EPS_D1 = epsilon(0.01)
+
 
 def load():
     l5 = list(csv.DictReader(open(L5_CSV)))
     l3 = {(r['chain'], r['address']): r for r in csv.DictReader(open(L3_CSV))}
+    l4 = {(r['chain'], r['address']): r for r in csv.DictReader(open(L4_CSV))}
     params = {r['address']: r for r in csv.DictReader(open(PARAMS_CSV))}
     kappa = {r['address']: r for r in csv.DictReader(open(KAPPA_CSV))}
-    return l5, l3, params, kappa
+    return l5, l3, l4, params, kappa
 
 
 def build_sigma0_ref(params_by_addr, l5map_by_addr):
@@ -129,10 +147,11 @@ def sigma0_used(pr, sigma_bucket, s0_ref):
     return s0
 
 
-def compute_row(r, l3row, prow, krow, sigma_bucket, s0_ref):
+def compute_row(r, r4, l3row, prow, krow, sigma_bucket, s0_ref):
     chain = r['chain']
-    fee_ceil = fin(r.get('fee_ceil_daily_d1'))
-    fee_sat = fin(r.get('fee_sat_days_d1'))
+    # fee 口径修正（2026-09-02 返工清单第 5 项）：去掉 pin_daily 双重占用，统一用固定带 pin_30d，与 g7 一致
+    y_full = fin(r4.get('y_full_daily')) if r4 else np.nan
+    pin_30d_d1 = fin(r.get('pin_30d_d1'))
     e_il_1d = fin(r.get('E_il_1d'))
     # σ0 口径：E_il_30d 用 gbm_e_il(σ0, 30/365, 1%) 闭式重算（不再读 L5 sigma_used 口径）
     sigma0_ann = fin(prow.get('sigma0_annual')) if prow else np.nan
@@ -151,7 +170,8 @@ def compute_row(r, l3row, prow, krow, sigma_bucket, s0_ref):
     il_cal_mult = calib_factor if np.isfinite(calib_factor) else IL_FALLBACK
 
     # 各项成本（fraction）
-    fee_income_30d = fee_sat * fee_ceil if (np.isfinite(fee_sat) and np.isfinite(fee_ceil)) else np.nan
+    # fee(Δ=1%) = y_full × ε(1%) × pin_30d × 30（任务书唯一定义，单一固定带占用，30 天）
+    fee_income_30d = y_full * EPS_D1 * pin_30d_d1 * 30.0 if (np.isfinite(y_full) and np.isfinite(pin_30d_d1)) else np.nan
     il_30d_cal = e_il_30d * il_cal_mult if np.isfinite(e_il_30d) else np.nan
 
     gpg = gas_price_gwei(chain)
@@ -159,7 +179,8 @@ def compute_row(r, l3row, prow, krow, sigma_bucket, s0_ref):
     gas_per_rebal_usd = GAS_UNITS * gpg * 1e-9 * nusd if (np.isfinite(gpg) and np.isfinite(nusd)) else np.nan
     gas_30d_usd = n_exit * gas_per_rebal_usd if (np.isfinite(n_exit) and np.isfinite(gas_per_rebal_usd)) else np.nan
     gas_30d_frac = gas_30d_usd / REF_CAPITAL if np.isfinite(gas_30d_usd) else np.nan
-    slippage_30d_frac = n_exit * SWAP_FRACTION * SLIPPAGE_BPS if np.isfinite(n_exit) else np.nan
+    slip_bps = slippage_bps(sigma_bucket)
+    slippage_30d_frac = n_exit * SWAP_FRACTION * slip_bps if np.isfinite(n_exit) else np.nan
 
     net_30d = np.nan
     net_30d_gbm = np.nan
@@ -187,7 +208,7 @@ def compute_row(r, l3row, prow, krow, sigma_bucket, s0_ref):
         sigma0_annual=sigma0_ann, sigma0_used=sigma0, kappa_diffusion=kappa,
         gas_price_gwei=gpg, gas_per_rebal_usd=gas_per_rebal_usd,
         gas_30d_usd=gas_30d_usd, gas_30d_frac=gas_30d_frac,
-        slippage_30d_frac=slippage_30d_frac,
+        slippage_30d_frac=slippage_30d_frac, slippage_bps_used=slip_bps,
         net_30d=net_30d, net_30d_gbm=net_30d_gbm, net_30d_no_gas=net_30d_no_gas,
         gas_share_of_fee=gas_share_of_fee, breakeven_capital=breakeven_capital,
         tvl_used=tvl_used, tvl_src=tvl_src, tvl_filter_pass=tvl_filter_pass,
@@ -205,7 +226,7 @@ FIELDNAMES = [
     'il_fallback', 'il_30d_cal',
     'n_exit_30d_d1', 'exit_rate_d1',
     'gas_price_gwei', 'gas_per_rebal_usd', 'gas_30d_usd', 'gas_30d_frac',
-    'slippage_30d_frac', 'net_30d', 'net_30d_gbm', 'net_30d_no_gas',
+    'slippage_30d_frac', 'slippage_bps_used', 'net_30d', 'net_30d_gbm', 'net_30d_no_gas',
     'gas_share_of_fee', 'breakeven_capital', 'cost_chain_ok',
 ]
 
@@ -216,7 +237,7 @@ def fmt(v):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    l5, l3map, params, kappa = load()
+    l5, l3map, l4map, params, kappa = load()
     if limit:
         l5 = l5[:limit]
 
@@ -227,7 +248,7 @@ def main():
     for r in l5:
         key = (r['chain'], r['address'])
         addr = r['address']
-        c = compute_row(r, l3map.get(key), params.get(addr), kappa.get(addr),
+        c = compute_row(r, l4map.get(key), l3map.get(key), params.get(addr), kappa.get(addr),
                         r.get('sigma_bucket', ''), s0_ref)
         rec = {k: r.get(k, '') for k in ['chain', 'address', 'protocol', 'method', 'method_used',
                                           'degraded_flag', 'sigma_final', 'sigma_pct', 'sigma_bucket',
@@ -293,13 +314,16 @@ def _summary(out):
             'gas_units_per_rebalance': GAS_UNITS,
             'gas_price_gwei': GAS_PRICE_GWEI,
             'native_usd': NATIVE_USD,
-            'slippage_bps': SLIPPAGE_BPS, 'swap_fraction': SWAP_FRACTION,
+            'slippage_bps_bucket': SLIPPAGE_BPS_BUCKET, 'slippage_bps_fallback': SLIPPAGE_BPS_FALLBACK,
+            'slippage_assumption': '按 sigma_bucket 分档：σ<50%→10bps、50-100%→20bps、100-200%→35bps、≥200%→50bps（高波动币对真实滑点20~50bps，返工清单第14项）',
+            'swap_fraction': SWAP_FRACTION,
             'reference_capital_usd': REF_CAPITAL, 'tvl_min_usd': TVL_MIN,
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
             'sigma_caliber': 'sigma0（5m 去跳连续扩散波动率，参数表 sigma0_annual）',
             'calib_source': 'kappa_diffusion（纯跳跃 κ，Δ=1%、t=30d，clip[1.0,3.0]）',
             'sigma0_shrinkage': 'spec Step8：低 bar 池(n_obs_bars<8640) σ0 向同 sigma_bucket OK 池中位收缩，w=n_obs_bars/8640',
             'scheme': '方案2（链gas均值常数+标注假设，量级估算）',
+            'fee_formula': 'fee_income_30d = y_full × ε(1%) × pin_30d_d1 × 30（单一固定带 pin_30d，2026-09-02 修正双重占用）',
         },
         'n_total': len(out),
         'n_cost_chain_ok': sum(1 for r in out if r.get('cost_chain_ok') == 1),

@@ -44,7 +44,9 @@ T0 = 1787270400
 GAS_UNITS = 300_000
 GAS_PRICE_GWEI = {'bsc': 3.0, 'eth': 10.0}
 NATIVE_USD = {'bsc': 694.92, 'eth': 2506.0}
-SLIPPAGE_BPS = 0.001
+SLIPPAGE_BPS_BUCKET = {'<50%': 0.001, '50-100%': 0.002, '100-200%': 0.0035, '>=200%': 0.005}
+SLIPPAGE_BPS_FALLBACK = 0.003  # 兜底：无 sigma_bucket 用保守 30bps
+# 滑点按池波动率分档（2026-09-02 返工清单第14项，与 g6 一致）
 SWAP_FRACTION = 0.5
 REF_CAPITAL = 100.0
 IL_FALLBACK = 1.13
@@ -117,6 +119,9 @@ def gas_price_gwei(chain):
 def native_usd(chain):
     return NATIVE_USD.get(chain, np.nan)
 
+def slippage_bps(sigma_bucket):
+    return SLIPPAGE_BPS_BUCKET.get(sigma_bucket, SLIPPAGE_BPS_FALLBACK)
+
 
 def load():
     l6 = list(csv.DictReader(open(L6_CSV)))
@@ -147,6 +152,10 @@ def compute_row(r6, r4, rx):
     nusd = native_usd(chain)
     gas_per_rebal_usd = GAS_UNITS * gpg * 1e-9 * nusd if (np.isfinite(gpg) and np.isfinite(nusd)) else np.nan
 
+    # 滑点分档：沿用 g6 的 sigma_bucket（L6 单一来源）
+    sigma_bucket = r6.get('sigma_bucket', '')
+    slip_bps = slippage_bps(sigma_bucket)
+
     # y_full（第 4 关全区间日费率）+ pin_30d（第 5 关 set-and-forget 占用，本关扩展 4 档）
     y_full = fin(r4.get('y_full_daily')) if r4 else np.nan
 
@@ -161,7 +170,7 @@ def compute_row(r6, r4, rx):
         fee = EPS[k] * CAPTURE[d] * y_full * pin * 30.0 if (np.isfinite(y_full) and np.isfinite(pin)) else np.nan
         il = e * il_cal_mult if np.isfinite(e) else np.nan
         gas = nx * gas_per_rebal_usd / REF_CAPITAL if (np.isfinite(nx) and np.isfinite(gas_per_rebal_usd)) else np.nan
-        slp = nx * SWAP_FRACTION * SLIPPAGE_BPS if np.isfinite(nx) else np.nan
+        slp = nx * SWAP_FRACTION * slip_bps if np.isfinite(nx) else np.nan
 
         rec[f'fee_{k}'] = fee
         rec[f'il_{k}'] = il
@@ -191,6 +200,7 @@ def compute_row(r6, r4, rx):
     rec['calib_factor'] = calib
     rec['il_fallback'] = il_fallback
     rec['gas_per_rebal_usd'] = gas_per_rebal_usd
+    rec['slippage_bps_used'] = slip_bps
     return rec
 
 
@@ -198,7 +208,7 @@ FIELDNAMES = ['chain', 'address', 'protocol', 'method_used', 'degraded_flag',
               'sigma_final', 'sigma_pct', 'sigma_bucket', 'is_main', 'is_stable',
               'tvl_anomaly_flag', 'y_full_daily', 'calib_factor', 'il_fallback',
               'gas_per_rebal_usd', 'n_delta_ok', 'chain_ok',
-              'optimal_delta', 'optimal_delta_pct', 'optimal_net']
+              'optimal_delta', 'optimal_delta_pct', 'optimal_net', 'slippage_bps_used']
 
 
 def fmt(v):
@@ -292,7 +302,9 @@ def _summary(out):
         'deltas': [dict(label=k, value=d) for k, d in DELTAS],
         'params': {
             'gas_units_per_rebalance': GAS_UNITS, 'gas_price_gwei': GAS_PRICE_GWEI,
-            'native_usd': NATIVE_USD, 'slippage_bps': SLIPPAGE_BPS,
+            'native_usd': NATIVE_USD, 'slippage_bps_bucket': SLIPPAGE_BPS_BUCKET,
+            'slippage_bps_fallback': SLIPPAGE_BPS_FALLBACK,
+            'slippage_assumption': '按 sigma_bucket 分档：σ<50%→10bps、50-100%→20bps、100-200%→35bps、≥200%→50bps（与 g6 一致，返工清单第14项）',
             'swap_fraction': SWAP_FRACTION, 'reference_capital_usd': REF_CAPITAL,
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
             'il_calib_assumption': 'calib_factor = 纯跳跃 κ（Δ=1% 口径，σ0 口径），跨 Δ 常数外推（55 号假设）',
