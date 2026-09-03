@@ -43,7 +43,7 @@ T0 = 1787270400
 # ---- 成本参数（沿用第 6 关，与 51/53 号一致）----
 GAS_UNITS = 300_000
 GAS_PRICE_GWEI = {'bsc': 3.0, 'eth': 10.0}
-NATIVE_USD = {'bsc': 694.92, 'eth': 2506.0}
+NATIVE_USD = {'bsc': 654.25, 'eth': 2326.71}  # 实测：ETH/BNB T0 时点价 2026-08-21 00:00 UTC（仅折 USD）
 SLIPPAGE_BPS_BUCKET = {'<50%': 0.001, '50-100%': 0.002, '100-200%': 0.0035, '>=200%': 0.005}
 SLIPPAGE_BPS_FALLBACK = 0.003  # 兜底：无 sigma_bucket 用保守 30bps
 # 滑点按池波动率分档（2026-09-02 返工清单第14项，与 g6 一致）
