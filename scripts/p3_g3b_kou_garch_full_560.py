@@ -80,7 +80,7 @@ def load_pool_list(limit=None, test=False):
 def load_5m_close(con, address):
     """按 address 拉 5m close（截到 T0），升序，返回 numpy close（过滤 sentinel）。"""
     df = pd.read_sql_query(
-        'SELECT close FROM pool_5m WHERE address=? AND timestamp<=? ORDER BY timestamp ASC',
+        'SELECT close FROM pool_5m WHERE address=? AND timestamp<? ORDER BY timestamp ASC',
         con, params=(address, T0))
     if len(df) == 0:
         return np.array([], dtype=float)

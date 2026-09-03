@@ -14,7 +14,7 @@ P3 第 7 关「最优 Δ 决策函数」560 池（2026-08-31，σ0 端到端返�
   gas(Δ)      = n_exit_30d(Δ) × gas_per_rebal_usd / $10,000
   slippage(Δ) = n_exit_30d(Δ) × 0.5 × 10bps
   net(Δ)      = fee(Δ) − IL(Δ) − gas(Δ) − slippage(Δ)
-最优 Δ = argmax net(Δ) over {0.5%,1%,2%,5%}（净收益最大；平局取更宽 Δ）。
+最优 Δ = argmax net(Δ) over {0.5%,1%,2%,5%}（净收益最大；平局取更窄 Δ（实测无精确平局，仅注释对齐））。
 
 【2026-09-02 返工：σ 口径切换】见 P3返工_IL跳跃_σ口径与κ接回建议.md
   - IL 基线 σ 从 sigma_used（sigma_final，30m/日线 despike）切到 σ0（5m 去跳）。
@@ -23,9 +23,9 @@ P3 第 7 关「最优 Δ 决策函数」560 池（2026-08-31，σ0 端到端返�
   - 4 档 E_gbm_30d[Δ]（0.5/1/2/5%）全用 σ0 闭式 gbm_e_il 重算（不再读 L3 的 sigma_used 口径）。
   - calib_factor 仍从 L6 读（现已是纯跳跃 κ = clip(kappa_diffusion, 1.0, 3.0)）。
 
-防未来函数：不重取数，只 join 上游 CSV（均 ≤T0）；5% 档的 IL 用第 3 关
+防未来函数：不重取数，只 join 上游 CSV（均 <T0）；5% 档的 IL 用第 3 关
 gbm_e_il 闭式补算、5% 档出界频率由 p3_g7_exit_all_deltas_560.py 复用第 5 关
-脚本读同一 ≤T0 数据库生成。gas 沿用第 6 关常数。
+脚本读同一 <T0 数据库生成。gas 沿用第 6 关常数。
 
 产出：
   - data/p3_level7_optimal_delta_560.csv
@@ -186,7 +186,7 @@ def compute_row(r6, r4, rx):
     rec['n_delta_ok'] = len(nets)
     rec['chain_ok'] = 1 if len(nets) == len(DELTAS) else 0
     if nets:
-        nets.sort(key=lambda t: (t[0], -t[2]))  # net 最大优先，平局取更宽 Δ
+        nets.sort(key=lambda t: (t[0], -t[2]))  # net 最大优先，平局取更窄 Δ（实测无精确平局，仅注释对齐）
         rec['optimal_delta'] = nets[-1][1]
         rec['optimal_delta_pct'] = nets[-1][2] * 100.0
         rec['optimal_net'] = nets[-1][0]

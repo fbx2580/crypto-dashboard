@@ -52,11 +52,11 @@ tot5 = 0; bad5 = 0; totd = 0; badd = 0
 for r in cands:
     addr = r['address'].lower()
     if addr != CROSS:
-        for (t, c) in db5.execute('SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=?', (r['chain'], addr, T0)):
+        for (t, c) in db5.execute('SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<?', (r['chain'], addr, T0)):
             tot5 += 1
             if c is None or not (LO < c < HI) or not math.isfinite(c):
                 bad5 += 1
-    for (d, c) in dbd.execute('SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=?', (r['chain'], addr, T0)):
+    for (d, c) in dbd.execute('SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<?', (r['chain'], addr, T0)):
         totd += 1
         if c is None or not (LO < c < HI) or not math.isfinite(c):
             badd += 1

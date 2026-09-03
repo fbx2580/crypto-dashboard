@@ -42,7 +42,7 @@ POOLS = [
 def load_5m_close(addr):
     con = sqlite3.connect(DB5)
     df = pd.read_sql_query(
-        'SELECT close FROM pool_5m WHERE address=? AND timestamp<=? ORDER BY timestamp ASC',
+        'SELECT close FROM pool_5m WHERE address=? AND timestamp<? ORDER BY timestamp ASC',
         con, params=(addr, T0))
     con.close()
     c = df['close'].to_numpy(dtype=float)

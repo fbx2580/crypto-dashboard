@@ -16,8 +16,8 @@ P3 第 4 关「fee 建模」— 560 池全量重跑（2026-08-30）
     * 经济口径（fee 随时间线性累计）：        net_acc_ceil_t = t × fee_ceil_daily − E[IL]_t
 - E[IL] 来自第 3 关 data/p3_level3_il_560.csv（E_gbm_1d/7d/30d，Δ=1%；d05/d2 为 Δ=0.5%/2%）。
   Δ=5% 无第 3 关列 → 用与第 3 关完全一致的 GBM 闭式现算。
-- 防未来函数：日线 date <= T0 = 1787270400（2026-08-21 00:00 UTC，用 ≤ 该日）；
-  5m 固定带同样 timestamp <= T0。
+- 防未来函数：日线 date < T0 = 1787270400（2026-08-21 00:00 UTC，用 < 该日）；
+  5m 固定带同样 timestamp < T0。
 
 方案（最多 2 个）：
 - 方案 A（主）：fees_usd 实际手续费 → y_full = median(fees/tvl)。
@@ -106,16 +106,16 @@ def compute_pin_fixed(chain, addr, method, c5m, rd):
     带内 bar 占比。5m 精确（method!='daily' 且最近 30 天 5m bar>=500），否则日线降级。
     返回 dict：pin_method_used / pin_ok / pin_bar_count_30d / pin_30d_{d05,d1,d2,d5}。"""
     cnt = c5m.execute(
-        'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? AND timestamp>=?',
+        'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<? AND timestamp>=?',
         (chain, addr, T0, T0 - WIN)).fetchone()[0]
     use_5m = (method != 'daily') and (cnt >= MIN_BARS_30D)
     if use_5m:
         rows = c5m.execute(
-            'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp',
+            'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<? ORDER BY timestamp',
             (chain, addr, T0)).fetchall()
     else:
         rows = rd.execute(
-            'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date',
+            'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<? ORDER BY date',
             (chain, addr, T0)).fetchall()
         rows = [(d, c) for d, c in rows if c is not None and np.isfinite(c) and c > 0]
     res = {'pin_method_used': ('5m' if use_5m else ('daily' if rows else 'none')),
@@ -150,10 +150,10 @@ def med(x):
 
 
 def load_daily(con, chain, addr):
-    """拉单池日线（date<=T0），升序。返回 DataFrame。"""
+    """拉单池日线（date<T0），升序。返回 DataFrame。"""
     df = pd.read_sql_query(
         'SELECT date, volume_usd, fees_usd, tvl_usd, close FROM pool_daily '
-        'WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date ASC',
+        'WHERE chain=? AND canonical_address=? AND date<? ORDER BY date ASC',
         con, params=(chain, addr, T0))
     return df
 
@@ -253,7 +253,7 @@ def main():
     c5m = sqlite3.connect(f'file:{DB_5M}?mode=ro', uri=True)
 
     print("=" * 100)
-    print(f"P3 第4关 fee 建模 — 560 池（本次跑 {n_pools} 池，日线+5m固定带 p_in，date<=T0={T0}）")
+    print(f"P3 第4关 fee 建模 — 560 池（本次跑 {n_pools} 池，日线+5m固定带 p_in，date<T0={T0}）")
     print("=" * 100)
     print("ε(Δ): " + ", ".join(f"±{d*100:.1f}%→{epsilon_v3(d):.1f}" for d in DELTAS))
 

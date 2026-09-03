@@ -7,7 +7,7 @@ P3 第 2 关「σ 建模」— 560 池全量重跑（2026-08-30）
 - 样本：layer2_candidates.csv（chain+address，560 行 / 559 唯一地址）
 - 5m 源：pool_5m_birdeye.db.pool_5m（timestamp/close），截到 T0=2026-08-21 00:00 UTC
 - 日线源：research.db.pool_daily（date/close），截到 T0
-- 防未来函数：所有序列 timestamp/date <= T0
+- 防未来函数：所有序列 timestamp/date < T0
 - 哨兵过滤：close ∈ (1e-30, 1e25) 之外剔除 + 非有限剔除
 - 主口径 σ_扩散：5m→30m 重采样(取 last) → r_30m → 滚动 1 日稳健 σ(1.4826×MAD, 阈值 |r|>6σ) 剔跳针 → std×√17520
 - 交叉验证：5m bipower variation σ = √(BPV/n)×√105120（跳稳健上界）
@@ -190,7 +190,7 @@ def compute_5m(ts, close):
 
 def compute_daily(dbd, chain, addr):
     drows = dbd.execute(
-        'SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date ASC',
+        'SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<? ORDER BY date ASC',
         (chain, addr, T0)).fetchall()
     ts = [x[0] for x in drows]
     close = [x[1] for x in drows]
@@ -242,7 +242,7 @@ def main():
         v5 = None; n_bad_5m = 0; bar_count_5m = 0
         if not cross:
             hrows = db5.execute(
-                'SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp ASC',
+                'SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<? ORDER BY timestamp ASC',
                 (chain, addr, T0)).fetchall()
             ts5 = [x[0] for x in hrows]
             cl5 = [x[1] for x in hrows]

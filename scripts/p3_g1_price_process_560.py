@@ -7,7 +7,7 @@ P3 第 1 关「价格过程选型」— 560 池全量重跑（2026-08-30）
 - 样本：layer2_candidates.csv（chain+address，560 行 / 559 唯一地址）
 - 细粒度源（跳跃/厚尾/ARCH 主判）：pool_5m_birdeye.db.pool_5m（timestamp/open/high/low/close）
 - 长周期源（regime 分档）：research.db.pool_daily（date/close/…，canonical_address）
-- 防未来函数：所有序列截到 T0 = 1787270400 = 2026-08-21 00:00 UTC（<= T0 含当日 bar，与历史一致）
+- 防未来函数：所有序列截到 T0 = 1787270400 = 2026-08-21 00:00 UTC（< T0 严格截到 T0 之前，不含 T0 当日 bar，防未来函数）
 - 收益：r_t = ln(P_t/P_{t-1})，close 哨兵过滤 (1e-30, 1e25) 之外剔除 + NULL
 - 跳跃：Barndorff-Nielsen & Shephard 双幂次变差，jump_ratio=(RV-BV)/RV + Z
 - 厚尾：超额峰度 + Jarque-Bera
@@ -184,7 +184,7 @@ def main():
         chain = r['chain']; addr = r['address'].lower(); proto = r['protocol']
         # ---------- 日线（560 全量，regime 主源 + 交叉验证跳跃） ----------
         drows = dbd.execute(
-            'SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date ASC',
+            'SELECT date,close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<? ORDER BY date ASC',
             (chain, addr, T0)).fetchall()
         d_closes = [x[1] for x in drows]
         dd, d_lr, d_nbad = diagnose(d_closes, 365)
@@ -203,7 +203,7 @@ def main():
         v5 = None; bar_count_5m = 0; n_bad_5m = 0
         if not cross:
             hrows = db5.execute(
-                'SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp ASC',
+                'SELECT timestamp,close FROM pool_5m WHERE chain=? AND address=? AND timestamp<? ORDER BY timestamp ASC',
                 (chain, addr, T0)).fetchall()
             h_closes = [x[1] for x in hrows]
             bar_count_5m = len(h_closes)

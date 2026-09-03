@@ -7,7 +7,7 @@ P3 第 5 关「出界频率建模」560 池（2026-08-30）
 fee 饱和「~2.5 天」拍脑袋估计换成每池实测「固定带占用时间 ×30 天」。
 三个量（唯一定义，见 47 号范围清单）：
   1. 首次出界时间 FPT：入场价 P0=close(t0)，首个 close 出界 [P0(1±Δ)] 的耗时（天）。
-     滚动：每自然日采样 1 个入场点，全历史 timestamp<=T0；只统计已完成出界，
+     滚动：每自然日采样 1 个入场点，全历史 timestamp<T0；只统计已完成出界，
      右删失单独报 censor_rate。
   2. 区间占用时间占比 p_in_30d：固定 30 天窗口 [T0-30d, T0]，入场价=窗口首 bar close，
      带固定 [P0(1±Δ), P0(1+Δ)] 全程不动（set-and-forget）。p_in = 带内 bar 占比。
@@ -18,7 +18,7 @@ fee 饱和「~2.5 天」拍脑袋估计换成每池实测「固定带占用时�
   - 方案 1（5m 精确）：method != 'daily' 且最近 30 天 5m bar >= 500。
   - 方案 2（日线降级）：其余（method=daily 或最近 30 天 5m 稀疏）。
 
-防未来函数：所有序列 timestamp<=T0 / date<=T0，T0=1787270400（2026-08-21 00:00 UTC）。
+防未来函数：所有序列 timestamp<T0 / date<T0，T0=1787270400（2026-08-21 00:00 UTC）。
 
 产出：
   - data/p3_level5_exit_freq_560.csv
@@ -99,7 +99,7 @@ def s_bucket(s):
 def compute_5m(chain, addr, c5m):
     """返回 dict 或 None（无数据）。"""
     rows = c5m.execute(
-        'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp',
+        'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<? ORDER BY timestamp',
         (chain, addr, T0)).fetchall()
     if not rows:
         return None
@@ -170,7 +170,7 @@ def compute_5m(chain, addr, c5m):
 def compute_daily(chain, addr, rd):
     """日线降级（方案 2）。date 为 epoch 秒（UTC 午夜）。"""
     rows = rd.execute(
-        'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date',
+        'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<? ORDER BY date',
         (chain, addr, T0)).fetchall()
     rows = [(d, c) for d, c in rows if c is not None and np.isfinite(c) and c > 0]
     if len(rows) < 2:
@@ -228,7 +228,7 @@ def compute_daily(chain, addr, rd):
 
 def tvl_median_30d(chain, addr, rd):
     rows = rd.execute(
-        'SELECT tvl_usd FROM pool_daily WHERE chain=? AND canonical_address=? AND date>=? AND date<=?',
+        'SELECT tvl_usd FROM pool_daily WHERE chain=? AND canonical_address=? AND date>=? AND date<?',
         (chain, addr, T0 - WIN, T0)).fetchall()
     vals = [r[0] for r in rows if r[0] is not None and np.isfinite(r[0]) and r[0] > 0]
     return float(np.median(vals)) if vals else np.nan
@@ -257,7 +257,7 @@ def main():
         chain, addr = p['chain'], p['address']
         # 方案判定：先看 5m 最近 30 天 bar 数
         cnt = c5m.execute(
-            'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? AND timestamp>=?',
+            'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<? AND timestamp>=?',
             (chain, addr, T0, T0 - WIN)).fetchone()[0]
         use_5m = (p['method'] != 'daily') and (cnt >= MIN_BARS_30D)
         if use_5m:

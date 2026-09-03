@@ -11,7 +11,7 @@ P3 第 7 关前置「出界频率 4 档 Δ 网格」560 池（2026-08-31）
   - fee_sat_days_{k}：pin_30d × 30
 （第 5 关只对主 Δ=1% 算了 n_exit/fee_sat/exit_rate，本关对 4 档全算，喂第 7 关 gas/slippage 重算。）
 
-防未来函数：所有序列 timestamp<=T0 / date<=T0，T0=1787270400；读同一 ≤T0 数据库，不重取数。
+防未来函数：所有序列 timestamp<T0 / date<T0，T0=1787270400；读同一 <T0 数据库，不重取数。
 
 方案（与第 5 关一致，最多 2 个）：
   - 方案 1（5m 精确）：method != 'daily' 且最近 30 天 5m bar >= 500。
@@ -63,11 +63,11 @@ def compute(chain, addr, use_5m, c5m, rd):
     """对 4 档 Δ 算 pin_30d / n_exit_30d / exit_rate / fee_sat_days。返回 dict 或 None。"""
     if use_5m:
         rows = c5m.execute(
-            'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? ORDER BY timestamp',
+            'SELECT timestamp, close FROM pool_5m WHERE chain=? AND address=? AND timestamp<? ORDER BY timestamp',
             (chain, addr, T0)).fetchall()
     else:
         rows = rd.execute(
-            'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<=? ORDER BY date',
+            'SELECT date, close FROM pool_daily WHERE chain=? AND canonical_address=? AND date<? ORDER BY date',
             (chain, addr, T0)).fetchall()
         rows = [(d, c) for d, c in rows if c is not None and np.isfinite(c) and c > 0]
     if not rows:
@@ -117,7 +117,7 @@ def main():
     for idx, p in enumerate(pools):
         chain, addr = p['chain'], p['address']
         cnt = c5m.execute(
-            'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<=? AND timestamp>=?',
+            'SELECT COUNT(*) FROM pool_5m WHERE chain=? AND address=? AND timestamp<? AND timestamp>=?',
             (chain, addr, T0, T0 - WIN)).fetchone()[0]
         use_5m = (p['method'] != 'daily') and (cnt >= MIN_BARS_30D)
         scheme = '5m' if use_5m else 'daily'
