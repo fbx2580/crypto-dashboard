@@ -34,6 +34,7 @@ OUT_JSON = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level4_fee_560_v2
 OUT_SHORT = '/root/.openclaw/workspace/crypto-dashboard/data/p3_level4_stable_pool_shortlist.csv'
 
 IL_ADJ = 1.26                      # GBM → 经验尾部（含跳针）上修 26%
+PCS_NET_FACTOR = 0.66              # 第12项返工：PancakeSwap V3 毛手续费→LP净手续费（CEO拍板方案① 打0.66折，仅作用 y_full_daily）
 F_LO = 1.0                         # 口径 A 下界：fee 不累计（=1 天）
 F_HI_30 = 2.5                      # 口径 A 上界：30d 饱和 ≈2.5 天（44 报告 5.1）
 ALPHA = math.log(F_HI_30) / math.log(30.0)   # f_A(t)=t^α，f(1)=1, f(30)=2.5
@@ -88,6 +89,12 @@ def main():
     out_rows = []
     for r in rows:
         rec = dict(r)  # 保留原列
+        # 第12项返工：PancakeSwap V3 的 feesUSD 是毛手续费（含~34%协议抽成），LP 实际到手66%
+        # 仅对 y_full_daily 打 0.66 折；fee_ceil/net_* 等派生列由 g6/g7 从 y_full_daily 重算，此处零改动
+        if str(r.get('protocol')) == 'pancakeswap-v3':
+            _yf = fin(r.get('y_full_daily'))
+            if np.isfinite(_yf):
+                rec['y_full_daily'] = _yf * PCS_NET_FACTOR
         fc = fin(r.get('fee_ceil_daily_d1'))
         e1 = fin(r.get('E_il_1d'))
         e7 = fin(r.get('E_il_7d'))
