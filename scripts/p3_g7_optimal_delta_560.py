@@ -209,7 +209,7 @@ def compute_row(r6, r4, rx):
         # 口径 A 被动持有：fee - IL（去 gas/滑点）
         rec['net_A'] = (fee_opt - il_opt) if (np.isfinite(fee_opt) and np.isfinite(il_opt)) else np.nan
         # 口径 B 出界即再平衡：满 30 天 fee + 每次换仓结算持有期 IL
-        fee_B = y_full * EPS[k] * 30.0 if np.isfinite(y_full) else np.nan
+        fee_B = y_full * EPS[k] * CAPTURE[d] * 30.0 if np.isfinite(y_full) else np.nan
         il_B = np.nan
         if np.isfinite(sigma0) and np.isfinite(nx_opt) and nx_opt > 0 and np.isfinite(il_cal_mult):
             il_B = nx_opt * gbm_e_il(sigma0, (30.0 / nx_opt) / 365.0, d) * il_cal_mult
@@ -333,11 +333,11 @@ def _summary(out):
             'il_fallback': IL_FALLBACK, 'calib_clip': list(CALIB_CLIP),
             'il_calib_assumption': 'calib_factor = 纯跳跃 κ（Δ=1% 口径，σ0 口径），跨 Δ 常数外推（55 号假设）',
             'sigma_caliber': 'sigma0_used（5m 去跳，含 spec Step8 低 bar shrinkage），读自 L6 单一来源',
-            'fee_formula': 'fee(Δ) = y_full × ε(Δ) × pin_30d(Δ) × 30（任务书唯一定义，单一占用；修正第6关 fee_sat_days×fee_ceil_daily 的双重占用）',
+            'fee_formula': 'fee(Δ) = y_full × ε(Δ) × CAPTURE[Δ] × pin_30d(Δ) × 30（任务书唯一定义，单一占用；修正第6关 fee_sat_days×fee_ceil_daily 的双重占用）',
             'epsilon': {k: EPS[k] for k, _ in DELTAS},
             'capture_discount': {k: CAPTURE[d] for k, d in DELTAS},
             'net_A_formula': '被动持有口径A（最优Δ上）：net_A = fee(Δ) - il(Δ)，去 gas/滑点',
-            'net_B_formula': '出界即再平衡口径B（最优Δ上）：fee_B = y_full × ε(Δ) × 30（满30天）；IL_B = n_exit(Δ) × gbm_e_il(σ0, (30/n_exit)/365, Δ) × calib_factor；gas_B=gas(Δ)；slippage_B=slippage(Δ)；net_B = fee_B - IL_B - gas_B - slippage_B',
+            'net_B_formula': '出界即再平衡口径B（最优Δ上）：fee_B = y_full × ε(Δ) × CAPTURE[Δ] × 30（满30天）；IL_B = n_exit(Δ) × gbm_e_il(σ0, (30/n_exit)/365, Δ) × calib_factor；gas_B=gas(Δ)；slippage_B=slippage(Δ)；net_B = fee_B - IL_B - gas_B - slippage_B',
             'net_30d_note': 'net(Δ)=fee(Δ)-il(Δ)-gas(Δ)-slippage(Δ) 为旧混搭口径，仅用于选最优 Δ、作对照；A/B 为自洽口径',
         },
         'n_total': len(out),

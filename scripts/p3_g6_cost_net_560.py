@@ -10,7 +10,7 @@ P3 第 6 关「成本建模」560 池（2026-08-30，σ0 端到端返工 2026-09
 唯一定义见 50 号范围清单，本脚本与之一一对应，不允许第二口径。
 
 成本项：
-  1. 手续费收入 fee_income_30d = y_full_daily × ε(1%) × pin_30d_d1 × 30 （实测，第4/5关；单一固定带 pin_30d 口径，与 g7 一致）
+  1. 手续费收入 fee_income_30d = y_full_daily × ε(1%) × CAPTURE[0.01] × pin_30d_d1 × 30 （实测，第4/5关；单一固定带 pin_30d 口径，与 g7 一致；含 ε 捕获率折扣 0.45）
   2. 无常损失   IL_30d_cal = E_il_30d * calib_factor，
      calib_factor = clip(kappa_diffusion, 1.0, 3.0) （纯跳跃 κ，Δ=1%、t=30d，σ0 口径）
   3. gas 费     gas_30d_frac = n_exit_30d * gas_cost_per_rebalance_usd / REF_CAPITAL
@@ -108,6 +108,10 @@ def epsilon(d):
 
 EPS_D1 = epsilon(0.01)
 
+# ε 捕获率折扣（返工第 1 批第 2 条：fee 按 Δ 档打折，模拟实际捕获不足；与 g7 一致）
+# g6 固定 Δ=1% 带 → 用 CAPTURE[0.01] = 0.45
+CAPTURE = {0.005: 0.18, 0.01: 0.45, 0.02: 0.63, 0.05: 1.00}
+
 
 def load():
     l5 = list(csv.DictReader(open(L5_CSV)))
@@ -172,7 +176,7 @@ def compute_row(r, r4, l3row, prow, krow, sigma_bucket, s0_ref):
 
     # 各项成本（fraction）
     # fee(Δ=1%) = y_full × ε(1%) × pin_30d × 30（任务书唯一定义，单一固定带占用，30 天）
-    fee_income_30d = y_full * EPS_D1 * pin_30d_d1 * 30.0 if (np.isfinite(y_full) and np.isfinite(pin_30d_d1)) else np.nan
+    fee_income_30d = y_full * EPS_D1 * CAPTURE[0.01] * pin_30d_d1 * 30.0 if (np.isfinite(y_full) and np.isfinite(pin_30d_d1)) else np.nan
     il_30d_cal = e_il_30d * il_cal_mult if np.isfinite(e_il_30d) else np.nan
 
     gpg = gas_price_gwei(chain)
@@ -192,7 +196,7 @@ def compute_row(r, r4, l3row, prow, krow, sigma_bucket, s0_ref):
     # 口径 A「被动持有」(set-and-forget 基准)：纯 fee - IL（去掉 gas 与滑点）
     net_A = (fee_income_30d - il_30d_cal) if (np.isfinite(fee_income_30d) and np.isfinite(il_30d_cal)) else np.nan
     # 口径 B「出界即再平衡」：满 30 天 fee（每次出界重新居中、价格始终在区间内）+ 每次换仓结算持有期 IL
-    fee_B = y_full * EPS_D1 * 30.0 if np.isfinite(y_full) else np.nan
+    fee_B = y_full * EPS_D1 * CAPTURE[0.01] * 30.0 if np.isfinite(y_full) else np.nan
     il_B = np.nan
     if np.isfinite(sigma0) and np.isfinite(n_exit) and n_exit > 0 and np.isfinite(il_cal_mult):
         il_B = n_exit * gbm_e_il(sigma0, (30.0 / n_exit) / 365.0, 0.01) * il_cal_mult
@@ -346,9 +350,11 @@ def _summary(out):
             'calib_source': 'kappa_diffusion（纯跳跃 κ，Δ=1%、t=30d，clip[1.0,3.0]）',
             'sigma0_shrinkage': 'spec Step8：低 bar 池(n_obs_bars<8640) σ0 向同 sigma_bucket OK 池中位收缩，w=n_obs_bars/8640',
             'scheme': '方案2（链gas均值常数+标注假设，量级估算）',
-            'fee_formula': 'fee_income_30d = y_full × ε(1%) × pin_30d_d1 × 30（单一固定带 pin_30d，2026-09-02 修正双重占用）',
+            'fee_formula': 'fee_income_30d = y_full × ε(1%) × CAPTURE[0.01] × pin_30d_d1 × 30（单一固定带 pin_30d，2026-09-02 修正双重占用；2026-09-03 补 ε 捕获率折扣 0.45）',
+            'capture_discount': CAPTURE,
+            'capture_note': '2026-09-03 返工第1批第2项补漏：g6 手续费收入补乘 ε 捕获率折扣（Δ=1% → 0.45），此前漏乘致 headline 虚高',
             'net_A_formula': '被动持有口径A：net_A = fee_income_30d - il_30d_cal（去 gas/滑点，set-and-forget 基准）',
-            'net_B_formula': '出界即再平衡口径B：fee_B = y_full × ε(1%) × 30（满30天）；IL_B = n_exit × gbm_e_il(σ0_used, (30/n_exit)/365, 1%) × calib_factor；gas_B=gas_30d_frac；slippage_B=slippage_30d_frac；net_B = fee_B - IL_B - gas_B - slippage_B',
+            'net_B_formula': '出界即再平衡口径B：fee_B = y_full × ε(1%) × CAPTURE[0.01] × 30（满30天）；IL_B = n_exit × gbm_e_il(σ0_used, (30/n_exit)/365, 1%) × calib_factor；gas_B=gas_30d_frac；slippage_B=slippage_30d_frac；net_B = fee_B - IL_B - gas_B - slippage_B',
             'net_30d_note': 'net_30d 为旧混搭口径（fee被动+gas/滑点再平衡），2026-09-02 返工第2批第4步起作废、仅作对照',
         },
         'n_total': len(out),
