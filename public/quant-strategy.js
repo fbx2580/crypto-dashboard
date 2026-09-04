@@ -1,5 +1,6 @@
-// quant-strategy.js — DeFi 内部「策略进程」子 tab
-// 自包含 IIFE（照抄 defi-pools.js 模式），fetch /api/quant/* 渲染文字表格。
+// quant-strategy.js — DeFi 内部「策略研究运营中台」子 tab
+// 自包含 IIFE，fetch /api/quant/{summary,progress,ops} 渲染「作战看板」。
+// v2：升级为多策略列表 + 策略一 5 块作战看板（盈亏大卡 / 进度条 / 今天该做什么 / 当前收益 / 缺点&改进方案）。
 (function () {
   'use strict';
 
@@ -21,135 +22,163 @@
     return parseFloat(v) > 0 ? 'quant-badge-pos' : 'quant-badge-neg';
   }
 
-  // 无符号百分比（占比类，0~100%）
-  function pctPlain(v) {
-    if (v == null || isNaN(v)) return '—';
-    return parseFloat(v).toFixed(2) + '%';
+  // ─── 区间结论：整段颜色判定 ───
+  // 全正 → green；全负 → red；跨零 → amber（未定）
+  function intervalTone(lo, hi) {
+    if (lo == null || hi == null || isNaN(lo) || isNaN(hi)) return 'neutral';
+    if (lo >= 0) return 'pos';
+    if (hi < 0) return 'neg';
+    return 'mix';
+  }
+  function intervalText(iv) {
+    if (!iv || !Array.isArray(iv) || iv.length < 2) return '—';
+    var lo = iv[0], hi = iv[1];
+    var sign = function (v) { return v >= 0 ? '+' : ''; };
+    return '[' + sign(lo) + lo + '%, ' + sign(hi) + hi + '%]';
   }
 
-  function table(headers, rows) {
-    var h = '<tr>' + headers.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr>';
-    var b = rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
-    }).join('');
-    return '<div class="quant-table-wrap"><table class="token-table defi-table quant-table">' +
-      '<thead>' + h + '</thead><tbody>' + b + '</tbody></table></div>';
-  }
+  // ─── 卡片渲染 ───
 
-  function renderProgress(p) {
-    var el = document.getElementById('quantProgress');
+  function renderPnl(summary) {
+    var el = document.getElementById('pnlBody');
     if (!el) return;
-    if (!p) { el.innerHTML = '<div class="quant-empty">进度数据加载失败</div>'; return; }
+    var c = (summary && summary.conclusion) || {};
+    var a = c.net_A_passive_hold;
+    var b = c.net_B_rebalance;
+    if (!a && !b) { el.innerHTML = '<div class="quant-empty">无盈亏结论数据</div>'; return; }
+
+    function chip(label, iv, note) {
+      var tone = intervalTone(iv && iv[0], iv && iv[1]);
+      var badge = tone === 'pos' ? '🟢 盈利' : (tone === 'neg' ? '🔴 亏损' : (tone === 'mix' ? '🟡 跨零未定' : '—'));
+      var cls = tone === 'pos' ? 'pnl-pos' : (tone === 'neg' ? 'pnl-neg' : (tone === 'mix' ? 'pnl-mix' : 'pnl-neutral'));
+      return '<div class="pnl-chip ' + cls + '">' +
+        '<div class="pnl-chip-label">' + esc(label) + '</div>' +
+        '<div class="pnl-chip-value">' + esc(intervalText(iv)) + '</div>' +
+        '<div class="pnl-chip-badge">' + badge + '</div>' +
+        (note ? '<div class="pnl-chip-note">' + esc(note) + '</div>' : '') +
+        '</div>';
+    }
+
+    el.innerHTML = '<div class="pnl-chips">' +
+      (a ? chip('net_A · 被动持有', a.interval_pct, a.note) : '') +
+      (b ? chip('net_B · 出界再平衡', b.interval_pct, b.note) : '') +
+      '</div>' +
+      '<div class="quant-note">区间呈现（禁单点），来源：节奏看板三关卡验收结论。</div>';
+  }
+
+  function renderProgress(progress) {
+    var el = document.getElementById('progressBody');
+    if (!el) return;
+    if (!progress) { el.innerHTML = '<div class="quant-empty">进度数据加载失败</div>'; return; }
 
     var head = '<div class="quant-status-line">' +
-      '<span class="quant-status-pill">当前 Phase：' + esc(p.currentPhaseShort || p.currentPhase || '—') + '</span>' +
-      '<span class="quant-status-pill">当前 Gate：' + esc(p.currentGateShort || p.currentGate || '—') + '</span>' +
+      '<span class="quant-status-pill">当前 Phase：' + esc(progress.currentPhaseShort || progress.currentPhase || '—') + '</span>' +
+      '<span class="quant-status-pill">当前 Gate：' + esc(progress.currentGateShort || progress.currentGate || '—') + '</span>' +
       '</div>';
-    if (p.fallback) {
+    if (progress.fallback) {
       head += '<div class="quant-note">⚠️ 看板解析失败，显示内置快照</div>';
     }
-    head += '<div class="quant-status-desc">' + esc(p.currentPhase || '') + '</div>';
-    head += '<div class="quant-status-desc">' + esc(p.currentGate || '') + '</div>';
 
-    var html = head;
+    // Phase 步进条：从 gates 表推导 Phase 状态
+    var gates = progress.gates || [];
+    var steps = [];
+    var phaseNames = { 'Phase 1': 'P1 立项', 'Phase 2': 'P2 数据', 'Phase 3': 'P3 数学', 'Phase 4': 'P4 验证', 'Phase 5': 'P5 生产' };
+    gates.forEach(function (g) {
+      var belong = g['属于'] || '';
+      var m = belong.match(/Phase\s*\d/);
+      if (!m) return;
+      var key = m[0];
+      var status = g['状态'] || '';
+      var state = 'locked';
+      if (/✅/.test(status)) state = 'done';
+      else if (/🔶|进行|有条件|暂缓/.test(status)) state = 'active';
+      else if (/🔒|未启动/.test(status)) state = 'locked';
+      else state = 'pending';
+      steps.push({ key: key, label: phaseNames[key] || key, state: state, status: status });
+    });
 
-    // Gate 状态表
-    var gates = p.gates || [];
-    if (gates.length) {
-      html += '<div class="quant-section-title">🚪 Gate 状态</div>';
-      html += table(['Gate', '属于', '状态'], gates.map(function (g) {
-        return [esc(g.Gate), esc(g['属于']), esc(g['状态'])];
-      }));
+    var stepper = '';
+    if (steps.length) {
+      stepper = '<div class="progress-stepper">';
+      steps.forEach(function (s, i) {
+        var dot = s.state === 'done' ? '✓' : (s.state === 'active' ? '●' : '○');
+        stepper += '<div class="stepper-step ' + s.state + '">' +
+          '<span class="stepper-dot">' + dot + '</span>' +
+          '<span class="stepper-label">' + esc(s.label) + '</span>' +
+          '</div>';
+        if (i < steps.length - 1) stepper += '<div class="stepper-line ' + s.state + '"></div>';
+      });
+      stepper += '</div>';
+      stepper += '<div class="quant-status-desc">' + esc(progress.currentPhase || '') + '</div>';
+      stepper += '<div class="quant-status-desc">' + esc(progress.currentGate || '') + '</div>';
     }
 
-    // P3 各关状态表
-    var levels = p.p3Levels || [];
-    if (levels.length) {
-      html += '<div class="quant-section-title">🔬 P3 各关状态</div>';
-      html += table(['关卡', '内容', '状态'], levels.map(function (l) {
-        return [esc(l['关卡']), esc(l['内容']), esc(l['状态'])];
-      }));
-    }
+    el.innerHTML = head + stepper;
+  }
 
+  function renderToday(ops) {
+    var el = document.getElementById('todayBody');
+    if (!el) return;
+    var today = (ops && ops.strategy1 && ops.strategy1.today) || [];
+    if (!today.length) { el.innerHTML = '<div class="quant-empty">暂无文案</div>'; return; }
+    var html = '<ul class="board-list">';
+    today.forEach(function (t) { html += '<li>' + esc(t) + '</li>'; });
+    html += '</ul>';
+    if (ops && ops.fallback) html += '<div class="quant-note">⚠️ 文案文件缺失/解析失败，显示内置初稿</div>';
     el.innerHTML = html;
   }
 
-  function renderSummary(s) {
-    var el = document.getElementById('quantSummary');
+  function renderWeakness(ops) {
+    var el = document.getElementById('weaknessBody');
     if (!el) return;
-    if (!s) { el.innerHTML = '<div class="quant-empty">结论数据加载失败</div>'; return; }
+    var w = (ops && ops.strategy1 && ops.strategy1.weaknesses) || [];
+    if (!w.length) { el.innerHTML = '<div class="quant-empty">暂无文案</div>'; return; }
+    var html = '<ul class="board-list board-list-weakness">';
+    w.forEach(function (t) { html += '<li>' + esc(t) + '</li>'; });
+    html += '</ul>';
+    el.innerHTML = html;
+  }
 
-    var h = s.headline || {};
-    var html = '';
-
-    // 结论区间（三关卡验收，区间呈现禁单点）
-    var c = s.conclusion || {};
-    if (c.net_A_passive_hold || c.net_B_rebalance) {
-      html += '<div class="quant-section-title">🎯 最终结论（区间呈现，禁单点）</div>';
-      var rows = [];
-      if (c.net_A_passive_hold) {
-        var a = c.net_A_passive_hold;
-        rows.push(['net_A 被动持有', '[' + a.interval_pct[0] + '%, ' + (a.interval_pct[1] >= 0 ? '+' : '') + a.interval_pct[1] + '%]', esc(a.note || '')]);
-      }
-      if (c.net_B_rebalance) {
-        var b2 = c.net_B_rebalance;
-        rows.push(['net_B 出界再平衡', '[' + b2.interval_pct[0] + '%, ' + (b2.interval_pct[1] >= 0 ? '+' : '') + b2.interval_pct[1] + '%]', esc(b2.note || '')]);
-      }
-      html += table(['口径', '区间', '说明'], rows);
-    }
-
-    // L6 成本建模结论
+  function renderReturn(summary) {
+    var el = document.getElementById('returnBody');
+    if (!el) return;
+    var h = (summary && summary.headline) || {};
     var l6 = h.level6;
-    if (l6) {
-      html += '<div class="quant-section-title">💸 第 6 关 · 成本建模（' + esc(l6.title || '') + '）</div>';
-      function netRow(label, x) {
-        if (!x) return [label, '—', '—', '—', '—'];
-        return [label,
-          '<span class="' + pctClass(x.median_pct) + '">' + pct(x.median_pct) + '</span>',
-          pct(x.mean_pct),
-          pctPlain(x.pos_frac_pct),
-          x.n != null ? x.n : '—'];
-      }
-      html += table(['口径', '净收益中位', '净收益均值', '正收益占比', 'n'],
-        [
-          netRow('全池 · net_A 被动持有', l6.all && l6.all.net_A),
-          netRow('全池 · net_B 出界再平衡', l6.all && l6.all.net_B),
-          netRow('稳定池 · net_A 被动持有', l6.stable && l6.stable.net_A),
-          netRow('稳定池 · net_B 出界再平衡', l6.stable && l6.stable.net_B),
-          netRow('全池 · net_30d（旧口径·作废对照）', l6.all && l6.all.net_30d_deprecated),
-        ]);
-      html += '<div class="quant-note">net_A=被动持有（去 gas/滑点）；net_B=出界即再平衡；net_30d 为旧混搭口径已作废，仅对照。</div>';
+
+    function stat(label, x) {
+      var v = (x && typeof x.median_pct === 'number') ? x.median_pct : null;
+      return '<div class="return-stat">' +
+        '<span class="return-stat-label">' + esc(label) + '</span>' +
+        '<span class="return-stat-value ' + pctClass(v) + '">' + pct(v) + '</span>' +
+        '</div>';
     }
 
-    // L7 最优 Δ 决策结论
-    var l7 = h.level7;
-    if (l7) {
-      html += '<div class="quant-section-title">🧭 第 7 关 · 最优 Δ 决策（' + esc(l7.title || '') + '）</div>';
-      var d = l7.optimal_delta_dist || {};
-      var allDist = d.all_non_anomaly;
-      var mainDist = d.main_non_anomaly;
-      if (allDist) {
-        html += table(['范围', 'd05(0.5%)', 'd1(1%)', 'd2(2%)', 'd5(5%)', '合计'],
-          [
-            ['全池(非异常)', allDist.d05, allDist.d1, allDist.d2, allDist.d5, allDist.n_opt],
-            (mainDist ? ['主攻池(非异常)', mainDist.d05, mainDist.d1, mainDist.d2, mainDist.d5, mainDist.n_opt] : null),
-          ].filter(Boolean));
-      }
-      var m = l7.main_non_anomaly;
-      if (m) {
-        html += table(['主攻池口径', '净收益中位', '净收益均值', '正收益占比', 'n'],
-          [
-            ['最优 Δ · net', '<span class="' + pctClass(m.optimal_net && m.optimal_net.median_pct) + '">' + pct(m.optimal_net && m.optimal_net.median_pct) + '</span>', pct(m.optimal_net && m.optimal_net.mean_pct), pctPlain(m.optimal_net && m.optimal_net.pos_frac_pct), m.optimal_net && m.optimal_net.n],
-            ['net_A 被动持有', '<span class="' + pctClass(m.net_A && m.net_A.median_pct) + '">' + pct(m.net_A && m.net_A.median_pct) + '</span>', pct(m.net_A && m.net_A.mean_pct), pctPlain(m.net_A && m.net_A.pos_frac_pct), m.net_A && m.net_A.n],
-            ['net_B 出界再平衡', '<span class="' + pctClass(m.net_B && m.net_B.median_pct) + '">' + pct(m.net_B && m.net_B.median_pct) + '</span>', pct(m.net_B && m.net_B.mean_pct), pctPlain(m.net_B && m.net_B.pos_frac_pct), m.net_B && m.net_B.n],
-          ]);
-      }
-      html += '<div class="quant-note">最优 Δ 按 σ 桶分布，d5(5%) 仍为主导；数据源：p3_level7_optimal_delta_560_summary.json</div>';
+    var html = '';
+    if (l6 && l6.main) {
+      html += '<div class="return-group">';
+      html += '<div class="return-group-title">主攻池（n=' + esc(l6.main.net_A && l6.main.net_A.n) + '）· 中位</div>';
+      html += stat('net_A 被动持有', l6.main.net_A);
+      html += stat('net_B 出界再平衡', l6.main.net_B);
+      html += '</div>';
+    }
+    if (l6 && l6.stable) {
+      html += '<div class="return-group">';
+      html += '<div class="return-group-title">稳定池（n=' + esc(l6.stable.net_A && l6.stable.net_A.n) + '）· 中位</div>';
+      html += stat('net_A 被动持有', l6.stable.net_A);
+      html += stat('net_B 出界再平衡', l6.stable.net_B);
+      html += '</div>';
     }
 
-    if (!l6 && !l7) {
-      html = '<div class="quant-empty">无结论数据</div>';
+    // 区间（结论，自动读 summary）
+    var c = (summary && summary.conclusion) || {};
+    if (c.net_A_passive_hold || c.net_B_rebalance) {
+      html += '<div class="return-interval">';
+      if (c.net_A_passive_hold) html += '<div>net_A 区间：' + esc(intervalText(c.net_A_passive_hold.interval_pct)) + '</div>';
+      if (c.net_B_rebalance) html += '<div>net_B 区间：' + esc(intervalText(c.net_B_rebalance.interval_pct)) + '</div>';
+      html += '</div>';
     }
+
+    if (!html) { html = '<div class="quant-empty">无收益数据</div>'; }
     el.innerHTML = html;
   }
 
@@ -158,12 +187,16 @@
     try {
       var pr = fetch('/api/quant/progress').then(function (r) { return r.ok ? r.json() : null; });
       var su = fetch('/api/quant/summary').then(function (r) { return r.ok ? r.json() : null; });
-      var res = await Promise.all([pr, su]);
+      var op = fetch('/api/quant/ops').then(function (r) { return r.ok ? r.json() : null; });
+      var res = await Promise.all([pr, su, op]);
       renderProgress(res[0]);
-      renderSummary(res[1]);
+      renderPnl(res[1]);
+      renderReturn(res[1]);
+      renderToday(res[2]);
+      renderWeakness(res[2]);
       if (meta) {
-        var t = res[1] && res[1].updated ? new Date(res[1].updated).toLocaleTimeString() : '—';
-        meta.textContent = '更新于 ' + t + ' · 后端实时读取 data/ + 节奏看板';
+        var t = (res[1] && res[1].updated) ? new Date(res[1].updated).toLocaleTimeString() : '—';
+        meta.textContent = '更新于 ' + t + ' · 盈亏/进度/收益实时读数据 · 文案由 COO 维护';
       }
     } catch (e) {
       if (meta) meta.textContent = '加载失败：' + (e && e.message ? e.message : e);
@@ -189,13 +222,28 @@
   }
   window.switchDefiSubTab = switchDefiSubTab;
 
+  // 多策略列表切换
+  function switchStrategy(id) {
+    document.querySelectorAll('.strategy-card').forEach(function (c) {
+      c.classList.remove('active');
+    });
+    var card = document.querySelector('.strategy-card[data-strategy="' + id + '"]');
+    if (card) card.classList.add('active');
+
+    var map = { '1': 'strategyBoard1', '2': 'strategyBoard2', '3': 'strategyBoard3', 'add': 'strategyBoardAdd' };
+    document.querySelectorAll('.strategy-board').forEach(function (b) { b.style.display = 'none'; });
+    var target = document.getElementById(map[id]);
+    if (target) target.style.display = '';
+  }
+  window.switchStrategy = switchStrategy;
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { refreshQuantStrategy(); });
   } else {
     refreshQuantStrategy();
   }
 
-  // 轮询：仅在「策略进程」子 tab 可见时刷新（30s，对齐 defi-pools.js）
+  // 轮询：仅在「策略研究运营中台」子 tab 可见时刷新（30s）
   setInterval(function () {
     var s = document.getElementById('defiStrategy');
     if (s && s.style.display !== 'none') refreshQuantStrategy();

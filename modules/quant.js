@@ -12,6 +12,9 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 // COO 节奏看板（单一事实来源，只读）
 const BOARD_PATH = process.env.QUANT_BOARD_PATH ||
   '/root/.openclaw/workspace-coo/memory/phase-rhythm-board.md';
+// COO 可编辑文案（「今天该做什么 / 缺点&改进方案」，只读；改文案不改代码）
+const OPS_PATH = process.env.QUANT_OPS_PATH ||
+  '/root/.openclaw/workspace-coo/memory/quant-research/策略中台文案-v1.md';
 
 const L6_FILE = path.join(DATA_DIR, 'p3_level6_cost_net_560_summary.json');
 const L7_FILE = path.join(DATA_DIR, 'p3_level7_optimal_delta_560_summary.json');
@@ -154,6 +157,55 @@ function parseProgress(text) {
   };
 }
 
+// ─── 作战看板文案（COO 维护，实时读盘） ───
+// 文案文件为 markdown：`## ` 开头是区块标题，区块下 `- ` 开头是单条文案。
+const OPS_FALLBACK = {
+  strategy1: {
+    today: [
+      '① 数学审查前 7 关已闭环、Gate 2 有条件放行；',
+      '② 待 CEO 拍板：决策线 8~10（调仓触发/池筛选/仓位）+ 对抗线 11~12（拥挤/MEV-JIT）；',
+      '③ 已知留债：手续费 4.5 折、gas 常数需实盘实测。',
+    ],
+    weaknesses: [
+      '① 手续费折扣（CAPTURE 0.45）是拍脑袋假设非实测 → 需实盘校准；',
+      '② 出界再平衡口径 net_B 全程负（-39%~-74%）→ 策略在当前模型不成立，待实盘验证。',
+    ],
+  },
+};
+
+function parseOps(text) {
+  if (!text) return { fallback: true, ...OPS_FALLBACK };
+  const lines = text.split('\n');
+  const sections = {};      // 标题（去掉 `## `）-> 文案数组
+  let cur = null;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('## ')) {
+      cur = line.slice(3).trim();
+      sections[cur] = [];
+    } else if (cur && (line.startsWith('- ') || line.startsWith('* '))) {
+      sections[cur].push(line.replace(/^[-*]\s+/, '').trim());
+    }
+  }
+  // 按标题关键字归类（兼容 COO 微调标题措辞）
+  const find = (keywords) => {
+    for (const key of Object.keys(sections)) {
+      if (keywords.some(k => key.includes(k))) return sections[key];
+    }
+    return null;
+  };
+  const today = find(['今天该做什么', '今天该做', '今日']);
+  const weaknesses = find(['缺点', '改进方案', '改进', '缺点&改进', '缺点 & 改进']);
+  const ok = (today && today.length) && (weaknesses && weaknesses.length);
+  if (!ok) return { fallback: true, ...OPS_FALLBACK };
+  return {
+    fallback: false,
+    source: OPS_PATH,
+    strategy1: { today, weaknesses },
+  };
+}
+
 // ─── 聚合结论 headline ───
 function buildHeadline(l6, l7) {
   const h = { level6: null, level7: null };
@@ -219,11 +271,25 @@ router.get('/progress', (req, res) => {
   res.json({ updated: Date.now(), ...p });
 });
 
+// 作战看板文案（今天该做什么 / 缺点&改进方案，COO 实时维护）
+router.get('/ops', (req, res) => {
+  let text = null;
+  try { text = fs.readFileSync(OPS_PATH, 'utf8'); } catch (e) { text = null; }
+  const p = parseOps(text);
+  res.json({
+    updated: Date.now(),
+    source: OPS_PATH,
+    opsExists: fs.existsSync(OPS_PATH),
+    fallback: !!p.fallback,
+    strategy1: p.strategy1,
+  });
+});
+
 // 健康/元信息（可选，便于排查）
 router.get('/', (req, res) => {
   res.json({
     updated: Date.now(),
-    endpoints: ['/api/quant/summary', '/api/quant/progress'],
+    endpoints: ['/api/quant/summary', '/api/quant/progress', '/api/quant/ops'],
     boardPath: BOARD_PATH,
     boardExists: fs.existsSync(BOARD_PATH),
     l6Exists: fs.existsSync(L6_FILE),

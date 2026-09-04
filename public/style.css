@@ -863,3 +863,170 @@ input:focus, select:focus { border-color: var(--accent); }
   color: var(--text-dim);
   padding: 18px 8px;
 }
+
+/* ─── 策略研究运营中台（quant-strategy.js v2） ─── */
+.strategy-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.strategy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font);
+  min-width: 160px;
+  text-align: left;
+  transition: border-color .15s, box-shadow .15s;
+}
+.strategy-card:hover { border-color: var(--accent); }
+.strategy-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.strategy-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.strategy-status {
+  font-size: 11px;
+  font-weight: 600;
+}
+.strategy-running { color: var(--green); }
+.strategy-empty { color: var(--text-dim); }
+.strategy-add { border-style: dashed; opacity: .85; }
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.board-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  min-height: 120px;
+}
+.board-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  letter-spacing: .3px;
+}
+.board-card-body { font-size: 12px; color: var(--text); }
+
+/* 盈亏大卡 */
+.pnl-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.pnl-chip {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+}
+.pnl-chip.pnl-pos { border-left: 4px solid var(--green); }
+.pnl-chip.pnl-neg { border-left: 4px solid var(--red); }
+.pnl-chip.pnl-mix { border-left: 4px solid #f0b429; }
+.pnl-chip.pnl-neutral { border-left: 4px solid var(--text-dim); }
+.pnl-chip-label { font-size: 11px; color: var(--text-dim); margin-bottom: 4px; }
+.pnl-chip-value { font-size: 18px; font-weight: 800; color: var(--text); }
+.pnl-chip.pnl-pos .pnl-chip-value { color: var(--green); }
+.pnl-chip.pnl-neg .pnl-chip-value { color: var(--red); }
+.pnl-chip.pnl-mix .pnl-chip-value { color: #f0b429; }
+.pnl-chip-badge { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.pnl-chip-note { font-size: 10px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+
+/* 进度条（Phase 步进条） */
+.progress-stepper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 6px;
+}
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 52px;
+}
+.stepper-dot {
+  font-size: 14px;
+  line-height: 1;
+}
+.stepper-label { font-size: 10px; color: var(--text-dim); }
+.stepper-step.done .stepper-dot { color: var(--green); }
+.stepper-step.done .stepper-label { color: var(--green); }
+.stepper-step.active .stepper-dot { color: #f0b429; }
+.stepper-step.active .stepper-label { color: #f0b429; font-weight: 700; }
+.stepper-step.locked .stepper-dot { color: var(--text-dim); }
+.stepper-line {
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  background: var(--border);
+}
+.stepper-line.done { background: var(--green); }
+
+/* 今天该做什么 / 缺点改进 列表 */
+.board-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.board-list li { line-height: 1.55; }
+.board-list-weakness li { color: var(--text); }
+
+/* 当前收益 */
+.return-group { margin-bottom: 8px; }
+.return-group-title { font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
+.return-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+}
+.return-stat-label { font-size: 11px; color: var(--text-dim); }
+.return-stat-value { font-size: 13px; font-weight: 700; }
+.return-interval {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 策略占位 */
+.strategy-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 48px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+}
+.strategy-placeholder-icon { font-size: 32px; }
+.strategy-placeholder-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.strategy-placeholder-desc { font-size: 12px; max-width: 420px; }
