@@ -272,6 +272,11 @@
 
     <!-- Tab: DeFi -->
     <div class="tab-content" id="tabDefi">
+      <div class="defi-sub-tabs">
+        <button class="defi-sub-tab active" onclick="switchDefiSubTab(this,'defiPools')">🦙 流动性池</button>
+        <button class="defi-sub-tab" onclick="switchDefiSubTab(this,'defiStrategy')">🧠 策略进程</button>
+      </div>
+      <div class="defi-sub-content" id="defiPools">
       <div class="defi-filter-bar">
         <div class="defi-dex-group">
           <button class="btn-sm active" data-dex="all">全部</button>
@@ -315,11 +320,24 @@
           </tbody>
         </table>
       </div>
+      </div>
+      <div class="defi-sub-content" id="defiStrategy" style="display:none;">
+        <div class="quant-meta" id="quantMeta">加载中...</div>
+        <div class="quant-section">
+          <div class="quant-section-title">📊 研究进度</div>
+          <div id="quantProgress"></div>
+        </div>
+        <div class="quant-section">
+          <div class="quant-section-title">🧮 算法结论</div>
+          <div id="quantSummary"></div>
+        </div>
+      </div>
     </div>
 
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <script src="app.js?v=1785894154"></script>
   <script src="defi-pools.js?v=4"></script>
+  <script src="quant-strategy.js?v=1"></script>
 <script>
 // 强制渲染存储板块——如果refreshAnomalies没生效就手动触发
 setTimeout(() => {
