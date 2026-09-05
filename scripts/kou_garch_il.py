@@ -213,11 +213,32 @@ def _sample_kou(rng, n, p, eta1, eta2):
 
 
 # =============================================================================
+# GARCH(1,1) raw 单位 omega 反解（单位换算，见 simulate_price_paths 修复说明）
+# =============================================================================
+def garch_omega_raw(sigma0_daily, alpha, beta):
+    """由 GARCH 无条件方差关系反解 raw 单位 omega（每-bar 方差单位）。
+
+    omega_raw = (sigma0_daily / sqrt(BARS_PER_DAY))**2 * (1 - alpha - beta)
+    - sigma0_daily : 日化扩散波动率（去跳后）
+    - alpha, beta  : GARCH(1,1) 系数（scale-invariant，rescale 不影响）
+    - alpha+beta >= 1（非平稳）时返回 NaN（无条件方差无定义）。
+
+    该式不依赖 arch 库 rescale 的缩放因子，比直接读 params['omega']（缩放单位，
+    约 ×scale^2，随样本 std 变化）稳健。
+    """
+    persist = alpha + beta
+    if persist >= 1.0:
+        return float('nan')
+    sigma_bar2 = (sigma0_daily / math.sqrt(BARS_PER_DAY)) ** 2
+    return sigma_bar2 * (1.0 - persist)
+
+
+# =============================================================================
 # Step 4 — 终端价格路径仿真
 # =============================================================================
 def simulate_price_paths(p0, params, horizon_days, dt_days=1.0 / BARS_PER_DAY,
                          n_paths=20000, antithetic=False, seed=None,
-                         vol_mode='const', return_z=False):
+                         vol_mode='const', return_z=False, return_paths=False):
     """
     仿真终端价格 p_T。
 
@@ -233,7 +254,8 @@ def simulate_price_paths(p0, params, horizon_days, dt_days=1.0 / BARS_PER_DAY,
 
     返回
     ----
-    terminal : np.ndarray[float]  p_T（若 return_z，返回 (terminal, Z)）
+    terminal : np.ndarray[float]  p_T（若 return_z，返回 (terminal, Z)；
+              若 return_paths 且 vol_mode='garch'，返回完整路径 (n_paths, n_steps+1)，p0 归一化）
     """
     p0 = float(p0)
     rng = np.random.default_rng(seed)
@@ -244,23 +266,34 @@ def simulate_price_paths(p0, params, horizon_days, dt_days=1.0 / BARS_PER_DAY,
     kappa = float(params.get('kappa', np.nan)) if np.isfinite(params.get('kappa', np.nan)) else 0.0
 
     if vol_mode == 'garch':
-        # ---- GARCH 递推式（spec 1.2） ----
+        # ---- GARCH 递推式（spec 1.2，每-bar 单位） ----
+        # 修复（2026-09-05）：omega 必须用 raw 单位。params['omega'] 是 arch rescale=True
+        # 拟合后的「缩放单位」值（约 ×scale^2，随样本 std 变化，直接递推会爆炸）。
+        # 改用 GARCH 无条件方差关系反解 raw omega（不依赖 arch 的 round scale）：
+        #   omega_raw = (σ0_daily/√288)² × (1-α-β)
+        # 同时递推统一为「每-bar」单位（与 const 模式一致）：σ_bar² 递推，
+        # 每-bar 增量 = √sig2·Z，去掉多余的 √Δt（原先 √sig2·√Δt·Z 双重缩放，
+        # 使扩散波动率被压低 √288 倍，与 const 模式不自洽）。
         sigma_daily = float(params.get('sigma0_daily', params.get('sigma_daily', 0.0)))
-        omega = float(params.get('omega', 0.0))
         alpha = float(params.get('alpha', 0.0))
         beta = float(params.get('beta', 0.0))
+        omega = garch_omega_raw(sigma_daily, alpha, beta)
+        if not np.isfinite(omega) or omega <= 0.0:
+            # 非平稳（α+β≥1）兜底：退回 params['omega']（假设调用方已传 raw）
+            omega = float(params.get('omega', 0.0))
         n_steps = max(1, int(round(horizon_days / dt_days)))
-        sqrt_dt = math.sqrt(dt_days)
         lam_dt = lam * dt_days
-        # GARCH 参数为每-bar 单位（σ_bar² 递推）；σ0_daily → σ_bar 初始化
         sigma_bar = sigma_daily / math.sqrt(BARS_PER_DAY)
         sig2 = np.full(n_paths, sigma_bar ** 2)
         X = np.zeros(n_paths)                       # 对数价格增量（从 0 起）
-        for _ in range(n_steps):
+        if return_paths:
+            paths = np.empty((n_paths, n_steps + 1), dtype=np.float64)
+            paths[:, 0] = 1.0
+        for t in range(n_steps):
             Z = rng.standard_normal(n_paths)
-            eps = np.sqrt(sig2) * sqrt_dt * Z       # 扩散残差（每步）
-            drift = -lam_dt * kappa - 0.5 * sig2    # 每步 log 漂移
-            X = X + drift + np.sqrt(sig2) * sqrt_dt * Z
+            eps = np.sqrt(sig2) * Z                 # 每-bar 扩散残差（去掉 √Δt 双重缩放）
+            drift = -lam_dt * kappa - 0.5 * sig2    # 每-bar log 漂移
+            X = X + drift + np.sqrt(sig2) * Z
             # 跳跃（该步）
             if lam_dt > 0:
                 nj = rng.poisson(lam_dt, n_paths)
@@ -272,8 +305,11 @@ def simulate_price_paths(p0, params, horizon_days, dt_days=1.0 / BARS_PER_DAY,
             # GARCH 波动率递推（只喂扩散残差，跳跃不进入）
             sig2 = omega + alpha * (eps ** 2) + beta * sig2
             sig2 = np.maximum(sig2, 1e-30)
-        terminal = p0 * np.exp(X)
-        return terminal
+            if return_paths:
+                paths[:, t + 1] = np.exp(X)
+        if return_paths:
+            return p0 * paths
+        return p0 * np.exp(X)
 
     # ---- 精确闭式合成（const 扩散波动率） ----
     sigma_daily = float(params.get('sigma_daily', params.get('sigma0_daily', 0.0)))

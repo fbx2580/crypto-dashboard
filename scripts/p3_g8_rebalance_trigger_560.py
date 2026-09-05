@@ -51,6 +51,7 @@ import csv, json, math, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kou_garch_il as kg
 from kou_garch_il import il_loss_vec, gbm_e_il, BARS_PER_DAY, DAYS_PER_YEAR, _sample_kou, _kou_kappa
 
 BASE = '/root/.openclaw/workspace/crypto-dashboard'
@@ -127,33 +128,15 @@ def load_preregistered():
 
 # ---- full-Kou GARCH 完整路径仿真（与 simulate_price_paths(vol_mode='garch') 逐字一致，返回全路径）----
 def simulate_full_paths(pool, n_paths, seed, horizon_days=HORIZON_DAYS, dt_days=DT_DAYS):
-    rng = np.random.default_rng(seed)
-    lam = pool['lam']; p = pool['p']; eta1 = pool['eta1']; eta2 = pool['eta2']
-    kappa = _kou_kappa(p, eta1, eta2)          # 跳跃漂移补偿 E[e^Y-1]
-    sigma_daily = pool['sigma0_daily']
-    omega = pool['omega']; alpha = pool['alpha']; beta = pool['beta']
-    n_steps = int(round(horizon_days / dt_days))
-    sqrt_dt = math.sqrt(dt_days)
-    lam_dt = lam * dt_days
-    sigma_bar = sigma_daily / math.sqrt(BARS_PER_DAY)
-    sig2 = np.full(n_paths, sigma_bar ** 2)
-    X = np.zeros(n_paths)
-    paths = np.empty((n_paths, n_steps + 1), dtype=np.float64)
-    paths[:, 0] = 1.0
-    for t in range(n_steps):
-        Z = rng.standard_normal(n_paths)
-        eps = np.sqrt(sig2) * sqrt_dt * Z
-        drift = -lam_dt * kappa - 0.5 * sig2
-        X = X + drift + np.sqrt(sig2) * sqrt_dt * Z
-        if lam_dt > 0:
-            nj = rng.poisson(lam_dt, n_paths)
-            for jc in np.unique(nj[nj > 0]):
-                idx = np.where(nj == jc)[0]
-                X[idx] += _sample_kou(rng, idx.size * jc, p, eta1, eta2).reshape(idx.size, jc).sum(axis=1)
-        sig2 = omega + alpha * (eps ** 2) + beta * sig2
-        sig2 = np.maximum(sig2, 1e-30)
-        paths[:, t + 1] = np.exp(X)
-    return paths
+    # 委托给修复后的 kou_garch_il.simulate_price_paths(vol_mode='garch')，
+    # 单点真相（omega 单位换算 + 每-bar 递推），返回 p0=1 归一化的完整路径。
+    kappa = _kou_kappa(pool['p'], pool['eta1'], pool['eta2'])
+    params = {'sigma0_daily': pool['sigma0_daily'], 'lambda': pool['lam'], 'p': pool['p'],
+              'eta1': pool['eta1'], 'eta2': pool['eta2'], 'kappa': kappa,
+              'omega': pool['omega'], 'alpha': pool['alpha'], 'beta': pool['beta']}
+    return kg.simulate_price_paths(1.0, params, horizon_days, dt_days=dt_days,
+                                   n_paths=n_paths, seed=seed, vol_mode='garch',
+                                   return_paths=True)
 
 
 def run_scheme(pool, scheme, paths, delta=DELTA):
