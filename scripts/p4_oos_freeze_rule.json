@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "title": "P4 批次2 · 样本外验证 冻结规则（预注册）",
+    "version": "2026-09-05",
+    "author": "quant",
+    "note": "本文件在 walk-forward 启动前写死，验证期间不得修改。任何修改都构成规则污染。",
+    "cut_point_utc": "2026-07-22T00:00:00Z",
+    "cut_point_ts": 1787270400,
+    "in_sample_window": "2026-07-22 -> 2026-08-21 (30d, 调参段, 单窗口 +16.7%)"
+  },
+
+  "schedule": {
+    "window_days": 30,
+    "num_windows_default": 24,
+    "num_windows_max": 44,
+    "scheme": "非重叠 30 天窗口，从 cut_point 向前回溯。第 k 个窗口：selection_origin S_k = cut_point - (N-k)*30d，测收益区间 [S_k, S_k+30d]。特征用 < S_k 的数据（point-in-time）。"
+  },
+
+  "selection_rule": {
+    "note": "来自 P3 L9 落盘 + P4 方案文档，逐条冻结",
+    "sigma_buckets_allowed": ["<50%", "50-100%"],
+    "sigma_pct_max": 100.0,
+    "is_stable": 1,
+    "is_main": 1,
+    "tvl_used_min_usd": 200000.0,
+    "optimal_net_abs_max": 2.0,
+    "optimal_net_min": 0.0,
+    "screen_score_min": 71.2,
+    "screen_score_weights": {
+      "sigma": 0.25,
+      "tvl": 0.25,
+      "retail": 0.25,
+      "net": 0.25
+    }
+  },
+
+  "position_rule": {
+    "note": "来自 P3 L10 v2 落盘",
+    "formula": "position = min(0.5*Kelly, tol/CVaR_emp, 1.0); tol=5% pool-level",
+    "kelly_fraction": 0.5,
+    "cvar_alpha": 0.95,
+    "cvar_loss_tolerance": 0.05,
+    "max_pos_frac": 1.0,
+    "hold_days": 30,
+    "ann_days": 365,
+    "hard_block": "net_anomaly (|optimal_net|>2.0) 或 CVaR_loss<=0 => position=0"
+  },
+
+  "cost_model_frozen": {
+    "note": "冻结常数（全历史/ T0 拟合，属于伪 OOS 参数污染，必须标注）",
+    "gas_units": 300000,
+    "gas_price_gwei": {"bsc": 3.0, "eth": 10.0},
+    "native_usd": {"bsc": 654.25, "eth": 2326.71},
+    "slippage_bps_bucket": {"<50%": 0.001, "50-100%": 0.002, "100-200%": 0.0035, ">=200%": 0.005},
+    "slippage_bps_fallback": 0.003,
+    "swap_fraction": 0.5,
+    "reference_capital_usd": 100.0,
+    "il_calib_kappa_frozen": 1.13,
+    "capture_discount": {"0.005": 0.18, "0.01": 0.45, "0.02": 0.63, "0.05": 1.0},
+    "epsilon": {"0.005": null, "0.01": null, "0.02": null, "0.05": null},
+    "_epsilon_note": "epsilon(d) 按任务书公式动态计算：2/(2 - 1/sqrt(1+d) - sqrt(1-d))"
+  },
+
+  "judgment": {
+    "note": "判定阈值（提案，待 CEO 拍板）",
+    "collapse": "验证段月收益中位数 <= 0% 或 正收益窗口占比 <= 50%",
+    "doubt": "0% < 中位数 <= +2%/月 或 正占比 50%~60%",
+    "stand": "中位数 >= +2%/月 且 正占比 >= 60% 且 最差单月 >= -8%"
+  },
+
+  "realized_return_caliber": {
+    "note": "验证段主口径 = 实现口径（真实 fee - 真实 IL - 模型 gas/滑点）",
+    "fee": "EPS[delta] * CAPTURE[delta] * sum(fees_usd/tvl_usd over window)",
+    "il": "il_loss_vec(close[end]/close[start], delta) * kappa_frozen",
+    "gas": "n_exit * gas_per_rebal_usd / capital(1000)",
+    "slippage": "n_exit * 0.5 * slippage_bps",
+    "capital_usd": 1000.0
+  },
+
+  "limitations": [
+    "伪 OOS：sigma 公式/Kou-GARCH/fee 公式全历史拟合，选池规则设计也参考全历史。只验证「选池+仓位规则」推广性，不验证参数估计 OOS。",
+    "unique_addresses 只有当前快照，历史散户门槛无法 point-in-time，作静态过滤器。",
+    "存活偏差（560 全活池）依然存在。",
+    "gas/native 价格冻结在 T0 时点，历史窗口用 T0 价折 USD（污染，标注）。",
+    "kappa(IL 校准因子) 冻结为 1.13 全历史 fallback，非逐窗重估（污染，标注）。"
+  ]
+}
