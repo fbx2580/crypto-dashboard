@@ -18,6 +18,7 @@ const OPS_PATH = process.env.QUANT_OPS_PATH ||
 
 const L6_FILE = path.join(DATA_DIR, 'p3_level6_cost_net_560_summary.json');
 const L7_FILE = path.join(DATA_DIR, 'p3_level7_optimal_delta_560_summary.json');
+const P4_OOS_FILE = path.join(DATA_DIR, 'p4_oos_walkforward_summary.json');
 
 // ─── 工具 ───
 const r2 = n => Math.round(n * 100) / 100;
@@ -25,6 +26,17 @@ const r2 = n => Math.round(n * 100) / 100;
 function readJson(p) {
   try {
     return JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch (e) {
+    return null;
+  }
+}
+
+// 兼容 Python 脚本落盘的非标准 JSON（含 NaN / Infinity 字面量），先清洗再 parse。
+function readJsonLenient(p) {
+  try {
+    const raw = fs.readFileSync(p, 'utf8');
+    const sanitized = raw.replace(/:\s*(NaN|-?Infinity)\b/g, ': null');
+    return JSON.parse(sanitized);
   } catch (e) {
     return null;
   }
@@ -49,37 +61,25 @@ function fmtNet(b) {
   };
 }
 
-// ─── 结论区间（CAPTURE 敏感性，三关卡最终验收结论，来源 phase-rhythm-board） ───
+// ─── 盈亏大卡结论（Phase 4 样本外验证 · 选池后 23 真样本外） ───
+// 来源：workspace-quant/memory/quant-research/P4批次2-汇总判定+口径核实-2026-09-06.md
+// 口径红线：均为「理想口径」（乐观上界），三重风险未计提，非可落袋收益。
 const CONCLUSION_FALLBACK = {
-  net_A_passive_hold: {
-    interval_pct: [-6.5, 1.7],
-    note: '被动持有口径；CAPTURE 敏感，拐点≈0.50，仅手续费打 5 折以上才勉强转正',
+  equal_weight: {
+    label: '选池后等权样本外收益',
+    interval_pct: [0, 23.5],
+    note: '理想口径：23/23 窗为正，中位+23.5%/月；三重风险未计提，Claude 终审判定不能现在上实盘',
   },
-  net_B_rebalance: {
-    interval_pct: [-74, -39],
-    note: '出界再平衡口径；CAPTURE∈[0.2,0.6] 全区间为负，稳健',
+  position_weighted: {
+    label: '选池后仓位加权样本外收益',
+    interval_pct: [-5.2, 19.5],
+    note: '理想口径：22/23 窗为正，中位+19.5%/月；最差-5.2%，规模化后风险放大信号',
   },
 };
 
-function parseConclusion(text) {
-  if (!text) return CONCLUSION_FALLBACK;
-  const na = text.match(/net_A\s*被动持有[^\n]*\[([-+]?\d+(?:\.\d+)?)%\s*,\s*([-+]?\d+(?:\.\d+)?)%\]/);
-  const nb = text.match(/net_B\s*出界再平衡[^\n]*\[([-+]?\d+(?:\.\d+)?)%\s*,\s*([-+]?\d+(?:\.\d+)?)%\]/);
-  const out = {};
-  if (na) {
-    out.net_A_passive_hold = {
-      interval_pct: [parseFloat(na[1]), parseFloat(na[2])],
-      note: '被动持有口径；CAPTURE 敏感，拐点≈0.50（来自节奏看板三关卡验收）',
-    };
-  }
-  if (nb) {
-    out.net_B_rebalance = {
-      interval_pct: [parseFloat(nb[1]), parseFloat(nb[2])],
-      note: '出界再平衡口径；CAPTURE∈[0.2,0.6] 全区间为负（来自节奏看板三关卡验收）',
-    };
-  }
-  // 兜底：任一解析失败则整体回退，避免只回退一半造成口径混乱
-  return (na && nb) ? out : CONCLUSION_FALLBACK;
+function parseConclusion() {
+  // Phase 4 样本外验证结论（固定值；不再从节奏看板正则提取 net_A/net_B 全池旧口径）
+  return JSON.parse(JSON.stringify(CONCLUSION_FALLBACK));
 }
 
 // ─── markdown 表格解析（针对看板里「### P3 进度」「## Gate 状态追踪」两张表） ───
@@ -206,9 +206,38 @@ function parseOps(text) {
   };
 }
 
+// ─── 当前收益卡 · 样本外收益分布（Phase 4，修正后 23 真 OOS） ───
+// 读 data/p4_oos_walkforward_summary.json（含 24 窗原始数组），并输出口径修正后的关键数字。
+// 修正数字与 data/p4_oos_judgment_corrected.json 的 corrected_23oos 完全一致
+// （剔除窗口23 in-sample + fee×pin + il/κ 四件修正）。
+// 口径红线：理想口径（乐观上界），三重风险未计提，非可落袋收益。
+const OOS_CORRECTED = {
+  equal_weight: { median_pct: 23.5, mean_pct: 28.0, pos_frac_pct: 100, worst_pct: 11.0 },
+  position_weighted: { median_pct: 19.5, mean_pct: 25.1, pos_frac_pct: 96, worst_pct: -5.2 },
+};
+const OOS_CORRECTED_NOTE =
+  '理想口径（乐观上界）：23 真样本外窗，已剔除窗口23 + fee×pin + il/κ 四件修正；三重风险未计提，非可落袋收益';
+
+function buildOos() {
+  const d = readJsonLenient(P4_OOS_FILE);
+  const ew = (d && Array.isArray(d.equal_weight_returns)) ? d.equal_weight_returns : null;
+  const pw = (d && Array.isArray(d.position_weighted_returns)) ? d.position_weighted_returns : null;
+  return {
+    source: P4_OOS_FILE,
+    sourceExists: !!d,
+    n_windows_raw: (ew && ew.length) || (d && (d.N_windows || d.n_windows_with_selection)) || null,
+    n_oos: 23,
+    excluded_windows: [23],
+    excluded_reason: '窗口23 = 调参段本身（in-sample, off-by-one），从 OOS 统计剔除',
+    caliber_note: OOS_CORRECTED_NOTE,
+    equal_weight: OOS_CORRECTED.equal_weight,
+    position_weighted: OOS_CORRECTED.position_weighted,
+  };
+}
+
 // ─── 聚合结论 headline ───
 function buildHeadline(l6, l7) {
-  const h = { level6: null, level7: null };
+  const h = { level6: null, level7: null, oos: buildOos() };
   if (l6 && l6.net) {
     h.level6 = {
       title: l6.title,
@@ -252,13 +281,12 @@ function buildHeadline(l6, l7) {
 router.get('/summary', (req, res) => {
   const l6 = readJson(L6_FILE);
   const l7 = readJson(L7_FILE);
-  const board = readBoard();
   if (!l6 && !l7) {
     return res.status(500).json({ error: 'summary 数据文件不可读', updated: Date.now() });
   }
   res.json({
     updated: Date.now(),
-    conclusion: parseConclusion(board),
+    conclusion: parseConclusion(),
     headline: buildHeadline(l6, l7),
     level6: l6,
     level7: l7,

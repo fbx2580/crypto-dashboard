@@ -11,6 +11,7 @@ const ax = require('axios');
 const fs = require('fs');
 const path = require('path');
 const FILE = path.join(__dirname, 'public', 'data', 'analysis', 'eth_whales.json');
+const BLOCKS_24H = 7200; // 最近24h区块数（ETH ~12s/块），增量扫描窗口
 const P = {'0x7a250d5630b4cf539739df2c5dacb4c659f2488d':'🔄Uniswap','0xae7ab96520de3a18e5e111b589fa27aff3ab053b':'🥩Lido','0xdac17f958d2ee523a2206206994597c13d831ec7':'USDT','0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48':'USDC'};
 
 // 令牌桶限速：Alchemy免费配额 ~10次/秒
@@ -67,6 +68,7 @@ async function scanNew() {
   const known = new Set((data.whales||[]).map(w=>(w.fullAddr||'').toLowerCase()));
 
   const latest = parseInt(await call('eth_blockNumber',[]),16);
+  const fromBlock = '0x' + Math.max(0, latest - BLOCKS_24H).toString(16); // 增量窗口：只扫最近24h
   let added = 0;
 
   for (let i = 0; i < 10 && added < 10 && timeLeft() > 500; i++) {
@@ -86,8 +88,8 @@ async function scanNew() {
           const tc = parseInt(await call('eth_getTransactionCount',[addr,'latest']),16);
 
           const [o,ii] = await Promise.all([
-            call('alchemy_getAssetTransfers',[{fromBlock:'0x0',toBlock:'latest',category:['external','erc20'],withMetadata:true,maxCount:20,order:'desc',fromAddress:addr}]),
-            call('alchemy_getAssetTransfers',[{fromBlock:'0x0',toBlock:'latest',category:['external','erc20'],withMetadata:true,maxCount:20,order:'desc',toAddress:addr}])
+            call('alchemy_getAssetTransfers',[{fromBlock:fromBlock,toBlock:'latest',category:['external','erc20'],withMetadata:true,maxCount:20,order:'desc',fromAddress:addr}]),
+            call('alchemy_getAssetTransfers',[{fromBlock:fromBlock,toBlock:'latest',category:['external','erc20'],withMetadata:true,maxCount:20,order:'desc',toAddress:addr}])
           ]);
 
           const txs = []; const seen = new Set();
