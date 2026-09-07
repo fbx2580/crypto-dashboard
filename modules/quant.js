@@ -67,13 +67,13 @@ function fmtNet(b) {
 const CONCLUSION_FALLBACK = {
   equal_weight: {
     label: '选池后等权样本外收益',
-    interval_pct: [0, 23.5],
-    note: '理想口径：23/23 窗为正，中位+23.5%/月；三重风险未计提，Claude 终审判定不能现在上实盘',
+    interval_pct: [14.9, 20.4],
+    note: '收口后（清伪OOS+三重风险补计提）：中位+14.9%~+20.4%/月（中枢+17.5%），等权判定 STAND；理想口径（乐观上界），非可落袋收益',
   },
   position_weighted: {
     label: '选池后仓位加权样本外收益',
-    interval_pct: [-5.2, 19.5],
-    note: '理想口径：22/23 窗为正，中位+19.5%/月；最差-5.2%，规模化后风险放大信号',
+    interval_pct: [-21.65, 16.03],
+    note: '对照口径较弱：中位约+14%~+16%/月，最差-12.1%~-21.65%已击穿-10%门槛，规模化后风险放大',
   },
 };
 
@@ -117,15 +117,15 @@ function extractTable(lines, headingText) {
 // ─── 进度解析（当前 Phase / 当前 Gate / Gate 状态表 / P3 各关状态） ───
 // 方案1 主路径：解析 markdown；解析失败（关键字段缺失）回退硬编码快照（方案2）。
 const PROGRESS_FALLBACK = {
-  currentPhase: 'Phase 3 数学审查（12 关，Gate 2）',
-  currentPhaseShort: 'Phase 3 数学审查',
-  currentGate: 'Gate 2（数学门）✅ 有条件放行（2026-09-03）',
-  currentGateShort: 'Gate 2（数学门）',
+  currentPhase: 'Phase 4 验证（Gate 3/4）—— 试金石一号已闭环定档',
+  currentPhaseShort: 'Phase 4 验证',
+  currentGate: 'Gate 3/4（验证门）—— 流水线已闭环，独立复现+最终验收待 CEO 重启',
+  currentGateShort: 'Gate 3/4（验证门）',
   gates: [
     { Gate: 'Gate 0', 属于: 'Phase 1 立项', 状态: '✅ 通过（2026-08-18）' },
     { Gate: 'Gate 1', 属于: 'Phase 2 数据质量门', 状态: '✅ 通过（2026-08-22）' },
-    { Gate: 'Gate 2', 属于: 'Phase 3 数学门', 状态: '✅ 有条件放行（2026-09-03，前 7 关闭环）' },
-    { Gate: 'Gate 3/4', 属于: 'Phase 4 验证门', 状态: '🔒 未启动' },
+    { Gate: 'Gate 2', 属于: 'Phase 3 数学门', 状态: '✅ 有条件放行（2026-09-03）' },
+    { Gate: 'Gate 3/4', 属于: 'Phase 4 验证门', 状态: '🔶 进行中（试金石一号流水线已闭环，独立复现+验收待重启）' },
     { Gate: 'Gate 5/6', 属于: 'Phase 5 生产门', 状态: '🔒 未启动' },
   ],
   p3Levels: [],
@@ -212,11 +212,11 @@ function parseOps(text) {
 // （剔除窗口23 in-sample + fee×pin + il/κ 四件修正）。
 // 口径红线：理想口径（乐观上界），三重风险未计提，非可落袋收益。
 const OOS_CORRECTED = {
-  equal_weight: { median_pct: 23.5, mean_pct: 28.0, pos_frac_pct: 100, worst_pct: 11.0 },
-  position_weighted: { median_pct: 19.5, mean_pct: 25.1, pos_frac_pct: 96, worst_pct: -5.2 },
+  equal_weight: { median_pct: 17.5, mean_pct: 20.0, pos_frac_pct: 96, worst_pct: -4.3 },
+  position_weighted: { median_pct: 14.6, mean_pct: 15.5, pos_frac_pct: 83, worst_pct: -21.65 },
 };
 const OOS_CORRECTED_NOTE =
-  '理想口径（乐观上界）：23 真样本外窗，已剔除窗口23 + fee×pin + il/κ 四件修正；三重风险未计提，非可落袋收益';
+  '收口后（清伪OOS改13项+三重风险补计提）：23 真样本外窗；n_exit 日内修正、σ/κ 滚动、CAPTURE 滚动已计；理想口径（乐观上界），非可落袋收益';
 
 function buildOos() {
   const d = readJsonLenient(P4_OOS_FILE);

@@ -902,6 +902,7 @@ input:focus, select:focus { border-color: var(--accent); }
 }
 .strategy-running { color: var(--green); }
 .strategy-empty { color: var(--text-dim); }
+.strategy-done { color: var(--green); }
 .strategy-add { border-style: dashed; opacity: .85; }
 
 .board-grid {
