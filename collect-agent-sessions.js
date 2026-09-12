@@ -43,14 +43,36 @@ function getGatewayToken() {
 }
 
 // ─────────────────────────────────────────────────────────
+// 0b. 解析 /tools/invoke 的归属 agent（多 Agent 归属修复）
+//     agents.ownership = "explicit" 且配置了多个 agent 时，请求体若不带
+//     agentId/sessionKey，Gateway 会落到默认 key "main" 并因"无归属"拒绝
+//     （session key "main" has no explicit owner）。这里显式带一个已配置
+//     agent 作为请求归属方；返回 null 表示沿用 Gateway 默认归属（单 Agent）。
+// ─────────────────────────────────────────────────────────
+function getOwnerAgentId() {
+  try {
+    const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+    const ids = Object.keys(config?.agents?.entries || {});
+    if (ids.length <= 1) return null;
+    const preferred = config?.agents?.defaults?.systemAgent?.agentId;
+    return preferred && ids.includes(preferred) ? preferred : ids[0];
+  } catch (e) {
+    return null;
+  }
+}
+
+// ─────────────────────────────────────────────────────────
 // 1. 通过 HTTP API 拉取全部会话
 // ─────────────────────────────────────────────────────────
 function fetchSessions() {
   const token = getGatewayToken();
-  const postData = JSON.stringify({
+  const ownerAgentId = getOwnerAgentId();
+  const payload = {
     tool: 'sessions_list',
     args: { limit: 9999, includeLastMessage: false }
-  });
+  };
+  if (ownerAgentId) payload.agentId = ownerAgentId;
+  const postData = JSON.stringify(payload);
 
   const options = {
     hostname: 'localhost',
