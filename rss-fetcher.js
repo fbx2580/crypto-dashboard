@@ -97,21 +97,52 @@ async function fetchNews() {
   items = items.slice(0, 100);
 
   // —— 翻译：英文→中文 ——
-  // 并发控制，最多同时 5 个请求
+  // 主端点：clients5.google.com (dict-chrome-ex) —— 实测 200 可用
+  // 备用端点：api.mymemory.translated.net —— 主端点失败时自动降级
+  // 失败不再静默：显式计数 + 打日志，可看见失败率
+  const TR_PRIMARY = 'https://clients5.google.com/translate_a/t';
+  const TR_FALLBACK = 'https://api.mymemory.translated.net/get';
+  let trPrimaryOk = 0, trFallbackOk = 0, trFail = 0, trSkip = 0;
+
+  // 解析主端点返回：[ "译文" ] 或 [ ["译文","en"] ]
+  const parsePrimary = (data) => {
+    if (!Array.isArray(data)) return '';
+    const parts = data
+      .map(x => Array.isArray(x) ? (x[0] || '') : x)
+      .filter(x => typeof x === 'string' && x.trim());
+    return parts.join(' ').trim();
+  };
+
   const toCn = async (text) => {
-    if (!text || text.length < 3) return text;
+    if (!text || text.length < 3) return { cn: '', via: 'skip' };
+    const q = text.slice(0, 500);
+    // ① 主端点
     try {
-      const res = await axios.get(
-        'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=' + encodeURIComponent(text.slice(0, 500)),
-        { timeout: 5000, headers: { 'User-Agent': 'Mozilla/5.0' } }
-      );
-      const data = res.data;
-      if (Array.isArray(data) && data[0] && Array.isArray(data[0]) && data[0][0] && Array.isArray(data[0][0]) && data[0][0][0]) {
-        const translated = data[0][0][0].trim();
-        if (translated && translated !== text) return translated;
-      }
-    } catch (e) { /* 翻译失败，保持原文 */ }
-    return text;
+      const res = await axios.get(TR_PRIMARY, {
+        params: { client: 'dict-chrome-ex', sl: 'en', tl: 'zh-CN', q },
+        timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' },
+        validateStatus: s => s === 200,
+      });
+      const t = parsePrimary(res.data);
+      if (t && t !== text) return { cn: t, via: 'primary' };
+      console.warn(`[rss] ⚠️ 主翻译端点返回空: ${text.slice(0, 40)}...`);
+    } catch (e) {
+      console.warn(`[rss] ⚠️ 主翻译端点失败(${e.response && e.response.status || e.code || e.message})，降级备用: ${text.slice(0, 40)}...`);
+    }
+    // ② 备用端点
+    try {
+      const res = await axios.get(TR_FALLBACK, {
+        params: { q, langpair: 'en|zh-CN' },
+        timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' },
+        validateStatus: s => s === 200,
+      });
+      const t = ((res.data && res.data.responseData && res.data.responseData.translatedText) || '').trim();
+      if (t && t !== text && !/^MYMEMORY WARNING/i.test(t)) return { cn: t, via: 'fallback' };
+      console.warn(`[rss] ⚠️ 备用翻译端点返回无效: ${text.slice(0, 40)}...`);
+    } catch (e) {
+      console.warn(`[rss] ❌ 备用翻译端点失败(${e.response && e.response.status || e.code || e.message}): ${text.slice(0, 40)}...`);
+    }
+    return { cn: '', via: 'fail' };
   };
 
   const BATCH = 5;
@@ -119,13 +150,19 @@ async function fetchNews() {
     const batch = items.slice(i, i + BATCH);
     const results = await Promise.allSettled(batch.map(item => toCn(item.s)));
     results.forEach((r, j) => {
-      if (r.status === 'fulfilled' && r.value && r.value !== batch[j].s) {
-        batch[j].s_cn = r.value;  // 存中文翻译
-      }
+      if (r.status !== 'fulfilled') { trFail++; return; }
+      const { cn, via } = r.value;
+      if (via === 'skip') { trSkip++; return; }
+      if (via === 'primary') { trPrimaryOk++; batch[j].s_cn = cn; return; }
+      if (via === 'fallback') { trFallbackOk++; batch[j].s_cn = cn; return; }
+      trFail++;
     });
   }
   const cnCount = items.filter(i => i.s_cn).length;
-  console.log(`[rss] 🌐 ${cnCount}/${items.length} translated to Chinese`);
+  const trTotal = trPrimaryOk + trFallbackOk + trFail;
+  const failRate = trTotal ? ((trFail / trTotal) * 100).toFixed(1) : '0.0';
+  console.log(`[rss] 🌐 翻译完成: ${cnCount}/${items.length} 有中文译文 | 主端点成功 ${trPrimaryOk} | 备用端点成功 ${trFallbackOk} | 失败 ${trFail} (失败率 ${failRate}%)${trSkip ? ' | 跳过 ' + trSkip : ''}`);
+  if (trFail > 0) console.warn(`[rss] ⚠️ 翻译失败 ${trFail} 条，已保留英文原文`);
 
   const finalCount = SOURCES.length - (SOURCES.length - successCount);
 

@@ -129,6 +129,8 @@ if (require.main === module) {
       crashCount++;
       console.error(`[jin10] 崩溃 #${crashCount}:`, e.message?.slice(0,40));
       browser = null; page = null;
+      // ⚠️ 以下 HTTP 降级对 jin10 SPA 无效（快讯由前端 JS 异步渲染，静态 HTML 里没有快讯文本），
+      //    判定为死代码；按指令【只标注、不删除】，仅作兜底保留。
       if (crashCount >= 3) {
         console.log('[jin10] 🔄 连续3次崩溃，切HTTP降级抓取...');
         try {
@@ -170,7 +172,11 @@ if (require.main === module) {
 async function scrapeJin10WithPage(page) {
   try {
     await page.goto('https://www.jin10.com', { waitUntil: "domcontentloaded", timeout: 8000 });
-    await page.waitForTimeout(500);
+    // ★修复①(2026-09-13)：原 waitForTimeout(500) 不够——金十首页快讯区异步渲染 ≈1.5s，
+    //   domcontentloaded 后 500ms 时快讯仍未上屏 ⇒ 正则匹配 0 条 ⇒ 走"0 条分支"。
+    //   改为等快讯元素真正出现（最多 8s），失败不抛（保留原兜底语义）。
+    await page.waitForSelector('.jin-flash-item', { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(300); // 极短 settle：等渲染收尾
 
     const items = await page.evaluate(() => {
       const lines = document.body.innerText.split('\n').map(l => l.trim()).filter(l => l);
@@ -233,7 +239,8 @@ async function scrapeJin10WithPage(page) {
       }
       // 按_ts降序（新采集的在前，跨天自动正确）
       existing.sort((a,b)=>(b._ts||0)-(a._ts||0));
-      const merged = { items: existing.slice(0, 500), updated: Date.now(), source: 'jin10' };
+      const merged = { items: existing.slice(0, 500), updated: Date.now(), source: 'jin10', alive: true, lastItemTs: existing[0] && existing[0]._ts ? existing[0]._ts : Date.now() };
+      delete merged.staleSince; // ★修复②：拿到真数据 ⇒ 停滞解除（不再残留 staleSince）
       if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
       fs.writeFileSync(CACHE_FILE, JSON.stringify(merged, null, 2));
       fs.writeFileSync(FALLBACK_FILE, JSON.stringify(merged, null, 2));
@@ -242,12 +249,18 @@ async function scrapeJin10WithPage(page) {
       const imp = items.filter(i => i.imp).length;
       console.log(`[jin10] ✅ ${items.length} new (${imp} 🔴) | total ${existing.length}`);
     } else {
-      // 无新数据但采集器存活——刷新时间戳避免误报
+      // ★修复②(2026-09-13)：0 条分支【禁止】再刷新 updated（那会造成"内容不动、时间戳每轮刷新"的假活）。
+      //   只记录 lastItemTs（最后一条真新闻的采集时间）与 staleSince（开始停滞的时刻）；updated 保持上次成功值。
       try {
         let d = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
-        d.updated = Date.now();
-        d.alive = true;
+        d.alive = true;                                   // 保留 alive 字段语义，前端可能读它
+        const list = Array.isArray(d.items) ? d.items : [];
+        const maxItemTs = list.reduce((mx, i) => Math.max(mx, (i && i._ts) || 0), 0);
+        d.lastItemTs = maxItemTs || d.lastItemTs || null;  // 最后一条真新闻的 _ts
+        d.staleSince = d.staleSince || Date.now();         // 首次停滞时刻（幂等，不每轮刷新）
+        // d.updated 在此分支【保持上次成功值不动】
         fs.writeFileSync(CACHE_FILE, JSON.stringify(d, null, 2));
+        console.log(`[jin10] ⚠️ 0 条，内容停滞中（since ${new Date(d.staleSince).toISOString()}，lastItemTs ${d.lastItemTs ? new Date(d.lastItemTs).toISOString() : 'n/a'}）—— updated 不刷新`);
       } catch(e) {}
     }
   } catch(e) {

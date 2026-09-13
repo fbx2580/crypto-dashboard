@@ -65,15 +65,18 @@ check_openclaw() {
   fi
 }
 
+# 采集器日志落盘目录（2026-09-13 新增：修复日志进黑洞导致故障潜伏 41h）
+mkdir -p "$DIR/logs"
+
 while true; do
   # 采集器
   for script in $PROCS; do
     if ! pgrep -f "node $script" > /dev/null 2>&1; then
       log "🔄 $script 挂了，重启..."
       if [ "$script" = "binance-fetcher.js" ]; then
-        cd "$DIR" && nohup node "$script" daemon > /dev/null 2>&1 &
+        cd "$DIR" && nohup node "$script" daemon >> "$DIR/logs/${script%.js}.log" 2>&1 &
       else
-        cd "$DIR" && nohup node "$script" > /dev/null 2>&1 &
+        cd "$DIR" && nohup node "$script" >> "$DIR/logs/${script%.js}.log" 2>&1 &
       fi
       sleep 1
     fi

@@ -1,0 +1,20 @@
+/tmp/supervisor.log
+/tmp/health-check.log
+/tmp/watchdog.log
+/tmp/quality.log
+/tmp/social-sentiment.log
+/tmp/auto-git.log
+/tmp/server.log
+/tmp/server-v2.log
+/tmp/quant-3002.log
+/tmp/backup-db.log
+/root/.openclaw/logs/*.log
+{
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 644 root root
+}
