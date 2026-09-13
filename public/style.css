@@ -1066,3 +1066,51 @@ input:focus, select:focus { border-color: var(--accent); }
 .strategy-placeholder-icon { font-size: 32px; }
 .strategy-placeholder-title { font-size: 15px; font-weight: 700; color: var(--text); }
 .strategy-placeholder-desc { font-size: 12px; max-width: 420px; }
+
+
+/* ─────────────────────────────────────────────────────────────
+   [中台重构-2026-09-13]  移动端不溢出 + 首屏两卡适配
+   只新增规则，不改任何既有选择器；回滚：删除本标记块（至文件末）。
+   目标：360/375px 下 document.scrollWidth <= innerWidth（不横向溢出）
+   ───────────────────────────────────────────────────────────── */
+/* 1) 状态行/状态文本：允许换行，长中文与长英文路径都能断行（防撑破卡片） */
+.quant-status-row { flex-wrap: wrap; }
+.quant-status-text { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+.quant-status-split { max-width: 100%; box-sizing: border-box; }
+/* 2) 长证据路径（<code>…workspace-quant/output/批3-R1-….md:70,73,80</code>）必须能断行 */
+.board-card-body code, .quant-note code { overflow-wrap: anywhere; word-break: break-word; }
+/* 3) 卡片/网格：不许被内容顶宽（min-width:0 是 grid/flex 子项不溢出的关键） */
+.board-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.board-card-body, .board-grid-details { min-width: 0; max-width: 100%; }
+.quant-status-pill { max-width: 100%; overflow-wrap: anywhere; }
+.return-stat { gap: 8px; }
+.return-stat-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.return-stat-value { flex: 0 0 auto; }
+.rm-v { overflow-wrap: anywhere; min-width: 0; }
+/* 4) 移动端（≤480px，覆盖 360/375 两档）：单列 + 步进条紧凑 + 策略卡横滑 */
+@media (max-width: 480px) {
+  .board-grid { grid-template-columns: 1fr; gap: 8px; }
+  .board-card { padding: 10px; }
+  .board-details { padding: 8px 8px; }
+  .progress-stepper { gap: 2px; }
+  .stepper-step { min-width: 44px; }
+  .stepper-label { font-size: 9px; }
+  .pnl-chip { min-width: 0; }
+  /* 顶部策略卡：改为横向滑动，避免 4 卡换行占满首屏 */
+  .strategy-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .strategy-card { min-width: 150px; flex: 0 0 auto; }
+}
+/* 5) 兜底：极窄屏（≤360px）再收一档，仍不横向溢出 */
+@media (max-width: 360px) {
+  .board-card { padding: 8px; }
+  .stepper-step { min-width: 38px; }
+  .stepper-label { font-size: 8px; }
+  .strategy-card { min-width: 132px; }
+}
+/* 6) 最后一层保险：正文容器不产生横向滚动（结构性规则已覆盖正常内容） */
+.tab-content, .board-grid, .board-details { max-width: 100%; }
+body { overflow-x: hidden; }
+
+/* 2026-09-13 CEO 要求撤下「策略中台」入口（可恢复）：入口按钮加 .hidden-entry 即隐藏。
+   恢复方法：删除本规则，并去掉 index.html 中该按钮的 hidden-entry 类与 style="display:none"。 */
+.defi-sub-tab.hidden-entry { display: none !important; }

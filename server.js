@@ -222,8 +222,16 @@ app.get('/api/storage/shares', (req, res) => {
 app.get('/api/alerts/price', (req, res) => {
   const file = path.join(DATA_DIR, 'alerts', 'price_alerts.json');
   try {
-    if (fs.existsSync(file)) return res.json(JSON.parse(fs.readFileSync(file, 'utf8')));
-  } catch(e) {}
+    if (fs.existsSync(file)) {
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8')) || {};
+      // 2026-09-13 结构无关读取：盘上容器键是 'items'（data-store.js 约定），
+      // 而唯一真实消费者 public/app.js:1439 读的是 data.alerts ⇒ 缺 alerts 时按 items 补上，
+      // 两个键同时返回，保持向后兼容（旧调用方读 items 也仍然可用）。
+      const list = Array.isArray(raw.alerts) ? raw.alerts
+                 : (Array.isArray(raw.items) ? raw.items : []);
+      return res.json(Object.assign({}, raw, { alerts: list, items: list }));
+    }
+  } catch(e) { console.error('[server] /api/alerts/price 读取失败:', e.message); }
   res.json({ alerts: [] });
 });
 

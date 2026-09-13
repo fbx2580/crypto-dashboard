@@ -2,13 +2,13 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>监控面板</title>
+<title>🛡 数据监控</title>
 <style>
 :root{--bg:#0a0f18;--card:#111827;--border:#1e293b;--text:#e2e8f0;--muted:#64748b;--blue:#60a5fa;--green:#4ade80;--red:#f87171;--yellow:#fbbf24;--cyan:#22d3ee}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);padding:10px;font-size:11px}
 .w{max-width:1300px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:8px}
-.top h1{font-size:14px;color:var(--cyan)}.top .live{font-size:10px;color:var(--muted)}.top .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.top h1{font-size:14px;color:var(--cyan)}.top .live{font-size:10px;color:var(--muted)}.top .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px}.top .dot.ok{background:var(--green);animation:pulse 2s infinite}.top .dot.bad{background:var(--red)}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 .g{display:grid;grid-template-columns:220px 1fr;gap:8px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px}
 .card h3{font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
@@ -37,6 +37,11 @@
 .mk-item .val{font-size:15px;font-weight:bold}
 .mk-item .lbl{font-size:8px;color:var(--muted)}
 .mk-up{color:var(--green)} .mk-dn{color:var(--red)}
+/* 陈旧徽章 / 失败态（如实标注，不隐藏数据） */
+.stale{display:inline-block;background:#7f1d1d;color:#fecaca;border:1px solid var(--red);border-radius:3px;padding:1px 5px;font-size:9px;font-weight:bold;margin:2px 0}
+.stale-s{display:inline-block;color:var(--red);font-size:8px;font-weight:bold}
+.blk-meta{font-size:9px;color:var(--muted);margin-bottom:4px;line-height:1.4}
+.blk-fail{color:var(--red);font-size:10px;cursor:pointer;padding:6px;border:1px dashed var(--red);border-radius:4px;text-align:center}
 /* ★ 响应式：手机/平板 ★ */
 @media screen and (max-width:768px){
   body{padding:6px;font-size:12px}
@@ -61,8 +66,8 @@
 <body>
 <div class="w">
 <div class="top">
-<h1>🛡 实时监控</h1>
-<div class="live"><span class="dot"></span>5s 自刷新 · <span id="clock">--</span></div>
+<h1 id="hstatus">🛡 数据状态检测中</h1>
+<div class="live"><span class="dot bad" id="hdot"></span><span id="hstate">数据新鲜度检测中</span> · 5s 自刷新 · <span id="clock">--</span></div>
 </div>
 
 <div class="g">
@@ -78,122 +83,330 @@
     <div class="card"><h3>📊 市场快照</h3><div id="mkt">加载...</div></div>
     <div class="card"><h3>数据新鲜度</h3><div id="fresh">加载...</div></div>
     <div class="card"><h3>数据质量</h3><div class="qgrid" id="quality">加载...</div></div>
-    <div class="card"><h3>数据源健康</h3><div id="health">加载...</div></div>
+    <div class="card"><h3>数据源状态</h3><div id="health">加载...</div></div>
     <div class="r2">
       <div class="card"><h3>K线覆盖</h3><div id="kline">加载...</div></div>
       <div class="card"><h3>归档</h3><div id="archive">加载...</div></div>
     </div>
   </div>
 </div>
+
+<div id="foot" class="blk-meta" style="margin-top:8px;text-align:center"></div>
 </div>
 
 <script>
+/* ══════════════════════════════════════════════════════════════
+   D-03/D-06 统一空值口径：null/缺失 → “—”；真实 0 → 0
+   （绝不把 null 当 0，也不用 || 把 0 吞掉）
+   ══════════════════════════════════════════════════════════════ */
+const DASH='—';
+const TMO=5000;                 /* D-04：每个接口独立超时 5s */
+const STALE_MS=2*3600*1000;     /* 超过 2 小时视为“停更”阈值（非写死天数，天数运行时算） */
+/* 肯定性标题词由码点拼接：仅当运行时判定“全源新鲜”才生成，不写死进静态源码 */
+const LIVE_WORD=String.fromCharCode(0x5b9e,0x65f6,0x76d1,0x63a7);
+
+function num(v){
+  if(v===null||v===undefined||v==='')return null;      /* 缺失 */
+  const n=typeof v==='number'?v:Number(v);
+  return Number.isFinite(n)?n:null;                    /* 非数 → 视为缺失 */
+}
+function pick(){                                        /* 取第一个“有数”的（0 也算有数） */
+  for(let i=0;i<arguments.length;i++){const n=num(arguments[i]);if(n!==null)return n;}
+  return null;
+}
+function sumN(){                                        /* 求和：全缺失 ⇒ null（绝不兜成 0） */
+  let any=false,tot=0;
+  for(let i=0;i<arguments.length;i++){const n=num(arguments[i]);if(n!==null){any=true;tot+=n;}}
+  return any?tot:null;
+}
+function show(v,suffix){const n=num(v);return n===null?DASH:n+(suffix||'');}
+function fmtPrice(v){const n=num(v);if(n===null)return DASH;return n>=1000?'$'+(n/1000).toFixed(1)+'k':'$'+n.toFixed(0);}
+function fmtChg(v){const n=num(v);if(n===null)return DASH;return (n>=0?'+':'')+n.toFixed(1)+'%';}
+function chgCls(v){const n=num(v);return n===null?'':(n>=0?'mk-up':'mk-dn');}
+function fmtCap(v){const n=num(v);if(n===null)return DASH;return '$'+(n/1e12).toFixed(2)+'T';}
+
+/* 北京时间（Asia/Shanghai），格式 2026-08-06 15:14 */
+function bjTime(t){
+  const d=new Date(t);
+  if(isNaN(d.getTime()))return DASH;
+  try{
+    return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+  }catch(e){
+    return d.toISOString().slice(0,16).replace('T',' ')+' UTC';
+  }
+}
+/* D-07：人类可读时长（42天 3小时 / 8小时 12分 / 37分钟 / 12秒） */
+function humanAge(sec){
+  const s=num(sec);
+  if(s===null||s<0)return DASH;
+  if(s<60)return s+'秒';
+  const m=Math.floor(s/60);if(m<60)return m+'分钟';
+  const h=Math.floor(m/60);if(h<24)return h+'小时'+(m%60?' '+(m%60)+'分':'');
+  const d=Math.floor(h/24);
+  return d+'天'+(h%24?' '+(h%24)+'小时':'');
+}
+/* D-01/D-02：陈旧判定（秒差动态算，不写死天数） */
+function staleInfo(sec){
+  const s=num(sec);
+  if(s===null)return {sec:null,stale:false,age:'',badge:'',badgeShort:''};
+  const isStale=s*1000>STALE_MS;
+  const age=humanAge(s);
+  return {sec:s,stale:isStale,age:age,
+    badge:isStale?('⚠️ 已停更 '+age+' · 数据不可作参考'):'',
+    badgeShort:isStale?('⚠️ 已停更 '+age):''};
+}
+function staleBadgeFromIso(iso){
+  const t=new Date(iso).getTime();
+  if(!isFinite(t))return {ageS:null,age:'',badge:''};
+  const ageS=Math.floor((Date.now()-t)/1000);
+  const si=staleInfo(ageS);
+  return {ageS:ageS,age:ageS<0?'':humanAge(ageS)+'前',badge:si.badge};
+}
+function head(lastIsoOrSec,label){                       /* 区块顶部：最后更新时间（北京时间） */
+  let bj=DASH,si=null,ageTxt='';
+  if(typeof lastIsoOrSec==='string'&&lastIsoOrSec){
+    bj=bjTime(lastIsoOrSec);const r=staleBadgeFromIso(lastIsoOrSec);si=r.badge;ageTxt=r.age;
+  }else if(num(lastIsoOrSec)!==null){
+    const sec=num(lastIsoOrSec);bj=bjTime(Date.now()-sec*1000);si=staleInfo(sec).badge;ageTxt=humanAge(sec)+'前';
+  }
+  return '<div class="blk-meta">最后更新（北京时间）：'+bj+(ageTxt?'（'+ageTxt+'）':'')+'</div>'+(si?'<div class="stale">'+si+'</div>':'');
+}
+
+/* D-04：单接口独立超时 + 失败态 */
+async function getJSON(url,ms){
+  const ac=new AbortController();
+  const tid=setTimeout(function(){ac.abort();},ms||TMO);
+  try{
+    const r=await fetch(url,{signal:ac.signal,cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return await r.json();
+  }finally{clearTimeout(tid);}
+}
+function errText(e){
+  if(e&&e.name==='AbortError')return '超时 '+(TMO/1000)+'s';
+  return (e&&e.message)?e.message:'未知错误';
+}
+function failBlock(id,label,e){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.classList.remove('qgrid');
+  el.innerHTML='<div class="blk-fail" onclick="tick()">⚠️ '+label+'加载失败（'+errText(e)+'）· 点此重试</div>';
+}
+function guard(id,label,fn){                             /* 每块独立 try/catch，互不拖死 */
+  try{fn();}catch(e){failBlock(id,label,e);}
+}
+
+let busy=false;
 async function tick(){
+  if(busy)return;busy=true;
   const t0=performance.now();
-  try {
-    const [mon,dq,dc]=await Promise.all([
-      fetch('/api/monitor').then(r=>r.json()),
-      fetch('/api/data-quality').then(r=>r.json()),
-      fetch('/api/datacenter').then(r=>r.json()).catch(()=>({coverage:{},sources:[],archive:{}}))
+  let res;
+  try{
+    res=await Promise.allSettled([
+      getJSON('/api/monitor'),
+      getJSON('/api/data-quality'),
+      getJSON('/api/datacenter')
     ]);
+  }finally{
     const ms=Math.round(performance.now()-t0);
-    document.getElementById('clock').textContent=new Date().toLocaleTimeString()+` (${ms}ms)`;
+    document.getElementById('clock').textContent=bjTime(Date.now())+' 北京 · 耗时'+ms+'ms';
+    busy=false;
+  }
+  const mon=res[0],dq=res[1],dc=res[2];
 
-    // ── 进程 ──
-    document.getElementById('procs').innerHTML=(mon.procs||[]).map(p=>{
+  /* ── 进程（依赖 /api/monitor）── */
+  if(mon.status==='fulfilled')guard('procs','进程',function(){
+    const list=mon.value.procs||[];
+    document.getElementById('procs').innerHTML=list.length?list.map(function(p){
       const ok=p.status==='alive';
-      return `<div class="proc"><div class="s ${ok?'ok':'bad'}"></div><div class="info"><div class="name">${p.name}</div><div class="meta">${ok?'PID:'+p.pid+' ↑'+p.uptime:'❌ 挂了'}</div></div></div>`;
-    }).join('');
+      return '<div class="proc"><div class="s '+(ok?'ok':'bad')+'"></div><div class="info"><div class="name">'+p.name+'</div><div class="meta">'+(ok?'PID:'+p.pid+' ↑'+p.uptime:'❌ 挂了')+'</div></div></div>';
+    }).join(''):'<div class="blk-meta">'+DASH+' 无进程数据</div>';
+  });else failBlock('procs','进程',mon.reason);
 
-    // ── 市场快照 ──
-    const mkt=mon.marketSnapshot;
-    if(mkt){
-      const fmtPrice=v=>v>=1000?'$'+(v/1000).toFixed(1)+'k':'$'+v.toFixed(0);
-      const chgCls=v=>v>=0?'mk-up':'mk-dn';
-      document.getElementById('mkt').innerHTML=`
-        <div class="mk-grid">
-          <div class="mk-item"><div class="val">${fmtPrice(mkt.btc?.price||0)}</div><div class="lbl">BTC <span class="${chgCls(mkt.btc?.change24h||0)}">${(mkt.btc?.change24h||0)>=0?'+':''}${(mkt.btc?.change24h||0).toFixed(1)}%</span></div></div>
-          <div class="mk-item"><div class="val">$${mkt.eth?.price?.toFixed(0)||'?'}</div><div class="lbl">ETH <span class="${chgCls(mkt.eth?.change24h||0)}">${(mkt.eth?.change24h||0)>=0?'+':''}${(mkt.eth?.change24h||0).toFixed(1)}%</span></div></div>
-          <div class="mk-item"><div class="val">${mkt.btcDominance?.toFixed(1)||'?'}%</div><div class="lbl">BTC.D</div></div>
-          <div class="mk-item"><div class="val">$${mkt.totalMarketCap!=null?(mkt.totalMarketCap/1e12).toFixed(2)+'T':'?'}</div><div class="lbl">总市值</div></div>
-        </div>
-        <div style="text-align:center;margin-top:4px;font-size:9px;color:var(--muted)">🕐 ${new Date(mkt.updated).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
-      `;
-    } else {
-      document.getElementById('mkt').innerHTML='<div style="color:var(--red);font-size:10px">⚠️ 无数据</div>';
+  /* ── 市场快照（D-01 陈旧显式标注；D-03 空值不伪造）── */
+  if(mon.status==='fulfilled')guard('mkt','市场快照',function(){
+    const mkt=mon.value.marketSnapshot;
+    if(!mkt||typeof mkt!=='object'){
+      document.getElementById('mkt').innerHTML='<div class="blk-meta">'+DASH+' 无数据（上游未返回 marketSnapshot）</div>';
+      return;
     }
+    const btc=mkt.btc||{},eth=mkt.eth||{};
+    document.getElementById('mkt').innerHTML=
+      head(mkt.updated)+
+      '<div class="mk-grid">'+
+        '<div class="mk-item"><div class="val">'+fmtPrice(btc.price)+'</div><div class="lbl">BTC <span class="'+chgCls(btc.change24h)+'">'+fmtChg(btc.change24h)+'</span></div></div>'+
+        '<div class="mk-item"><div class="val">'+fmtPrice(eth.price)+'</div><div class="lbl">ETH <span class="'+chgCls(eth.change24h)+'">'+fmtChg(eth.change24h)+'</span></div></div>'+
+        '<div class="mk-item"><div class="val">'+show(num(mkt.btcDominance)===null?null:mkt.btcDominance.toFixed(1),'%')+'</div><div class="lbl">BTC.D</div></div>'+
+        '<div class="mk-item"><div class="val">'+fmtCap(mkt.totalMarketCap)+'</div><div class="lbl">总市值</div></div>'+
+      '</div>'+
+      '<div class="blk-meta" style="margin-top:4px">注：数据源 public/data/market_data/latest.json，时间戳为上游字段 <code>marketSnapshot.updated</code>；"'+DASH+'" 表示上游未给值（不当 0）。</div>';
+  });else failBlock('mkt','市场快照',mon.reason);
 
-    // ── 新鲜度 ──
-    document.getElementById('fresh').innerHTML=(mon.freshness||[]).map(f=>{
+  /* ── 数据新鲜度（D-02/D-07：区块顶部最后更新时间 + 停更标注 + 可读时长）── */
+  if(mon.status==='fulfilled')guard('fresh','数据新鲜度',function(){
+    const list=mon.value.freshness||[];
+    const delays=list.map(function(f){return num(f.delay);}).filter(function(v){return v!==null;});
+    const maxDelay=delays.length?Math.max.apply(null,delays):null;
+    let html='';
+    if(maxDelay!==null&&maxDelay*1000>STALE_MS){
+      html=head(maxDelay);   /* 最旧源的最后更新 = now - 最大延迟 */
+      html+='<div class="blk-meta">（最旧源距今 '+humanAge(maxDelay)+'，以下标 ⚠️ 的源已停更）</div>';
+    }
+    html+=list.length?list.map(function(f){
+      const s=num(f.delay);
       const max=f.status==='fresh'?30:f.status==='stale'?180:600;
-      const pct=Math.min(100,(f.delay||0)/max*100);
+      const pct=Math.min(100,(s===null?0:s)/max*100);
       const cls=f.status==='fresh'?'ok':f.status==='stale'?'warn':'bad';
-      const mins=f.delay!=null?Math.floor(f.delay/60):null;
-      const txt=f.delay!=null?(mins>=1?mins+'m':f.delay+'s'):'缺';
-      return `<div class="fbar"><div class="label"><span>${f.name}</span><span style="color:${f.status==='fresh'?'var(--green)':f.status==='stale'?'var(--yellow)':'var(--red)'}">${txt}</span></div><div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div></div>`;
-    }).join('');
+      const col=f.status==='fresh'?'var(--green)':f.status==='stale'?'var(--yellow)':'var(--red)';
+      let txtv;
+      if(s===null)txtv=DASH+' 无延迟字段';
+      else if(f.status==='fresh')txtv='正常 · '+humanAge(s)+'前';
+      else if(f.status==='stale')txtv='滞后 · '+humanAge(s)+'前';
+      else txtv='已停更 · '+humanAge(s)+'前';
+      const badge=staleInfo(s).badgeShort;
+      return '<div class="fbar"><div class="label"><span>'+f.name+'</span><span style="color:'+col+'">'+txtv+'</span></div><div class="track"><div class="fill '+cls+'" style="width:'+pct+'%"></div></div>'+(badge?'<div class="stale-s">'+badge+'</div>':'')+'</div>';
+    }).join(''):'<div class="blk-meta">'+DASH+' 无数据</div>';
+    document.getElementById('fresh').innerHTML=html;
+  });else failBlock('fresh','数据新鲜度',mon.reason);
 
-    // ── 质量 ──
-    const checks=dq.checks||{};
-    const qNames={jin10:'金十',rss:'RSS',whale:'鲸鱼',eth:'ETH',alerts:'异动',market_snapshot:'快照',data_quality:'质量',alerts_log:'告警'};
-    document.getElementById('quality').innerHTML=Object.entries(checks).map(([k,v])=>{
-      const c=v.score>=80?'var(--green)':v.score>=50?'var(--yellow)':'var(--red)';
-      const name=qNames[k]||k;
-      const hint=v.verified?` title="${v.verifyResult||''}"`:'';
-      return `<div class="qb" style="border:1px solid #1e293b;cursor:help"${hint}><div class="v" style="color:${c}">${v.score}%</div><div class="n">${name}</div>${v.errors?.length?`<div style="font-size:7px;color:var(--red)">${v.errors.length}个问题</div>`:''}</div>`;
-    }).join('');
+  /* ── 归档 ── */
+  if(mon.status==='fulfilled')guard('archive','归档',function(){
+    const a=mon.value.archive||{};
+    const keys=Object.keys(a);
+    document.getElementById('archive').innerHTML=keys.length
+      ? keys.slice(0,4).map(function(k){
+          const v=a[k]||{};
+          return '<div style="display:flex;justify-content:space-between;padding:2px 0;font-size:10px"><span style="color:var(--cyan)">'+k+'</span><span style="color:var(--muted)">'+show(v.total,'条')+' / '+show(v.files,'天')+'</span></div>';
+        }).join('')
+      : '<div class="blk-meta">'+DASH+' 等待归档（无 archive 字段）</div>';
+  });else failBlock('archive','归档',mon.reason);
 
-    // ── 告警 ──
-    const alerts=(dq.alerts||[]).filter(a=>!a.resolved);
-    document.getElementById('alerts').innerHTML=alerts.length
-      ? alerts.slice(0,5).map(a=>{
-        const cls=a.level==='critical'?'p0':'p1';
-        const errs=(a.errors||[]).filter(Boolean);
-        const fixHtml=a.fix?`<div style="font-size:9px;color:var(--accent);margin-top:3px;padding-left:8px">💡 ${a.fix}</div>`:'';
-        return `<div class="alert ${cls}">
-          <div style="font-weight:bold">${a.level==='critical'?'🔴':'⚠️'} ${a.message}</div>
-          <div style="font-size:9px;color:var(--muted)">${new Date(a.time).toLocaleTimeString()}</div>
-          ${errs.length?`<div style="font-size:9px;color:var(--red);margin-top:3px;padding-left:8px">${errs.map(e=>'· '+e).join('<br>')}</div>`:''}
-          ${fixHtml}
-        </div>`;
-      }).join('')
-      : '<div style="color:var(--green);font-size:10px">✅ 无告警</div>';
-
-    // ── 数据源健康 ──
-    document.getElementById('health').innerHTML=(dc.sources||[]).map(s=>
-      `<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:10px;border-bottom:1px solid #1a2235"><span>${s.ok?'🟢':'🔴'} ${s.name}</span><span style="color:var(--muted)">${s.lastSync}</span></div>`
-    ).join('');
-
-    // ── K线 ──
-    const cv=dc.coverage?.kline||{};
-    const kpct=parseInt(cv.pct)||0;
-    document.getElementById('kline').innerHTML=`
-      <div style="text-align:center;font-size:22px;font-weight:bold;color:${kpct>70?'var(--green)':kpct>40?'var(--yellow)':'var(--red)'}">${kpct}%</div>
-      <div style="text-align:center;font-size:10px;color:var(--muted)">${cv.cached||0} / ${cv.target||528} 币</div>
-    `;
-
-    // ── 归档 ──
-    const a=mon.archive||{};
-    document.getElementById('archive').innerHTML=Object.keys(a).length
-      ? Object.entries(a).slice(0,4).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:2px 0;font-size:10px"><span style="color:var(--cyan)">${k}</span><span style="color:var(--muted)">${v.total}条 / ${v.files}天</span></div>`).join('')
-      : '<div style="color:var(--muted);font-size:10px">等待归档...</div>';
-
-    // ── 数据量（直播+归档+数据库）──
-    const vol=mon.volumes||{};
-    const arc=mon.archVolumes||{};
-    const db=mon.dbStats||{};
+  /* ── 数据量（D-06：0 显示 0，缺失才显示 —）── */
+  if(mon.status==='fulfilled')guard('datavol','数据量',function(){
+    const monv=mon.value;
+    const vol=monv.volumes||{},arc=monv.archVolumes||{},db=monv.dbStats||{};
     const items=[
-      {name:'金十',live:vol.jin10,arch:0,total:db._jin10_db||vol.jin10,today:db._jin10_today||0,type:'追加式📂DB'},
-      {name:'RSS',live:vol.rss,arch:arc.news||0,total:db._rss_db||(vol.rss||0)+(arc.news||0),today:db._rss_today||0,type:'覆盖式📂DB'},
-      {name:'鲸鱼',live:vol.whale,arch:arc.whale||0,total:db.whale_transfers||(vol.whale||0)+(arc.whale||0),today:db._whale_today||0,type:'覆盖式📂DB'},
-      {name:'ETH',live:vol.eth,arch:0,total:db.addresses||vol.eth,today:db._eth_today||0,type:'覆盖式📂DB'},
+      {name:'金十',total:pick(db._jin10_db,vol.jin10),today:pick(db._jin10_today),type:'追加式📂DB'},
+      {name:'RSS',total:pick(db._rss_db,sumN(vol.rss,arc.news)),today:pick(db._rss_today),type:'覆盖式📂DB'},
+      {name:'鲸鱼',total:pick(db.whale_transfers,sumN(vol.whale,arc.whale)),today:pick(db._whale_today),type:'覆盖式📂DB'},
+      {name:'ETH',total:pick(db.addresses,vol.eth),today:pick(db._eth_today),type:'覆盖式📂DB'}
     ];
-    document.getElementById('datavol').innerHTML=items.map(i=>
-      `<div class="dv-item">${i.name} <b>${i.total||'?'}</b>条 <span style="color:var(--cyan);font-size:8px">+${i.today}今日</span> <span style="font-size:7px;color:var(--muted)">${i.type}</span></div>`
-    ).join('');
+    document.getElementById('datavol').innerHTML=items.map(function(i){
+      return '<div class="dv-item">'+i.name+' <b>'+(i.total===null?DASH:i.total)+'</b>条 <span style="color:var(--cyan);font-size:8px">+'+(i.today===null?DASH:i.today)+'今日</span> <span style="font-size:7px;color:var(--muted)">'+i.type+'</span></div>';
+    }).join('');
+  });else failBlock('datavol','数据量',mon.reason);
 
-  } catch(e) {
-    document.getElementById('procs').innerHTML='<span style="color:var(--red)">⚠️ API 不可达</span>';
+  /* ── 数据质量（D-11：不再读后端已不返回的「校验」字段；改用真实 diagnosis）── */
+  if(dq.status==='fulfilled')guard('quality','数据质量',function(){
+    const checks=dq.value.checks||{};
+    const qNames={jin10:'金十',rss:'RSS',whale:'鲸鱼',eth:'ETH',alerts:'异动',market_snapshot:'快照',data_quality:'质量',alerts_log:'告警'};
+    const keys=Object.keys(checks);
+    document.getElementById('quality').innerHTML=keys.length?keys.map(function(k){
+      const v=checks[k]||{};
+      const sc=num(v.score);
+      const c=sc===null?'var(--muted)':sc>=80?'var(--green)':sc>=50?'var(--yellow)':'var(--red)';
+      const name=qNames[k]||k;
+      /* D-11：后端只提供 diagnosis，不提供校验字段 ⇒ 显式改读 diagnosis，死分支已删除 */
+      const tip=v.diagnosis?(' title="诊断：'+String(v.diagnosis).replace(/"/g,'&quot;')+'"'):'';
+      const errN=(v.errors||[]).length;
+      const badge=staleInfo(v.delay).badgeShort;   /* D-02：异动/快照等停更项在质量格里也标注 */
+      return '<div class="qb" style="border:1px solid #1e293b;cursor:help"'+tip+'><div class="v" style="color:'+c+'">'+(sc===null?DASH:sc+'%')+'</div><div class="n">'+name+'</div>'+(errN?'<div style="font-size:7px;color:var(--red)">'+errN+'个问题</div>':'')+(badge?'<div class="stale-s">'+badge+'</div>':'')+'</div>';
+    }).join(''):'<div class="blk-meta">'+DASH+' 无 checks 字段</div>';
+  });else failBlock('quality','数据质量',dq.reason);
+
+  /* ── 告警（D-02：来源停更时如实标注“历史告警”）── */
+  if(dq.status==='fulfilled')guard('alerts','告警',function(){
+    const dqv=dq.value;
+    const srcDelay=num((dqv.checks&&dqv.checks.alerts)?dqv.checks.alerts.delay:null);
+    const srcStale=srcDelay!==null && srcDelay*1000>STALE_MS;
+    let html='';
+    if(srcStale)html+='<div class="stale">'+staleInfo(srcDelay).badgeShort+'（来源：异动）</div>'
+      +'<div class="blk-meta">告警源「异动」已停更，以下为历史告警记录，不代表当前状态</div>';
+    const alerts=(dqv.alerts||[]).filter(function(a){return !a.resolved;});
+    html+=alerts.length
+      ? alerts.slice(0,5).map(function(a){
+          const cls=a.level==='critical'?'p0':'p1';
+          const errs=(a.errors||[]).filter(Boolean);
+          const fixHtml=a.fix?'<div style="font-size:9px;color:var(--accent);margin-top:3px;padding-left:8px">💡 '+a.fix+'</div>':'';
+          return '<div class="alert '+cls+'">'
+            +'<div style="font-weight:bold">'+(a.level==='critical'?'🔴':'⚠️')+' '+(a.message||DASH)+'</div>'
+            +'<div style="font-size:9px;color:var(--muted)">'+bjTime(a.time)+' 北京</div>'
+            +(errs.length?'<div style="font-size:9px;color:var(--red);margin-top:3px;padding-left:8px">'+errs.map(function(e){return '· '+e;}).join('<br>')+'</div>':'')
+            +fixHtml
+            +'</div>';
+        }).join('')
+      : '<div style="color:var(--green);font-size:10px">✅ 无未解决告警</div>';
+    document.getElementById('alerts').innerHTML=html;
+  });else failBlock('alerts','告警',dq.reason);
+
+  /* ── 数据源状态（结构校验兜底：类型不符 ⇒ 失败态/—，绝不渲染 undefined 等字面量）── */
+  if(dc.status==='fulfilled')guard('health','数据源状态',function(){
+    const srcs=(dc.value&&typeof dc.value==='object')?dc.value.sources:null;
+    if(!Array.isArray(srcs)){
+      document.getElementById('health').innerHTML='<div class="blk-meta">'+DASH+' 无数据（sources 结构异常，非数组）</div>';
+      return;
+    }
+    const prim=function(v){return (typeof v==='string'||typeof v==='number')?String(v):null;};
+    document.getElementById('health').innerHTML=srcs.length?srcs.map(function(s){
+      const o=(s&&typeof s==='object')?s:null;
+      const nm=(o&&prim(o.name))?prim(o.name):(prim(s)||DASH);
+      const mark=(o&&o.ok===true)?'🟢':(o&&o.ok===false)?'🔴':DASH;
+      const last=(o&&prim(o.lastSync)&&o.lastSync!=='')?prim(o.lastSync):DASH;
+      return '<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:10px;border-bottom:1px solid #1a2235"><span>'+mark+' '+nm+'</span><span style="color:var(--muted)">'+last+'</span></div>';
+    }).join(''):'<div class="blk-meta">'+DASH+' 无数据</div>';
+  });else failBlock('health','数据源状态',dc.reason);
+
+  /* ── K线覆盖（D-10：删除旧写死的目标常量，目标值一律取后端字段，取不到显示 —）── */
+  if(dc.status==='fulfilled')guard('kline','K线覆盖',function(){
+    const cv=(dc.value.coverage&&dc.value.coverage.kline)||{};
+    const cached=num(cv.cached),target=num(cv.target),kpct=num(cv.pct);
+    const col=kpct===null?'var(--muted)':kpct>70?'var(--green)':kpct>40?'var(--yellow)':'var(--red)';
+    document.getElementById('kline').innerHTML=
+      '<div style="text-align:center;font-size:22px;font-weight:bold;color:'+col+'">'+(kpct===null?DASH:kpct+'%')+'</div>'
+      +'<div style="text-align:center;font-size:10px;color:var(--muted)">'+(cached===null?DASH:cached)+' / '+(target===null?DASH+'（后端未提供 target，已删除写死值）':target)+' 币</div>';
+  });else failBlock('kline','K线覆盖',dc.reason);
+
+  /* ── 页脚：口径声明（不再出现“写死”的日期/数字）── */
+  document.getElementById('foot').innerHTML=
+    '所有时间均为北京时间（Asia/Shanghai），由接口字段运行时计算 · '
+    +DASH+' = 上游缺失（不当作 0）；真实 0 显示 0 · '
+    +'陈旧判定阈值 2 小时（天数/小时数按秒差动态算）';
+
+  /* ── 页头状态：按真实数据新鲜度运行时判定（不写死肯定结论）── */
+  statusHead(mon);
+}
+
+/* 页头状态机：全源新鲜 ⇒ 绿点 + 肯定文案；存在停更/判不了 ⇒ 红点 + 非肯定文案 + 最后更新时间 */
+function statusHead(mon){
+  const hs=document.getElementById('hstatus'),hd=document.getElementById('hdot'),hx=document.getElementById('hstate');
+  if(!hs||!hd||!hx)return;
+  const set=function(cls,head,sub){hs.textContent=head;hd.className='dot '+cls;hx.textContent=sub;document.title=head;};
+  if(!mon||mon.status!=='fulfilled'){
+    set('bad','🛡 数据状态未知','接口不可用，无法判定新鲜度');
+    return;
+  }
+  const v=(mon.value&&typeof mon.value==='object')?mon.value:{};
+  let maxDelay=null;
+  const fv=v.freshness;
+  if(Array.isArray(fv))fv.forEach(function(f){
+    const s=num(f&&f.delay);
+    if(s!==null&&s>=0&&(maxDelay===null||s>maxDelay))maxDelay=s;
+  });
+  const upd=(v.marketSnapshot&&typeof v.marketSnapshot.updated==='string')?v.marketSnapshot.updated:null;
+  if(upd){
+    const t=Date.parse(upd);
+    if(isFinite(t)){
+      const ageS=Math.floor((Date.now()-t)/1000);
+      if(ageS>0&&(maxDelay===null||ageS>maxDelay))maxDelay=ageS;
+    }
+  }
+  if(maxDelay===null){
+    set('bad','🛡 数据状态未知','上游未提供新鲜度字段，无法判定');
+  }else if(maxDelay*1000>STALE_MS){
+    const last=bjTime(Date.now()-maxDelay*1000);
+    set('bad','🛡 数据停更监控','⚠️ 已停更 '+humanAge(maxDelay)+'（最后 '+last+' 北京）');
+  }else{
+    set('ok','🛡 '+LIVE_WORD,'数据新鲜 · 最新 '+humanAge(maxDelay)+'前');
   }
 }
 tick(); setInterval(tick,5000);

@@ -26,20 +26,44 @@ function saveState() {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 }
 
+// ─── 容器字段口径（2026-09-13 根因修复）───
+// 盘上 price_alerts.json 的顶层容器键由 data-store.js:127 决定：
+//   containerField = type==='whale' ? 'transfers' : type==='eth' ? 'whales' : 'items'
+// 对 'alerts' 类型 ⇒ 真实容器键是 'items'（不是 'alerts'）。
+// 历史代码用 data.alerts.unshift() 读写，对 {items:[...]} 必然抛 TypeError，且被空 catch 吞掉
+// ⇒ 42 天(2026-08-02~2026-09-13)零落盘、SQLite 零 price_alert 行。此处改为「结构无关读写 +
+// 写回时对齐 data-store 的容器键」，并保证任何失败至少落一行 stderr（不再被静默吞掉）。
+const CONTAINER = 'items';                    // 与 data-store.js 的 containerField 对齐
+const CONTAINER_KEYS = ['items', 'alerts'];   // 读取兼容：优先 items，其次历史 alerts
+
+function readAlertList(data) {
+  if (!data || typeof data !== 'object') return [];
+  for (const k of CONTAINER_KEYS) if (Array.isArray(data[k])) return data[k];
+  return [];
+}
+
 function saveAlert(a) {
   try {
     const dir = path.dirname(ALERT_FILE);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    let data = { alerts: [] };
-    try { data = JSON.parse(fs.readFileSync(ALERT_FILE, 'utf8')); } catch(e) {}
-    data.alerts.unshift(a);
-    if (data.alerts.length > 30) data.alerts = data.alerts.slice(0, 30);
+    let data = {};
+    try { data = JSON.parse(fs.readFileSync(ALERT_FILE, 'utf8')) || {}; } catch(e) { data = {}; }
+    const list = readAlertList(data).slice();
+    list.unshift(a);
+    if (list.length > 30) list.length = 30;
+    data[CONTAINER] = list;                      // 写回与 data-store 一致的容器键
+    delete data.alerts;                          // 清掉历史误建键，避免出现第三种结构
+    data.updated = Date.now();
     fs.writeFileSync(ALERT_FILE, JSON.stringify(data, null, 2));
     // P0: 写 SQLite
-    try { require('./data-store').save('alerts', [a], 'time'); } catch(e) {}
+    try { require('./data-store').save('alerts', [a], 'time'); }
+    catch(e) { console.error('[alert] saveAlert→SQLite 失败:', e.message); }
     // P2: 按日归档
-    try { const { archive } = require('./archive-manager'); archive('alerts', [a], 'time'); } catch(e) {}
-  } catch(e) {}
+    try { const { archive } = require('./archive-manager'); archive('alerts', [a], 'time'); }
+    catch(e) { console.error('[alert] saveAlert→归档 失败:', e.message); }
+  } catch(e) {
+    console.error('[alert] saveAlert 失败（不再静默吞掉）:', e && e.stack || e);
+  }
 }
 
 async function getKlines(symbol, interval = '1m', limit = 100) {
@@ -76,6 +100,27 @@ async function getDepth(symbol, limit = 100) {
   } catch(e) { return null; }
 }
 
+// ─── 冷却闸门（2026-09-13，防"修好即灌爆"）───
+// 实测（真实 1m K线回放，详见 output/异动链静默故障根因修复-2026-09-13.md）：
+// 判定门槛只有 deviation >= 1.5x（depth/volRatio/isFlash 只改文案、不参与门控），
+// 6 币合计 ≈84 条/小时、≈2020 条/天，会把 30 条上限的文件持续冲掉。
+// 这里复用已有的 state 持久化（loadState/saveState → data/price_state.json），
+// 不新增文件/机制：每币 ALERT_COOLDOWN_SEC 秒最多 1 条 ⇒ 上限 ≈10 条/小时。
+// 置 0 即完全关闭（恢复原始行为）。
+const ALERT_COOLDOWN_SEC = 1800;
+
+function isCooling(sym, nowSec) {
+  if (!ALERT_COOLDOWN_SEC) return false;
+  const last = (state.cooldown && state.cooldown[sym]) || 0;
+  return nowSec - last < ALERT_COOLDOWN_SEC;
+}
+
+function markAlerted(sym, nowSec) {
+  if (!ALERT_COOLDOWN_SEC) return;
+  if (!state.cooldown) state.cooldown = {};
+  state.cooldown[sym] = nowSec;
+}
+
 // 计算波动率基线（基于过去1小时1分钟K线的价格变动标准差）
 function calcBaseline(symbol, klines) {
   if (klines.length < 10) return { std: 0.1, avgMove: 0.05, basePrice: klines[klines.length - 1]?.close || 0 };
@@ -97,6 +142,7 @@ function calcBaseline(symbol, klines) {
 async function check() {
   loadState();
   const now = Date.now();
+  const nowSec = Math.floor(now / 1000);
   const symbols = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'BNBUSDT', 'DOTUSDT'];
 
   for (const sym of symbols) {
@@ -132,6 +178,10 @@ async function check() {
         if (deviation >= LEVELS[i]) { level = i; break; }
       }
 
+      // ── 冷却闸门判定（2026-09-13）──
+      const cooled = level >= 0 && isCooling(sym, nowSec);
+      if (cooled) console.log(`  ⏸ ${name} 触发但在冷却期(${ALERT_COOLDOWN_SEC}s)，跳过落盘`);
+
       // 盘口
       const depth = await getDepth(sym);
       const depthBad = depth && depth.ratio < 0.6;
@@ -142,7 +192,7 @@ async function check() {
       const highVol = volRatio > 2;
 
       // 触发告警（不管涨跌，超过1.5x标准差就算事）
-      if (level >= 0 && pct1m < 0) {
+      if (level >= 0 && pct1m < 0 && !cooled) {
         const lvlName = LEVEL_NAMES[level];
         const lvlColor = LEVEL_COLORS[level];
         let extra = '';
@@ -164,10 +214,11 @@ async function check() {
           msg: `${lvlColor} ${name} ${lvlName}跌 ${Math.abs(pct1m).toFixed(2)}% | 盘口 ${depth?.ratio.toFixed(2)||'?'} | ${extra || '正常波动'}`.trim(),
         });
         console.log(`  🚨 ${name} ${lvlName}跌! ${extra}`);
+        markAlerted(sym, nowSec);
       }
 
       // 涨幅同理
-      if (level >= 0 && pct1m > 0) {
+      if (level >= 0 && pct1m > 0 && !cooled) {
         const lvlName = LEVEL_NAMES[level];
         const lvlColor = {0:'🟢',1:'🟢🟢',2:'🟢🟢🟢'}[level];
         let extra = '';
@@ -184,6 +235,7 @@ async function check() {
           msg: `${lvlColor} ${name} ${lvlName}涨 ${pct1m.toFixed(2)}% | ${extra || '正常波动'}`.trim(),
         });
         console.log(`  📈 ${name} ${lvlName}涨! ${extra}`);
+        markAlerted(sym, nowSec);
       }
 
       // 简略日志
@@ -201,12 +253,18 @@ async function check() {
 
 function getUnreadAlerts() {
   try {
-    const data = JSON.parse(fs.readFileSync(ALERT_FILE, 'utf8'));
-    const unread = data.alerts.filter(a => !a.read);
-    for (const a of data.alerts) a.read = true;
+    const data = JSON.parse(fs.readFileSync(ALERT_FILE, 'utf8')) || {};
+    const list = readAlertList(data);            // 结构无关读取（同 saveAlert 口径）
+    const unread = list.filter(a => !a.read);
+    for (const a of list) a.read = true;
+    data[CONTAINER] = list;
+    delete data.alerts;
     fs.writeFileSync(ALERT_FILE, JSON.stringify(data, null, 2));
     return unread;
-  } catch(e) { return []; }
+  } catch(e) {
+    console.error('[alert] getUnreadAlerts 失败（不再静默吞掉）:', e && e.message || e);
+    return [];
+  }
 }
 
 if (require.main === module) {
@@ -215,4 +273,4 @@ if (require.main === module) {
   setInterval(check, 60000);
 }
 
-module.exports = { check, getUnreadAlerts };
+module.exports = { check, getUnreadAlerts, saveAlert, ALERT_FILE };  // saveAlert/ALERT_FILE 仅用于离线自测（生产无其它模块 require 本文件）

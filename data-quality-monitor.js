@@ -6,6 +6,12 @@
  *   1. 文件时间初筛（宽松阈值）
  *   2. 深度诊断（查进程、查日志、查API、查具体原因）
  *   3. 连续3次确认才告警 + 自带修复建议
+ *
+ * 2026-09-13 修复（走查 D-02 / D-05）：
+ *   D-02 异动源口径：容器字段修正 alerts → items（真实写入方 = price-alert.js；
+ *        其 saveAlert() 调 data-store.save('alerts') 落盘，data-store 用 containerField='items'）；
+ *        该源为**事件驱动**（无异动则不写盘），不按"周期写入"判 stale，改按"最后事件时间"判。
+ *   D-05 评分分档：任一源 error/dead ⇒ status 不得 healthy；总分按严重度加权（见 main() 注释）。
  */
 const fs = require('fs');
 const path = require('path');
@@ -99,18 +105,32 @@ const SOURCES = [
     },
   },
   {
+    // D-02：容器字段修正 'alerts' → 'items'。
+    //   证据：盘上 public/data/alerts/price_alerts.json = {items:[...], updated}（无 alerts 键）。
+    //   写入方 price-alert.js(PID 存活) 的 saveAlert() 虽写 {alerts:[...]}，但随后 data-store.save('alerts')
+    //   会用 containerField='items'（data-store.js:128）重写整个文件 ⇒ 真实字段是 items。
+    // 该源是**事件驱动**（仅在异动触发时写盘），故 mode:'event'，静默 ≠ stale。
     id: 'alerts', name: '异动数据',
-    file: 'alerts/price_alerts.json', field: 'alerts',
+    file: 'alerts/price_alerts.json', field: 'items',
+    mode: 'event', writer: 'price-alert',
     expectSec: 60, warnSec: 3600,
+    // 静默上限：实测「|1分钟涨跌| ≥ 1.5×滚动σ」触发率≈24%/分钟/币（BTC 900 分钟样本，
+    //   与 price-alert.js:131-140 判定式一致），6 币 3 天零事件概率≈0 ⇒ 超限即真实故障。
+    maxSilenceSec: 3 * 86400,
     diagnose: async () => {
       try { await axios.get(`${BINANCE}/ticker/price?symbol=BTCUSDT`,{timeout:5000}); return { ok: true, detail: 'Binance API正常', fix: '' }; }
       catch(e) { return { ok: false, detail: 'Binance API不可达', fix: '检查Binance网络' }; }
     },
   },
   {
+    // D-02/顺带：语义核对。快照本意是**每日快照**（market-data-layer.js 每日落 latest.json +
+    //   按日归档），故 expectSec=86400（1 天）保留；原 warnSec=90000（25 小时）档位不合理
+    //   （既非 1 天也非 2 天），改 172800（2 天 = 2× 日粒度）；deadSec=604800（7 天）——
+    //   超 7 天即真实停更，不得只报 warn（实际已停更 38 天，生产方 market-data-layer.js
+    //   已不在 crontab，属孤儿写入方）。
     id: 'market_snapshot', name: '市场快照',
     file: 'market_data/latest.json', field: null,
-    expectSec: 86400, warnSec: 90000,
+    expectSec: 86400, warnSec: 172800, deadSec: 604800,
     diagnose: async () => {
       try { await axios.get(`${BINANCE}/ticker/price?symbol=BTCUSDT`,{timeout:5000}); return { ok: true, detail: 'Binance正常', fix: '' }; }
       catch(e) { return { ok: false, detail: 'Binance API不可达', fix: '检查网络' }; }
@@ -122,7 +142,7 @@ const SOURCES = [
 
 // ═══ 两段式检查（带深度诊断）═══
 async function checkSource(src) {
-  const result = { id: src.id, name: src.name, status: 'unknown', score: 100, delay: null, updated: null, errors: [], diagnosis: null };
+  const result = { id: src.id, name: src.name, status: 'unknown', score: 100, delay: null, updated: null, errors: [], note: null, diagnosis: null };
 
   const fp = path.join(DATA_DIR, src.file);
   if (!fs.existsSync(fp)) { result.errors.push('文件不存在'); result.status = 'error'; result.score = 0; return result; }
@@ -137,11 +157,62 @@ async function checkSource(src) {
   // 初筛通过
   if (delay < src.warnSec) { result.status = 'ok'; result.score = 100; return result; }
 
+  // ── D-02 结构完整性：只在"延迟可疑"时解析（避免每轮解析大文件）──
+  // 声明的容器字段必须真实存在；缺失/JSON 坏 = 真实读取口径故障 ⇒ error（不许掩盖）
+  if (src.field) {
+    try {
+      const d = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      if (!(src.field in d)) {
+        result.status = 'error'; result.score = 0;
+        result.integrity = 'field_missing';
+        result.errors.push(`容器字段缺失: 期望 '${src.field}'，实际键 [${Object.keys(d).slice(0, 8).join(',')}]`);
+        return result;
+      }
+    } catch(e) {
+      result.status = 'error'; result.score = 0;
+      result.integrity = 'json_invalid';
+      result.errors.push(`JSON 解析失败: ${e.message}`);
+      return result;
+    }
+  }
+
   // ── 深度诊断 ──
   L(`[${src.name}] 延迟 ${delay}s，触发深度诊断...`);
   let diagnosis;
   try { diagnosis = await src.diagnose(); } catch(e) { diagnosis = { ok: false, detail: `诊断异常: ${e.message}`, fix: '' }; }
   result.diagnosis = diagnosis;
+
+  // ── D-02 事件驱动源：不用"周期写入"判 stale，按"最后事件时间"判 ──
+  if (src.mode === 'event') {
+    const alive = src.writer ? pgrep(src.writer) : '0';
+    const days = (delay / 86400).toFixed(1);
+    if (alive === '0') {
+      result.status = 'error'; result.score = 0;
+      result.errors.push(`事件源写入方进程 ${src.writer} 不存在`);
+      if (diagnosis.fix) result.errors.push(`建议修复: ${diagnosis.fix}`);
+    } else if (delay > (src.maxSilenceSec || 3 * 86400)) {
+      // 写入方活着 + 静默远超事件间隔上限 ⇒ 不是"无事件"，是写入路径故障（真实故障，必须报）
+      result.status = 'dead'; result.score = 0;
+      result.errors.push(`事件源已静默 ${days} 天（预期事件率≈24%/分钟/币），但写入方 ${src.writer} 进程存活`
+        + ' ⇒ 疑似写入路径故障（非"无事件"），历史数据不可作参考');
+      result.errors.push('建议修复: 核对 price-alert.js saveAlert() 与 data-store.js 容器字段（盘上为 items，saveAlert 期望 alerts）');
+    } else {
+      // 静默但未超上限：健康，不告警、不计连续失败（状态 idle = 静默（无事件））
+      result.status = 'idle'; result.score = 100;
+      result.note = `静默（无事件）：最后事件 ${Math.round(delay/60)} 分钟前，写入方 ${src.writer} 进程存活`;
+    }
+    return result;
+  }
+
+  // ── 停更（dead）：延迟超过 deadSec ⇒ 真实停更，不得只报 warn ──
+  const deadSec = src.deadSec || Math.max(src.warnSec * 2, 7200);
+  if (delay > deadSec) {
+    result.status = 'dead'; result.score = 0;
+    result.errors.push(`停更 ${(delay/86400).toFixed(1)} 天（deadSec=${deadSec}s / warnSec=${src.warnSec}s）：数据不可作参考`);
+    if (diagnosis.detail) result.errors.push(`上游诊断: ${diagnosis.detail}`);
+    if (diagnosis.fix) result.errors.push(`建议修复: ${diagnosis.fix}`);
+    return result;
+  }
 
   if (diagnosis.ok) {
     result.status = 'warn'; result.score = 70;
@@ -204,10 +275,31 @@ async function main() {
 
   const allErrors = results.flatMap(r => r.errors);
   const okCount = results.filter(r => r.status === 'ok').length;
+  const idleCount = results.filter(r => r.status === 'idle').length;
   const warnCount = results.filter(r => r.status === 'warn').length;
   const errCount = results.filter(r => r.status === 'error').length;
-  const overallScore = Math.round(results.reduce((s, r) => s + r.score, 0) / results.length);
-  const overallStatus = overallScore >= 80 ? 'healthy' : overallScore >= 60 ? 'degraded' : 'unhealthy';
+  const deadCount = results.filter(r => r.status === 'dead').length;
+
+  // ── D-05 质量口径（2026-09-13 修复）──
+  // 旧口径：overall = 各源 score 的**算术平均** ⇒ 2 个失效源(70)被 6 个健康源(100)
+  //   稀释成 93 / healthy，掩盖了真实失效。
+  // 新口径：
+  //   ① 分档赋分：ok=100 / idle(事件源静默)=100 / warn=60 / error=25 / dead=0
+  //   ② 严重度加权平均：权重 ok|idle=1, warn=2, error=3, dead=4
+  //      （越严重权重越高，避免"多数健康"把故障稀释掉）
+  //   ③ 状态硬约束（权重最高，分数不能单独决定状态）：
+  //        dead>0 或 error>0 → unhealthy（任一源停更/故障 ⇒ 不得 healthy）
+  //        warn>0            → degraded
+  //        全 ok/idle 且 overall≥90 → healthy；其余 → degraded
+  const STATUS_SCORE = { ok: 100, idle: 100, warn: 60, error: 25, dead: 0, unknown: 50 };
+  const STATUS_WEIGHT = { ok: 1, idle: 1, warn: 2, error: 3, dead: 4, unknown: 1 };
+  const wSum = results.reduce((s, r) => s + (STATUS_WEIGHT[r.status] || 1), 0);
+  const overallScore = wSum
+    ? Math.round(results.reduce((s, r) => s + (STATUS_SCORE[r.status] !== undefined ? STATUS_SCORE[r.status] : r.score) * (STATUS_WEIGHT[r.status] || 1), 0) / wSum)
+    : 0;
+  const overallStatus = (deadCount > 0 || errCount > 0) ? 'unhealthy'
+    : (warnCount > 0) ? 'degraded'
+    : (overallScore >= 90) ? 'healthy' : 'degraded';
 
   // 告警日志
   const alertFile = path.join(DATA_DIR, 'market_data', 'alerts_log.json');
@@ -225,9 +317,10 @@ async function main() {
   }
   const sdef = Object.fromEntries(SOURCES.map(s => [s.id, s]));
   for (const r of results) {
-    if (r.status === 'ok') {
+    // D-02：idle（事件源静默，无事件）视同健康：不计连续失败、不告警、回收已有告警
+    if (r.status === 'ok' || r.status === 'idle') {
       if (state[r.id] && state[r.id] > 0) {
-        alertLog.unshift({ time: timestamp, type: 'recovery', level: 'info', source: r.id, message: `${r.name} 已恢复`, errors: [], resolved: true });
+        alertLog.unshift({ time: timestamp, type: 'recovery', level: 'info', source: r.id, message: `${r.name} 已恢复${r.status === 'idle' ? '（静默）' : ''}`, errors: [], resolved: true });
       }
       state[r.id] = 0;
       continue;
@@ -243,9 +336,9 @@ async function main() {
       if (!existing && sinceLast > COOLDOWN_MS) {
         newAlerts.push({
           time: timestamp, type: 'staleness',
-          level: r.status === 'error' ? 'critical' : 'warn',
+          level: (r.status === 'error' || r.status === 'dead') ? 'critical' : 'warn',
           source: r.id,
-          message: `${r.name}: ${diag.detail || '文件超过阈值未更新'} (${Math.round(r.delay/60)}分钟)`,
+          message: `${r.name}: ${(r.status === 'dead' || r.status === 'error') ? (r.errors[0] || diag.detail || '数据异常') : (diag.detail || '文件超过阈值未更新')} (${Math.round(r.delay/60)}分钟)`,
           errors: r.errors,
           fix: diag.fix || '',
           resolved: false,
@@ -266,9 +359,9 @@ async function main() {
       if (sinceLast <= COOLDOWN_MS) continue;
       newAlerts.push({
         time: timestamp, type: 'confirmed_failure',
-        level: r.status === 'error' ? 'critical' : 'warn',
+        level: (r.status === 'error' || r.status === 'dead') ? 'critical' : 'warn',
         source: r.id,
-        message: `${r.name}: ${diag.detail || r.errors.join('; ')}`,
+        message: `${r.name}: ${(r.status === 'dead' || r.status === 'error') ? (r.errors[0] || diag.detail || '数据异常') : (diag.detail || r.errors.join('; '))}`,
         errors: r.errors,
         fix: diag.fix || '',
         resolved: false,
@@ -295,14 +388,15 @@ async function main() {
     // 诊断 ok 且 延迟已在阈值内 = 真正恢复
     const diagOk = r.diagnosis?.ok === true;
     const delayOk = (r.delay || 99999) < sd.warnSec;
-    const improved = (a.level === 'critical' && r.status !== 'error') || (a.level === 'warn' && r.status === 'ok');
+    const improved = (a.level === 'critical' && r.status !== 'error' && r.status !== 'dead')
+      || (a.level === 'warn' && (r.status === 'ok' || r.status === 'idle'));
     if ((r.status === 'ok' && delayOk) || (diagOk && delayOk) || improved) {
       a.resolved = true; a.resolvedAt = timestamp; a.regressed = true; regressed++;
     }
   }
   if (regressed) L(`🔄 回归: ${regressed} 条告警已自愈`);
 
-  if (warnCount === 0 && errCount === 0) {
+  if (warnCount === 0 && errCount === 0 && deadCount === 0) {
     let res = 0;
     for (const a of alertLog) { if (!a.resolved) { a.resolved = true; a.resolvedAt = timestamp; res++; } }
     if (res) L(`✅ 全部健康，清理 ${res} 条告警`);
@@ -316,9 +410,10 @@ async function main() {
   // 终出报告
   const report = {
     timestamp, overall_score: overallScore, status: overallStatus,
+    counts: { ok: okCount, idle: idleCount, warn: warnCount, error: errCount, dead: deadCount },
     checks: Object.fromEntries(results.map(r => [r.id, {
       status: r.status, score: r.score, errors: r.errors, delay: r.delay,
-      diagnosis: r.diagnosis,
+      note: r.note || undefined, diagnosis: r.diagnosis,
     }])),
     dataErrors, errors: [...allErrors, ...dataErrors],
   };
@@ -329,10 +424,10 @@ async function main() {
   // 清理旧归档
   try { const m = require('./archive-manager'); const r = m.cleanup(30); if (r) console.log(`  🗑 清理 ${r} 个过期归档`); } catch(e) {}
 
-  console.log(`\nData Quality: ${overallScore}% ${overallStatus.toUpperCase()} | ${okCount}✅ ${warnCount}⚠️ ${errCount}❌ | 连续:${Object.entries(state).filter(([,v])=>v>0).map(([k,v])=>k+':'+v).join(',')||'无'}`);
+  console.log(`\nData Quality: ${overallScore}% ${overallStatus.toUpperCase()} | ${okCount}✅ ${idleCount}💤 ${warnCount}⚠️ ${errCount}❌ ${deadCount}☠️ | 连续:${Object.entries(state).filter(([,v])=>v>0).map(([k,v])=>k+':'+v).join(',')||'无'}`);
   for (const r of results) {
-    const icon = r.status === 'ok' ? '✅' : r.status === 'warn' ? '⚠️' : '❌';
-    const diag = r.diagnosis ? ` [诊断: ${r.diagnosis.detail}]${r.diagnosis.fix?` → ${r.diagnosis.fix}`:''}` : '';
+    const icon = r.status === 'ok' ? '✅' : r.status === 'idle' ? '💤' : r.status === 'warn' ? '⚠️' : r.status === 'dead' ? '☠️' : '❌';
+    const diag = r.note ? ` [${r.note}]` : (r.diagnosis ? ` [诊断: ${r.diagnosis.detail}]${r.diagnosis.fix?` → ${r.diagnosis.fix}`:''}` : '');
     console.log(`  ${icon} ${r.name}: ${r.score}%${r.delay?' +'+r.delay+'s':''}${diag}`);
   }
   if (newAlerts.length) {

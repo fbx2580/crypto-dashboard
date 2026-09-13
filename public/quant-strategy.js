@@ -196,7 +196,19 @@
       stepper += '<div class="quant-status-desc">' + esc(progress.currentGate || '') + '</div>';
     }
 
-    el.innerHTML = splitStatus(progress, rm) + head + stepper;
+    // 2026-09-13 极简重构（只拆输出，不改任何文案/口径）：
+    //   首屏① progressBody = pills + stepper（+ fallback 提示）
+    //   详情  researchBody = splitStatus() 研究侧/研究侧·门/执行侧 三段原文整块（字/标点零改动）
+    var researchBlock = splitStatus(progress, rm);
+    var researchEl = document.getElementById('researchBody');
+    if (researchEl) {
+      // fallback 提示「双写」：首屏 + 详情都在（口径保护，不能只藏详情）
+      researchEl.innerHTML = (progress.fallback ? '<div class="quant-note">⚠️ 看板解析失败，显示内置快照</div>' : '') + researchBlock;
+      el.innerHTML = head + stepper;
+    } else {
+      // 回落：老 HTML 未同步（无 researchBody）→ 保持旧行为，避免首屏空白
+      el.innerHTML = researchBlock + head + stepper;
+    }
   }
 
   function renderToday(ops) {
@@ -225,6 +237,8 @@
   function renderReturn(summary) {
     var el = document.getElementById('returnBody');
     if (!el) return;
+    // 2026-09-13 极简重构：首屏只留区间 + 一行口径保护；明细整块迁入 returnDetailBody
+    var detailEl = document.getElementById('returnDetailBody');
     var h = (summary && summary.headline) || {};
     var oos = h.oos;
 
@@ -257,47 +271,60 @@
         '</div>';
     }
 
-    var html = '';
+    var detailHtml = '';
     if (oos) {
       if (oos.caliber_note) {
-        html += '<div class="quant-note">' + esc(oos.caliber_note) + '</div>';
+        detailHtml += '<div class="quant-note">' + esc(oos.caliber_note) + '</div>';
       }
       if (oos.disclaimer) {
-        html += '<div class="quant-note quant-disclaimer" style="font-weight:600">' + esc(oos.disclaimer) + '</div>';
+        detailHtml += '<div class="quant-note quant-disclaimer" style="font-weight:600">' + esc(oos.disclaimer) + '</div>';
       }
-      html += oosGroup('等权（equal_weight）', oos.equal_weight);
-      html += oosGroup('仓位加权（position_weighted）', oos.position_weighted);
+      detailHtml += oosGroup('等权（equal_weight）', oos.equal_weight);
+      detailHtml += oosGroup('仓位加权（position_weighted）', oos.position_weighted);
     }
 
-    // 区间（结论，自动读 summary）
+    // 区间（结论，自动读 summary）→ 首屏②（原样保留，含 .pnl-old 灰化）
     var c = (summary && summary.conclusion) || {};
+    var screenHtml = '';
     if (c.equal_weight || c.position_weighted) {
       // P-1（2026-09-13）：区间行与盈亏大卡同源（summary.conclusion），同为 2026-09-03/05 旧口径 ⇒ 一并灰化
-      html += '<div class="return-interval pnl-old">';
-      if (c.equal_weight) html += '<div>' + esc(c.equal_weight.label || '选池后等权样本外收益') + ' 区间：' + esc(intervalText(c.equal_weight.interval_pct)) + '</div>';
-      if (c.position_weighted) html += '<div>' + esc(c.position_weighted.label || '选池后仓位加权样本外收益') + ' 区间：' + esc(intervalText(c.position_weighted.interval_pct)) + '</div>';
-      html += '</div>';
+      screenHtml += '<div class="return-interval pnl-old">';
+      if (c.equal_weight) screenHtml += '<div>' + esc(c.equal_weight.label || '选池后等权样本外收益') + ' 区间：' + esc(intervalText(c.equal_weight.interval_pct)) + '</div>';
+      if (c.position_weighted) screenHtml += '<div>' + esc(c.position_weighted.label || '选池后仓位加权样本外收益') + ' 区间：' + esc(intervalText(c.position_weighted.interval_pct)) + '</div>';
+      screenHtml += '</div>';
     }
+    // 首屏一行口径保护（复用原文词，不新增结论）：旧口径 + ⏳ 未收口
+    var pendingList = (LAST_CALIBRATED && LAST_CALIBRATED.pending) || [];
+    screenHtml += '<div class="quant-note">⚠️ 旧口径 · 不可作结论' +
+      (pendingList.length ? ' ｜ ⏳ 未收口（勿当结论）' : '') +
+      '</div>';
 
     var cal = LAST_CALIBRATED;
     if (cal) {
-      html += '<div class="return-group return-calibrated"><div class="return-group-title">✅ 已收口口径（费份额校准 · 2026-09-13）</div>';
+      detailHtml += '<div class="return-group return-calibrated"><div class="return-group-title">✅ 已收口口径（费份额校准 · 2026-09-13）</div>';
       (cal.items || []).forEach(function (it) {
-        html += '<div class="quant-note">· ' + esc(it.label) + '：' + esc(it.before) + ' → <b>' + esc(it.after) + '</b>' + (it.scope ? '（' + esc(it.scope) + '）' : '') + '</div>';
+        detailHtml += '<div class="quant-note">· ' + esc(it.label) + '：' + esc(it.before) + ' → <b>' + esc(it.after) + '</b>' + (it.scope ? '（' + esc(it.scope) + '）' : '') + '</div>';
       });
-      if (cal.effect) html += '<div class="quant-note">' + esc(cal.effect) + '</div>';
-      html += '</div>';
+      if (cal.effect) detailHtml += '<div class="quant-note">' + esc(cal.effect) + '</div>';
+      detailHtml += '</div>';
       // P-3（2026-09-13）：未收口项拆为**并列独立块**，不得嵌在「✅ 已收口口径」块内部
       if (cal.pending && cal.pending.length) {
-        html += '<div class="return-group return-pending">' +
+        detailHtml += '<div class="return-group return-pending">' +
           '<div class="return-group-title" style="color:var(--red,#f85149)">⏳ 未收口（勿当结论）</div>' +
           '<div class="quant-note quant-disclaimer" style="font-weight:600">以下 ' + cal.pending.length + ' 项未收口（勿当结论）：' + esc(cal.pending.join('；')) + '</div>' +
           '</div>';
       }
     }
 
-    if (!html) { html = '<div class="quant-empty">无收益数据</div>'; }
-    el.innerHTML = html;
+    if (detailEl) {
+      detailEl.innerHTML = detailHtml || '<div class="quant-empty">无收益数据</div>';
+      el.innerHTML = screenHtml;
+    } else {
+      // 回落：老 HTML 未同步（无 returnDetailBody）→ 保持旧行为与旧顺序，避免首屏空白
+      var fallbackHtml = detailHtml + screenHtml;
+      if (!fallbackHtml) fallbackHtml = '<div class="quant-empty">无收益数据</div>';
+      el.innerHTML = fallbackHtml;
+    }
   }
 
   async function refreshQuantStrategy() {

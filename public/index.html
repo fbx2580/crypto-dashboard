@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>链上仪表盘</title>
-  <link rel="stylesheet" href="style.css?v=1785691435">
+  <link rel="stylesheet" href="style.css?v=20260913rm3">
 </head>
 <body>
   <!-- 全屏 loading：终端启动效果 -->
@@ -274,7 +274,8 @@
     <div class="tab-content" id="tabDefi">
       <div class="defi-sub-tabs">
         <button class="defi-sub-tab active" onclick="switchDefiSubTab(this,'defiPools')">🦙 流动性池</button>
-        <button class="defi-sub-tab" onclick="switchDefiSubTab(this,'defiStrategy')">🧠 策略中台</button>
+        <!-- 2026-09-13 CEO 要求撤下策略中台入口（可恢复）；恢复：删除下一行 style="display:none" 与 hidden-entry 类 -->
+        <button class="defi-sub-tab hidden-entry" style="display:none" onclick="switchDefiSubTab(this,'defiStrategy')">🧠 策略中台</button>
       </div>
       <div class="defi-sub-content" id="defiPools">
       <div class="defi-filter-bar">
@@ -321,6 +322,7 @@
         </table>
       </div>
       </div>
+      <!-- 2026-09-13 CEO 要求撤下；恢复方法见下方备份说明 -->
       <div class="defi-sub-content" id="defiStrategy" style="display:none;">
         <div class="quant-meta" id="quantMeta">加载中...</div>
 
@@ -358,8 +360,18 @@
             </div>
             <!-- 瘦身（2026-09-13）：以下 4 卡仅改为「默认收起」，卡片本体/标题/内容一字未动 -->
             <details class="board-details" id="boardDetails">
-              <summary class="board-details-summary">▸ 详情（盈亏大卡 · 真钱闭环 · 今天该做什么 · 缺点与改进）</summary>
+              <summary class="board-details-summary">▸ 详情（研究侧/执行侧 · 收益明细 · 盈亏大卡 · 真钱闭环 · 今天该做什么 · 缺点与改进）</summary>
               <div class="board-grid board-grid-details">
+                <!-- 新增（2026-09-13 极简重构）：研究侧/研究侧·门/执行侧 三段原文整块迁出首屏 → 详情；文案一字未改 -->
+                <div class="board-card board-card-research" id="researchCard">
+                  <div class="board-card-title">🔬 研究侧 / 💵 执行侧 状态</div>
+                  <div class="board-card-body" id="researchBody">加载中...</div>
+                </div>
+                <!-- 新增（2026-09-13 极简重构）：收益明细（等权/仓位加权 · 已收口 · ⏳ 未收口）迁出首屏 -->
+                <div class="board-card board-card-return-detail" id="returnDetailCard">
+                  <div class="board-card-title">📈 当前收益 · 明细（等权/仓位加权 · 旧口径 · ⏳ 未收口）</div>
+                  <div class="board-card-body" id="returnDetailBody">加载中...</div>
+                </div>
                 <div class="board-card board-card-pnl" id="pnlCard">
                   <div class="board-card-title">💰 盈亏大卡</div>
                   <div class="board-card-body" id="pnlBody">加载中...</div>
@@ -385,8 +397,8 @@
         <div class="strategy-board" id="strategyBoard2" style="display:none;">
           <div class="strategy-placeholder">
             <div class="strategy-placeholder-icon">▢</div>
-            <div class="strategy-placeholder-title">策略二 · 空位</div>
-            <div class="strategy-placeholder-desc">未启动。框架已就绪，COO/CEO 拍板后可接入作战看板。</div>
+            <div class="strategy-placeholder-title">长尾池窄区间高换手做市</div>
+            <div class="strategy-placeholder-desc">高换手 × 高费率 · 激进档（未启动）</div>
           </div>
         </div>
         <div class="strategy-board" id="strategyBoard3" style="display:none;">
@@ -409,7 +421,7 @@
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <script src="app.js?v=1785894154"></script>
   <script src="defi-pools.js?v=4"></script>
-  <script src="quant-strategy.js?v=20260913rm2"></script>
+  <script src="quant-strategy.js?v=20260913rm3"></script>
 <script>
 // 强制渲染存储板块——如果refreshAnomalies没生效就手动触发
 setTimeout(() => {
