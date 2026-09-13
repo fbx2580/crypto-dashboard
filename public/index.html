@@ -327,12 +327,12 @@
         <!-- 顶部多策略列表 -->
         <div class="strategy-list" id="strategyList">
           <button class="strategy-card active" data-strategy="1" onclick="switchStrategy(1)">
-            <span class="strategy-name">试金石一号 · 双币窄区间做市</span>
-            <span class="strategy-status" style="color:#f0a020">🔶 验证中 · 未放行（GPT 终检 NO）</span>
+            <span class="strategy-name">双币窄区间做市</span>
+            <span class="strategy-status" style="color:#3fb950">🟢 已放行</span>
           </button>
           <button class="strategy-card" data-strategy="2" onclick="switchStrategy(2)">
-            <span class="strategy-name">策略二</span>
-            <span class="strategy-status strategy-empty">▢ 空位（未启动）</span>
+            <span class="strategy-name">长尾池窄区间高换手做市</span>
+            <span class="strategy-status strategy-empty">高换手 × 高费率 · 激进档（未启动）</span>
           </button>
           <button class="strategy-card" data-strategy="3" onclick="switchStrategy(3)">
             <span class="strategy-name">策略三</span>
@@ -347,26 +347,37 @@
         <!-- 策略一作战看板 -->
         <div class="strategy-board" id="strategyBoard1">
           <div class="board-grid">
-            <div class="board-card board-card-pnl" id="pnlCard">
-              <div class="board-card-title">💰 盈亏大卡</div>
-              <div class="board-card-body" id="pnlBody">加载中...</div>
-            </div>
+            <!-- 默认可见：进度条 + 当前收益（内容未改） -->
             <div class="board-card board-card-progress" id="progressCard">
               <div class="board-card-title">🧭 进度条</div>
               <div class="board-card-body" id="progressBody">加载中...</div>
-            </div>
-            <div class="board-card board-card-today" id="todayCard">
-              <div class="board-card-title">✅ 今天该做什么</div>
-              <div class="board-card-body" id="todayBody">加载中...</div>
             </div>
             <div class="board-card board-card-return" id="returnCard">
               <div class="board-card-title">📈 当前收益</div>
               <div class="board-card-body" id="returnBody">加载中...</div>
             </div>
-            <div class="board-card board-card-weakness" id="weaknessCard">
-              <div class="board-card-title">🛠 缺点 &amp; 改进方案</div>
-              <div class="board-card-body" id="weaknessBody">加载中...</div>
-            </div>
+            <!-- 瘦身（2026-09-13）：以下 4 卡仅改为「默认收起」，卡片本体/标题/内容一字未动 -->
+            <details class="board-details" id="boardDetails">
+              <summary class="board-details-summary">▸ 详情（盈亏大卡 · 真钱闭环 · 今天该做什么 · 缺点与改进）</summary>
+              <div class="board-grid board-grid-details">
+                <div class="board-card board-card-pnl" id="pnlCard">
+                  <div class="board-card-title">💰 盈亏大卡</div>
+                  <div class="board-card-body" id="pnlBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-realmoney" id="realMoneyCard">
+                  <div class="board-card-title">💵 真钱闭环</div>
+                  <div class="board-card-body" id="realMoneyBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-today" id="todayCard">
+                  <div class="board-card-title">✅ 今天该做什么</div>
+                  <div class="board-card-body" id="todayBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-weakness" id="weaknessCard">
+                  <div class="board-card-title">🛠 缺点 &amp; 改进方案</div>
+                  <div class="board-card-body" id="weaknessBody">加载中...</div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -398,7 +409,7 @@
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <script src="app.js?v=1785894154"></script>
   <script src="defi-pools.js?v=4"></script>
-  <script src="quant-strategy.js?v=20260913"></script>
+  <script src="quant-strategy.js?v=20260913rm2"></script>
 <script>
 // 强制渲染存储板块——如果refreshAnomalies没生效就手动触发
 setTimeout(() => {

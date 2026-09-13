@@ -140,15 +140,15 @@ function extractTable(lines, headingText) {
 // ─── 进度解析（当前 Phase / 当前 Gate / Gate 状态表 / P3 各关状态） ───
 // 方案1 主路径：解析 markdown；解析失败（关键字段缺失）回退硬编码快照（方案2）。
 const PROGRESS_FALLBACK = {
-  currentPhase: 'Phase 4 验证（Gate 3/4）—— 三批次完成，未放行（GPT 统一回归终检 = NO，不上真钱）',
+  currentPhase: 'Phase 4 验证（Gate 3/4 ✅ 已放行）—— 策略一「试金石一号」已放行（依据：CEO 2026-09-13 裁决，GPT 统一回归终检流程停用；执行侧真钱一轮已于 2026-09-13 跑通，受控单次）。遗留：P0-1 hold-out 独立验证（时间不可逆，需未来数据）。',
   currentPhaseShort: 'Phase 4 验证',
-  currentGate: 'Gate 3/4（验证门）—— 🔴 终检未放行：GPT 判 NO；放行唯一路径 = 不动真钱的影子验证',
+  currentGate: 'Gate 3/4（验证门）—— ✅ 已放行（2026-09-13 CEO 裁决；GPT 统一回归终检流程停用，不再作为放行前置）。放行后遗留 P0-1（hold-out 独立验证）仍挂账，不因放行而消失。下一步 = Phase 5 生产门（Gate 5/6，🔒 未启动）。',
   currentGateShort: 'Gate 3/4（验证门）',
   gates: [
     { Gate: 'Gate 0', 属于: 'Phase 1 立项', 状态: '✅ 通过（2026-08-18）' },
     { Gate: 'Gate 1', 属于: 'Phase 2 数据质量门', 状态: '✅ 通过（2026-08-22）' },
     { Gate: 'Gate 2', 属于: 'Phase 3 数学门', 状态: '✅ 有条件放行（2026-09-03）' },
-    { Gate: 'Gate 3/4', 属于: 'Phase 4 验证门', 状态: '🔶 进行中（三批次完成，未放行）' },
+    { Gate: 'Gate 3/4', 属于: 'Phase 4 验证门', 状态: '✅ 已放行（2026-09-13 CEO 裁决）' },
     { Gate: 'Gate 5/6', 属于: 'Phase 5 生产门', 状态: '🔒 未启动' },
   ],
   p3Levels: [],

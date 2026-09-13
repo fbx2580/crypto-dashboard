@@ -50,11 +50,13 @@
     function chip(item, fallbackLabel) {
       var iv = item && item.interval_pct;
       var tone = intervalTone(iv && iv[0], iv && iv[1]);
-      var badge = tone === 'pos' ? '🟢 盈利' : (tone === 'neg' ? '🔴 亏损' : (tone === 'mix' ? '🟡 跨零未定' : '—'));
+      // P-1（2026-09-13）：本卡 conclusion 段 = 2026-09-03/05 旧口径（见页面 disclaimer）
+      // ⇒ 一律套 .pnl-old 灰化，并压掉 🟢盈利 / 🟡跨零未定 徽章，改为中性「旧口径」标记。
+      var badge = '⚠️ 旧口径 · 不可作结论';
       var cls = tone === 'pos' ? 'pnl-pos' : (tone === 'neg' ? 'pnl-neg' : (tone === 'mix' ? 'pnl-mix' : 'pnl-neutral'));
       var label = (item && item.label) || fallbackLabel;
       var note = item && item.note;
-      return '<div class="pnl-chip ' + cls + '">' +
+      return '<div class="pnl-chip pnl-old ' + cls + '">' +
         '<div class="pnl-chip-label">' + esc(label) + '</div>' +
         '<div class="pnl-chip-value">' + esc(intervalText(iv)) + '</div>' +
         '<div class="pnl-chip-badge">' + badge + '</div>' +
@@ -71,7 +73,83 @@
       (disc ? '<div class="quant-note quant-disclaimer" style="font-weight:600">' + esc(disc) + '</div>' : '');
   }
 
-  function renderProgress(progress) {
+  // A（2026-09-13）：正文**首次出现**的旧代号 → 「友好名（原代号 试金石一号）」，其余出现一律保留原代号。
+  // 仅作用于渲染层显示：不改后端/接口/数据，不改其余字面；括号内保留原代号 ⇒ 不构成删/软化。
+  function renameFirstCodeLine(text) {
+    var code = '试金石一号';
+    var friendly = '双币窄区间做市（原代号 试金石一号）';
+    var s = String(text == null ? '' : text);
+    var i = s.indexOf(code);
+    if (i === -1) return s;
+    if (s.slice(0, i).indexOf('双币窄区间做市') !== -1) return s; // 已展开，避免二次替换
+    return s.slice(0, i) + friendly + s.slice(i + code.length);
+  }
+
+  // ─── 研究侧 / 执行侧 两行状态（严禁合并、严禁美化）───
+  // 研究侧：逐字取自 /api/quant/progress（COO 节奏看板），一个字不改；
+  // 执行侧：只陈述 2026-09-13 已发生的实测事实（来源=落盘证据 JSON）。
+  var RESEARCH_FALLBACK = 'Phase 4 验证（Gate 3/4 ✅ 已放行）—— 策略一「试金石一号」已放行（依据：CEO 2026-09-13 裁决，GPT 统一回归终检流程停用；执行侧真钱一轮已于 2026-09-13 跑通，受控单次）。遗留：P0-1 hold-out 独立验证（时间不可逆，需未来数据）。';
+  var GATE_FALLBACK = 'Gate 3/4（验证门）—— ✅ 已放行（2026-09-13 CEO 裁决；GPT 统一回归终检流程停用，不再作为放行前置）。放行后遗留 P0-1（hold-out 独立验证）仍挂账，不因放行而消失。下一步 = Phase 5 生产门（Gate 5/6，🔒 未启动）。';
+
+  function splitStatus(progress, rm) {
+    var research = renameFirstCodeLine((progress && progress.currentPhase) || RESEARCH_FALLBACK);
+    var gate = (progress && progress.currentGate) || GATE_FALLBACK;
+    var execLine = '执行侧数据加载中…';
+    if (rm) {
+      execLine = '真钱一轮已跑通（' + (rm.when_bj || '') + '；' + rm.tx_count + ' 笔真链写全部 status=1；净损耗 −$' + Math.abs(parseFloat(rm.net_loss_usd)).toFixed(6) + '）';
+    }
+    var rowStyle = 'display:flex;gap:8px;align-items:flex-start;margin:4px 0;line-height:1.5;';
+    var tagStyle = 'flex:0 0 auto;font-weight:600;';
+    return '<div class="quant-status-split" style="border:1px solid var(--border,#333);border-radius:6px;padding:8px 10px;margin-bottom:8px;">' +
+      '<div class="quant-status-row status-research" style="' + rowStyle + '">' +
+        '<span class="quant-status-tag" style="' + tagStyle + 'color:#f0a020">🔬 研究侧</span>' +
+        '<span class="quant-status-text">' + esc(research) + '</span>' +
+      '</div>' +
+      '<div class="quant-status-row status-research-gate" style="' + rowStyle + '">' +
+        '<span class="quant-status-tag" style="' + tagStyle + 'color:#f0a020">🔬 研究侧·门</span>' +
+        '<span class="quant-status-text">' + esc(gate) + '</span>' +
+      '</div>' +
+      '<div class="quant-status-row status-exec" style="' + rowStyle + 'border-top:1px dashed var(--border,#333);padding-top:6px;">' +
+        '<span class="quant-status-tag" style="' + tagStyle + 'color:var(--green,#3fb950)">💵 执行侧</span>' +
+        '<span class="quant-status-text">' + esc(execLine) + '</span>' +
+      '</div>' +
+      '<div class="quant-note" style="margin-top:2px">两行互不覆盖：研究侧已放行（CEO 2026-09-13 裁决）≠ 执行侧自动实盘（真钱一轮为受控单次实测；实盘仍需服务器侧武装 + 单次券）。</div>' +
+      '</div>';
+  }
+
+  // ─── 「💵 真钱闭环」卡：全部数字取自落盘证据，不编、不估 ───
+  var LAST_CALIBRATED = null;
+
+  function rmRow(k, v) {
+    return '<div class="rm-row" style="display:flex;gap:8px;margin:3px 0;line-height:1.5;">' +
+      '<span class="rm-k" style="flex:0 0 42%;color:var(--text2,#999)">' + esc(k) + '</span>' +
+      '<span class="rm-v" style="flex:1 1 auto">' + esc(v) + '</span></div>';
+  }
+  function usd(v, digits) {
+    var n = parseFloat(v);
+    if (isNaN(n)) return '—';
+    return '−$' + Math.abs(n).toFixed(digits == null ? 6 : digits);
+  }
+
+  function renderRealMoney(rm) {
+    var el = document.getElementById('realMoneyBody');
+    if (!el) return;
+    if (!rm) { el.innerHTML = '<div class="quant-empty">真钱闭环数据不可用（静态 JSON 未加载）</div>'; return; }
+    var bd = rm.tx_breakdown || {};
+    el.innerHTML =
+      rmRow('链上凭证 tokenId', String(rm.token_id) + '（' + (rm.token_id_note || '本轮结束已 burn') + '）') +
+      rmRow('执行档位 / 账本归类', rm.tier_classification || '—') +
+      rmRow('nonce 区间（写前→写后）', rm.nonce_from + ' → ' + rm.nonce_to + '（净增 ' + (rm.nonce_to - rm.nonce_from) + ' 笔写）') +
+      rmRow('真链笔数', rm.tx_count + ' 笔，全部 status=1（开仓 ' + (bd['开仓'] || 0) + ' / 撤仓 ' + (bd['撤仓'] || 0) + ' / 归一 ' + (bd['归一'] || 0) + '）') +
+      rmRow('花费（gas）', rm.gas_bnb + ' BNB ≈ $' + rm.gas_usd) +
+      rmRow('整轮净损耗', usd(rm.net_loss_usd) + '（其中非 gas 残差 ' + usd(rm.residual_excl_gas_usd) + '）') +
+      rmRow('最近一次时间', (rm.when_bj || '') + '（UTC ' + (rm.when_utc || '') + '）') +
+      rmRow('当前是否有在仓仓位', rm.position_now || '—') +
+      '<div class="quant-note" style="margin-top:6px">口径：' + esc(rm.caliber || '') + '；' + esc(rm.gas_context || '') + '</div>' +
+      '<div class="quant-note">证据：<code>' + esc(rm.evidence || '') + '</code></div>';
+  }
+
+  function renderProgress(progress, rm) {
     var el = document.getElementById('progressBody');
     if (!el) return;
     if (!progress) { el.innerHTML = '<div class="quant-empty">进度数据加载失败</div>'; return; }
@@ -118,7 +196,7 @@
       stepper += '<div class="quant-status-desc">' + esc(progress.currentGate || '') + '</div>';
     }
 
-    el.innerHTML = head + stepper;
+    el.innerHTML = splitStatus(progress, rm) + head + stepper;
   }
 
   function renderToday(ops) {
@@ -194,10 +272,28 @@
     // 区间（结论，自动读 summary）
     var c = (summary && summary.conclusion) || {};
     if (c.equal_weight || c.position_weighted) {
-      html += '<div class="return-interval">';
+      // P-1（2026-09-13）：区间行与盈亏大卡同源（summary.conclusion），同为 2026-09-03/05 旧口径 ⇒ 一并灰化
+      html += '<div class="return-interval pnl-old">';
       if (c.equal_weight) html += '<div>' + esc(c.equal_weight.label || '选池后等权样本外收益') + ' 区间：' + esc(intervalText(c.equal_weight.interval_pct)) + '</div>';
       if (c.position_weighted) html += '<div>' + esc(c.position_weighted.label || '选池后仓位加权样本外收益') + ' 区间：' + esc(intervalText(c.position_weighted.interval_pct)) + '</div>';
       html += '</div>';
+    }
+
+    var cal = LAST_CALIBRATED;
+    if (cal) {
+      html += '<div class="return-group return-calibrated"><div class="return-group-title">✅ 已收口口径（费份额校准 · 2026-09-13）</div>';
+      (cal.items || []).forEach(function (it) {
+        html += '<div class="quant-note">· ' + esc(it.label) + '：' + esc(it.before) + ' → <b>' + esc(it.after) + '</b>' + (it.scope ? '（' + esc(it.scope) + '）' : '') + '</div>';
+      });
+      if (cal.effect) html += '<div class="quant-note">' + esc(cal.effect) + '</div>';
+      html += '</div>';
+      // P-3（2026-09-13）：未收口项拆为**并列独立块**，不得嵌在「✅ 已收口口径」块内部
+      if (cal.pending && cal.pending.length) {
+        html += '<div class="return-group return-pending">' +
+          '<div class="return-group-title" style="color:var(--red,#f85149)">⏳ 未收口（勿当结论）</div>' +
+          '<div class="quant-note quant-disclaimer" style="font-weight:600">以下 ' + cal.pending.length + ' 项未收口（勿当结论）：' + esc(cal.pending.join('；')) + '</div>' +
+          '</div>';
+      }
     }
 
     if (!html) { html = '<div class="quant-empty">无收益数据</div>'; }
@@ -210,10 +306,16 @@
       var pr = fetch('/api/quant/progress').then(function (r) { return r.ok ? r.json() : null; });
       var su = fetch('/api/quant/summary').then(function (r) { return r.ok ? r.json() : null; });
       var op = fetch('/api/quant/ops').then(function (r) { return r.ok ? r.json() : null; });
-      var res = await Promise.all([pr, su, op]);
-      renderProgress(res[0]);
+      // 零重启路径：真钱闭环数据优先取 /api/quant/summary（后端放行后自带），否则回落静态 /quant-real-money.json
+      var rmf = fetch('/quant-real-money.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      var res = await Promise.all([pr, su, op, rmf]);
+      var rmFile = res[3];
+      var rm = (res[1] && res[1].conclusion && res[1].conclusion.real_money) || (rmFile && rmFile.real_money) || null;
+      LAST_CALIBRATED = (res[1] && res[1].conclusion && res[1].conclusion.calibrated) || (rmFile && rmFile.calibrated) || null;
+      renderProgress(res[0], rm);
       renderPnl(res[1]);
       renderReturn(res[1]);
+      renderRealMoney(rm);
       renderToday(res[2]);
       renderWeakness(res[2]);
       if (meta) {

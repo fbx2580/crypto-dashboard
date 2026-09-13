@@ -1,0 +1,70 @@
+{
+ "updated": "2026-09-13T17:25Z",
+ "source": "同 data/quant_board_numbers.json 的 conclusion.real_money/calibrated（落盘证据）",
+ "real_money": {
+  "status": "真钱一轮已跑通",
+  "when_utc": "2026-09-13T15:13:00Z ~ 15:16:00Z",
+  "when_bj": "2026-09-13 北京 23:13–23:16",
+  "token_id": 2747717,
+  "nonce_from": 9,
+  "nonce_to": 18,
+  "tx_count": 9,
+  "tx_all_status_1": true,
+  "tx_breakdown": {
+   "开仓": 5,
+   "撤仓": 2,
+   "归一": 2
+  },
+  "gas_bnb": "0.00005269635",
+  "gas_usd": "0.037818",
+  "net_loss_usd": -0.064923,
+  "residual_excl_gas_usd": -0.027105,
+  "principal_deployed_usdt": "50.008359",
+  "normalize_inflow_usdt": "27.479270",
+  "dust_left_usd": "0.014353",
+  "position_now": "无在仓位（tokenId 2747717 已 burn 确认：burn_status=1、liquidity=0，落盘证据 after_position=空/positions()不可解码）；另有只读链上补读作证：NFPM.balanceOf(owner)=0（只读 eth_call，block 121685495，2026-09-13T17:26:11Z，非本轮落盘时点）",
+  "gas_context": "gas 1,053,927 units × 50 gwei；BNB/USD=717.653469（USDT/WBNB 池 slot0 隐含）",
+  "caliber": "全部取自落盘证据，非估算、非四舍五入",
+  "evidence": "/root/.openclaw/workspace-developer/output/_d8_batch_20260913/evidence/round_{snapshot,authorize,matrix,open,close,normalize,reconcile,accounting}.json",
+  "report": "/root/.openclaw/workspace-developer/output/真链首轮闭环-结果-2026-09-13.md",
+  "token_id_note": "本轮结束已 burn；仅为链上凭证编号，不暗示「已建立策略仓」",
+  "tier_classification": "策略档（strategy tier，本金信封 $50，sink=live-strategy-position-once）执行；但账本 position_records.jsonl 将本轮 tokenId 2747717 归类记为 SMOKE_TEST_NON_STRATEGY（归类待核：同轮 open 记录 = STRATEGY_POSITION 但 token_id=null；close 记录无 classification_source 字段）",
+  "position_now_extra_evidence": "evidence/_quant_tail_20260913/balanceof_readonly_20260913.txt",
+  "position_now_extra_evidence_abs": "/root/.openclaw/workspace-developer/output/_quant_tail_20260913/balanceof_readonly_20260913.txt",
+  "tier_classification_evidence": "/root/.openclaw/workspace-developer/output/_d8_batch_20260913/evidence/position_records.jsonl"
+ },
+ "calibrated": {
+  "note": "已收口口径（费份额校准，2026-09-13）——只列已收口项；未收口项单列 ⏳，禁止静默混用。",
+  "items": [
+   {
+    "label": "费份额 Δ=0.5% 档占比",
+    "before": "40.7%",
+    "after": "13.3%",
+    "scope": "收口完成",
+    "src": "R-2c 费份额重算 2026-09-13（量化台账/批3-R2c）"
+   },
+   {
+    "label": "费份额 Δ≥5% 档占比",
+    "before": "32.3%",
+    "after": "65.7%",
+    "scope": "收口完成",
+    "src": "R-2c 费份额重算 2026-09-13"
+   },
+   {
+    "label": "池级净收益中位（研究层 gas 口径修正 旧→新）",
+    "before": "-101.2%",
+    "after": "-95.2%",
+    "scope": "gas 口径收口；507 池中符号翻转仅 6 个",
+    "src": "计算件：workspace-quant/output/批3-R1-gas口径回填-2026-09-13.md:70,73,80（旧 C1 3gwei 中位 -101.22% / 新 C3 1gwei 地板 -95.20%）；池级数据件可自算复现：workspace-quant/output/批3-R1-口径差异-池级净收益-2026-09-13.csv（507 行，中位数 -101.2231% / -95.2023%）；自检脚本：workspace-quant/output/R-1b-修致命回归-2026-09-13.md:171-183,285（R1b_old_const_control_2026-09-13.py）",
+    "src_old": "COO 策略中台文案-v1（2026-09-13）——二手文案源，已替换"
+   }
+  ],
+  "pending": [
+   "⏳ BSC 侧数字未复验",
+   "⏳ 净收益样本 433 池（未收口）",
+   "⏳ 宽档中位仍为负（未收口）"
+  ],
+  "effect": "「最优 Δ 偏窄」原结论被推翻（保持成立）"
+ },
+ "disclaimer": "⏳ 口径重算未完全收口（2026-09-13）：研究层 gas 口径已修正、费份额校准【已收口】（详见下方「已收口口径」）；本卡下列 2026-09-03/05 数字为旧口径。未收口项：BSC 侧数字未复验、净收益样本 433 池、宽档中位仍为负 ⇒ 重算完成前不可作结论。"
+}

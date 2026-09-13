@@ -926,6 +926,27 @@ input:focus, select:focus { border-color: var(--accent); }
 }
 .board-card-body { font-size: 12px; color: var(--text); }
 
+/* 详情区（2026-09-13 瘦身）：默认收起，展开后与原看板一致；未改任何卡片内容 */
+.board-details {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 8px 12px;
+}
+.board-details-summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: .3px;
+  padding: 6px 2px;
+  user-select: none;
+}
+.board-details-summary:hover { color: var(--text); }
+.board-details[open] > .board-details-summary { margin-bottom: 10px; }
+.board-grid-details { padding-top: 2px; }
+
 /* 盈亏大卡 */
 .pnl-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .pnl-chip {
@@ -947,6 +968,20 @@ input:focus, select:focus { border-color: var(--accent); }
 .pnl-chip.pnl-mix .pnl-chip-value { color: #f0b429; }
 .pnl-chip-badge { font-size: 11px; font-weight: 700; margin-top: 4px; }
 .pnl-chip-note { font-size: 10px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+
+/* ─── P-1（2026-09-13）：旧口径置灰（COO 裁定：旧口径不可作结论） ───
+   本类套用在承载 2026-09-03/05 旧口径数值的元素上：
+   .pnl-chip（盈亏大卡两条区间）、.return-interval（当前收益的区间行）。
+   同时压掉 🟢盈利 / 🟡跨零未定 徽章的色彩权重（徽章文本已改为「⚠️ 旧口径」）。 */
+.pnl-old { opacity: .55; filter: grayscale(1); }
+.pnl-chip.pnl-old { border-left-color: var(--text-dim); }
+.pnl-chip.pnl-old .pnl-chip-value { color: var(--text-dim); font-weight: 700; }
+.pnl-chip.pnl-old .pnl-chip-badge { color: var(--text-dim); font-weight: 600; }
+.return-group.return-pending {
+  margin-top: 8px;
+  border-color: var(--red, #f85149);
+  border-left: 3px solid var(--red, #f85149);
+}
 
 /* 进度条（Phase 步进条） */
 .progress-stepper {

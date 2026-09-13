@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>执行网关 · 四步触发（默认干跑）</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, "Noto Sans SC", system-ui, sans-serif; background:#0f1115; color:#e6e6e6; margin:0; padding:24px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#8b93a1; font-size:12px; margin-bottom:18px; }
+  .card { border:1px solid #23262d; border-radius:10px; padding:14px 16px; margin-bottom:14px; background:#14161b; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:#c9d1d9; }
+  label { display:block; font-size:12px; color:#8b93a1; margin:8px 0 4px; }
+  input, select { width:100%; box-sizing:border-box; background:#0d0f13; border:1px solid #2b2f38; color:#e6e6e6; border-radius:6px; padding:8px; font-family:ui-monospace, monospace; font-size:13px; }
+  button { background:#1f6feb; border:0; color:#fff; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; }
+  button:disabled { background:#30343c; color:#777; cursor:not-allowed; }
+  button.danger { background:#b3261e; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  pre { background:#0d0f13; border:1px solid #23262d; border-radius:6px; padding:10px; font-size:12px; overflow:auto; max-height:340px; white-space:pre-wrap; word-break:break-all; }
+  .hidden { display:none !important; }
+  .lock { color:#f0a020; }
+  .ok { color:#3fb950; } .bad { color:#f85149; }
+  .chip { display:inline-block; font-size:11px; border:1px solid #2b2f38; border-radius:999px; padding:2px 8px; margin-right:6px; color:#9aa4b2; }
+  .warn { color:#f0a020; font-size:12px; }
+</style>
+</head>
+<body>
+<h1>执行网关 · 四步触发</h1>
+<div class="sub">
+  主站只当**扳机**：真发由服务器侧既有 CLI 在既有守卫（券一次性 / 单实例哨兵 / arming / preflight 凭证 / 摘要绑定 / sim_gate / 成本闸门 / 红线闸）下执行。
+  本页零执行逻辑、零密钥；**无令牌不显示任何可用能力**；**默认干跑**；无重试按钮。
+</div>
+
+<div class="card">
+  <h2>步 0 · 鉴权（令牌只存 sessionStorage，不进 URL / 不进日志）</h2>
+  <label for="tok">执行网关令牌</label>
+  <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴令牌（仅本页内存/sessionStorage）" />
+  <div class="row">
+    <button id="btnAuth">验证</button>
+    <button id="btnForget">清除令牌</button>
+    <span id="authState" class="lock">未鉴权</span>
+  </div>
+</div>
+
+<div id="cap" class="hidden">
+  <div class="card">
+    <h2>步 1 · 服务器侧状态（只读）</h2>
+    <div id="stateBox"><pre>—</pre></div>
+    <div class="row">
+      <button id="btnState">刷新状态</button>
+      <span class="chip">武装只能由服务器终端执行：node gateway.js arm &lt;open|close&gt; &lt;credential_id&gt;</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>步 2 · 干跑预览（默认路径，永不带 --arm ⇒ 零广播）</h2>
+    <div class="row">
+      <label for="action" style="margin:0">动作</label>
+      <select id="action" style="width:auto">
+        <option value="open">open（开仓）</option>
+        <option value="close">close（撤仓 CLOSE_ONLY）</option>
+      </select>
+      <label for="dryCred" style="margin:0">credential_id</label>
+      <input id="dryCred" style="width:auto;min-width:320px" placeholder="credential_id（不接受任何路径）" />
+      <button id="btnDry">干跑</button>
+    </div>
+    <pre id="dryOut">（尚未干跑）</pre>
+  </div>
+
+  <div class="card">
+    <h2>步 3 · 登记执行意图（不写链、不消费）</h2>
+    <div class="row">
+      <label for="armCred" style="margin:0">credential_id</label>
+      <input id="armCred" style="width:auto;min-width:320px" />
+      <label for="notional" style="margin:0">notional_usd（open）</label>
+      <input id="notional" style="width:auto;width:120px" placeholder="1.00" />
+      <button id="btnArm">登记意图</button>
+    </div>
+    <pre id="armOut">（尚未登记）</pre>
+  </div>
+
+  <div class="card">
+    <h2>步 4 · 确认（唯一可写路径；需服务器侧已武装）</h2>
+    <pre id="confirmHint">—</pre>
+    <div class="row">
+      <label for="phrase" style="margin:0">确认短语 = credential_id 后 8 位 + "-" + 动作词</label>
+      <input id="phrase" style="width:auto;min-width:220px" placeholder="XXXXXXXX-OPEN" />
+    </div>
+    <div class="row">
+      <label style="margin:0"><input id="ack" type="checkbox" style="width:auto" /> 已知晓：券一次性、链上写入不可逆、失败不自动重试</label>
+    </div>
+    <div class="row">
+      <button id="btnConfirm" class="danger" disabled>确认（需二次点击）</button>
+      <span id="confirmState" class="lock">未就绪</span>
+    </div>
+    <pre id="confirmOut">（尚未执行）</pre>
+  </div>
+
+  <div class="card">
+    <h2>紧急关闸</h2>
+    <div class="row">
+      <button id="btnDisarm" class="danger">disarm（删除服务器侧武装标记）</button>
+      <span id="disarmState"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // 同源调用；由 nginx（或本地直连 3010）转发到网关。
+  var BASE = '/api/exec';
+  var TOKEN_KEY = 'exec_gateway_token';
+  var $ = function (id) { return document.getElementById(id); };
+  var token = sessionStorage.getItem(TOKEN_KEY) || '';
+  var lastRequestId = null;
+  var armedOk = false;
+  var confirmArmed = 0;
+
+  function show(id, text, cls) {
+    var el = $(id);
+    el.innerHTML = '';
+    var span = document.createElement('span');
+    if (cls) span.className = cls;
+    span.textContent = text;
+    el.appendChild(span);
+  }
+  function pretty(box, obj) { $(box).textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); }
+
+  function call(method, path, body) {
+    var headers = { 'X-Exec-Token': token };
+    var init = { method: method, headers: headers, cache: 'no-store' };
+    if (body !== undefined) { headers['content-type'] = 'application/json'; init.body = JSON.stringify(body); }
+    return fetch(BASE + path, init).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) { j = { raw: t }; }
+        return { status: r.status, json: j };
+      });
+    });
+  }
+
+  /** 无令牌 / 鉴权失败 ⇒ **不渲染任何可用能力**（整个能力区隐藏并禁用） */
+  function lockUI(reason) {
+    armedOk = false;
+    $('cap').classList.add('hidden');
+    $('btnConfirm').disabled = true;
+    show('authState', reason, 'bad');
+  }
+
+  function renderCapabilities(state) {
+    $('cap').classList.remove('hidden');
+    armedOk = !!(state.armed && state.armed.armed);
+    var lines = [];
+    lines.push('网关：enabled=' + state.gateway.enabled + ' listen=' + state.gateway.listen + ' test_mode=' + state.gateway.test_mode);
+    lines.push('武装：' + (armedOk
+      ? ('armed=true action=' + state.armed.action + ' credential_id=' + state.armed.credential_id + ' 至 ' + state.armed.armed_until_utc)
+      : ('armed=false 原因=' + (state.armed.reason || '?'))));
+    lines.push('限额：armed≤' + state.limits.armed_max_minutes + 'min，request TTL=' + state.limits.request_ttl_seconds + 's，并发=' + state.limits.concurrency);
+    (state.credentials.open || []).forEach(function (c) {
+      lines.push('  [open ] ' + c.credential_id + ' consumed=' + c.consumed + ' cap=$' + c.principal_cap_usd + ' 到期=' + c.expires_at_utc);
+    });
+    (state.credentials.close || []).forEach(function (c) {
+      lines.push('  [close] ' + c.credential_id + ' consumed=' + c.consumed + ' token_id=' + c.token_id + ' 到期=' + c.expires_at_utc);
+    });
+    pretty('stateBox', lines.join('\n'));
+    // 未武装 ⇒ 确认按钮不可用（结构性：网关也不会给 CLI 传 --arm）
+    $('btnConfirm').disabled = true;
+    show('confirmState', armedOk ? '已武装：可进入确认（仍需短语 + 勾选 + 二次点击）' : ('未武装（' + (state.armed.reason || '') + '）：网关不会传 --arm'), armedOk ? 'ok' : 'lock');
+  }
+
+  function auth() {
+    token = $('tok').value.trim();
+    if (!token) { lockUI('未填令牌'); return; }
+    sessionStorage.setItem(TOKEN_KEY, token);
+    call('GET', '/state').then(function (r) {
+      if (r.status !== 200) { lockUI((r.status === 401 ? '鉴权失败' : '不可用') + '：' + ((r.json && r.json.code) || r.status)); return; }
+      show('authState', '已鉴权', 'ok');
+      renderCapabilities(r.json);
+    }).catch(function (e) { lockUI('网络错误：' + e.message); });
+  }
+
+  $('btnAuth').addEventListener('click', auth);
+  $('btnForget').addEventListener('click', function () {
+    sessionStorage.removeItem(TOKEN_KEY); token = ''; $('tok').value = '';
+    lockUI('已清除令牌');
+  });
+  $('btnState').addEventListener('click', function () {
+    call('GET', '/state').then(function (r) {
+      if (r.status !== 200) { lockUI('不可用：' + r.status); return; }
+      renderCapabilities(r.json);
+    });
+  });
+
+  // 步 2 · 干跑
+  $('btnDry').addEventListener('click', function () {
+    var action = $('action').value;
+    var cid = $('dryCred').value.trim();
+    $('armCred').value = cid;
+    var params = {};
+    if (action === 'open') params.notional_usd = '1.00';
+    $('dryOut').textContent = '干跑中……（不轮询、不重试）';
+    call('POST', '/dryrun', { action: action, credential_id: cid, params: params }).then(function (r) {
+      $('dryOut').textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(r.json, null, 2);
+    });
+  });
+
+  // 步 3 · 登记意图
+  $('btnArm').addEventListener('click', function () {
+    var action = $('action').value;
+    var cid = $('armCred').value.trim();
+    var params = {};
+    if (action === 'open' && $('notional').value.trim()) params.notional_usd = $('notional').value.trim();
+    call('POST', '/arm-request', { action: action, credential_id: cid, params: params }).then(function (r) {
+      $('armOut').textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(r.json, null, 2);
+      if (r.status === 200 && r.json.request_id) {
+        lastRequestId = r.json.request_id;
+        $('confirmHint').textContent = [
+          'request_id: ' + r.json.request_id,
+          '券: ' + cid,
+          '动作: ' + action,
+          '请求单到期: ' + r.json.expires_at_utc,
+          '服务器侧武装: ' + (r.json.armed ? '已在窗（至 ' + r.json.armed_until_utc + '）' : '未武装（原因 ' + r.json.armed_reason + '）'),
+          '短语规则: credential_id 后 8 位 + "-" + ' + (action === 'close' ? 'CLOSE' : 'OPEN'),
+        ].join('\n');
+        confirmArmed = 0;
+        $('btnConfirm').disabled = true;
+        show('confirmState', '已登记：请填短语 + 勾选，然后**连续两次**点击确认（3 秒内）', 'lock');
+      }
+    });
+  });
+
+  // 步 4 · 确认（二次点击：第一次起 3 秒窗口，第二次真正提交）
+  $('btnConfirm').addEventListener('click', function () {
+    if (!lastRequestId) return;
+    if (!$('ack').checked) { show('confirmState', '请先勾选「已知晓不可逆」', 'bad'); return; }
+    var now = Date.now();
+    if (!confirmArmed || now - confirmArmed > 3000) {
+      confirmArmed = now;
+      show('confirmState', '再次点击确认以提交（3 秒内有效）', 'lock');
+      return;
+    }
+    confirmArmed = 0;
+    $('btnConfirm').disabled = true;
+    $('confirmOut').textContent = '已提交，等待网关返回（不轮询、不重试）……';
+    call('POST', '/confirm', {
+      action: $('action').value,
+      request_id: lastRequestId,
+      credential_id: $('armCred').value.trim(),
+      confirm_phrase: $('phrase').value.trim(),
+      ack_irreversible: true,
+    }).then(function (r) {
+      $('confirmOut').textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(r.json, null, 2);
+      lastRequestId = null; // 一次性：无论成败都不复用
+      show('confirmState', r.status === 200 ? '已执行（见下方原始返回）' : '已拒绝（无自动重试）', r.status === 200 ? 'ok' : 'bad');
+    });
+  });
+
+  $('btnDisarm').addEventListener('click', function () {
+    call('POST', '/disarm', {}).then(function (r) { show('disarmState', 'HTTP ' + r.status + ' ' + JSON.stringify(r.json), r.status === 200 ? 'ok' : 'bad'); });
+  });
+
+  // 初始：若有 sessionStorage 令牌，自动验证一次（等同点击「验证」）
+  if (token) { $('tok').value = token; auth(); } else { lockUI('未鉴权（无令牌不显示任何可用能力）'); }
+})();
+</script>
+</body>
+</html>
