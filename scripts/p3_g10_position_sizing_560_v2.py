@@ -54,6 +54,11 @@ HOLD_DAYS = 30             # 持有期（天）
 ANN_DAYS = 365             # 年化天数（日线 √365 口径，与 g2 一致）
 MAX_POS_FRAC = 1.0         # 单池仓位硬上限（占本金 fraction，=1 即无杠杆）
 NET_ANOMALY_ABS = 2.0      # |optimal_net| 超此阈（>200%/30d）判为净收益异常（fee_ceil/ε 污染）
+# [门一搬运 2026-09-13] 组合层总敞口上限 + 集中度（规格源：
+#   scripts/r9_g1g3_recompute_20260913.py + memory/quant-research/账户聚合与敞口上限裁决-2026-09-12.md §2/§3）
+MAX_POOL_WEIGHT = 0.25     # 单池权重上限（占本金 fraction，裁决 §2 Step4 推荐值，待 CEO 确认）
+MAX_POOLS = 8              # 同时持仓池数上限（裁决 §2 Step4 推荐值）
+MIN_POSITION_USD = 50.0    # 单池最小下单额（低于此清零，不下碎单；裁决 §2 Step4 推荐值）
 
 # 输入/输出（只读 join，不改上游 CSV）
 L9_CSV = f'{BASE}/data/p3_level9_pool_ranking_sigma_corrected.csv'
@@ -109,23 +114,106 @@ def _self_test_norm():
     return {'ppf_max_abs_err': maxerr, 'pdf_max_abs_err': maxpdf}
 
 
-# ===================== 多池相关性扩展口（Phase 4 组合层，本关不实现） =====================
-def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None):
-    """[扩展口] 多池相关性 / 组合层仓位归一化。
+# ===================== 门一：组合层总敞口上限 + 集中度（2026-09-13 搬进生产） =====================
+def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capital=CAPITAL,
+                                          max_pool_weight=MAX_POOL_WEIGHT,
+                                          max_pools=MAX_POOLS,
+                                          min_position_usd=MIN_POSITION_USD,
+                                          rescale_to_one=False):
+    """[门一] 组合层总敞口上限（Σw≤1 零杠杆）+ 集中度（单池/池数/最小下单）。
 
-    当前第 10 关按每池独立算「仓位上界」（per-pool CVaR 约束），不跨池归一。
-    Phase 4 组合层在此接口上叠加：
-      - 协方差矩阵 / 相关性（corr_matrix）对 19 池组合 CVaR 做归一；
-      - 组合层面 total CVaR ≤ 本金可承受比例；
-      - 最终仓位 = 归一化后的组合权重 × 本金。
+    规格来源（照搬，未改口径）：
+      - workspace-quant/scripts/r9_g1g3_recompute_20260913.py 的
+        portfolio_alloc_correlation_extension()（五步归一化 + 集中度）
+      - memory/quant-research/账户聚合与敞口上限裁决-2026-09-12.md §2「可执行规则 Step1~Step5」
+        + §3 第一阶段实现规格
+    本函数只做「逐池 f_i → 真实下单金额」这一层，不改逐池 f_i 定义（position_upper_bound 不动）。
 
-    参数:
-      pool_positions : dict[ (chain,address) -> position_usd ]（本关 per-pool 上界）
-      corr_matrix    : 可选，池间收益相关矩阵（Phase 4 补 #12 提供）
+    参数（前两个形参名保持不变，只在其后追加；旧签名 (pool_positions, corr_matrix) 仍可用）:
+      pool_positions  : iterable/dict of (key, f_i) 或 dict[key]->f_i
+                        （f_i = 第10关 position_upper_bound 输出的 per-pool 仓位上界 fraction，未跨池归一）
+      corr_matrix     : 可选，池间收益相关矩阵（第二阶段风险簇用；本阶段传 None 跳过）
+      capital         : 账户本金（USD）。默认 = 模块 CAPITAL（**默认仍 $1000；$200 基准须显式传 capital=200**）
+      max_pool_weight : 单池权重上限，默认 25%
+      max_pools       : 同时持仓池数上限，默认 8
+      min_position_usd: 单池最小下单额，默认 $50（低于此清零）
+      rescale_to_one  : False(默认/V1) = clip 后**不上调**权重（Σw<=1，严格零杠杆，硬约束必定满足）
+                        True(V2，仅敏感性) = clip 后将剩余权重重标定到 Σw=1（可能轻微突破 25% 上限）
+
     返回:
-      占位，Phase 4 实现。
+      (weights, diag)
+        weights : list[(key, w)]，按 w 降序；Σw <= 1（零杠杆）
+        diag    : dict，含 Sigma_f_before / mode / Sigma_w_after / cash_frac / n_after /
+                  clipped_pools / dropped_by_count / dropped_by_min_usd / n_inputs
+
+    可执行规则（裁决 §2 Step1~Step5，逐字对齐）:
+      Step1  逐池 f_i 由上游给定（本函数不重算）；
+      Step2  Σf = Σ f_i；
+      Step3  Σf<=1 → w_i=f_i（保留闲置现金，不强制满仓）；Σf>1 → w_i=f_i/Σf（等比例缩放，强制 Σw=1）；
+      Step4  集中度叠加：a 单池 w≤25% → b 按 w 降序取前 8 池 → c w×capital<$50 清零
+             → d 兜底：若 Σw>1（或 V2 要求）再归一化一次，**不允许 Σw>1**；
+      Step5  position_usd_i = w_i × capital，Σposition_usd ≤ capital（永远不超本金，零杠杆）。
+
+    硬约束（任一情况都不得突破）:
+      1. Σ position_usd ≤ capital（零杠杆）
+      2. 每池 w ≤ max_pool_weight
+      3. 非零持仓池数 ≤ max_pools
+      4. position_usd < min_position_usd 的池清零
+    注：corr_matrix 第二阶段（风险簇上限）未实现——本阶段传 None 时退化为「零杠杆等比例缩放」。
     """
-    raise NotImplementedError('多池相关性/组合归一化留 Phase 4（补缺 #12），本关不实现')
+    # 兼容 dict 与 iterable 两种输入
+    it = pool_positions.items() if isinstance(pool_positions, dict) else pool_positions
+    items = [(k, float(f)) for k, f in it if f is not None and float(f) > 0]
+    Sigma_f = sum(f for _, f in items)
+    diag = dict(Sigma_f_before=Sigma_f, clipped_pools=[], dropped_by_count=[],
+                dropped_by_min_usd=[], n_inputs=len(items))
+    if Sigma_f <= 0 or capital <= 0:
+        diag.update(mode='empty', Sigma_w_after=0.0, cash_frac=1.0, n_after=0)
+        return [], diag
+
+    # Step3 归一化：Σf<=1 保留现金；Σf>1 等比例缩放
+    if Sigma_f <= 1.0:
+        w = {k: f for k, f in items}
+        diag['mode'] = 'no_scale_cash_kept'
+    else:
+        w = {k: f / Sigma_f for k, f in items}
+        diag['mode'] = 'scaled_Sigma_w_1'
+
+    # Step4a 单池上限
+    for k in list(w):
+        if w[k] > max_pool_weight:
+            w[k] = max_pool_weight
+            diag['clipped_pools'].append(k)
+    # Step4b 持仓池数 <= max_pools（按 w 降序）
+    order = sorted(w.items(), key=lambda kv: (-kv[1], str(kv[0])))
+    diag['dropped_by_count'] = [k for k, _ in order[max_pools:]]
+    w = dict(order[:max_pools])
+    # Step4c 最小下单额（碎单清零）
+    for k in list(w):
+        if w[k] * capital < min_position_usd:
+            diag['dropped_by_min_usd'].append(k)
+            del w[k]
+    # Step4d 归一化兜底：不允许 Σw>1
+    sw = sum(w.values())
+    if rescale_to_one and 0 < sw < 1.0:          # V2：重标定到满仓
+        for k in w:
+            w[k] /= sw
+        sw = 1.0
+        over = [k for k in w if w[k] > max_pool_weight]   # 重标定后兜底压一次单池上限
+        if over:
+            for k in over:
+                w[k] = max_pool_weight
+            sw = sum(w.values())
+            if sw > 1.0:
+                for k in w:
+                    w[k] /= sw
+                sw = 1.0
+    if sw > 1.0:                                  # 硬约束兜底
+        for k in w:
+            w[k] /= sw
+        sw = 1.0
+    diag.update(Sigma_w_after=sw, cash_frac=max(0.0, 1.0 - sw), n_after=len(w))
+    return sorted(w.items(), key=lambda kv: -kv[1]), diag
 
 
 # ===================== 单池仓位上界计算 =====================
