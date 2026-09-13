@@ -48,9 +48,24 @@ CROSS_CHAIN_ADDR = '0xdb4c4d91f12ce76f5c9ac0eae193cf3b4d6684cd5f09bf35d03dd9ae6d
 
 # ---- fee / 成本常数（对齐 g4/g7，冻结）----
 FEE_TVL_CAP = 1.0
-GAS_UNITS = 300_000
-GAS_PRICE_GWEI = {'bsc': 3.0, 'eth': 10.0}
-NATIVE_USD = {'bsc': 654.25, 'eth': 2326.71}
+# ---- R-1 gas 口径回填（2026-09-13｜判据 REQ-20260912-defect-fix.md §R-1）----
+# 做法 B（**口径敏感性分析**，非逐时点代入）：本窗口无逐时点 gasPrice 历史序列——Etherscan 免费
+#   V2 仅 current gas、历史 dailyavggasprice 为 Pro 端点不可用、公共 RPC 历史 gas 回测失败
+#   → 无法用做法 A；故统一按新口径重算，并按判据要求显式标注为「口径敏感性分析」。
+# 点估计口径 = 执行层地板对齐 1 gwei（real_exit/guard_policy.py:99 GAS_RESERVE_FLOOR_GAS_PRICE_WEI）；
+#   NATIVE_USD = T0(2026-08-21 00:00 UTC) 时点价（防未来函数，沿用 batch4_item14 口径）。
+# 四套口径登记见 p3_reworks/gas_caliber.py；旧口径 3 gwei 仅在对比表中出现，不得再作点估计。
+# GAS_UNITS：⚠️ 未验证假设（真实合约调用 gas 消耗未经链上验证；S5 §288/旋钮#14），不得当已知量用
+# ---- R-1b（2026-09-13）：gas 常量改为单一真源 import，禁止再本地复制（根治 F1）----
+import os as _os, sys as _sys
+_GC_DIR = '/root/.openclaw/workspace-quant/p3_reworks'
+if _GC_DIR not in _sys.path:
+    _sys.path.append(_GC_DIR)
+from gas_caliber import (  # noqa: E402  单一口径源 p3_reworks/gas_caliber.py
+    GAS_UNITS, GAS_UNITS_VERIFIED, GAS_PRICE_GWEI, NATIVE_USD, ACTIVE_CALIBER,
+)
+if GAS_UNITS_VERIFIED is not False:  # 显式 raise：assert 可被 python -O 剥离
+    raise AssertionError('GAS_UNITS 未验证假设旗标被改，须先复验再动')  # 未验证假设，不得当已知量
 SLIPPAGE_BPS_BUCKET = {'<50%': 0.001, '50-100%': 0.002, '100-200%': 0.0035, '>=200%': 0.005}
 SLIPPAGE_BPS_FALLBACK = 0.003
 SWAP_FRACTION = 0.5

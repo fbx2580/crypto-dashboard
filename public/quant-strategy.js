@@ -62,11 +62,13 @@
         '</div>';
     }
 
+    var disc = (summary && summary.conclusion && summary.conclusion.disclaimer) || '';
     el.innerHTML = '<div class="pnl-chips">' +
       (a ? chip(a, '选池后等权样本外收益') : '') +
       (b ? chip(b, '选池后仓位加权样本外收益') : '') +
       '</div>' +
-      '<div class="quant-note">区间呈现（禁单点），来源：Phase 4 样本外验证（理想口径）。</div>';
+      '<div class="quant-note">区间呈现（禁单点），来源：Phase 4 样本外验证（理想口径）。</div>' +
+      (disc ? '<div class="quant-note quant-disclaimer" style="font-weight:600">' + esc(disc) + '</div>' : '');
   }
 
   function renderProgress(progress) {
@@ -181,6 +183,9 @@
     if (oos) {
       if (oos.caliber_note) {
         html += '<div class="quant-note">' + esc(oos.caliber_note) + '</div>';
+      }
+      if (oos.disclaimer) {
+        html += '<div class="quant-note quant-disclaimer" style="font-weight:600">' + esc(oos.disclaimer) + '</div>';
       }
       html += oosGroup('等权（equal_weight）', oos.equal_weight);
       html += oosGroup('仓位加权（position_weighted）', oos.position_weighted);
