@@ -58,7 +58,22 @@ NET_ANOMALY_ABS = 2.0      # |optimal_net| 超此阈（>200%/30d）判为净收�
 #   scripts/r9_g1g3_recompute_20260913.py + memory/quant-research/账户聚合与敞口上限裁决-2026-09-12.md §2/§3）
 MAX_POOL_WEIGHT = 0.25     # 单池权重上限（占本金 fraction，裁决 §2 Step4 推荐值，待 CEO 确认）
 MAX_POOLS = 8              # 同时持仓池数上限（裁决 §2 Step4 推荐值）
-MIN_POSITION_USD = 50.0    # 单池最小下单额（低于此清零，不下碎单；裁决 §2 Step4 推荐值）
+# [碎单闸改动态 2026-09-13] 写死 MIN_POSITION_USD=50.0 退役：
+#   $50 本金下「单池 ≤25%×C = $12.5」< $50 ⇒ 全判碎单 ⇒ **一单开不出**（本刀必须通）。
+# 唯一形式（裁决 §1.6.1，勿改）：min_position_usd(C) = max(c_gas, k × C)，k = 2.5%
+#   k 依据：锚 = $5/$200；临界佐证 = 104 张票据 w_min = 2.9061%（k<2.9061% 全部票据过闸）。
+#   ⚠️ 本脚本**无 gas 口径**（无 gas 单价/gas_caliber import）⇒ c_gas 项缺失，只做 k×C，**不臆造 gas**。
+MIN_POSITION_PCT = 0.025   # k（动态闸门比例项）
+MIN_POSITION_USD = None    # 已退役（历史值 50.0）：保留名字防旧调用；None ⇒ 按 min_position_usd(C) 动态
+
+
+def min_position_usd(capital):
+    """[碎单闸] 单池最小下单额（动态）= max(c_gas, k×C)。
+    本脚本无 gas 口径 ⇒ c_gas 缺项，退化为 k×C（缺项已在 diag['min_position_usd_form'] 标注）。"""
+    return MIN_POSITION_PCT * float(capital)
+
+
+_MIN_POSITION_USD_DYN = min_position_usd   # 别名：供函数体回避同名形参遮蔽
 
 # 输入/输出（只读 join，不改上游 CSV）
 L9_CSV = f'{BASE}/data/p3_level9_pool_ranking_sigma_corrected.csv'
@@ -118,7 +133,7 @@ def _self_test_norm():
 def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capital=CAPITAL,
                                           max_pool_weight=MAX_POOL_WEIGHT,
                                           max_pools=MAX_POOLS,
-                                          min_position_usd=MIN_POSITION_USD,
+                                          min_position_usd=None,   # [改动态] None ⇒ max(c_gas, k×C) = k×C（本脚本无 gas 口径）
                                           rescale_to_one=False):
     """[门一] 组合层总敞口上限（Σw≤1 零杠杆）+ 集中度（单池/池数/最小下单）。
 
@@ -136,7 +151,7 @@ def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capi
       capital         : 账户本金（USD）。默认 = 模块 CAPITAL（**默认仍 $1000；$200 基准须显式传 capital=200**）
       max_pool_weight : 单池权重上限，默认 25%
       max_pools       : 同时持仓池数上限，默认 8
-      min_position_usd: 单池最小下单额，默认 $50（低于此清零）
+      min_position_usd: 单池最小下单额，默认 None ⇒ 动态 max(c_gas, k×C)（k=2.5%；本脚本无 gas 口径 ⇒ k×C）
       rescale_to_one  : False(默认/V1) = clip 后**不上调**权重（Σw<=1，严格零杠杆，硬约束必定满足）
                         True(V2，仅敏感性) = clip 后将剩余权重重标定到 Σw=1（可能轻微突破 25% 上限）
 
@@ -150,7 +165,8 @@ def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capi
       Step1  逐池 f_i 由上游给定（本函数不重算）；
       Step2  Σf = Σ f_i；
       Step3  Σf<=1 → w_i=f_i（保留闲置现金，不强制满仓）；Σf>1 → w_i=f_i/Σf（等比例缩放，强制 Σw=1）；
-      Step4  集中度叠加：a 单池 w≤25% → b 按 w 降序取前 8 池 → c w×capital<$50 清零
+      Step4  集中度叠加：a 单池 w≤25% → b 按 w 降序取前 8 池 → c w×capital < min_position_usd(C) 清零
+             （C=本金；min_position_usd(C)=max(c_gas, k×C)，k=2.5%）
              → d 兜底：若 Σw>1（或 V2 要求）再归一化一次，**不允许 Σw>1**；
       Step5  position_usd_i = w_i × capital，Σposition_usd ≤ capital（永远不超本金，零杠杆）。
 
@@ -158,7 +174,7 @@ def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capi
       1. Σ position_usd ≤ capital（零杠杆）
       2. 每池 w ≤ max_pool_weight
       3. 非零持仓池数 ≤ max_pools
-      4. position_usd < min_position_usd 的池清零
+      4. position_usd < min_position_usd(C) 的池清零
     注：corr_matrix 第二阶段（风险簇上限）未实现——本阶段传 None 时退化为「零杠杆等比例缩放」。
     """
     # 兼容 dict 与 iterable 两种输入
@@ -188,7 +204,11 @@ def portfolio_alloc_correlation_extension(pool_positions, corr_matrix=None, capi
     order = sorted(w.items(), key=lambda kv: (-kv[1], str(kv[0])))
     diag['dropped_by_count'] = [k for k, _ in order[max_pools:]]
     w = dict(order[:max_pools])
-    # Step4c 最小下单额（碎单清零）
+    # Step4c 最小下单额（碎单清零）·[碎单闸改动态 2026-09-13] 动态闸门 min_position_usd(C)
+    if min_position_usd is None:                      # None ⇒ 动态（本脚本无 gas 口径 ⇒ 纯 k×C）
+        min_position_usd = _MIN_POSITION_USD_DYN(capital)
+    diag['min_position_usd_used'] = float(min_position_usd)
+    diag['min_position_usd_form'] = 'max(c_gas(缺项), k*C) = k*C'   # 缺 c_gas：本脚本无 gas 口径
     for k in list(w):
         if w[k] * capital < min_position_usd:
             diag['dropped_by_min_usd'].append(k)
