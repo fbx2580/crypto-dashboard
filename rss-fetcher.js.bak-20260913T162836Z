@@ -1,0 +1,260 @@
+// =====================================================================
+// 消息面：可靠 RSS 数据源 · 专注加密/宏观
+// 数据来源真实可查，无任何硬编码伪造内容
+// =====================================================================
+
+const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
+const { Parser } = require('xml2js');
+
+const DATA_DIR = path.join(__dirname, 'public', 'data', 'news');
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+// 兜底缓存文件 —— 所有源都挂了时用最后成功的数据
+const db = require('./db');
+const FALLBACK_FILE = path.join(DATA_DIR, 'fallback.json');
+
+// 可信数据源 — 只包含真实可访问的 RSS feed
+const SOURCES = [
+  // 加密垂直媒体
+  { url: 'https://www.coindesk.com/arc/outboundfeeds/rss/',           name: 'CoinDesk' },
+  { url: 'https://cointelegraph.com/rss',                             name: 'CoinTelegraph' },
+  { url: 'https://decrypt.co/feed',                                   name: 'Decrypt' },
+  { url: 'https://u.today/rss',                                       name: 'U.Today' },
+  // 宏观经济（影响币市）
+  { url: 'https://feeds.bbci.co.uk/news/business/rss.xml',            name: 'BBC Business' },
+  { url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147', name: 'CNBC' },
+];
+
+async function fetchWithRetry(url, opts, retries = 2) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await axios.get(url, opts);
+    } catch (e) {
+      if (i < retries - 1) {
+        console.log(`[rss] retry ${i+1} ${url.split('/')[2]}...`);
+        await new Promise(r => setTimeout(r, 1000));
+      } else throw e;
+    }
+  }
+}
+
+async function fetchNews() {
+  const parser = new Parser({ explicitArray: false });
+  let items = [];
+  let successCount = 0;
+
+  for (const src of SOURCES) {
+    try {
+      const res = await fetchWithRetry(src.url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+        timeout: 10000,
+      });
+      successCount++;
+      const result = await parser.parseStringPromise(res.data);
+      const rawItems = result.rss?.channel?.item;
+      const list = Array.isArray(rawItems) ? rawItems : (rawItems ? [rawItems] : []);
+      if (!list.length) continue;
+
+      for (const item of list.slice(0, 10)) {
+        // 标题 —— 原始字段，不加工不改写
+        const title = (item.title && typeof item.title === 'object' ? item.title._ : item.title || '').trim();
+        if (!title || title.length < 5) continue;
+
+        // 时间 —— 只取 RSS pubDate，无 pubDate 直接丢弃，绝不 fallback
+        let pubDate = null;
+        if (item.pubDate) {
+          const d = new Date(item.pubDate);
+          if (!isNaN(d.getTime())) pubDate = d;
+        }
+        if (!pubDate) continue;
+
+        // 原文链接
+        const link = item.link && typeof item.link === 'object' ? item.link._ || '' : (item.link || '');
+
+        const ts = Math.floor(pubDate.getTime() / 1000);
+
+        // 去重：相同标题只保留最早出现的
+        if (items.some(ex => ex.s === title)) continue;
+
+        items.push({
+          s: title,          // 标题（原始英文）
+          t: pubDate.toISOString(),  // ISO 时间
+          ts: ts,            // unix 时间戳（用于排序）
+          src: src.name,     // 来源
+          link: link,        // 原文链接
+        });
+      }
+    } catch (e) {
+      console.error(`[rss] ${src.name}: ${e.message}`);
+    }
+  }
+
+  // 按时间排序，最新的排最前
+  items.sort((a, b) => b.ts - a.ts);
+  // 保留最近 100 条
+  items = items.slice(0, 100);
+
+  // —— 翻译：英文→中文 ——
+  // 主端点：clients5.google.com (dict-chrome-ex) —— 实测 200 可用
+  // 备用端点：api.mymemory.translated.net —— 主端点失败时自动降级
+  // 失败不再静默：显式计数 + 打日志，可看见失败率
+  const TR_PRIMARY = 'https://clients5.google.com/translate_a/t';
+  const TR_FALLBACK = 'https://api.mymemory.translated.net/get';
+  // ★2026-09-13 限流治理：持久缓存先查后写 / 只翻未命中 / 并发5→2 / 全局限速1s / 429熔断
+  const translateCache = require('./translate-cache');
+  const TR_BATCH = 2;            // 并发上限（原 BATCH=5 → 2）
+  const TR_MIN_GAP_MS = 1000;    // 全局最小间隔：请求之间 ≥1s
+  const TR_MAX_PER_ROUND = 20;   // 单轮翻译预算上限（防单轮超长被 rt-daemon 30s SIGKILL）
+  let trPrimaryOk = 0, trFallbackOk = 0, trFail = 0, trSkip = 0;
+  let trCacheHit = 0, trAborted = 0, trDeferred = 0;
+  let trAbort = false;           // 熔断标志：429/403 ⇒ 本轮不再打任何端点
+
+  // 解析主端点返回：[ "译文" ] 或 [ ["译文","en"] ]
+  const parsePrimary = (data) => {
+    if (!Array.isArray(data)) return '';
+    const parts = data
+      .map(x => Array.isArray(x) ? (x[0] || '') : x)
+      .filter(x => typeof x === 'string' && x.trim());
+    return parts.join(' ').trim();
+  };
+
+  const toCn = async (text) => {
+    if (trAbort) return { cn: '', via: 'abort' };
+    if (!text || text.length < 3) return { cn: '', via: 'skip' };
+    const q = text.slice(0, 500);
+    // ① 主端点
+    try {
+      const res = await axios.get(TR_PRIMARY, {
+        params: { client: 'dict-chrome-ex', sl: 'en', tl: 'zh-CN', q },
+        timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' },
+        validateStatus: s => s === 200,
+      });
+      const t = parsePrimary(res.data);
+      if (t && t !== text) return { cn: t, via: 'primary' };
+      console.warn(`[rss] ⚠️ 主翻译端点返回空: ${text.slice(0, 40)}...`);
+    } catch (e) {
+      const st = (e.response && e.response.status) || 0;
+      if (st === 429 || st === 403) {
+        trAbort = true; trAborted++;
+        console.error(`[rss] 🛑 主翻译端点 ${st} ⇒ 本轮熔断（不重试、不再打任何端点）`);
+        return { cn: '', via: 'abort' };
+      }
+      console.warn(`[rss] ⚠️ 主翻译端点失败(${e.response && e.response.status || e.code || e.message})，降级备用: ${text.slice(0, 40)}...`);
+    }
+    // ② 备用端点
+    try {
+      const res = await axios.get(TR_FALLBACK, {
+        params: { q, langpair: 'en|zh-CN' },
+        timeout: 8000, headers: { 'User-Agent': 'Mozilla/5.0' },
+        validateStatus: s => s === 200,
+      });
+      const t = ((res.data && res.data.responseData && res.data.responseData.translatedText) || '').trim();
+      if (t && t !== text && !/^MYMEMORY WARNING/i.test(t)) return { cn: t, via: 'fallback' };
+      console.warn(`[rss] ⚠️ 备用翻译端点返回无效: ${text.slice(0, 40)}...`);
+    } catch (e) {
+      const st = (e.response && e.response.status) || 0;
+      if (st === 429 || st === 403) {
+        trAbort = true; trAborted++;
+        console.error(`[rss] 🛑 备用翻译端点 ${st} ⇒ 本轮熔断（不重试、不再打任何端点）`);
+        return { cn: '', via: 'abort' };
+      }
+      console.warn(`[rss] ❌ 备用翻译端点失败(${e.response && e.response.status || e.code || e.message}): ${text.slice(0, 40)}...`);
+    }
+    return { cn: '', via: 'fail' };
+  };
+
+  // ① 先查持久缓存（命中零请求）
+  for (const item of items) {
+    const hit = translateCache.get(item.s);
+    if (hit) { item.s_cn = hit.cn; if (hit.src) item.s_cn_src = hit.src; trCacheHit++; }
+  }
+  // ② 只翻「缓存未命中」条目 ⇒ 请求量与真实新增内容挂钩，不再与调度频率挂钩
+  const trPending = items.filter(i => !i.s_cn && i.s && i.s.length >= 3);
+  const trQueue = trPending.slice(0, TR_MAX_PER_ROUND);
+  trDeferred = trPending.length - trQueue.length;
+
+  let trCursor = 0, trLastDispatch = 0;
+  const trWorker = async () => {
+    while (trCursor < trQueue.length && !trAbort) {
+      const item = trQueue[trCursor++];
+      const wait = Math.max(0, TR_MIN_GAP_MS - (Date.now() - trLastDispatch));
+      if (wait) await new Promise(r => setTimeout(r, wait));
+      trLastDispatch = Date.now();
+      let via = 'fail', cn = '';
+      try { const r = await toCn(item.s); via = r.via; cn = r.cn; } catch (e) { via = 'fail'; }
+      if (via === 'abort') { trAborted++; break; }   // 熔断：本轮不再打端点
+      if (via === 'skip') { trSkip++; continue; }
+      if (via === 'primary') { trPrimaryOk++; item.s_cn = cn; item.s_cn_src = 'primary'; translateCache.set(item.s, cn, 'primary'); continue; }
+      if (via === 'fallback') { trFallbackOk++; item.s_cn = cn; item.s_cn_src = 'fallback'; translateCache.set(item.s, cn, 'fallback'); continue; }
+      trFail++;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(TR_BATCH, trQueue.length) }, () => trWorker()));
+  translateCache.flush();
+  if (trAbort) console.warn(`[rss] 🛑 翻译已熔断：本轮停止请求端点，未翻条目留待下轮幂等续跑`);
+
+  const cnCount = items.filter(i => i.s_cn).length;
+  const trTotal = trPrimaryOk + trFallbackOk + trFail;
+  const failRate = trTotal ? ((trFail / trTotal) * 100).toFixed(1) : '0.0';
+  console.log(`[rss] 🌐 翻译: 缓存命中 ${trCacheHit} | 请求 ${trTotal} → 主端点 ${trPrimaryOk} / 备用 ${trFallbackOk} / 失败 ${trFail} (失败率 ${failRate}%)${trSkip ? ' | 跳过 ' + trSkip : ''}${trDeferred ? ' | 超预算延后 ' + trDeferred : ''} | 窗口内 ${cnCount}/${items.length} 有中文`);
+  if (trFail > 0) console.warn(`[rss] ⚠️ 翻译失败 ${trFail} 条，已保留英文原文`);
+
+  const finalCount = SOURCES.length - (SOURCES.length - successCount);
+
+  // ★ 合并新旧数据，不覆盖
+  let existingItems = [];
+  try { existingItems = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'latest.json'), 'utf8')).items || []; } catch(e) {}
+  const seen = new Set(existingItems.map(i => i.s));
+  const existByTitle = new Map();                 // 仅用于查找，不改变任何顺序
+  for (const ex of existingItems) if (!existByTitle.has(ex.s)) existByTitle.set(ex.s, ex);
+  let sCnFilled = 0;
+  // ★排序修复(2026-09-13)：items 已按 pubDate 降序（新→旧）；原「正向遍历 + unshift」把同一批整体
+  //   倒序（最旧的插到批内最上面）。改【反向遍历 + unshift】⇒ 批内保持 新→旧。
+  //   去重语义零改动：seen 判定、算"新"的条目、slice(0,500)、批间顺序、条数均不变，只改插入顺序。
+  for (let k = items.length - 1; k >= 0; k--) {
+    const item = items[k];
+    if (!seen.has(item.s)) {
+      item._ts = Date.now();
+      existingItems.unshift(item);
+      seen.add(item.s);
+    } else if (item.s_cn) {
+      // ★2026-09-13 增量补展示字段：seen 命中的既有条目若缺 s_cn ⇒ 仅补 s_cn/s_cn_src。
+      //   去重 key/顺序/长度/s/t/ts/src/link/_ts 一字不动；已有 s_cn 不覆盖（幂等）。
+      const ex = existByTitle.get(item.s);
+      if (ex && !ex.s_cn) { ex.s_cn = item.s_cn; if (item.s_cn_src) ex.s_cn_src = item.s_cn_src; sCnFilled++; }
+    }
+  }
+  const merged = { items: existingItems.slice(0, 500), updated: Date.now(), sources: successCount };
+  fs.writeFileSync(path.join(DATA_DIR, 'latest.json'), JSON.stringify(merged, null, 2));
+  fs.writeFileSync(FALLBACK_FILE, JSON.stringify(merged, null, 2));
+  console.log(`[rss] 🧩 既有条目补写 s_cn ${sCnFilled} 条（仅补展示字段，去重语义未动）`);
+  // P0: 写SQLite
+  try { require('./data-store').save('news', items, 's'); } catch(e) {}
+  // P2: 按日归档 — 用本次新抓的 items
+  try { const { archive } = require('./archive-manager'); archive('news', items, 's'); } catch(e) {}
+  try { const ins = db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts) VALUES (?, ?, ?, ?, ?)'); const tx = db.transaction((list) => { for (const i of list) { try { ins.run(i.src||i.source||'rss', i.s||'', i.c||i.desc||'', i.u||i.link||'', Math.floor(i.t||Date.now()/1000)); }catch(e){} } }); tx(items); } catch(e2) {}
+
+  console.log(`[rss] ✅ ${items.length} articles from ${finalCount}/${SOURCES.length} sources`);
+  return merged;
+}
+
+// 加载兜底缓存
+function loadFallback() {
+  try {
+    if (fs.existsSync(FALLBACK_FILE)) {
+      const data = JSON.parse(fs.readFileSync(FALLBACK_FILE, 'utf8'));
+      data.fromFallback = true;
+      return data;
+    }
+  } catch(e) {}
+  return null;
+}
+
+// 独立运行
+if (require.main === module) {
+  fetchNews().then(r => console.log('Done:', r?.items?.length, 'articles'));
+}
+
+module.exports = { fetchNews, loadFallback };

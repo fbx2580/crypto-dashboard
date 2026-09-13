@@ -72,7 +72,12 @@ async function scrapeJin10() {
       let existing = [];
       try { existing = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')).items || []; } catch(e) {}
       const seen = new Set(existing.map(i => i.s));
-      for (const item of items) {
+      // ★排序修复(2026-09-13)：抓取结果 items 是【页面顺序 = 新→旧】；正向遍历 + unshift 会把同一批
+      //   整体倒序（最旧的插到批内最上面）。改为【反向遍历】再 unshift ⇒ 批内保持 新→旧。
+      //   附带好处：_ts 按"越新越大"单调赋值（正向遍历时最新条目反而拿到最小 _ts）。
+      //   去重语义零改动：seen 判定、哪些条目算"新"、slice(0,500)、批间顺序、条数全部不变，仅插入顺序。
+      for (let k = items.length - 1; k >= 0; k--) {
+        const item = items[k];
         if (!seen.has(item.s)) {
           item._ts = Date.now();
           existing.unshift(item);
@@ -122,7 +127,7 @@ if (require.main === module) {
       // 超时保护: 10秒不返回就抛异常
       await Promise.race([
         scrapeJin10WithPage(page),
-        new Promise((_,rej)=>setTimeout(()=>rej(new Error('page超时')),10000))
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error('page超时')),20000))
       ]);
       crashCount = 0;
     } catch(e) {
@@ -154,6 +159,10 @@ if (require.main === module) {
             let e=[];try{e=JSON.parse(fs.readFileSync(f,'utf8')).items||[]}catch(e){}
             const es=new Set(e.map(i=>i.s));
             for(const i of items){if(!es.has(i.s)){e.unshift(i);es.add(i.s)}}
+            // ★复核(2026-09-13)：此处的显式排序【与主路径新逻辑不一致】——主路径以「数组顺序 + _ts 降序」为排序键，
+            //   本降级段按 HH:MM + 跨天启发式(小时>当前北京小时则 -24)排序，且【不给条目写 _ts】，排序键与主路径不同源。
+            //   另：该排序作用于合并后的整个数组，对既有带 _ts 的多日数据按 HH:MM 重排，跨天/跨周会错。
+            //   结论：本段仅作死代码兜底（对金十 SPA 无效，静态 HTML 无快讯文本），按指令【只标注、不删除】。
             e.sort((a,b)=>{const bj=(new Date().getUTCHours()+8)%24;const sk=x=>{let h=parseInt(x.t||'0'),m=parseInt((x.t||'0:0').split(':')[1]||0);if(h>bj)h-=24;return h*60+m};return sk(b)-sk(a)});
             fs.writeFileSync(f,JSON.stringify({items:e.slice(0,500),updated:Date.now(),source:'jin10-http'},null,2));
             console.log(`[jin10] HTTP降级 ✅ ${items.length} items`);
@@ -230,7 +239,13 @@ async function scrapeJin10WithPage(page) {
       let existing = [];
       try { existing = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')).items || []; } catch(e) {}
       const seen = new Set(existing.map(i => i.s));
-      for (const item of items) {
+      // ★排序修复(2026-09-13)：items = 页面顺序 新→旧。原「正向遍历 + unshift」把同一批整体倒序，
+      //   且批内 _ts 常常同毫秒 ⇒ 下面那次稳定排序无法纠正批内顺序（生产实测 94/94 多条批批内反转）。
+      //   改【反向遍历 + unshift】⇒ 批内保持 新→旧，且 _ts 随"越新越大"单调，紧随其后的
+      //   按 _ts 降序稳定排序会正确保留批内 新→旧（不再二次倒转）。
+      //   去重语义零改动：seen 判定、算"新"的条目、slice(0,500)、批间顺序、条数均不变，只改插入顺序。
+      for (let k = items.length - 1; k >= 0; k--) {
+        const item = items[k];
         if (!seen.has(item.s)) {
           item._ts = Date.now(); // ★ 采集时间戳，解决金十只有HH:MM没日期的排序问题
           existing.unshift(item);
