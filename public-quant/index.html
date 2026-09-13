@@ -101,7 +101,28 @@
    ══════════════════════════════════════════════════════════════ */
 const DASH='—';
 const TMO=5000;                 /* D-04：每个接口独立超时 5s */
-const STALE_MS=2*3600*1000;     /* 超过 2 小时视为“停更”阈值（非写死天数，天数运行时算） */
+const STALE_MS=2*3600*1000;     /* 快速/高频源“停更”阈值：2 小时（金十/RSS/鲸鱼/ETH/异动 与改前逐项一致，未放松） */
+/* C-01（2026-09-13）：按源取阈值。日更快照（最多 26h 旧）不得再用 2h 判死。
+   ① 优先消费 /api/monitor 的 freshness[].thresholds（freshSec/deadSec）；
+   ② freshSec ≥ SLOW_SEC 视为“慢源/日更源”：停更线 = 其自身 freshSec；
+   ③ 取不到 thresholds 时回落：快照 26h/48h，其它源保持 2h 不变。 */
+const SLOW_SEC=3600;                                    /* 接口 freshSec ≥1h ⇒ 慢源（日更） */
+const SNAPSHOT_FRESH_MS=26*3600*1000, SNAPSHOT_DEAD_MS=48*3600*1000;
+const DEFAULT_SLOW={'快照':{freshMs:SNAPSHOT_FRESH_MS,deadMs:SNAPSHOT_DEAD_MS}};
+function srcLimits(name,f){
+  const t=(f&&typeof f.thresholds==='object'&&f.thresholds)?f.thresholds:null;
+  const fs=num(t?t.freshSec:null), ds=num(t?t.deadSec:null);
+  if(fs!==null&&ds!==null&&fs>=SLOW_SEC){               /* 慢源：接口阈值说了算 */
+    return {freshMs:fs*1000,deadMs:Math.max(ds*1000,fs*1000),staleMs:fs*1000,src:'api'};
+  }
+  const d=(name===null||name===undefined)?null:DEFAULT_SLOW[String(name)];
+  if(d)return {freshMs:d.freshMs,deadMs:d.deadMs,staleMs:d.freshMs,src:'default'};
+  return {freshMs:30*1000,deadMs:180*1000,staleMs:STALE_MS,src:'fast'};  /* 快/高频源：状态 30/180、停更线 2h = 改前 */
+}
+function srcStatus(sec,lim){                            /* 缺失 ⇒ null（F-01：缺失不判停更、显示 —） */
+  const s=num(sec);if(s===null)return null;
+  return s*1000<=lim.freshMs?'fresh':(s*1000<=lim.deadMs?'stale':'dead');
+}
 /* 肯定性标题词由码点拼接：仅当运行时判定“全源新鲜”才生成，不写死进静态源码 */
 const LIVE_WORD=String.fromCharCode(0x5b9e,0x65f6,0x76d1,0x63a7);
 
@@ -146,12 +167,13 @@ function humanAge(sec){
   return d+'天'+(h%24?' '+(h%24)+'小时':'');
 }
 /* D-01/D-02：陈旧判定（秒差动态算，不写死天数） */
-function staleInfo(sec){
+function staleInfo(sec,name,f){
   const s=num(sec);
   if(s===null)return {sec:null,stale:false,age:'',badge:'',badgeShort:''};
-  const isStale=s*1000>STALE_MS;
+  const lim=srcLimits(name,f);                          /* 按源：快照 26h / 快源 2h（缺省不放松） */
+  const isStale=s*1000>lim.staleMs;
   const age=humanAge(s);
-  return {sec:s,stale:isStale,age:age,
+  return {sec:s,stale:isStale,age:age,lim:lim,
     badge:isStale?('⚠️ 已停更 '+age+' · 数据不可作参考'):'',
     badgeShort:isStale?('⚠️ 已停更 '+age):''};
 }
@@ -162,12 +184,12 @@ function staleBadgeFromIso(iso){
   const si=staleInfo(ageS);
   return {ageS:ageS,age:ageS<0?'':humanAge(ageS)+'前',badge:si.badge};
 }
-function head(lastIsoOrSec,label){                       /* 区块顶部：最后更新时间（北京时间） */
+function head(lastIsoOrSec,label,name,f){                       /* 区块顶部：最后更新时间（北京时间） */
   let bj=DASH,si=null,ageTxt='';
   if(typeof lastIsoOrSec==='string'&&lastIsoOrSec){
     bj=bjTime(lastIsoOrSec);const r=staleBadgeFromIso(lastIsoOrSec);si=r.badge;ageTxt=r.age;
   }else if(num(lastIsoOrSec)!==null){
-    const sec=num(lastIsoOrSec);bj=bjTime(Date.now()-sec*1000);si=staleInfo(sec).badge;ageTxt=humanAge(sec)+'前';
+    const sec=num(lastIsoOrSec);bj=bjTime(Date.now()-sec*1000);si=staleInfo(sec,name,f).badge;ageTxt=humanAge(sec)+'前';
   }
   return '<div class="blk-meta">最后更新（北京时间）：'+bj+(ageTxt?'（'+ageTxt+'）':'')+'</div>'+(si?'<div class="stale">'+si+'</div>':'');
 }
@@ -245,25 +267,33 @@ async function tick(){
   /* ── 数据新鲜度（D-02/D-07：区块顶部最后更新时间 + 停更标注 + 可读时长）── */
   if(mon.status==='fulfilled')guard('fresh','数据新鲜度',function(){
     const list=mon.value.freshness||[];
-    const delays=list.map(function(f){return num(f.delay);}).filter(function(v){return v!==null;});
-    const maxDelay=delays.length?Math.max.apply(null,delays):null;
+    let maxDelay=null,staleMax=null,staleF=null;
+    list.forEach(function(f){                           /* C-01：逐源比各自阈值，不再全源共用 2h */
+      const s=num(f.delay);
+      if(s===null)return;
+      if(maxDelay===null||s>maxDelay)maxDelay=s;
+      const lim=srcLimits(f.name,f);
+      if(s*1000>lim.staleMs&&(staleMax===null||s>staleMax)){staleMax=s;staleF=f;}
+    });
     let html='';
-    if(maxDelay!==null&&maxDelay*1000>STALE_MS){
-      html=head(maxDelay);   /* 最旧源的最后更新 = now - 最大延迟 */
-      html+='<div class="blk-meta">（最旧源距今 '+humanAge(maxDelay)+'，以下标 ⚠️ 的源已停更）</div>';
+    if(staleMax!==null){
+      html=head(staleMax,null,staleF&&staleF.name,staleF);   /* 最旧“逾期”源的最后更新 = now - 其延迟 */
+      html+='<div class="blk-meta">（最旧逾期源「'+((staleF&&staleF.name)||DASH)+'」距今 '+humanAge(staleMax)+'，以下标 ⚠️ 的源已停更）</div>';
     }
     html+=list.length?list.map(function(f){
       const s=num(f.delay);
-      const max=f.status==='fresh'?30:f.status==='stale'?180:600;
+      const lim=srcLimits(f.name,f);
+      const st=srcStatus(s,lim);                        /* 本地按源判定（接口 thresholds 优先，缺失回落到分源默认） */
+      const max=st==='fresh'?30:st==='stale'?180:600;
       const pct=Math.min(100,(s===null?0:s)/max*100);
-      const cls=f.status==='fresh'?'ok':f.status==='stale'?'warn':'bad';
-      const col=f.status==='fresh'?'var(--green)':f.status==='stale'?'var(--yellow)':'var(--red)';
+      const cls=st==='fresh'?'ok':st==='stale'?'warn':'bad';
+      const col=st==='fresh'?'var(--green)':st==='stale'?'var(--yellow)':'var(--red)';
       let txtv;
       if(s===null)txtv=DASH+' 无延迟字段';
-      else if(f.status==='fresh')txtv='正常 · '+humanAge(s)+'前';
-      else if(f.status==='stale')txtv='滞后 · '+humanAge(s)+'前';
+      else if(st==='fresh')txtv='正常 · '+humanAge(s)+'前';
+      else if(st==='stale')txtv='滞后 · '+humanAge(s)+'前';
       else txtv='已停更 · '+humanAge(s)+'前';
-      const badge=staleInfo(s).badgeShort;
+      const badge=staleInfo(s,f.name,f).badgeShort;
       return '<div class="fbar"><div class="label"><span>'+f.name+'</span><span style="color:'+col+'">'+txtv+'</span></div><div class="track"><div class="fill '+cls+'" style="width:'+pct+'%"></div></div>'+(badge?'<div class="stale-s">'+badge+'</div>':'')+'</div>';
     }).join(''):'<div class="blk-meta">'+DASH+' 无数据</div>';
     document.getElementById('fresh').innerHTML=html;
@@ -309,7 +339,7 @@ async function tick(){
       /* D-11：后端只提供 diagnosis，不提供校验字段 ⇒ 显式改读 diagnosis，死分支已删除 */
       const tip=v.diagnosis?(' title="诊断：'+String(v.diagnosis).replace(/"/g,'&quot;')+'"'):'';
       const errN=(v.errors||[]).length;
-      const badge=staleInfo(v.delay).badgeShort;   /* D-02：异动/快照等停更项在质量格里也标注 */
+      const badge=staleInfo(v.delay,name).badgeShort;   /* D-02：按源阈值（C-01：快照 26h，异动等仍 2h） */
       return '<div class="qb" style="border:1px solid #1e293b;cursor:help"'+tip+'><div class="v" style="color:'+c+'">'+(sc===null?DASH:sc+'%')+'</div><div class="n">'+name+'</div>'+(errN?'<div style="font-size:7px;color:var(--red)">'+errN+'个问题</div>':'')+(badge?'<div class="stale-s">'+badge+'</div>':'')+'</div>';
     }).join(''):'<div class="blk-meta">'+DASH+' 无 checks 字段</div>';
   });else failBlock('quality','数据质量',dq.reason);
@@ -386,11 +416,15 @@ function statusHead(mon){
     return;
   }
   const v=(mon.value&&typeof mon.value==='object')?mon.value:{};
-  let maxDelay=null;
+  let maxDelay=null,staleMax=null;
   const fv=v.freshness;
   if(Array.isArray(fv))fv.forEach(function(f){
     const s=num(f&&f.delay);
-    if(s!==null&&s>=0&&(maxDelay===null||s>maxDelay))maxDelay=s;
+    if(s!==null&&s>=0){
+      if(maxDelay===null||s>maxDelay)maxDelay=s;
+      const lim=srcLimits(f&&f.name,f);                /* C-01：逐源比各自阈值 */
+      if(s*1000>lim.staleMs&&(staleMax===null||s>staleMax))staleMax=s;
+    }
   });
   const upd=(v.marketSnapshot&&typeof v.marketSnapshot.updated==='string')?v.marketSnapshot.updated:null;
   if(upd){
@@ -398,13 +432,16 @@ function statusHead(mon){
     if(isFinite(t)){
       const ageS=Math.floor((Date.now()-t)/1000);
       if(ageS>0&&(maxDelay===null||ageS>maxDelay))maxDelay=ageS;
+      /* marketSnapshot.updated 同样是日更快照 ⇒ 用快照阈值（26h）判逾期，不再用 2h */
+      const slim=srcLimits('快照',null);
+      if(ageS>0&&ageS*1000>slim.staleMs&&(staleMax===null||ageS>staleMax))staleMax=ageS;
     }
   }
   if(maxDelay===null){
     set('bad','🛡 数据状态未知','上游未提供新鲜度字段，无法判定');
-  }else if(maxDelay*1000>STALE_MS){
-    const last=bjTime(Date.now()-maxDelay*1000);
-    set('bad','🛡 数据停更监控','⚠️ 已停更 '+humanAge(maxDelay)+'（最后 '+last+' 北京）');
+  }else if(staleMax!==null){
+    const last=bjTime(Date.now()-staleMax*1000);
+    set('bad','🛡 数据停更监控','⚠️ 已停更 '+humanAge(staleMax)+'（最后 '+last+' 北京）');
   }else{
     set('ok','🛡 '+LIVE_WORD,'数据新鲜 · 最新 '+humanAge(maxDelay)+'前');
   }

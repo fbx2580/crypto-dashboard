@@ -682,25 +682,41 @@ function getProcessList() {
 }
 
 // 新鲜度：读数据文件 mtime，计算 delay（秒）并分级 fresh/stale/dead
+// ── 阈值按「源节奏」分档（2026-09-13 修复：日更快照被日内阈值误判"已停更"）──
+//   背景：链 A 市场快照是**每日一次**（cron `10 0 * * *` → market-data-layer.js），
+//   原实现全源共用 30s/180s（日内尺度）⇒ 每次写入后约 2 小时即被判 dead，
+//   每天约 22 小时显示"已停更"（假报警）。
+//   修法：**只给日更源单列阈值**，其余源逐字不动（该严就严）：
+//     快照：fresh ≤ 26h（93600s）｜stale ≤ 48h（172800s）｜dead > 48h（真停更）
+//   取 26h：24h 周期 + 2h 余量（cron 分钟级抖动 + 任务自身耗时）；
+//   取 48h 为 deadSec：漏掉 ≥1 个完整日更周期 ⇒ 已是硬故障（验收用例②要求"3 天即报真停更"，
+//   48h 门槛满足；若按 7 天会让 3 天级真停更只报 warn，与用例矛盾、且重演"38 天才发现"的漏报）。
+//   注：data-quality-monitor.js 的 market_snapshot 用 warnSec=172800/deadSec=604800，
+//   与本处 fresh 门槛（26h）语义一致或更宽，本任务写域外，不改动（见报告"建议"）。
+const FRESHNESS_DEFAULT = { freshSec: 30, deadSec: 180 };   // 日内源（原行为逐字保留）
 const FRESHNESS_FILES = {
-  '金十': path.join(DATA_DIR, 'news', 'jin10.json'),
-  'RSS': path.join(DATA_DIR, 'news', 'latest.json'),
-  '鲸鱼': path.join(DATA_DIR, 'whale', 'transfers.json'),
-  'ETH': path.join(DATA_DIR, 'analysis', 'eth_whales.json'),
-  '异动': path.join(DATA_DIR, 'alerts', 'price_alerts.json'),
-  '快照': path.join(DATA_DIR, 'market_data', 'latest.json'),
+  '金十': { file: path.join(DATA_DIR, 'news', 'jin10.json'),          ...FRESHNESS_DEFAULT },
+  'RSS':  { file: path.join(DATA_DIR, 'news', 'latest.json'),         ...FRESHNESS_DEFAULT },
+  '鲸鱼': { file: path.join(DATA_DIR, 'whale', 'transfers.json'),     ...FRESHNESS_DEFAULT },
+  'ETH':  { file: path.join(DATA_DIR, 'analysis', 'eth_whales.json'), ...FRESHNESS_DEFAULT },
+  '异动': { file: path.join(DATA_DIR, 'alerts', 'price_alerts.json'), ...FRESHNESS_DEFAULT },
+  '快照': { file: path.join(DATA_DIR, 'market_data', 'latest.json'),
+            freshSec: 26 * 3600,   // 26h：容忍一次日更的迟到
+            deadSec: 48 * 3600 },  // 48h：漏 ≥1 个日更周期 ⇒ 真停更
 };
 
-function getFreshness() {
-  const now = Date.now();
-  return Object.entries(FRESHNESS_FILES).map(([name, file]) => {
+function getFreshness(nowMs = Date.now()) {
+  const now = nowMs;
+  return Object.entries(FRESHNESS_FILES).map(([name, cfg]) => {
+    const c = (typeof cfg === 'string') ? { ...FRESHNESS_DEFAULT, file: cfg } : { ...FRESHNESS_DEFAULT, ...cfg };
+    const thresholds = { freshSec: c.freshSec, deadSec: c.deadSec };
     try {
-      if (!fs.existsSync(file)) return { name, status: 'dead', delay: null };
-      const delay = Math.max(0, Math.round((now - fs.statSync(file).mtimeMs) / 1000));
-      const status = delay <= 30 ? 'fresh' : (delay <= 180 ? 'stale' : 'dead');
-      return { name, status, delay };
+      if (!fs.existsSync(c.file)) return { name, status: 'dead', delay: null, thresholds };
+      const delay = Math.max(0, Math.round((now - fs.statSync(c.file).mtimeMs) / 1000));
+      const status = delay <= c.freshSec ? 'fresh' : (delay <= c.deadSec ? 'stale' : 'dead');
+      return { name, status, delay, thresholds };
     } catch (e) {
-      return { name, status: 'dead', delay: null };
+      return { name, status: 'dead', delay: null, thresholds };
     }
   });
 }
@@ -1122,3 +1138,6 @@ server.listen(PORT, () => {
   console.log(`  GET /api/agent/alerts   (Phase 6)`);
   console.log(`  GET /agent`);
 });
+
+// 仅离线自测钩子（生产无任何模块 require 本文件；不影响监听行为）
+module.exports = { getFreshness, FRESHNESS_FILES };

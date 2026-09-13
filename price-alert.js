@@ -105,9 +105,14 @@ async function getDepth(symbol, limit = 100) {
 // 判定门槛只有 deviation >= 1.5x（depth/volRatio/isFlash 只改文案、不参与门控），
 // 6 币合计 ≈84 条/小时、≈2020 条/天，会把 30 条上限的文件持续冲掉。
 // 这里复用已有的 state 持久化（loadState/saveState → data/price_state.json），
-// 不新增文件/机制：每币 ALERT_COOLDOWN_SEC 秒最多 1 条 ⇒ 上限 ≈10 条/小时。
+// 不新增文件/机制：每币 ALERT_COOLDOWN_SEC 秒最多 1 条。
 // 置 0 即完全关闭（恢复原始行为）。
-const ALERT_COOLDOWN_SEC = 1800;
+//
+// 2026-09-13 补修 M2（独立复验必修项）：原值 1800s ⇒ 硬上限 6 币 × (3600/1800) = **12 条/h > 10/h 红线**
+//   （经验值 10.1/h 同样超线）⇒ 冷却改为 3600s，硬上限 = 6 币 × (3600/3600) = **6 条/h ≤ 10/h**（留 ~40% 余量）。
+//   为什么不选「仅中+大告警」方案：该方案要改 deviation 判定门槛（=告警口径设计，不在本补修授权内），
+//   且复验已算得其上沿 7.7~10.2 条/h 会**顶在红线边缘**（10.2 > 10）；改冷却周期不动判定语义，风险更小、可回退。
+const ALERT_COOLDOWN_SEC = 3600;
 
 function isCooling(sym, nowSec) {
   if (!ALERT_COOLDOWN_SEC) return false;
@@ -119,6 +124,55 @@ function markAlerted(sym, nowSec) {
   if (!ALERT_COOLDOWN_SEC) return;
   if (!state.cooldown) state.cooldown = {};
   state.cooldown[sym] = nowSec;
+}
+
+// ─── 全站速率闸门（2026-09-13 补；2026-09-13 晚按独立复验纠正口径）───
+// 【事实基线（经独立审查 = tester 报告 §2.1~2.5，以盘上时间戳复核）】
+//   链B 的符号面就是下面 check() 里写死的 **6 个币**（BTC/ETH/SOL/XRP/BNB/DOT），
+//   无第二来源、无动态扩表；ALERT_COOLDOWN_SEC=3600s 为「每币」冷却。
+//   ⇒ 任意 3600s 滑窗内每币最多 1 条 ⇒ **自然全局上沿本来就是 6 条/小时**。
+// 【被推翻的旧论证（勿再引用）】此前注释称「Binance 永续约 900 个符号口径 ⇒ 每币 1 条/h ≠ 全站有上限」——
+//   那个 900 是**链A** 快照里的 funding.totalSymbols（GET /fapi/v1/premiumIndex 的全市场合约数，
+//   market-data-layer.js:165），是链A 的一个统计量，与链B 监控哪些符号毫无关系。
+//   把 900 乘进链B 得到「≈90 条/h」的口径**不成立**；据此设的更紧闸门属**过度设限**。
+// 【运维实测「2 分钟 3 条」的真实解释】3 条 = 3 个**不同币**各 1 条（19:14:49/19:15:49/19:16:49，
+//   间隔恒 60s = 轮询周期），完全落在「每币 1 条/h」的自然包络内，**不是超速**（tester §2.4 时间戳证据）。
+// 【修法】复用既有 data/price_state.json（loadState/saveState）新增 state.globalAlertTs
+//   数组（记录最近落盘时间戳，秒），落盘前过两道滑窗闸；不新造文件、不新造存储：
+//     闸①小时闸：GLOBAL_MAX=6 条 / GLOBAL_WINDOW_SEC=3600s
+//        ⇒ 与自然包络等值 + 与 10 条/h 红线的关系：6 条/h ≤ 10 条/h，**余量 40%**。
+//        在符号面/冷却周期不变时它不可能比每币冷却更早触发 ⇒ 定位为**兜底**（防未来符号面扩张、
+//        防冷却常量被误改、防状态被外部篡改导致超速），不是当前的生效闸。
+//     闸②突发闸：GLOBAL_BURST_MAX=6 条 / GLOBAL_BURST_WINDOW_SEC=600s
+//        ⇒ 取值**与自然包络一致**（6 个币在 600s 内各报 1 条即自然上限），
+//        作用 = 拦「重启/解冻/状态丢失后瞬时抖动」造成的同一分钟密集落盘，而**不截合法告警**。
+//        旧值 2/600s **比自然包络更紧**，已在实盘截掉合法告警
+//        （日志实证：`⛔ BNB 触发但被全站闸拦截（全站突发闸已满（2 条/600s））`）——本次纠正的核心。
+//   **置 0 = 关闸（= 不限速，恢复原始行为，仅用于排查）**：GLOBAL_MAX=0 关小时闸，GLOBAL_BURST_MAX=0 关突发闸。
+const GLOBAL_WINDOW_SEC = 3600;
+const GLOBAL_MAX = 6;                 // 0 = 关闭小时闸（兜底：与自然上沿同级，≤10/h 红线，余量 40%）
+const GLOBAL_BURST_WINDOW_SEC = 600;
+const GLOBAL_BURST_MAX = 6;           // 0 = 关闭突发闸（与自然包络 6 币一致；旧值 2 属过度设限，已纠正）
+
+function recentGlobalAlerts(nowSec, windowSec) {
+  if (!Array.isArray(state.globalAlertTs)) return 0;
+  return state.globalAlertTs.filter(t => nowSec - t < windowSec).length;
+}
+
+// 返回拦截原因字符串；null = 放行
+function globalThrottleReason(nowSec) {
+  if (GLOBAL_MAX > 0 && recentGlobalAlerts(nowSec, GLOBAL_WINDOW_SEC) >= GLOBAL_MAX)
+    return `全站小时闸已满（${GLOBAL_MAX} 条/${GLOBAL_WINDOW_SEC}s）`;
+  if (GLOBAL_BURST_MAX > 0 && recentGlobalAlerts(nowSec, GLOBAL_BURST_WINDOW_SEC) >= GLOBAL_BURST_MAX)
+    return `全站突发闸已满（${GLOBAL_BURST_MAX} 条/${GLOBAL_BURST_WINDOW_SEC}s）`;
+  return null;
+}
+
+function markGlobalAlert(nowSec) {
+  if (!Array.isArray(state.globalAlertTs)) state.globalAlertTs = [];
+  state.globalAlertTs.push(nowSec);
+  const keep = Math.max(GLOBAL_WINDOW_SEC, GLOBAL_BURST_WINDOW_SEC) + 60;
+  state.globalAlertTs = state.globalAlertTs.filter(t => nowSec - t < keep).slice(-200);
 }
 
 // 计算波动率基线（基于过去1小时1分钟K线的价格变动标准差）
@@ -178,9 +232,11 @@ async function check() {
         if (deviation >= LEVELS[i]) { level = i; break; }
       }
 
-      // ── 冷却闸门判定（2026-09-13）──
+      // ── 冷却闸门 + 全站速率闸判定（2026-09-13）──
       const cooled = level >= 0 && isCooling(sym, nowSec);
       if (cooled) console.log(`  ⏸ ${name} 触发但在冷却期(${ALERT_COOLDOWN_SEC}s)，跳过落盘`);
+      const globalBlock = level >= 0 ? globalThrottleReason(nowSec) : null;
+      if (!cooled && globalBlock) console.log(`  ⛔ ${name} 触发但被全站闸拦截（${globalBlock}），跳过落盘`);
 
       // 盘口
       const depth = await getDepth(sym);
@@ -192,7 +248,7 @@ async function check() {
       const highVol = volRatio > 2;
 
       // 触发告警（不管涨跌，超过1.5x标准差就算事）
-      if (level >= 0 && pct1m < 0 && !cooled) {
+      if (level >= 0 && pct1m < 0 && !cooled && !globalBlock) {
         const lvlName = LEVEL_NAMES[level];
         const lvlColor = LEVEL_COLORS[level];
         let extra = '';
@@ -215,10 +271,11 @@ async function check() {
         });
         console.log(`  🚨 ${name} ${lvlName}跌! ${extra}`);
         markAlerted(sym, nowSec);
+        markGlobalAlert(nowSec);   // 全站闸同步记账（同一 state 文件）
       }
 
       // 涨幅同理
-      if (level >= 0 && pct1m > 0 && !cooled) {
+      if (level >= 0 && pct1m > 0 && !cooled && !globalBlock) {
         const lvlName = LEVEL_NAMES[level];
         const lvlColor = {0:'🟢',1:'🟢🟢',2:'🟢🟢🟢'}[level];
         let extra = '';
@@ -236,6 +293,7 @@ async function check() {
         });
         console.log(`  📈 ${name} ${lvlName}涨! ${extra}`);
         markAlerted(sym, nowSec);
+        markGlobalAlert(nowSec);   // 全站闸同步记账（同一 state 文件）
       }
 
       // 简略日志
@@ -273,4 +331,10 @@ if (require.main === module) {
   setInterval(check, 60000);
 }
 
-module.exports = { check, getUnreadAlerts, saveAlert, ALERT_FILE };  // saveAlert/ALERT_FILE 仅用于离线自测（生产无其它模块 require 本文件）
+module.exports = {
+  check, getUnreadAlerts, saveAlert, ALERT_FILE,
+  // 以下为离线自测（/tmp 夹具）导出，生产无其它模块 require 本文件
+  globalThrottleReason, markGlobalAlert, isCooling, markAlerted,
+  GLOBAL_WINDOW_SEC, GLOBAL_MAX, GLOBAL_BURST_WINDOW_SEC, GLOBAL_BURST_MAX, ALERT_COOLDOWN_SEC, STATE_FILE,
+  _state: () => state, _setState: (s) => { state = s; },
+};  // saveAlert/ALERT_FILE 仅用于离线自测（生产无其它模块 require 本文件）

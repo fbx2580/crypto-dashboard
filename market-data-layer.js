@@ -175,8 +175,13 @@ async function fetchTraditional() {
       if (meta) {
         result[s.id] = {
           price: meta.regularMarketPrice,
-          changePct: meta.regularMarketPrice && meta.previousClose
-            ? ((meta.regularMarketPrice - meta.previousClose) / meta.previousClose * 100) : 0,
+          // 2026-09-13 修：原读 meta.previousClose —— 当前 range=5d 的 chart meta 已无该字段
+          //（实测 previousClose=None）⇒ 短路为假 ⇒ changePct 恒 0。改优先取同 meta 中已存在的
+          // regularMarketChangePercent（实测 ^GSPC=0.86）；缺失时回退 chartPreviousClose 口径，最后才 0。
+          changePct: Number.isFinite(meta.regularMarketChangePercent)
+            ? meta.regularMarketChangePercent
+            : (meta.regularMarketPrice && meta.chartPreviousClose
+                ? ((meta.regularMarketPrice - meta.chartPreviousClose) / meta.chartPreviousClose * 100) : 0),
         };
       }
     } catch(e) {}
