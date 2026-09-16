@@ -7,6 +7,8 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const router = express.Router();
+// 【只读】两策略 7 天假跑日线数据源（modules/quant-paper.js；不写盘/不触链）
+const paper = require('./quant-paper');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 // COO 节奏看板（单一事实来源，只读）
@@ -346,6 +348,12 @@ router.get('/ops', (req, res) => {
     fallback: !!p.fallback,
     strategy1: p.strategy1,
   });
+});
+
+// 【只读】两策略 7 天假跑结果（契约写死）：无数据 ⇒ 200 + status=no_data
+router.get('/paper', (req, res) => {
+  try { res.json(paper.buildPaper()); }
+  catch (e) { res.json(paper.noDataAll()); }
 });
 
 // 健康/元信息（可选，便于排查）

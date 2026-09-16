@@ -274,8 +274,8 @@
     <div class="tab-content" id="tabDefi">
       <div class="defi-sub-tabs">
         <button class="defi-sub-tab active" onclick="switchDefiSubTab(this,'defiPools')">🦙 流动性池</button>
-        <!-- 2026-09-13 CEO 要求撤下策略中台入口（可恢复）；恢复：删除下一行 style="display:none" 与 hidden-entry 类 -->
-        <button class="defi-sub-tab hidden-entry" style="display:none" onclick="switchDefiSubTab(this,'defiStrategy')">🧠 策略中台</button>
+        <!-- 2026-09-17 重构：入口已恢复（隐藏类与隐藏样式已移除；被移除的确切类名见交付报告与备份）。原 09-13 撤下版本见 backup/strategy-center-2026-09-17/ -->
+        <button class="defi-sub-tab" onclick="switchDefiSubTab(this,'defiStrategy')">🧠 策略中台</button>
       </div>
       <div class="defi-sub-content" id="defiPools">
       <div class="defi-filter-bar">
@@ -322,27 +322,27 @@
         </table>
       </div>
       </div>
-      <!-- 2026-09-13 CEO 要求撤下；恢复方法见下方备份说明 -->
-      <div class="defi-sub-content" id="defiStrategy" style="display:none;">
+      <!-- 2026-09-17 重构：面板本体恢复可见（原 style="display:none;" 见 backup） -->
+      <div class="defi-sub-content" id="defiStrategy">
         <div class="quant-meta" id="quantMeta">加载中...</div>
 
         <!-- 顶部多策略列表 -->
         <div class="strategy-list" id="strategyList">
           <button class="strategy-card active" data-strategy="1" onclick="switchStrategy(1)">
-            <span class="strategy-name">双币窄区间做市</span>
-            <span class="strategy-status" style="color:#3fb950">🟢 已放行</span>
+            <span class="strategy-name">策略一 · 试金石一号</span>
+            <span class="strategy-status" id="statusPill1" style="color:#f85149">🔴 已废案（复活中）</span>
           </button>
           <button class="strategy-card" data-strategy="2" onclick="switchStrategy(2)">
-            <span class="strategy-name">长尾池窄区间高换手做市</span>
-            <span class="strategy-status strategy-empty">高换手 × 高费率 · 激进档（未启动）</span>
+            <span class="strategy-name">策略二 · 窄区间做市·换池型</span>
+            <span class="strategy-status" id="statusPill2" style="color:#f85149">🔴 已废案（复活中）</span>
           </button>
           <button class="strategy-card" data-strategy="3" onclick="switchStrategy(3)">
             <span class="strategy-name">策略三</span>
-            <span class="strategy-status strategy-empty">▢ 空位（未启动）</span>
+            <span class="strategy-status strategy-empty" id="statusPill3">▢ 空位（未启动）</span>
           </button>
           <button class="strategy-card strategy-add" data-strategy="add" onclick="switchStrategy('add')">
             <span class="strategy-name">＋ 新增策略</span>
-            <span class="strategy-status strategy-empty">占位</span>
+            <span class="strategy-status strategy-empty" id="statusPillAdd">占位</span>
           </button>
         </div>
 
@@ -388,17 +388,49 @@
                   <div class="board-card-title">🛠 缺点 &amp; 改进方案</div>
                   <div class="board-card-body" id="weaknessBody">加载中...</div>
                 </div>
+                <!-- 2026-09-17 重构 新增第 6 块：7 天假跑实时面板（两策略分开显示）。数据只读 GET /api/quant/paper；取不到 = 显示「暂无假跑数据」，不编数 -->
+                <div class="board-card board-card-paper" id="paperCard">
+                  <div class="board-card-title">🕹 7 天假跑 · 实时面板（策略一 / 策略二 分开显示）</div>
+                  <div class="board-card-body" id="paperBody">暂无假跑数据</div>
+                </div>
               </div>
             </details>
           </div>
         </div>
 
         <!-- 策略二 / 三 / 新增 占位 -->
+        <!-- 2026-09-17 重构：策略二由「占位」→ 真实作战看板（首屏=进度条+当前收益；其余 3 块+假跑面板默认收起）。文案外置 strategy-board.json -->
         <div class="strategy-board" id="strategyBoard2" style="display:none;">
-          <div class="strategy-placeholder">
-            <div class="strategy-placeholder-icon">▢</div>
-            <div class="strategy-placeholder-title">长尾池窄区间高换手做市</div>
-            <div class="strategy-placeholder-desc">高换手 × 高费率 · 激进档（未启动）</div>
+          <div class="board-grid">
+            <div class="board-card board-card-progress" id="s2ProgressCard">
+              <div class="board-card-title">🧭 进度条</div>
+              <div class="board-card-body" id="s2ProgressBody">加载中...</div>
+            </div>
+            <div class="board-card board-card-return" id="s2ReturnCard">
+              <div class="board-card-title">📈 当前收益</div>
+              <div class="board-card-body" id="s2ReturnBody">加载中...</div>
+            </div>
+            <details class="board-details" id="s2BoardDetails">
+              <summary class="board-details-summary">▸ 详情（盈亏大卡 · 今天该做什么 · 缺点与改进 · 7 天假跑）</summary>
+              <div class="board-grid board-grid-details">
+                <div class="board-card board-card-pnl" id="s2PnlCard">
+                  <div class="board-card-title">💰 盈亏大卡</div>
+                  <div class="board-card-body" id="s2PnlBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-today" id="s2TodayCard">
+                  <div class="board-card-title">✅ 今天该做什么</div>
+                  <div class="board-card-body" id="s2TodayBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-weakness" id="s2WeaknessCard">
+                  <div class="board-card-title">🛠 缺点 &amp; 改进方案</div>
+                  <div class="board-card-body" id="s2WeaknessBody">加载中...</div>
+                </div>
+                <div class="board-card board-card-paper" id="s2PaperCard">
+                  <div class="board-card-title">🕹 7 天假跑 · 实时面板（策略一 / 策略二 分开显示）</div>
+                  <div class="board-card-body" id="s2PaperBody">暂无假跑数据</div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
         <div class="strategy-board" id="strategyBoard3" style="display:none;">
@@ -428,7 +460,7 @@ setTimeout(() => {
   const scroll = document.getElementById("anomaliesScroll");
   if (scroll && !scroll.querySelector(".ticker-item")) {
     console.log("手动触发存储渲染");
-    scroll.innerHTML = "<span class="ticker-loading">手动加载中...</span>";
+    scroll.innerHTML = "<span class=\"ticker-loading\">手动加载中...</span>";
   }
 }, 6000);
 </script>

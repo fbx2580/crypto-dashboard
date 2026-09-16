@@ -214,7 +214,9 @@
   function renderToday(ops) {
     var el = document.getElementById('todayBody');
     if (!el) return;
-    var today = (ops && ops.strategy1 && ops.strategy1.today) || [];
+    // 2026-09-17 文案外置：strategy-board.json 的 today_items 优先（改文案不改代码）；留空则沿用后端 /api/quant/ops 文案
+    var _tc = copyOf('s1_touchstone');
+    var today = (_tc && _tc.today_items && _tc.today_items.length) ? _tc.today_items : ((ops && ops.strategy1 && ops.strategy1.today) || []);
     if (!today.length) { el.innerHTML = '<div class="quant-empty">暂无文案</div>'; return; }
     var html = '<ul class="board-list">';
     today.forEach(function (t) { html += '<li>' + esc(t) + '</li>'; });
@@ -226,7 +228,9 @@
   function renderWeakness(ops) {
     var el = document.getElementById('weaknessBody');
     if (!el) return;
-    var w = (ops && ops.strategy1 && ops.strategy1.weaknesses) || [];
+    // 2026-09-17 文案外置：strategy-board.json 的 weakness_items 优先；留空则沿用后端文案
+    var _wc = copyOf('s1_touchstone');
+    var w = (_wc && _wc.weakness_items && _wc.weakness_items.length) ? _wc.weakness_items : ((ops && ops.strategy1 && ops.strategy1.weaknesses) || []);
     if (!w.length) { el.innerHTML = '<div class="quant-empty">暂无文案</div>'; return; }
     var html = '<ul class="board-list board-list-weakness">';
     w.forEach(function (t) { html += '<li>' + esc(t) + '</li>'; });
@@ -335,7 +339,11 @@
       var op = fetch('/api/quant/ops').then(function (r) { return r.ok ? r.json() : null; });
       // 零重启路径：真钱闭环数据优先取 /api/quant/summary（后端放行后自带），否则回落静态 /quant-real-money.json
       var rmf = fetch('/quant-real-money.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-      var res = await Promise.all([pr, su, op, rmf]);
+      // 2026-09-17 重构：① 文案外置文件 strategy-board.json ② 7 天假跑只读数据 /api/quant/paper
+      // 两者任一取不到都不影响其它块（paper 404/空 ⇒ 面板显示「暂无假跑数据」，不编数、不抛错）
+      var cp = loadBoardCopy();
+      var pp = fetch('/api/quant/paper?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      var res = await Promise.all([pr, su, op, rmf, pp, cp]);
       var rmFile = res[3];
       var rm = (res[1] && res[1].conclusion && res[1].conclusion.real_money) || (rmFile && rmFile.real_money) || null;
       LAST_CALIBRATED = (res[1] && res[1].conclusion && res[1].conclusion.calibrated) || (rmFile && rmFile.calibrated) || null;
@@ -345,6 +353,10 @@
       renderRealMoney(rm);
       renderToday(res[2]);
       renderWeakness(res[2]);
+      renderStrategyCards();   // 策略卡名 + 状态 pill（真实状态；文案来自外置文件）
+      applyBlockTitles();      // 各块标题外置
+      renderBoard2();          // 策略二作战看板 5 块（内容来自外置文件）
+      renderPaperPanel(res[4]); // 第 6 块：7 天假跑（策略一/策略二 分开显示）
       if (meta) {
         var t = (res[1] && res[1].updated) ? new Date(res[1].updated).toLocaleTimeString() : '—';
         meta.textContent = '更新于 ' + t + ' · 盈亏/进度/收益实时读数据 · 文案由 COO 维护';
@@ -353,6 +365,189 @@
       if (meta) meta.textContent = '加载失败：' + (e && e.message ? e.message : e);
     }
   }
+
+  // ═══════════════════════════════════════════════════════════════════════════════
+  // 2026-09-17 中台重构新增：
+  //   ① 文案外置：public/strategy-board.json（改文案不改代码）
+  //   ② 第 6 块：7 天假跑实时面板（策略一 / 策略二 分开显示）
+  // 硬约束：假跑数据只读 GET /api/quant/paper。取不到 / 为空 / 字段缺失 ⇒ 显示「暂无假跑数据」
+  //         或「—」，**绝不编数**，**绝不抛错**（本模块全 try/catch，页面不会 500）。
+  // ═══════════════════════════════════════════════════════════════════════════════
+  var BOARD_COPY = null;
+  var BOARD_COPY_URL = '/strategy-board.json?v=20260917';
+
+  function loadBoardCopy() {
+    return fetch(BOARD_COPY_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { BOARD_COPY = j || null; return BOARD_COPY; })
+      .catch(function () { BOARD_COPY = null; return null; });
+  }
+  function copyOf(k) {
+    return (BOARD_COPY && BOARD_COPY.strategies && BOARD_COPY.strategies[k]) || null;
+  }
+  function paperCfg(k, dflt) {
+    var c = (BOARD_COPY && BOARD_COPY.paper_panel) || null;
+    return (c && c[k] != null) ? c[k] : dflt;
+  }
+
+  // ── 策略卡：卡片名 + 状态 pill（真实状态；文案外置） ──
+  var PILL_IDS = { s1_touchstone: 'statusPill1', s2_range: 'statusPill2', s3_placeholder: 'statusPill3', s4_new: 'statusPillAdd' };
+  var CARD_KEYS = { s1_touchstone: '1', s2_range: '2', s3_placeholder: '3', s4_new: 'add' };
+  function renderStrategyCards() {
+    Object.keys(PILL_IDS).forEach(function (k) {
+      var c = copyOf(k); if (!c) return;
+      var pill = document.getElementById(PILL_IDS[k]);
+      if (pill && c.pill) { pill.textContent = c.pill; if (c.pill_color) pill.style.color = c.pill_color; }
+      var card = document.querySelector('.strategy-card[data-strategy="' + CARD_KEYS[k] + '"]');
+      var nm = card && card.querySelector('.strategy-name');
+      if (nm && c.card_name) nm.textContent = c.card_name;
+    });
+  }
+
+  // ── 各块标题外置（按卡片 id 定位 .board-card-title） ──
+  var TITLE_BY_BLOCK = {
+    progress: ['progressCard', 's2ProgressCard'],
+    return: ['returnCard', 's2ReturnCard'],
+    pnl: ['pnlCard', 's2PnlCard'],
+    today: ['todayCard', 's2TodayCard'],
+    weakness: ['weaknessCard', 's2WeaknessCard'],
+    paper: ['paperCard', 's2PaperCard']
+  };
+  function applyBlockTitles() {
+    [['s1_touchstone', 0], ['s2_range', 1]].forEach(function (pair) {
+      var c = copyOf(pair[0]); if (!c || !c.blocks) return;
+      Object.keys(TITLE_BY_BLOCK).forEach(function (b) {
+        var t = c.blocks[b] && c.blocks[b].title; if (!t) return;
+        var card = document.getElementById(TITLE_BY_BLOCK[b][pair[1]]);
+        var el = card && card.querySelector('.board-card-title');
+        if (el) el.textContent = t;
+      });
+    });
+  }
+
+  // ── 策略二作战看板 5 块（内容 100% 来自外置文件，代码零硬编码文案） ──
+  var S2_BODY_MAP = { progress: 's2ProgressBody', return: 's2ReturnBody', pnl: 's2PnlBody', today: 's2TodayBody', weakness: 's2WeaknessBody' };
+  function renderBoard2() {
+    var c = copyOf('s2_range');
+    Object.keys(S2_BODY_MAP).forEach(function (b) {
+      var el = document.getElementById(S2_BODY_MAP[b]); if (!el) return;
+      var lines = (c && c.blocks && c.blocks[b] && c.blocks[b].lines) || null;
+      if (!lines || !lines.length) { el.innerHTML = '<div class="quant-empty">暂无文案（strategy-board.json 未加载）</div>'; return; }
+      el.innerHTML = '<ul class="board-list' + (b === 'weakness' ? ' board-list-weakness' : '') + '">' +
+        lines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    });
+  }
+
+  // ── 7 天假跑：格式化 helpers（缺值一律 '—'，不猜） ──
+  function fmtUsd(v, digits) {
+    if (v === null || v === undefined || v === '') return '—';
+    var n = parseFloat(v);
+    if (isNaN(n)) return '—';
+    return (n >= 0 ? '+' : '') + '$' + n.toFixed(digits == null ? 2 : digits);
+  }
+  function fmtRaw(v) { return (v === null || v === undefined || v === '') ? '—' : String(v); }
+  function judgedWord(j) {
+    if (j === null || j === undefined || j === '') return paperCfg('judged_default', '未判定');
+    if (typeof j === 'boolean') return j ? '已判定' : '未判定';
+    return String(j);
+  }
+  function paperEmptyHtml() {
+    return '<div class="quant-note"><b>' + esc(paperCfg('empty_text', '暂无假跑数据')) + '</b> —— ' +
+      esc(paperCfg('empty_hint', 'GET /api/quant/paper 未上线或返回空。本面板不编数。')) + '</div>';
+  }
+
+  function paperSection(s, title) {
+    var boxStyle = 'border:1px solid var(--border,#333);border-radius:6px;padding:8px 10px;margin:6px 0;';
+    if (!s) {
+      return '<div class="paper-block" style="' + boxStyle + '">' +
+        '<div style="font-weight:600;margin-bottom:4px;">' + esc(title) + '</div>' + paperEmptyHtml() + '</div>';
+    }
+    var days = (s.days || []);
+    var total = s.total || {};
+    var stMap = paperCfg('status_words', {});
+    var st = stMap[s.status] || ('⚪ ' + fmtRaw(s.status));
+    var cov = (total.coverage_days === undefined || total.coverage_days === null) ? days.length : total.coverage_days;
+    var head = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">' +
+      '<span style="font-weight:600;">' + esc(s.name || title) + '</span>' +
+      '<span style="font-size:12px;padding:1px 6px;border:1px solid var(--border,#333);border-radius:10px;">' + esc(st) + '</span>' +
+      '<span style="font-size:12px;color:var(--text2,#888);">覆盖天数 ' + esc(fmtRaw(cov)) + '/7</span>' +
+      '<span style="font-size:12px;color:var(--text2,#888);">累计净额 ' + esc(fmtUsd(total.pnl_usd_cum)) + '</span>' +
+      '<span style="font-size:12px;color:var(--text2,#888);">判定：' + esc(judgedWord(total.judged)) + '</span>' +
+      '</div>';
+    var prog = '<div style="display:flex;gap:4px;margin:2px 0 8px;">';
+    for (var i = 0; i < 7; i++) {
+      var has = i < days.length;
+      prog += '<span title="day' + (i + 1) + (has ? ' · ' + esc(fmtRaw(days[i].day_utc)) : ' · 无数据') +
+        '" style="flex:1;height:8px;border-radius:2px;background:' + (has ? '#3fb950' : '#30363d') + ';"></span>';
+    }
+    prog += '</div>';
+    var cols = paperCfg('columns', ['日', '当日净额', '累计净额', 'HOLD 对照', '覆盖天数', '判定']);
+    var th = '<tr>' + cols.map(function (c) {
+      return '<th style="text-align:left;padding:2px 6px;font-weight:600;color:var(--text2,#888);">' + esc(c) + '</th>';
+    }).join('') + '</tr>';
+    var trs;
+    if (!days.length) {
+      trs = '<tr><td colspan="' + cols.length + '" style="padding:6px;color:var(--text2,#888);">' +
+        esc(paperCfg('empty_text', '暂无假跑数据')) + '</td></tr>';
+    } else {
+      trs = days.map(function (d, i) {
+        var extra = '费收 ' + esc(fmtUsd(d.fees_usd)) + ' · 边界 ' + esc(fmtUsd(d.boundary_pnl_usd)) +
+          ' · 门票 ' + esc(fmtUsd(d.entry_fee_usd)) + ' · gas ' + esc(fmtUsd(d.gas_usd)) +
+          ' · 循环 ' + esc(fmtRaw(d.cycles)) + ' · 出界 ' + esc(fmtRaw(d.exits)) +
+          ' · 均循环 ' + esc(fmtRaw(d.avg_cycle_s)) + 's · 持仓 ' + esc(fmtRaw(d.open_positions)) +
+          ' · NAV ' + esc(fmtUsd(d.nav_usd)) + ' · 新鲜度 ' + esc(fmtRaw(d.data_freshness_s)) + 's' +
+          ' · 拒单 ' + esc(JSON.stringify(d.rejects_by_code || {}));
+        return '<tr style="border-top:1px solid var(--border,#333);">' +
+          '<td style="padding:3px 6px;">day' + (i + 1) + '<div style="font-size:11px;color:var(--text2,#888);">' + esc(fmtRaw(d.day_utc)) + '</div></td>' +
+          '<td style="padding:3px 6px;">' + esc(fmtUsd(d.pnl_usd_today)) + '</td>' +
+          '<td style="padding:3px 6px;">' + esc(fmtUsd(d.pnl_usd_cum)) + '</td>' +
+          '<td style="padding:3px 6px;">' + esc(fmtUsd(d.hold_benchmark_usd)) + '</td>' +
+          '<td style="padding:3px 6px;">' + esc(fmtRaw(d.coverage_days)) + '</td>' +
+          '<td style="padding:3px 6px;">' + esc(judgedWord(d.judged)) + '</td>' +
+          '</tr><tr><td colspan="' + cols.length + '" style="padding:0 6px 5px;font-size:11px;color:var(--text2,#888);">' + extra + '</td></tr>';
+      }).join('');
+    }
+    return '<div class="paper-block" style="' + boxStyle + '">' + head + prog +
+      '<table style="width:100%;border-collapse:collapse;font-size:12px;">' + th + trs + '</table></div>';
+  }
+
+  // 两策略分开：先按 strategy_id 定位（s1_touchstone / s2_range），缺失则按契约顺序回落；契约外的策略也不丢
+  function renderPaperPanel(paper) {
+    var els = [];
+    ['paperBody', 's2PaperBody'].forEach(function (id) {
+      var e = document.getElementById(id); if (e) els.push(e);
+    });
+    if (!els.length) return;
+    var html;
+    try {
+      var j = paper || null;
+      var list = (j && j.strategies) || [];
+      if (!list.length) {
+        html = paperEmptyHtml() + '<div class="quant-note">策略一 / 策略二 均未出数（接口 404 或返回空时按此显示；出数后自动显示 day1~7）。</div>';
+      } else {
+        var i1 = -1, i2 = -1, k;
+        for (k = 0; k < list.length; k++) {
+          if (!list[k]) continue;
+          if (list[k].strategy_id === 's1_touchstone' && i1 < 0) i1 = k;
+          else if (list[k].strategy_id === 's2_range' && i2 < 0) i2 = k;
+        }
+        if (i1 < 0 && list[0] && list[0].strategy_id !== 's2_range') i1 = 0;
+        if (i2 < 0) { for (k = 0; k < list.length; k++) { if (k !== i1) { i2 = k; break; } } }
+        var secs = [paperSection(i1 >= 0 ? list[i1] : null, '策略一 · 试金石一号'),
+                    paperSection(i2 >= 0 ? list[i2] : null, '策略二 · 窄区间做市·换池型')];
+        list.forEach(function (s, i) {
+          if (i === i1 || i === i2 || !s) return;
+          secs.push(paperSection(s, s.name || String(s.strategy_id || '策略')));
+        });
+        html = secs.join('') + '<div class="quant-note">updated_at：' + esc(fmtRaw(j && j.updated_at)) +
+          ' · 只读自 GET /api/quant/paper · 本面板不编数、缺值一律「—」</div>';
+      }
+    } catch (e) {
+      html = paperEmptyHtml();
+    }
+    els.forEach(function (e) { e.innerHTML = html; });
+  }
+  window.__renderPaperPanel = renderPaperPanel; // 供独立验证/回归调用
 
   // DeFi 内部子 tab 切换（独立作用域，不与市场情绪 tab 的 .sub-tab 冲突）
   function switchDefiSubTab(btn, tabId) {
