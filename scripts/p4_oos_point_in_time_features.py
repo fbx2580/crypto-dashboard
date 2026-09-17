@@ -19,6 +19,29 @@ P4 批次2 · point-in-time 特征重算模块（样本外验证用）
 
 本模块可独立冒烟：python3 p4_oos_point_in_time_features.py <chain> <address> <ts_end>
 """
+
+# ============================================================================
+# [DEPRECATED · 2026-09-17] 版本 A（旧口径）—— 自 2026-09-17 起不再作为主线
+# ============================================================================
+# 主线版本 = p4_oos_point_in_time_features_fixed.py（版本 B，本金 $1000）。
+# 本文件（A）仅保留作历史血缘 / 只读取证用，不得作为新增结论的口径来源。
+#
+# 降级理由（措辞照测试报告：
+#   /root/.openclaw/workspace-tester/output/独立复算-p4两版本金口径-2026-09-17.md）：
+#   ① fee_frac 漏乘带内占比 pin（真 bug）：本文件 :357 `eps_d*cap_d*float(fee_tvl.sum())`
+#      缺 `* pin`，B :380 为 `eps_d*cap_d*float(fee_tvl.sum()) * pin`（grep 实测）。
+#   ② CAPTURE 用拟合曲线 {0.5%:0.18, 1%:0.45, 2%:0.63, 5%:1.00}（B 为预注册平坦 0.50）。
+#   ③ 选池用 argmax 选档（B 为 SINGLE_BUCKET_NO_ARGMAX=True，冻结单档 Δ=1%）。
+#   ④ 本金 $100 vs $1000 = 冻结表旋钮 #13：报告 §4 判定为「有据的旋钮变更」而非实测 bug
+#      （证据互斥、无法单方判定）；其签署/审批记录在 quant 侧未检索到（报告 §9）。
+#   * 报告 §7① 已证伪「10×」作为事实陈述（实测两版落地 gas 差 1.6356×），本标注不采用该表述。
+#
+# 同一文件内 100 vs 1000 不自洽：本文件 REF_CAPITAL=100.0（:72）而 CAPITAL=1000.0（:74）。
+# 产物已与代码脱钩：本版产物 data/p4_oos_walkforward_results.csv 为 2026-09-05 21:59 旧料，
+#   而本文件 2026-09-13 06:52 改过（R-1 gas 口径回填）未重跑 ⇒ 现存产物不对应现存代码。
+#   历史产物一律不回填、不覆盖、不重跑。
+# 跨版引用由本文件内 [P4-FORK-GUARD] 护栏 fail-closed 拦截。
+# ============================================================================
 import math
 import sqlite3
 import sys
@@ -66,6 +89,44 @@ from gas_caliber import (  # noqa: E402  单一口径源 p3_reworks/gas_caliber.
 )
 if GAS_UNITS_VERIFIED is not False:  # 显式 raise：assert 可被 python -O 剥离
     raise AssertionError('GAS_UNITS 未验证假设旗标被改，须先复验再动')  # 未验证假设，不得当已知量
+
+# ==================== [P4-FORK-GUARD 2026-09-17] 跨版混用护栏（fail-closed） ====================
+# 触发条件（命中任一即 RuntimeError 退出，不进入任何计算路径）：
+#   (a) __main__ 文件名以 `_fixed.py` / `_fixed_prepin.py` 结尾（＝版本 B 命名族调用本 A 版）；
+#   (b) 同一进程 sys.modules 中已加载版本 B 的特征模块文件。
+# 绕过方法：显式设环境变量 P4_ALLOW_CROSS_VERSION=1（仅限只读取证/对拍；禁止用于产线重跑）。
+# 本护栏只在导入期做「是否拒绝运行」判断，不改动任何常量、参数与计算结果。
+_P4_SELF_VARIANT = 'A'
+_P4_FOREIGN_BASENAMES = ('p4_oos_point_in_time_features_fixed.py',
+                         'p4_oos_point_in_time_features_fixed_prepin.py')
+
+def _p4_is_foreign_main(base):
+    if not base:
+        return False
+    return base.endswith('_fixed.py') or base.endswith('_fixed_prepin.py')
+
+def _p4_fork_guard():
+    import os, sys
+    if os.environ.get('P4_ALLOW_CROSS_VERSION') == '1':
+        return
+    main_base = os.path.basename(getattr(sys.modules.get('__main__'), '__file__', '') or '')
+    if _p4_is_foreign_main(main_base):
+        raise RuntimeError(
+            '[P4-FORK-GUARD] 跨版混用被拒：__main__=' + main_base +
+            '；本文件为版本 ' + _P4_SELF_VARIANT +
+            '，主线版本 = p4_oos_point_in_time_features_fixed.py。'
+            ' 只读取证请显式设 P4_ALLOW_CROSS_VERSION=1。')
+    for _n in list(sys.modules):
+        _f = getattr(sys.modules.get(_n), '__file__', None)
+        if _f and os.path.basename(_f) in _P4_FOREIGN_BASENAMES:
+            raise RuntimeError(
+                '[P4-FORK-GUARD] 跨版混用被拒：已加载 ' + _n + '=' + os.path.basename(_f) +
+                '；本文件为版本 ' + _P4_SELF_VARIANT +
+                '，同一进程禁止同时加载两版。'
+                ' 只读取证请显式设 P4_ALLOW_CROSS_VERSION=1。')
+
+_p4_fork_guard()
+# ==================== [P4-FORK-GUARD END] ====================
 SLIPPAGE_BPS_BUCKET = {'<50%': 0.001, '50-100%': 0.002, '100-200%': 0.0035, '>=200%': 0.005}
 SLIPPAGE_BPS_FALLBACK = 0.003
 SWAP_FRACTION = 0.5
