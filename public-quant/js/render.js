@@ -1,208 +1,267 @@
-/* ── render.js · L3 纯渲染层 ────────────────────────────────────
-   入参＝接口载荷/规范化事实，出参＝HTML 字符串；不触碰 DOM、不发请求。
-   缺失一律「—（未采集：原因）」，禁编 0；provenance 灰显「未证（无生产出处）」。
-   ─────────────────────────────────────────────────────────────── */
-import { DASH, esc, num, miss, bjTime,
-  provMeta, provBadge, reasonTag, identityProvHtml, FALLBACK, GROUPS, FIELDS, COST,
-  SUP_KEY, SUP_SRC, SUP_SRC_MORE, fieldCheck, signedBadge, needCeo } from './adapt.js';
+/* ── render.js · L3 pure view layer ─────────────────────────────────────
+   In: api payload / normalized facts. Out: HTML strings. No DOM touch, no fetch.
+   Every block = schema-driven table (columns: name_zh | value | unit) + a collapsed
+   <details class="tech" data-block="<id>"> holding mechanical facts only.
+   Missing value renders as — (never 0). No chinese literal here: resolve via schema.
+   ─────────────────────────────────────────────────────────────────────── */
+import { DASH, esc, num, miss, bjTime, provMeta, provBadge, reasonTag, identityProvHtml,
+  FALLBACK, GROUPS, FIELDS, FCOUNT, fpLine, mismatch, fieldCheck, needCeo, signedBadge,
+  COST, SUP_KEY, SUP_SRC, SUP_SRC_MORE, SCHEMA, zh, zhf, fieldName, fieldUnit } from './adapt.js';
+import { row, tableHtml, techTail, blockView, techRow, cell, valOf, safeJson } from './table.js';
 import { S } from './state.js';
-/* ═══ 老页 9 块渲染（字段名按真实接口，不照抄假设） ═══ */
-function rMkt(v){
-  const m=v.marketSnapshot;
-  if(!m||typeof m!=='object')return '<div class="na" data-fallback="数据缺失兜底">无数据（monitor 未返回 marketSnapshot 上游字段）</div>';
-  const b=m.btc?m.btc:{},e=m.eth?m.eth:{};
-  const pr=function(x){const n=num(x);return n===null?DASH:(n>=1000?'$'+(n/1000).toFixed(1)+'k':'$'+n.toFixed(2));};
-  const ch=function(x){const n=num(x);return n===null?DASH:(n>=0?'+':'')+n.toFixed(2)+'%';};
-  const cu=function(x){const n=num(x);return n===null?'':(n>=0?'up':'dn');};
-  const dom=num(m.btcDominance),cap=num(m.totalMarketCap);
-  return '<div class="mk">'
-    +'<div class="it"><div class="v">'+pr(b.price)+'</div><div class="l">BTC <span class="'+cu(b.change24h)+'">'+ch(b.change24h)+'</span></div></div>'
-    +'<div class="it"><div class="v">'+pr(e.price)+'</div><div class="l">ETH <span class="'+cu(e.change24h)+'">'+ch(e.change24h)+'</span></div></div>'
-    +'<div class="it"><div class="v">'+(dom===null?DASH:dom.toFixed(1)+'%')+'</div><div class="l">BTC.D</div></div>'
-    +'<div class="it"><div class="v">'+(cap===null?DASH:'$'+(cap/1e12).toFixed(2)+'T')+'</div><div class="l">总市值</div></div></div>'
-    +'<div class="meta" style="margin-top:4px">时间 '+bjTime(m.updated)+' 北京 · 缺失显示 '+DASH+'（不当 0）</div>';
-}
-function rBatch(j){
-  const d=(j&&typeof j.data==='object'&&j.data)?j.data:null;
-  if(d===null)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.batch+'<br>原因：响应 data 为 null'+(j&&j.reason?'，reason='+esc(j.reason):'（未给 reason）')+'</div>';
-  const list=Array.isArray(d.batches)?d.batches:null;
-  if(list===null||!list.length)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.batch+'<br>原因：data.batches 缺失或为空</div>';
-  const col={done:'var(--gr)',doing:'var(--cy)',blocked:'var(--rd)',todo:'var(--mut)'};
-  const zh={done:'完成',doing:'进行中',blocked:'阻塞',todo:'待开始'};
-  let html='<div class="meta" style="margin-bottom:4px">当前批次：<b style="color:var(--cy)">'+esc(d.current===undefined?DASH:d.current)+'</b></div>';
-  html+=list.map(function(b){
-    const st=(b&&b.state)?String(b.state):null;
-    const c=col[st]?col[st]:'var(--mut)';
-    const t=zh[st]?zh[st]:miss('未知 state'+(st?'='+esc(st):''));
-    return '<div class="row"><span class="k">'+esc(b&&b.id?b.id:DASH)+' '+esc(b&&b.title?b.title:DASH)+'</span>'
-      +'<span class="meta" style="color:'+c+'">'+t
-      +(b&&b.exit_criteria?' · 出口判据：'+esc(b.exit_criteria):'')
-      +(st==='blocked'?(b&&b.reason?' · 原因：'+esc(b.reason):' · 原因未给（契约要求 blocked 必带 reason）'):'')+'</span></div>';
-  }).join('');
-  return html;
-}
-function rFunnel(j){
-  const d=(j&&typeof j.data==='object'&&j.data)?j.data:null;
-  if(d===null)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.funnel+'<br>原因：响应 data 为 null'+(j&&j.reason?'，reason='+esc(j.reason):'')+'</div>';
-  const st=Array.isArray(d.stages)?d.stages:null;
-  if(st===null||!st.length)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.funnel+'<br>原因：data.stages 缺失或为空</div>';
-  let mx=null;
-  st.forEach(function(s){const n=num(s?s.count:null);if(n!==null&&(mx===null||n>mx))mx=n;});
-  if(mx===null||mx<=0)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.funnel+'<br>原因：stages 计数全缺失（'+miss('count 为 null')+'）</div>';
-  S.sieveN=num(st[st.length-1]?st[st.length-1].count:null);
-  let html=st.map(function(s){
-    const n=num(s?s.count:null);
-    const w=n===null?0:Math.max(2,n/mx*100);   /* 条形宽度为展示比例；计数本身缺失时不画满条 */
-    return '<div class="stage"><span style="width:96px">'+esc(s&&s.name?s.name:DASH)+'</span>'
-      +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:var(--blue)"></i></span>'
-      +'<b style="min-width:80px;text-align:right">'+(n===null?miss('count'):n.toLocaleString('en-US'))+'</b></div>';
-  }).join('');
-  const ob=d.observation;
-  if(ob&&typeof ob==='object'){
-    const on=num(ob.count);
-    html+='<div class="row" style="margin-top:4px"><span class="k">'+esc(ob.name?ob.name:'观察名单')+'</span>'
-      +'<span class="meta">'+(on===null?miss('count'):on.toLocaleString('en-US')+' 条')+(ob.reason?' · 原因：'+esc(ob.reason):'')+'</span></div>';
-  }else html+='<div class="row"><span class="k">观察名单</span><span class="meta">'+miss('data.observation（含 reason）')+'</span></div>';
-  return html;
-}
-function rVerdict(j){
-  const list=(j&&Array.isArray(j.data))?j.data:null;
-  if(list===null)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.verdict+'<br>原因：响应 data 不是数组'+(j&&j.reason?'，reason='+esc(j.reason):'')+'</div>';
-  if(!list.length)return '<div class="na" data-fallback="数据缺失兜底">'+FALLBACK.verdict+'<br>原因：判词列表为空（'+miss('data: []')+'，源：判词索引）</div>';
-  return '<table><tr><th>日期</th><th>判词</th><th>判者</th><th>sha256</th></tr>'
-    +list.map(function(v){
-      const h=(v&&(v.verdict_doc_sha256||v.sha256))?String(v.verdict_doc_sha256||v.sha256).slice(0,8):null;
-      return '<tr><td>'+(v&&v.date?esc(v.date):DASH)+'</td>'
-        +'<td>'+esc(v&&v.title?v.title:DASH)+'<div class="meta">'+esc(v&&v.verdict_id?v.verdict_id:DASH)+'</div></td>'
-        +'<td>'+(v&&v.judge?esc(v.judge):miss((v&&v.judge_reason)?String(v.judge_reason):'judge'))+'</td>'
-        +'<td><code>'+(h===null?miss('sha256'):h)+'</code></td></tr>';
-    }).join('')+'</table>';
-}
-/* ── 策略卡：头部 + 15 字段 5 组（值/单位/来源/冻结标记） ── */
-function rCardHead(d,root){
-  const ga=(d&&d.generated_at)?d.generated_at:((root&&root.generated_at)?root.generated_at:null);
-  const pre=(d&&d.prereg_sha256)?String(d.prereg_sha256).slice(0,8):null;
-  const fp=(d&&d.card_fingerprint_sha256)?String(d.card_fingerprint_sha256).slice(0,8):null;
-  return '策略 <b style="color:var(--cy)">'+esc(d&&d.strategy_id?d.strategy_id:DASH)+'</b>'
-   +' · 参数表版本 '+esc(d&&d.param_table_version?d.param_table_version:miss('param_table_version'))
-   +' · 预注册指纹 <code>'+(pre===null?miss('prereg_sha256'):pre)+'</code>'
-   +' · 卡指纹 <code>'+(fp===null?miss('card_fingerprint_sha256'):fp)+'</code>'
-   +' · 生成时间 '+bjTime(ga)+' 北京'
-   +' · <span style="color:var(--yl)">只读</span>'
-   +((d&&d.signed===false)?' · <span class="unsig" data-flag="unsigned">&lt;UNSIGNED&gt; 未签（signed:false，禁洗成已签）</span>':'')
-   +identityProvHtml(d);
-}
-function costHtml(d){
-  const cb=(d&&Array.isArray(d.cost_breakdown))?d.cost_breakdown:null;
-  const map={};(cb||[]).forEach(function(x){if(x&&x.key)map[String(x.key)]=x;});
-  let incomplete=(cb===null||cb.length!==4);
-  const rows=COST.map(function(c){
-    const key=c[0],o=map[c[1]];
-    const sg=!!(o&&o.signed===true),az=!!(o&&o.is_always_zero===true);
-    const v=(o&&o.value!==undefined)?o.value:null;
-    if(!sg||az||v===null)incomplete=true;
-    const val=(v===null)?miss((o&&o.reason)?String(o.reason):'成本值未采集（契约 C-02）'):fmtVal(o,'');
-    return '<tr data-field="'+key+'" data-flag="signed" data-signed="'+(o?String(sg):'missing')+'">'
-      +'<td>'+c[2]+'<div class="meta"><code>'+key+'</code></div></td>'
-      +'<td class="fval">'+val+'</td>'
-      +'<td>'+(sg?'<span class="vok">✅ 已签（signed:true）</span>':'<span class="unsig" data-flag="unsigned" data-fallback="未签">&lt;UNSIGNED&gt; 未签（signed:'+(o?String(o.signed):'未下发')+'）· 禁洗成已签</span>')+'</td>'
-      +'<td><span data-flag="always-zero" data-value="'+(o?String(az):'missing')+'">恒零标志：'+(o?(az?'true（恒为零，不得当已闭合）':'false'):'未下发')+'</span>'
-      +(o&&o.zero_reason?'<div class="meta">zero_reason：'+esc(String(o.zero_reason))+'</div>':'')+'</td></tr>';
-  }).join('');
-  let html='<table><tr><th>成本项</th><th>现值</th><th>签署（signed）</th><th>恒零（is_always_zero）</th></tr>'+rows+'</table>';
-  html+='<div class="meta" style="margin-top:4px" data-flag="cost-gate">成本门 cost_gate：'+((d&&(d.cost_gate===true||d.cost_gate===false))?String(d.cost_gate)+'（契约 C-02 Δ-1）':miss('cost_gate 未下发'))
-    +' · reason：'+esc((d&&d.cost_gate_reason)?String(d.cost_gate_reason):'接口未给 cost_gate_reason（禁裸 false）')
-    +' · 四项现值出处 params.yaml:1266-1273（静态注记）</div>';
-  if(incomplete)html+='<div class="wm" data-watermark="cost-incomplete">⚠️ 成本口径未闭合（null / signed≠true / 恒零 / 缺项）⇒ 不得据以判「正预期」；4 行不省略、不落 0。</div>';
-  if(cb===null)html='<div class="na" data-fallback="成本四项未采集">成本四项未采集：cost_breakdown 为 null'+(d&&d.reason?'（reason='+esc(String(d.reason))+'）':'（未给 reason）')+' ⇒ 4 行保留、值显示 '+DASH+'（未采集），不落 0。</div>'+html;
-  return html;
-}
-function supplementHtml(d){
-  const arr=(d&&Array.isArray(d.supplement))?d.supplement.filter(function(x){return x&&x.key===SUP_KEY;}):[];
-  const it=arr.length?arr[0]:null;
-  const v=it?num(it.value):null;
-  let cells;
-  if(it===null){
-    cells='<td>'+miss('补充口径未接入（契约 C-02 supplement 未下发）')+'</td>'
-      +'<td>依据行（静态注记）：'+SUP_SRC+'<div class="meta">并列：'+SUP_SRC_MORE+'</div></td>'
-      +'<td>值一律取接口；前端不硬编码任何数值（本页未内置）</td>';
-  }else{
-    const val=(v===null)?miss((it.reason)?String(it.reason):'unverified（未证）'):String(v);
-    cells='<td class="fval">'+val+(it.provisional===true?'<div class="meta">PROVISIONAL（临时，来源未背书）</div>':'')+'</td>'
-      +'<td>'+esc(it.source?String(it.source):('未下发 · 静态注记 '+SUP_SRC))+'<div class="meta">并列：'+SUP_SRC_MORE+'</div></td>'
-      +'<td>'+(v===null?'—（未证）：接口未给值，禁以默认值/0 代替':'来自接口 supplement[].value')+'</td>';
-  }
-  const n=num(S.sieveN);
-  let judge;
-  if(v===null||n===null)judge='判不了态：筛出池数（漏斗）与 min_pools_for_verdict 未同时下发 ⇒ 暂无法判定（禁落 0、禁落默认）；口径见 PREREG :171';
-  else if(n<v)judge='判不了态：筛出 '+n+' 池 &lt; '+v+' ⇒ 暂时判不了（口径 PREREG :171）';
-  else judge='筛出 '+n+' 池 ≥ '+v+' ⇒ 本行不判限（判词仍由判词接口给出，面板不倒逼口径）';
-  return '<table><tr><th>补充口径键</th><th>现值</th><th>依据行（source）</th><th>说明</th></tr>'
-    +'<tr data-field="'+SUP_KEY+'"'+(it===null?' data-fallback="补充口径未接入"':'')+'>'
-    +'<td><code>'+SUP_KEY+'</code><div class="meta">补充口径 · 不计入 15 字段基数</div></td>'+cells+'</tr></table>'
-    +'<div class="meta" style="margin-top:4px">'+judge+'</div>';
-}
-function fmtVal(f,unit){
-  const u=(f&&f.unit)?String(f.unit):(unit===undefined?'':unit);
-  const v=(f===null||f===undefined)?undefined:f.value;
-  if(v===null||v===undefined)return miss((f&&f.reason)?esc(String(f.reason)):'接口未给 reason');
-  const n=num(v);
-  if(n===null)return esc(String(v))+(u?' '+u:'');
-  if(u==='USD')return '$'+n.toFixed(2);
-  if(u==='%')return n+'%';
-  if(u==='分钟')return n+' 分钟';
-  if(u==='倍')return n.toFixed(1)+' 倍';
-  if(u==='秒')return n+' 秒';
-  if(u==='个')return n+' 个';
-  return n+(u?' '+u:'');
-}
-function fieldsHtml(d){
-  const map={};
-  (Array.isArray(d.fields)?d.fields:[]).forEach(function(f){if(f&&f.key)map[f.key]=f;});
-  let html='';
-  GROUPS.forEach(function(gname,gi){
-    const rows=FIELDS.filter(function(f){return f.g===gi;});
-    html+='<div class="sect" style="margin-top:8px">'+gname+'</div>'
-      +'<table><tr><th>字段</th><th>值</th><th>单位</th><th>来源</th><th>冻结标记 / 校验（阈值来自接口）</th></tr>'
-      +rows.map(function(f){
-        const o=map[f.k];
-        if(!o)return '<tr data-field="'+f.k+'" data-fallback="字段未下发（契约 C-02）"><td><code>'+f.k+'</code></td><td colspan="4">'+miss('接口未返回该字段（契约 C-02）')+'</td></tr>';
-        const frz=(o.frozen===true)?('🔒 已冻结'+(o.frozen_at?' · '+esc(o.frozen_at):' · 冻结时间未采集')+(o.frozen_by?' · '+esc(o.frozen_by):' · 冻结人未采集'))
-                 :(o.frozen===false?'○ 未冻结':miss('frozen 标志'));
-        const ro=(o.readonly===true)?'只读':(o.readonly===false?'<span style="color:var(--rd)">可写（与本期只读红线冲突，需上报）</span>':miss('readonly'));
-        const ck=fieldCheck(o),sg=signedBadge(o),ceo=needCeo(o);
-        const pm=provMeta(o,f.k,Array.isArray(d.unverified_fields)?d.unverified_fields:[]);
-        return '<tr data-field="'+f.k+'" class="prow'+(pm.unverified?' prov-unv':'')+'" data-provenance="'+esc(String(pm.p||''))+'">'
-          +'<td><code>'+f.k+'</code>'+(f.note?'<div class="meta">'+f.note+'</div>':'')+'</td>'
-          +'<td class="fval '+(ck.cls)+'">'+fmtVal(o,f.u)+provBadge(pm)
-          +((o.value===null||o.value===undefined)?reasonTag(o):'')+'</td>'
-          +'<td>'+esc(o.unit?o.unit:f.u)+'</td>'
-          +'<td>'+esc(o.source?o.source:miss('source'))+' · '+ro+'</td>'
-          +'<td>'+frz+(sg?'<div>'+sg+'</div>':'')+(ceo?'<div>'+ceo+'</div>':'')+'<div>'+ck.txt+'</div></td></tr>';
-      }).join('')+'</table>';
+function api(blockId) { const b = SCHEMA.blocks[blockId]; return b ? b.api : ''; }
+function code(blockId) { const b = SCHEMA.blocks[blockId]; return b ? b.contract : ''; }
+function rawFold(raw) { return raw; }
+/* ═══ blk-batch · batch progress ═══ */
+function rBatch(j) {
+  const d = (j && typeof j.data === 'object' && j.data) ? j.data : null;
+  if (d === null) return fallbackBlock('blk-batch', FALLBACK.batch, zh('msg.data.null') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
+  const list = Array.isArray(d.batches) ? d.batches : null;
+  if (list === null || !list.length) return fallbackBlock('blk-batch', FALLBACK.batch, zh('msg.batches.missing'), j);
+  const rows = [];
+  rows.push(row('current', d.current, { name_zh: zh('msg.batch.current'), type: 'str' }));
+  rows.push(row('count', list.length, { name_zh: zh('msg.batch.count'), type: 'num', unit: SCHEMA.units.count }));
+  let items = '';
+  list.forEach(function (b) {
+    const st = (b && b.state) ? String(b.state) : null;
+    const stTxt = st ? (SCHEMA.enums[st] !== undefined ? SCHEMA.enums[st] : zh('state.unknown')) : zh('state.unknown');
+    const stCode = st ? st.toUpperCase() : 'MISSING';
+    const cls = (st === 'blocked') ? 'vbad' : (st === 'done' ? 'vok' : '');
+    items += '<div class="brow" data-field="' + esc(b && b.id ? b.id : DASH) + '" data-state="' + esc(stCode) + '">'
+      + '<b>' + esc(b && b.id ? b.id : DASH) + '</b> ' + esc(b && b.title ? b.title : DASH)
+      + ' <span class="stt ' + cls + '">' + esc(stTxt) + '</span></div>';
   });
-  const known={};FIELDS.forEach(function(f){known[f.k]=1;});
-  const extra=(Array.isArray(d.fields)?d.fields:[]).filter(function(f){return f&&f.key&&!known[f.key];});
-  if(extra.length){
-    html+='<div class="sect" style="margin-top:8px">附：接口附带字段（非 15 字段）</div><table><tr><th>字段</th><th>值</th><th>来源</th><th>说明</th></tr>'
-      +extra.map(function(o){
-        const empty=(o.value===null||o.value===undefined||o.value==='');
-        const note=(o.key==='settle.payout_address'&&empty)?'已明确暂缓、不阻塞（契约 C-02 · 设计 §3 第 15 行）'
-          :(empty?miss((o.reason)?String(o.reason):'接口未给 reason'):'');
-        return '<tr data-field="'+esc(o.key)+'"><td><code>'+esc(o.key)+'</code></td><td>'+fmtVal(o,'')+'</td><td>'+esc(o.source?o.source:miss('source'))+'</td><td class="meta">'+note+'</td></tr>';
-      }).join('')+'</table>';
+  rows.push(row('state', '', { name_zh: zh('msg.batch.list'), html: items, type: 'str' }));
+  if (d.mapping_note) rows.push(row('mapping_note', '', { name_zh: zh('msg.mapping.note'), html: esc(String(d.mapping_note)), type: 'str' }));
+  const tech = techRow('blk-batch', api('blk-batch'), code('blk-batch'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
+    [zh('msg.keys'), '<code>current</code> <code>batches[].id/title/state</code>'],
+    ['provenance', esc(String(d._provenance === undefined ? DASH : d._provenance))]
+  ]);
+  return blockView('blk-batch', rows, tech, j);
+}
+/* ═══ blk-funnel · selection funnel ═══ */
+function rFunnel(j) {
+  const d = (j && typeof j.data === 'object' && j.data) ? j.data : null;
+  if (d === null) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.data.null') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
+  const st = Array.isArray(d.stages) ? d.stages : null;
+  if (st === null || !st.length) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.stages.missing'), j);
+  let mx = null;
+  st.forEach(function (s) { const n = num(s ? s.count : null); if (n !== null && (mx === null || n > mx)) mx = n; });
+  if (mx === null || mx <= 0) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.counts.missing'), j);
+  S.sieveN = num(st[st.length - 1] ? st[st.length - 1].count : null);
+  const rows = [];
+  rows.push(row('as_of', d.as_of, { name_zh: zh('msg.funnel.asof'), type: 'str' }));
+  st.forEach(function (s, i) {
+    const n = num(s ? s.count : null);
+    const w = (n === null) ? 0 : Math.max(2, n / mx * 100);
+    const bar = '<span class="bar"><i style="width:' + w.toFixed(1) + '%;background:var(--blue)"></i></span>';
+    const nm = (s && s.name) ? String(s.name) : zh('msg.funnel.stage');
+    rows.push({ key: 'stage.' + i, name_zh: nm, unit: fieldUnit('selection.pool_count_max'),
+      value: (n === null ? cell(null, '', 'num', 'count') : bar + '<b>' + n.toLocaleString('en-US') + '</b>'), cls: '', attrs: 'data-stage="' + i + '"' });
+  });
+  const ob = d.observation;
+  if (ob && typeof ob === 'object') {
+    const on = num(ob.count);
+    rows.push(row('observation', '', { name_zh: (ob.name ? String(ob.name) : zh('msg.watchlist')), unit: fieldUnit('selection.pool_count_max'),
+      html: (on === null ? cell(null, '', 'num', 'count') : on.toLocaleString('en-US')) + (ob.reason ? ' · ' + esc(ob.reason) : ''), type: 'num' }));
+  } else {
+    rows.push(row('observation', null, { name_zh: zh('msg.watchlist'), unit: fieldUnit('selection.pool_count_max'), type: 'num', reason: zh('msg.watchlist.miss') }));
   }
-  html+='<div class="sect" style="margin-top:8px">选池补充口径（FR-5-03）</div>'+supplementHtml(d);
-  const unvalidated=FIELDS.filter(function(f){return !map[f.key];}).length;
-  html+='<div class="meta" style="margin-top:6px">字段级红/黄框判定阈值一律取接口（批次 B4）；未下发 ⇒ 显示「阈值未下发」，前端不硬编码任何业务常量与目标值。本次未返回字段数：'+unvalidated+' / 15。</div>';
+  const tech = techRow('blk-funnel', api('blk-funnel'), code('blk-funnel'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
+    [zh('msg.keys'), '<code>stages[].name/count</code> <code>observation.count/reason</code>']
+  ]);
+  return blockView('blk-funnel', rows, tech, j);
+}
+/* ═══ blk-verdict · verdict index ═══ */
+function rVerdict(j) {
+  const list = (j && Array.isArray(j.data)) ? j.data : null;
+  if (list === null) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.data.notarray') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
+  if (!list.length) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.verdict.empty'), j);
+  const rows = [];
+  list.forEach(function (v, i) {
+    rows.push(row('verdict.id.' + i, v && v.verdict_id ? v.verdict_id : null, { name_zh: zh('msg.verdict.id'), type: 'str', reason: 'verdict_id' }));
+    rows.push(row('verdict.title.' + i, v && v.title ? v.title : null, { name_zh: zh('msg.verdict.title'), type: 'str', reason: 'title' }));
+    rows.push(row('verdict.date.' + i, v && v.date ? v.date : null, { name_zh: zh('msg.verdict.date'), type: 'str', reason: 'date' }));
+    if (v && v.judge) rows.push(row('verdict.judge.' + i, v.judge, { name_zh: zh('msg.verdict.judge'), type: 'str' }));
+  });
+  const tech = techRow('blk-verdict', api('blk-verdict'), code('blk-verdict'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
+    [zh('msg.keys'), '<code>data[].verdict_id/date/title/judge/verdict_doc_sha256</code>'],
+    [zh('msg.verdict.title'), 'n=' + list.length]
+  ]);
+  return blockView('blk-verdict', rows, tech, j);
+}
+/* ═══ strategy panel head: main view = value only, mechanics folded ═══ */
+function rCardHead(d, root) {
+  const ga = (d && d.generated_at) ? d.generated_at : ((root && root.generated_at) ? root.generated_at : null);
+  const fp = fpLine(d);
+  const name = d ? (d.display_name !== undefined && d.display_name !== null ? String(d.display_name) : (d.name !== undefined && d.name !== null ? String(d.name) : (d.strategy_id !== undefined && d.strategy_id !== null ? String(d.strategy_id) : DASH))) : DASH;
+  const fl = (d && typeof d.fingerprint_match === 'boolean') ? d.fingerprint_match : null;
+  const code2 = fl === true ? 'MATCH' : (fl === false ? 'DRIFT' : 'NA');
+  const cls = fl === true ? 'vok' : (fl === false ? 'vbad' : 'vthr');
+  return '<div class="chead" data-field="display_name">'
+    + '<b class="sname">' + esc(name) + '</b>'
+    + ' <span class="' + cls + '" data-flag="fingerprint_match" data-value="' + esc(code2) + '">' + esc(code2) + '</span>'
+    + (d && d.signed === false ? ' <span class="unsig" data-flag="unsigned">&lt;UNSIGNED&gt;</span>' : '')
+    + '</div>';
+}
+/* 15 fields in 5 groups: rows = name_zh | value | unit */
+function fieldsHtml(d) {
+  const map = {};
+  (Array.isArray(d.fields) ? d.fields : []).forEach(function (f) { if (f && f.key) map[f.key] = f; });
+  let html = '';
+  GROUPS.forEach(function (gname, gi) {
+    const rows = FIELDS.filter(function (f) { return f.g === gi; }).map(function (f) {
+      const o = map[f.k];
+      if (!o) return row(f.k, null, { name_zh: f.zh, unit: f.u, type: f.type, reason: zh('msg.contract.missing'), attrs: 'data-fallback="' + esc(zh('fb.field')) + '"' });
+      const pm = provMeta(o, f.k, Array.isArray(d.unverified_fields) ? d.unverified_fields : []);
+      const ck = fieldCheck(o);
+      const sg = signedBadge(o);
+      const unit = o.unit ? String(o.unit) : f.u;
+      const shown = (o.value === null || o.value === undefined);
+      const val = shown ? ((o.reason ? esc(String(o.reason)) : cell(null, unit, 'num', zh('reason.none'))) + reasonTag(o)) : (valOf(o.value, unit, f.type) + provBadge(pm));
+      return row(f.k, null, { name_zh: f.zh, unit: unit, type: f.type, html: val, cls: (pm.unverified ? 'prov-unv ' : '') + ck.cls, attrs: 'data-provenance="' + esc(String(pm.p || '')) + '"' + (sg ? ' data-flag="signed"' : '') });
+    });
+    html += '<div class="grp">' + esc(gname) + '</div>' + tableHtml(rows);
+  });
+  html += '<div class="meta" data-flag="threshold-src">' + esc(zhf('msg.fields.left', FCOUNT - Object.keys(map).length, FCOUNT)) + '</div>';
   return html;
 }
-function skeletonHtml(){
-  return '<table><tr><th>组</th><th>字段</th><th>单位</th><th>值</th></tr>'
-    +FIELDS.map(function(f){return '<tr data-field="'+f.k+'" data-fallback="参数表未接入（批次 B4）"><td class="meta">'+GROUPS[f.g]+'</td><td><code>'+f.k+'</code></td><td>'+f.u+'</td><td>'+miss('参数表未接入（批次 B4）')+'</td></tr>';}).join('')+'</table>'
-    +'<div class="sect" style="margin-top:8px">成本四项（契约 C-02）</div>'+costHtml(null)
-    +'<div class="sect" style="margin-top:8px">选池补充口径（FR-5-03）</div>'+supplementHtml(null);
+function fieldsTech(d) {
+  const map = {};
+  (Array.isArray(d.fields) ? d.fields : []).forEach(function (f) { if (f && f.key) map[f.key] = f; });
+  const out = [[zh('msg.keys'), '<code>' + FIELDS.map(function (f) { return f.k; }).join('</code> <code>') + '</code>']];
+  const pv = (d && d.provenance && typeof d.provenance === 'object') ? d.provenance : {};
+  ['strategy_id', 'name', 'status', 'param_table_version'].forEach(function (k) {
+    const p = pv[k];
+    if (p !== undefined && p !== null) out.push([k, esc(String(p))]);
+  });
+  out.push([zh('msg.prereg.fp'), '<code>' + esc(d && d.prereg_sha256 ? String(d.prereg_sha256) : DASH) + '</code>']);
+  out.push([zh('msg.card.fp'), '<code>' + esc(d && d.card_fingerprint_sha256 ? String(d.card_fingerprint_sha256) : DASH) + '</code>']);
+  out.push([zh('msg.ref.path'), esc(d && d.prereg_doc ? String(d.prereg_doc) : DASH)]);
+  out.push([zh('msg.param.version'), esc(d && d.param_table_version ? String(d.param_table_version) : DASH)]);
+  const frz = FIELDS.map(function (f) {
+    const o = map[f.k];
+    if (!o) return null;
+    return '<code>' + f.k + '</code> '
+      + (o.source ? 'src=' + esc(String(o.source)) : 'src=—')
+      + ' readonly=' + esc(String(o.readonly))
+      + ' frozen=' + esc(String(o.frozen))
+      + (o.frozen_by ? ' frozen_by=' + esc(String(o.frozen_by)) : '')
+      + (o.frozen_at ? ' frozen_at=' + esc(String(o.frozen_at)) : '')
+      + (o.thresholds || o.invariant || o.threshold ? ' thresholds=' + esc(safeJson(o.thresholds || o.invariant || o.threshold, 300)) : ' thresholds=none');
+  }).filter(Boolean).join('<br>');
+  out.push([zh('msg.keys') + ' · ' + 'field-meta', frz]);
+  out.push([zh('msg.checked.at'), bjTime(d && d.generated_at ? d.generated_at : new Date())]);
+  return out;
 }
-
-export { rMkt,
-  rBatch, rFunnel, rVerdict, rCardHead, costHtml, supplementHtml, fmtVal, fieldsHtml, skeletonHtml };
+/* ═══ cost four items ═══ */
+function costHtml(d) {
+  const cb = (d && Array.isArray(d.cost_breakdown)) ? d.cost_breakdown : null;
+  const map = {};
+  (cb || []).forEach(function (x) { if (x && x.key) map[String(x.key)] = x; });
+  let incomplete = (cb === null || cb.length !== 4);
+  const rows = COST.map(function (c) {
+    const key = c[0], o = map[c[1]];
+    const sg = !!(o && o.signed === true), az = !!(o && o.is_always_zero === true);
+    const v = (o && o.value !== undefined) ? o.value : null;
+    if (!sg || az || v === null) incomplete = true;
+    const unit = (o && o.unit) ? String(o.unit) : fieldUnit(key);
+    const bits = [];
+    if (o) bits.push('<span class="stt ' + (sg ? 'vok' : 'vbad') + '" data-flag="signed" data-signed="' + esc(String(sg)) + '">' + esc(sg ? SCHEMA.enums.SIGNED : SCHEMA.enums.UNSIGNED) + '</span>');
+    else bits.push('<span class="stt vbad" data-flag="signed" data-signed="missing">' + esc(SCHEMA.enums.MISSING) + '</span>');
+    if (o) bits.push('<span class="stt ' + (az ? 'vbad' : '') + '" data-flag="always-zero" data-value="' + esc(String(az)) + '">' + esc(zhf('msg.zero.flag', az ? zh('msg.zero.true') : zh('msg.zero.false'))) + '</span>');
+    else bits.push('<span class="stt" data-flag="always-zero" data-value="missing">' + esc(zhf('msg.zero.flag', zh('msg.zero.none'))) + '</span>');
+    const html = ((v === null) ? cell(null, unit, 'num', (o && o.reason) ? String(o.reason) : zh('msg.null.reason')) : valOf(v, unit, 'num'))
+      + (o && o.zero_reason ? '<div class="meta">' + esc(zhf('msg.zero.reason', String(o.zero_reason))) + '</div>' : '')
+      + '<div class="meta">' + bits.join(' ') + '</div>';
+    return row(key, null, { name_zh: c[2], unit: unit, type: 'num', html: html, attrs: 'data-field="' + esc(key) + '"' });
+  });
+  const gate = (d && (d.cost_gate === true || d.cost_gate === false)) ? String(d.cost_gate) : null;
+  rows.push(row('cost.gate', null, { name_zh: zh('msg.cost.gate.name'), unit: '', type: 'code',
+    html: esc(zhf('msg.cost.gate', gate === null ? zh('msg.cost.gate.none') : gate)) + '<div class="meta">' + esc((d && d.cost_gate_reason) ? String(d.cost_gate_reason) : zh('msg.cost.reason.none')) + '</div>',
+    attrs: 'data-flag="cost-gate"' }));
+  let html = tableHtml(rows);
+  if (incomplete) html += '<div class="wm" data-watermark="cost-incomplete">' + esc(zh('msg.cost.incomplete')) + '</div>';
+  if (cb === null) {
+    html = '<div class="na" data-fallback="' + esc(zh('fb.cost')) + '">'
+      + esc(zhf('msg.cost.null', (d && d.reason) ? zhf('msg.cost.null.reason', String(d.reason)) : zh('msg.cost.null.noreason'))) + '</div>' + html;
+  }
+  return html;
+}
+/* ═══ FR-5-03 supplement row ═══ */
+function supplementHtml(d) {
+  const arr = (d && Array.isArray(d.supplement)) ? d.supplement.filter(function (x) { return x && x.key === SUP_KEY; }) : [];
+  const it = arr.length ? arr[0] : null;
+  const v = it ? num(it.value) : null;
+  const rows = [];
+  rows.push([zh('msg.api.path'), '<code>' + esc(SUP_SRC) + '</code> · <code>' + esc(SUP_SRC_MORE) + '</code>',
+    zh('msg.suppl.src.note', '') , '']);
+  let body;
+  if (it === null) body = '<tr data-field="' + esc(SUP_KEY) + '" data-fallback="' + esc(zh('msg.suppl.miss')) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + esc(zh('msg.suppl.miss')) + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
+  else {
+    const shown = (v === null) ? cell(null, '', 'num', (it.reason) ? String(it.reason) : zh('prov.unverified') + zh('msg.unverified.na')) : String(v);
+    body = '<tr data-field="' + esc(SUP_KEY) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + shown
+      + (it.provisional === true ? '<div class="meta">' + esc(zh('msg.suppl.provisional')) + '</div>' : '') + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
+  }
+  const n = num(S.sieveN);
+  let judge;
+  if (v === null || n === null) judge = zh('msg.suppl.undecided');
+  else if (n < v) judge = zhf('msg.suppl.below', n, v);
+  else judge = zhf('msg.suppl.above', n, v);
+  return '<div class="grp">' + esc(zh('msg.suppl.extra')) + '</div>'
+    + '<table class="dt"><thead><tr><th>' + esc(SCHEMA.cols.name) + '</th><th>' + esc(SCHEMA.cols.value) + '</th><th>' + esc(SCHEMA.cols.unit) + '</th></tr></thead><tbody>'
+    + body + '</tbody></table><div class="meta">' + esc(judge) + '</div>';
+}
+/* ═══ 8 red-line rows: headers + enum labels from schema, values from data only ═══ */
+function rRules(d) {
+  const map = {};
+  (d && Array.isArray(d.fields) ? d.fields : []).forEach(function (f) { if (f && f.key) map[String(f.key)] = f; });
+  const head = [zh('msg.rules.name'), zh('msg.rules.threshold'), zh('msg.rules.unit'), zh('msg.rules.signed'), zh('msg.rules.status')];
+  let body = '';
+  SCHEMA.rules.forEach(function (r) {
+    const o = map[r.param];
+    const v = (o && o.value !== undefined) ? o.value : null;
+    const unit = (o && o.unit) ? String(o.unit) : r.unit;
+    const signed = (o && typeof o.signed === 'boolean') ? o.signed : null;
+    const stOk = (o && typeof o.fingerprint_ok === 'boolean') ? (o.fingerprint_ok ? 'PASS' : 'FAIL') : ((o && typeof o.status === 'string') ? o.status : null);
+    const stTxt = (stOk === null) ? esc(miss('status')) : esc((SCHEMA.enums[stOk] !== undefined) ? SCHEMA.enums[stOk] : zh('state.unknown'));
+    const stCls = (stOk === null) ? 'vthr prov-unv' : ((String(stOk).toUpperCase() === 'PASS') ? 'vok' : ((String(stOk).toUpperCase() === 'FAIL') ? 'vbad' : 'vthr'));
+    body += '<tr data-field="' + esc(r.rule_id) + '" data-param="' + esc(r.param) + '" data-operator="' + esc(r.operator) + '">'
+      + '<td class="nm">' + esc(r.name_zh) + '</td>'
+      + '<td class="vl">' + (v === null ? cell(null, unit, 'num', (o && o.reason) ? String(o.reason) : zh('msg.contract.missing')) : valOf(v, unit, 'num')) + '</td>'
+      + '<td class="un">' + esc(unit) + '</td>'
+      + '<td class="un"><span class="stt ' + (signed === null ? 'vthr prov-unv' : (signed ? 'vok' : 'vbad')) + '" data-flag="signed" data-signed="' + esc(signed === null ? 'missing' : String(signed)) + '">' + (signed === null ? esc(miss('signed')) : esc(signed ? zh('msg.rules.signed.yes') : zh('msg.rules.signed.no'))) + '</span></td>'
+      + '<td class="un"><span class="stt ' + stCls + '" data-flag="status" data-status="' + esc(stOk === null ? 'missing' : String(stOk)) + '">' + stTxt + '</span></td></tr>';
+  });
+  return '<table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+}
+function rulesTech(d) {
+  return [
+    [zh('msg.keys'), '<code>rule_id</code> <code>subject_id</code> <code>operator</code> <code>value</code> <code>unit</code> <code>signed</code> <code>status</code> <code>reason_code</code> <code>ref_sha256</code>'],
+    [zh('msg.ref.sha'), '<code>' + esc(d && d.prereg_sha256 ? String(d.prereg_sha256) : DASH) + '</code>'],
+    [zh('msg.ref.path'), esc(d && d.prereg_doc ? String(d.prereg_doc) : DASH)],
+    [zh('msg.api.code'), esc('C-02')],
+    [zh('msg.evaluated.at'), DASH]
+  ];
+}
+/* ═══ fallbacks ═══ */
+function fallbackBlock(blockId, title, why, raw) {
+  const tech = techRow(blockId, api(blockId), code(blockId), null, null, [[zh('msg.keys'), esc(why)]]);
+  return '<div class="na" data-fallback="' + esc(zh('fb.fallback.generic')) + '">' + esc(title) + ' · ' + esc(why) + '</div>' + techTail(blockId, tech, raw);
+}
+function skeletonHtml() {
+  const rows = FIELDS.map(function (f) {
+    return row(f.k, null, { name_zh: f.zh, unit: f.u, type: f.type, reason: zh('fb.skeleton'), attrs: 'data-fallback="' + esc(zh('fb.param')) + '"' });
+  });
+  return '<div class="grp">' + esc(zh('fb.skeleton')) + '</div>' + tableHtml(rows)
+    + '<div class="meta">' + esc(zh('msg.skeleton.note')) + '</div>';
+}
+function fmtVal(f, unit) {
+  const u = (f && f.unit) ? String(f.unit) : ((unit === undefined) ? '' : unit);
+  const v = (f === null || f === undefined) ? null : f.value;
+  if (v === null || v === undefined) return miss((f && f.reason) ? esc(String(f.reason)) : zh('reason.none'));
+  return valOf(v, u, (f && f.type) ? f.type : 'num') + (u === 'USD' ? ' ' + u : '');
+}
+export {
+  rBatch, rFunnel, rVerdict, rCardHead, costHtml, supplementHtml, fmtVal, fieldsHtml, fieldsTech,
+  skeletonHtml, rRules, rulesTech, fallbackBlock, rawFold };
