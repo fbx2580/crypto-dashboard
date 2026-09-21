@@ -72,23 +72,37 @@ function rFunnel(j) {
   ]);
   return blockView('blk-funnel', rows, tech, j);
 }
-/* ═══ blk-verdict · verdict index ═══ */
+/* ═══ blk-verdict · verdict record (honest degraded state) ═══ */
+const V_STRUCT = ['project_id', 'verdict_type', 'result', 'judge', 'decided_at'];
 function rVerdict(j) {
   const list = (j && Array.isArray(j.data)) ? j.data : null;
   if (list === null) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.data.notarray') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
   if (!list.length) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.verdict.empty'), j);
-  const rows = [];
-  list.forEach(function (v, i) {
-    rows.push(row('verdict.id.' + i, v && v.verdict_id ? v.verdict_id : null, { name_zh: zh('msg.verdict.id'), type: 'str', reason: 'verdict_id' }));
-    rows.push(row('verdict.title.' + i, v && v.title ? v.title : null, { name_zh: zh('msg.verdict.title'), type: 'str', reason: 'title' }));
-    rows.push(row('verdict.date.' + i, v && v.date ? v.date : null, { name_zh: zh('msg.verdict.date'), type: 'str', reason: 'date' }));
-    if (v && v.judge) rows.push(row('verdict.judge.' + i, v.judge, { name_zh: zh('msg.verdict.judge'), type: 'str' }));
+  const missf = V_STRUCT.filter(function (k) {
+    return list.every(function (v) { const x = v ? v[k] : null; return x === undefined || x === null || String(x) === ''; });
   });
+  const vcode = (missf.length === V_STRUCT.length) ? 'NOT_WIRED' : (missf.length ? 'PARTIAL' : 'WIRED');
+  const codes = missf.map(function (k) { return '<code>' + esc(k) + '</code>'; }).join(' ');
+  const rows = [row('verdict.state', null, {
+    name_zh: zh('msg.verdict.status'), type: 'code',
+    html: '<span class="vthr prov-unv" data-flag="verdict_state" data-value="' + esc(vcode) + '">' + esc(vcode) + '</span>'
+      + ' · <b data-count="verdict.n">N=' + list.length + '</b>'
+      + '<div class="meta" data-flag="verdict_missing" data-value="' + esc(missf.join(',')) + '">' + codes + ' · ' + esc(zh('msg.verdict.caliber')) + '</div>',
+    attrs: 'data-flag="verdict_state" data-value="' + esc(vcode) + '" data-count="' + list.length + '"'
+  })];
+  const grp = '<div class="grp" data-group-key="project_id" data-group-count="0">' + esc(zh('msg.verdict.group')) + '</div>'
+    + '<div class="na" data-group-empty="project_id">' + esc(zh('msg.verdict.group.empty')) + '</div>';
   const tech = techRow('blk-verdict', api('blk-verdict'), code('blk-verdict'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
-    [zh('msg.keys'), '<code>data[].verdict_id/date/title/judge/verdict_doc_sha256</code>'],
-    [zh('msg.verdict.title'), 'n=' + list.length]
+    ['n_docs', esc(String(list.length))],
+    [zh('msg.keys'), '<code>data[].verdict_id/date/title/judge/verdict_doc_sha256/doc_path/doc_id</code>']
   ]);
-  return blockView('blk-verdict', rows, tech, j);
+  list.forEach(function (v) {
+    const id = (v && v.verdict_id) ? String(v.verdict_id) : ((v && v.doc_id) ? String(v.doc_id) : DASH);
+    const sha = (v && v.verdict_doc_sha256) ? String(v.verdict_doc_sha256) : null;
+    tech.push([id, ((v && v.date) ? esc(String(v.date)) : DASH) + ' · ' + esc(v && v.title ? String(v.title) : DASH)
+      + (sha ? ' · <code>' + esc(sha) + '</code>' : '') + ' · ' + esc(v && v.doc_path ? String(v.doc_path) : DASH)]);
+  });
+  return blockView('blk-verdict', rows, tech, j, grp, zh('msg.verdict.detail'));
 }
 /* ═══ strategy panel head: main view = value only, mechanics folded ═══ */
 function rCardHead(d, root) {

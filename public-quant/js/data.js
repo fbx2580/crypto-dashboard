@@ -5,7 +5,7 @@
    ─────────────────────────────────────────────────────────────────────────────── */
 import { TMO, MAX_RETRY, miss, num, failText, bjTime, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { costHtml, skeletonHtml, rBatch, rFunnel, rVerdict } from './render.js';
-import { render, staleBlock, notImpl, rStrategy, statusHead, enforceNoBlank, fillStatic } from './components.js';
+import { render, staleBlock, notImpl, rStrategy, statusHead, enforceNoBlank, fillStatic, renderTabs, cardUnavailable } from './components.js';
 import { techTail } from './table.js';
 import { S, MIN_POLL, HIDDEN_POLL } from './state.js';
 /* ══ api base is configurable (S3 wiring rule, hard) ══
@@ -88,36 +88,75 @@ async function tick() {
     schedule();
   }
 }
+/* ── P2B2 · strategy tabs + per-strategy card ──────────────────────────
+   the list (C-01) resolves the strategy set; each tab reads ONLY its own card.
+   has_card===false => no card request at all; a failed/foreign card degrades only
+   the card blocks of that tab. No shared card, no substitution, no white page. ── */
+function stratRows() { return Array.isArray(S.strategies) ? S.strategies : []; }
+function activeRow() {
+  const rows = stratRows();
+  for (let i = 0; i < rows.length; i++) { if (String(rows[i].strategy_id) === String(S.activeSid)) return rows[i]; }
+  return null;
+}
+function clearCardSnap() {
+  /* no cross-strategy leftovers: after a tab switch a snapshot of the previous
+     strategy's card must never be what the screen shows */
+  delete S.snap['strategy-panel']; delete S.snap['cost-breakdown']; delete S.snap['blk-rules'];
+}
+async function loadCard(sid, row) {
+  if (sid === null || sid === undefined) { clearCardSnap(); cardUnavailable(null, FALLBACK.list, 'fail'); enforceNoBlank(); return; }
+  const s = String(sid);
+  if (row && row.has_card === false) {       /* the strategy declares no card: never request it */
+    clearCardSnap(); cardUnavailable(s, '', 'nocard'); enforceNoBlank(); return;
+  }
+  const r = await getJSON(NEWAPI.card + '?strategy_id=' + encodeURIComponent(s));
+  if (S.activeSid === null || String(S.activeSid) !== s) return;   /* tab switched mid-flight */
+  if (r.st === 'ok' && r.data && r.data.data && typeof r.data.data === 'object') {
+    try { rStrategy(r.data, s); S.snap['strategy'] = { html: '', at: new Date() }; }
+    catch (e) { clearCardSnap(); cardUnavailable(s, (e && e.message) ? e.message : '', 'fail'); }
+  } else {
+    clearCardSnap();
+    cardUnavailable(s, failText('', r), 'fail');
+  }
+  enforceNoBlank();
+}
+function selectStrategy(sid) {               /* tab click: read-only view switch + GET only */
+  const s = String(sid);
+  if (S.activeSid !== null && String(S.activeSid) === s) return;
+  S.activeSid = s;
+  clearCardSnap();
+  renderTabs(stratRows(), S.activeSid);
+  cardUnavailable(s, '', 'pending');
+  enforceNoBlank();
+  loadCard(s, activeRow());
+}
 async function secondary(mon) {
-  /* C-01 read the list first to resolve strategy_id (never hardcode the id in the page) */
+  /* C-01 read the list first: it resolves both the strategy set and the ids */
   const LS = await getJSON(NEWAPI.list);
-  const rows = (LS.st === 'ok' && LS.data && Array.isArray(LS.data.data)) ? LS.data.data : [];
-  let sid = null;
-  if (rows.length && rows[0] && rows[0].strategy_id !== undefined && rows[0].strategy_id !== null) sid = String(rows[0].strategy_id);
-  const cardUrl = NEWAPI.card + (sid === null ? '' : '?strategy_id=' + encodeURIComponent(sid));
+  const all = (LS.st === 'ok' && LS.data && Array.isArray(LS.data.data)) ? LS.data.data : [];
+  /* v3 §6: one tab per enabled=true strategy; __legacy__ is never shown */
+  const rows = all.filter(function (r) {
+    return r && r.strategy_id !== undefined && r.strategy_id !== null
+      && r.enabled === true && String(r.strategy_id) !== '__legacy__';
+  });
+  S.strategies = rows;
+  const keep = rows.some(function (r) { return S.activeSid !== null && String(r.strategy_id) === String(S.activeSid); });
+  if (!keep) { S.activeSid = rows.length ? String(rows[0].strategy_id) : null; clearCardSnap(); }
+  renderTabs(rows, S.activeSid);
   const res = [await getJSON(NEWAPI.batch), await getJSON(NEWAPI.funnel),
-    await getJSON(NEWAPI.verdict), await getJSON(cardUrl)];
-  const B = res[0], FN = res[1], VD = res[2], CD = res[3];
+    await getJSON(NEWAPI.verdict)];
+  const B = res[0], FN = res[1], VD = res[2];
   if (B.st === 'ok') render('batch', SCHEMA.blocks['blk-batch'].name_zh, 'batch', function () { return rBatch(B.data); });
   else notImpl('batch', SCHEMA.blocks['blk-batch'].name_zh, 'batch', FALLBACK.batch + ' · ' + failText('', B));
   if (FN.st === 'ok') render('funnel', SCHEMA.blocks['blk-funnel'].name_zh, 'funnel', function () { return rFunnel(FN.data); });
   else notImpl('funnel', SCHEMA.blocks['blk-funnel'].name_zh, 'funnel', FALLBACK.funnel + ' · ' + failText('', FN));
   if (VD.st === 'ok') render('verdict', SCHEMA.blocks['blk-verdict'].name_zh, 'verdict', function () { return rVerdict(VD.data); });
   else notImpl('verdict', SCHEMA.blocks['blk-verdict'].name_zh, 'verdict', FALLBACK.verdict + ' · ' + failText('', VD));
-  if (CD.st === 'ok') { rStrategy(CD.data); S.snap['strategy'] = { html: '', at: new Date() }; }
-  else {
-    const head = document.getElementById('cardhead'), body = document.getElementById('stratbody'), cbody = document.getElementById('costbody'), rules = document.getElementById('rulesbody');
-    const why = failText('', CD);
-    if (head) head.textContent = FALLBACK.card + ' · ' + why;
-    if (cbody) cbody.innerHTML = '<div class="na" data-fallback="' + zh('fb.cost') + '">' + FALLBACK.card + ' · ' + why
-      + ' ' + zhf('msg.cost.rows.kept', '—') + '</div>' + costHtml({ reason: why });
-    if (body) body.innerHTML = '<div class="na" data-fallback="' + zh('fb.skeleton') + '">' + FALLBACK.card + ' · ' + why + '<br>' + zh('msg.skeleton.note') + '</div>' + skeletonHtml();
-    if (rules) rules.innerHTML = '<div class="na" data-fallback="' + zh('fb.rules') + '">' + zh('fb.rules') + ' · ' + why + '</div>';
-  }
-  if (rows.length === 0) {
-    const why = (LS.st !== 'ok') ? failText('', LS) : FALLBACK.list;
-    const h0 = document.getElementById('cardhead');
-    if (h0) h0.textContent = FALLBACK.card + ' · ' + why;
+  /* card: strictly the active tab's own strategy */
+  if (S.activeSid === null) {
+    cardUnavailable(null, (LS.st !== 'ok') ? failText('', LS) : FALLBACK.list, 'fail');
+  } else {
+    await loadCard(S.activeSid, activeRow());
   }
   const fpEl = document.getElementById('fp');
   const pf = (mon && mon.st === 'ok' && mon.data && mon.data.param_fingerprint_sha256) ? String(mon.data.param_fingerprint_sha256).slice(0, 8) : null;
@@ -140,10 +179,17 @@ function schedule() {
   if (sel) sel.addEventListener('change', function () { setPoll(num(sel.value) === null ? MIN_POLL : num(sel.value), null); });
   const rb = document.getElementById('retrybtn');
   if (rb) rb.addEventListener('click', function () { S.paused = false; S.fail = 0; setBanner(''); tick(); });
+  const tbs = document.getElementById('strat-tabs');
+  if (tbs) tbs.addEventListener('click', function (ev) {
+    const t = ev.target;
+    const sid = (t && t.getAttribute) ? t.getAttribute('data-sid') : null;
+    if (sid === null || sid === '') return;      /* read-only view switch: no request but the card GET */
+    selectStrategy(sid);
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { setPoll(HIDDEN_POLL, 'hidden'); }
     else { setPoll(MIN_POLL, 'visible'); tick(); }
   });
   tick();
 })();
-export { API_BASE, API, NEWAPI, getJSON, setPoll, setBanner, tick, secondary, schedule };
+export { API_BASE, API, NEWAPI, getJSON, setPoll, setBanner, tick, secondary, schedule, selectStrategy, loadCard };

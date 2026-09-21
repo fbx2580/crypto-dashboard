@@ -70,9 +70,9 @@ function safeJson(o, max) {
   } catch (e) { return String(o); }
 }
 /* tech entries: [[key, htmlValue], ...] — keys/ids/paths/codes/times only */
-function techTail(blockId, entries, raw) {
+function techTail(blockId, entries, raw, labelKey) {
   const list = entries || [];
-  let h = '<details class="tech" data-block="' + esc(blockId) + '"><summary>' + esc(zh('tech.summary')) + '</summary>';
+  let h = '<details class="tech" data-block="' + esc(blockId) + '"><summary>' + esc(zh(labelKey === undefined ? 'tech.summary' : labelKey)) + '</summary>';
   h += '<table class="tt"><tbody>' + list.map(function (e) {
     return '<tr><td class="tk"><code>' + esc(e[0]) + '</code></td><td class="tv">' + (e[1] === undefined || e[1] === null ? esc(DASH) : e[1]) + '</td></tr>';
   }).join('') + '</tbody></table>';
@@ -82,8 +82,8 @@ function techTail(blockId, entries, raw) {
   return h + '</details>';
 }
 /* one block = main table + collapsed tech detail */
-function blockView(blockId, rows, techEntries, raw) {
-  return tableHtml(rows) + techTail(blockId, techEntries, raw);
+function blockView(blockId, rows, techEntries, raw, extraHtml, labelKey) {
+  return tableHtml(rows) + (extraHtml === undefined || extraHtml === null ? '' : extraHtml) + techTail(blockId, techEntries, raw, labelKey);
 }
 /* standard tech rows: api path / contract code / checked_at / sha + extras */
 function techRow(blockId, api, code, at, sha, extra) {

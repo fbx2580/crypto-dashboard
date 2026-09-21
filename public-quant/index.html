@@ -65,6 +65,11 @@ select{background:#1a2235;color:var(--tx);border:1px solid var(--bd);border-radi
 .vok{color:#66bb6a}
 .vthr{color:#9e9e9e;border:1px dashed #9e9e9e;padding:0 3px}
 td.vl.vbad{border:1px solid #e53935}td.vl.vwarn{border:1px solid #f9a825}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 6px}
+.tabs .nv{margin:0 4px 0 0}
+.tabs .tb{cursor:pointer;user-select:none;background:#1a2235;color:var(--blue);border:1px solid var(--bd);border-radius:3px;font-size:11px;padding:2px 9px;white-space:nowrap}
+.tabs .tb:hover{color:var(--cy)}
+.tabs .tb.on{background:#1e3a5f;color:var(--cy);border-color:var(--cy);font-weight:bold}
 </style>
 </head>
 <body>
@@ -92,6 +97,7 @@ td.vl.vbad{border:1px solid #e53935}td.vl.vwarn{border:1px solid #f9a825}
 <div class="card" id="blk-verdict"><h3><span id="h-blk-verdict"></span> <span class="tag">/api/verdict/index · C-07</span></h3><div id="verdict">—</div></div>
 
 <div class="sect" id="sec-strategy"></div>
+<div class="tabs" id="strat-tabs">&#8212;</div>
 <div class="banner" id="driftbar"></div>
 <div class="card" id="strategy-panel">
   <h3><span id="h-strategy-panel"></span> <span class="tag" id="cardmeta"></span></h3>

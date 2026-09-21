@@ -10,6 +10,9 @@ const HIDDEN_POLL = 60;           /* lower rate while the tab is hidden */
 const S = { busy: false, timer: null, interval: MIN_POLL, paused: false, fail: 0,
   lastOk: new Date(), snap: {},
   blocks: ['blk-batch', 'blk-funnel', 'blk-verdict', 'strategy-panel', 'cost-breakdown', 'blk-rules'],
-  sieveN: null };
+  sieveN: null,
+  /* P2B2: strategy tabs - resolved from /api/strategy/list each round; the page
+     renders exactly one strategy's card (the active tab) and never another's. */
+  strategies: [], activeSid: null };
 
 export { MIN_POLL, HIDDEN_POLL, S };

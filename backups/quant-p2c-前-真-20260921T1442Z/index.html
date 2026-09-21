@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>quant</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0f18;--card:#111827;--bd:#1e293b;--tx:#e2e8f0;--mut:#64748b;--blue:#60a5fa;--gr:#4ade80;--rd:#f87171;--yl:#fbbf24;--cy:#22d3ee}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);font-size:12px;padding:10px}
+.w{max-width:1360px;margin:0 auto}
+h1{font-size:15px;color:var(--cy)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);margin-bottom:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:5px}
+.dot.ok{background:var(--gr);animation:pl 2s infinite}.dot.bad{background:var(--rd)}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.3}}
+.meta{font-size:10px;color:var(--mut);line-height:1.5}
+.banner{display:none;border:1px solid var(--rd);background:#7f1d1d;color:#fecaca;padding:6px 8px;border-radius:5px;font-size:11px;margin-bottom:8px}
+.banner.on{display:block}.banner.warn{border-color:var(--yl);background:#78350f;color:#fde68a}
+.layout{display:grid;grid-template-columns:172px 1fr;gap:10px;align-items:start}
+nav{position:sticky;top:8px;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px}
+nav a{display:block;color:var(--blue);text-decoration:none;font-size:11px;padding:3px 0;border-bottom:1px dashed #1a2235}
+nav a:last-child{border:0}nav a:hover{color:var(--cy)}
+.nv{font-size:10px;color:var(--mut);margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px;margin-bottom:8px}
+.card>h3{font-size:11px;color:var(--mut);letter-spacing:1px;margin-bottom:6px;display:flex;justify-content:space-between;gap:6px}
+.card>h3 .tag{font-size:9px;color:var(--mut);font-weight:normal}
+table.dt{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:4px}
+table.dt th{color:var(--mut);font-weight:normal;font-size:10px;letter-spacing:.5px;text-align:left;padding:3px 5px;border-bottom:1px solid var(--bd)}
+table.dt td{padding:3px 5px;border-bottom:1px solid #1a2235;vertical-align:top}
+table.dt td.nm{color:var(--cy);width:34%}
+table.dt td.vl{width:46%}
+table.dt td.un{color:var(--mut);width:20%}
+.grp{margin:10px 0 4px;font-size:11px;color:var(--cy);border-bottom:1px solid var(--bd);padding-bottom:3px}
+details.tech{margin-top:6px;border-top:1px dashed var(--bd);padding-top:4px}
+details.tech>summary{cursor:pointer;font-size:10px;color:var(--mut);outline:none}
+details.tech>summary:hover{color:var(--cy)}
+table.tt{width:100%;border-collapse:collapse;font-size:9px;margin-top:4px}
+table.tt td{padding:2px 4px;border-bottom:1px solid #131c2b;vertical-align:top;word-break:break-all}
+table.tt td.tk{color:var(--mut);width:32%}
+table.tt td.tv{color:#94a3b8}
+pre.raw{font-size:9px;color:#94a3b8;background:#0d1521;border:1px solid var(--bd);border-radius:4px;padding:5px;margin-top:4px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.rw-lb{font-size:9px;color:var(--mut);margin-top:4px}
+.chead{padding:2px 0 5px}
+.chead .sname{font-size:13px;color:var(--tx)}
+.brow{padding:2px 0;font-size:11px;border-bottom:1px solid #1a2235}
+.stt{font-size:9px;padding:0 4px;border-radius:3px;background:#1a2235;color:var(--mut)}
+.na{font-size:10px;color:var(--yl);line-height:1.6}
+.fail{color:var(--rd);font-size:10px;padding:6px;border:1px dashed var(--rd);border-radius:4px;text-align:center;line-height:1.5}
+.bar{display:inline-block;width:120px;height:6px;background:#1e293b;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.bar>i{display:block;height:100%}
+code{color:var(--cy);font-size:9px}
+.sect{margin:14px 0 6px;font-size:12px;color:var(--cy);border-bottom:1px solid var(--bd);padding-bottom:4px}
+.panel.gray{opacity:.45;filter:grayscale(1)}
+.red{border-color:var(--rd)!important}.yl{border-color:var(--yl)!important}
+select{background:#1a2235;color:var(--tx);border:1px solid var(--bd);border-radius:3px;font-size:10px;padding:2px 4px}
+.btn{background:#1a2235;color:var(--blue);border:1px solid var(--bd);border-radius:3px;font-size:10px;padding:2px 8px;cursor:pointer}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.grid2,.mk,.qgrid{grid-template-columns:1fr 1fr}}
+.unsig{color:#fff;background:#b3261e;padding:0 4px;border-radius:3px;font-weight:bold}
+.wm{color:#ffd54f;background:#4a1c00;border:1px dashed #ff9800;padding:4px;margin-top:4px;font-weight:bold}
+.vbad{border:1px solid #e53935;background:rgba(229,57,53,.12);padding:0 3px}
+.vwarn{border:1px solid #f9a825;background:rgba(249,168,37,.12);padding:0 3px}
+.prov-unv{opacity:.45;filter:grayscale(1)}
+.bprov{display:inline-block;border:1px dashed #9e9e9e;color:#bdbdbd;border-radius:3px;padding:0 3px;font-size:9px;white-space:nowrap;margin-left:3px}
+.bprov.prod{border-style:solid;border-color:#4ade80;color:#4ade80}
+.vok{color:#66bb6a}
+.vthr{color:#9e9e9e;border:1px dashed #9e9e9e;padding:0 3px}
+td.vl.vbad{border:1px solid #e53935}td.vl.vwarn{border:1px solid #f9a825}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 6px}
+.tabs .nv{margin:0 4px 0 0}
+.tabs .tb{cursor:pointer;user-select:none;background:#1a2235;color:var(--blue);border:1px solid var(--bd);border-radius:3px;font-size:11px;padding:2px 9px;white-space:nowrap}
+.tabs .tb:hover{color:var(--cy)}
+.tabs .tb.on{background:#1e3a5f;color:var(--cy);border-color:var(--cy);font-weight:bold}
+</style>
+</head>
+<body>
+<div class="w">
+<div id="gbanner" class="banner"></div>
+
+<div class="top" id="topstatus">
+  <div><h1 id="hstatus"></h1>
+  <div class="meta"><span class="dot" id="hdot"></span><span id="hstate"></span>
+  · <span id="clock">--</span> · <span id="fptag"></span> <code id="fp">—</code>
+  · <span id="polltag"></span> <span id="pollnow">-</span>
+  <select id="pollsel">
+   <option value="5">5s</option><option value="10">10s</option>
+   <option value="30">30s</option><option value="60">60s</option></select>
+  <span class="btn" id="retrybtn"></span></div></div>
+  <div class="meta" style="text-align:right"><span id="roline"></span><br><span id="dttag"></span> <span id="datatime">—</span></div>
+</div>
+
+<div class="layout">
+<nav id="nav"></nav>
+<div>
+<div class="sect" id="sec-task"></div>
+<div class="card" id="blk-batch"><h3><span id="h-blk-batch"></span> <span class="tag">/api/batch/progress · C-05</span></h3><div id="batch">—</div></div>
+<div class="card" id="blk-funnel"><h3><span id="h-blk-funnel"></span> <span class="tag">/api/selection/funnel · C-06</span></h3><div id="funnel">—</div></div>
+<div class="card" id="blk-verdict"><h3><span id="h-blk-verdict"></span> <span class="tag">/api/verdict/index · C-07</span></h3><div id="verdict">—</div></div>
+
+<div class="sect" id="sec-strategy"></div>
+<div class="tabs" id="strat-tabs">&#8212;</div>
+<div class="banner" id="driftbar"></div>
+<div class="card" id="strategy-panel">
+  <h3><span id="h-strategy-panel"></span> <span class="tag" id="cardmeta"></span></h3>
+  <div id="cardhead" class="meta">—</div>
+  <div id="stratbody" style="margin-top:6px">—</div>
+</div>
+<div class="card" id="cost-breakdown">
+  <h3><span id="h-cost-breakdown"></span> <span class="tag" id="costmeta"></span></h3>
+  <div id="costbody" data-fallback="cost">—</div>
+</div>
+<div class="card" id="blk-rules">
+  <h3><span id="h-blk-rules"></span> <span class="tag" id="rulesmeta"></span></h3>
+  <div id="rulesbody">—</div>
+</div>
+<div class="meta" id="foot" style="text-align:center;margin:10px 0 20px">—</div>
+</div></div>
+<script type="module" src="js/data.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
    previous snapshot), blank guard, strategy card component, status bar component.
    No chinese literal: strings resolve from schema.js by key.
    ─────────────────────────────────────────────────────────────────────── */
-import { DASH, esc, num, bjTime, humanAge, srcLimits, failText, fpLine, mismatch, fcv, SCHEMA, zh, zhf } from './adapt.js';
+import { DASH, esc, num, bjTime, humanAge, srcLimits, failText, fpLine, mismatch, fcv, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { costHtml, skeletonHtml, fieldsHtml, fieldsTech, rCardHead, rRules, rulesTech, supplementHtml } from './render.js';
 import { techTail } from './table.js';
 import { S } from './state.js';
@@ -48,8 +48,62 @@ function enforceNoBlank() {
     });
   });
 }
-function rStrategy(j) {
+/* ── P2B2 · strategy tabs ──────────────────────────────────────────────
+   one tab per enabled strategy (__legacy__ never shown). Tab title is the DATA
+   value display_name (falls back to strategy_id) - nothing hardcoded here.
+   The strip is pure read-only navigation: clicking only decides which strategy's
+   own card is displayed; it issues no write request. ── */
+function renderTabs(rows, activeSid) {
+  const box = document.getElementById('strat-tabs');
+  if (!box) return;
+  const rs = Array.isArray(rows) ? rows : [];
+  if (!rs.length) {
+    box.innerHTML = '<div class="na" data-fallback="' + esc(zh('fb.list')) + '">' + esc(FALLBACK.list) + '</div>';
+    return;
+  }
+  let h = '<span class="nv">' + esc(zhf('strat.tab.count', rs.length)) + '</span>';
+  h += rs.map(function (r) {
+    const sid = String(r.strategy_id);
+    const on = (activeSid !== null && activeSid !== undefined && sid === String(activeSid));
+    const dn = r.display_name;
+    const label = (dn === undefined || dn === null || String(dn) === '') ? sid : String(dn);
+    return '<span class="tb' + (on ? ' on' : '') + '" data-sid="' + esc(sid) + '" data-active="'
+      + esc(on ? 'true' : 'false') + '" title="' + esc(sid) + '">' + esc(label) + '</span>';
+  }).join('');
+  box.innerHTML = h;
+}
+/* ── P2B2 · honest card fallback: the card blocks of THIS tab cannot be shown
+      (no card declared / still loading / fetch failed / returned card is another
+      strategy's). Only the card contract blocks degrade; every other block keeps
+      rendering. Never blank, never a fabricated value, never another strategy's card. ── */
+function cardUnavailable(sid, reason, mode) {
+  const head = document.getElementById('cardhead'), body = document.getElementById('stratbody'),
+    cbody = document.getElementById('costbody'), rules = document.getElementById('rulesbody'),
+    bar = document.getElementById('driftbar'), card = document.getElementById('strategy-panel');
+  const why = (reason === undefined || reason === null) ? '' : String(reason);
+  let line, note;
+  if (mode === 'nocard') { line = zh('fb.card.nocard'); note = zh('msg.card.nocard.note'); }
+  else if (mode === 'mismatch') { line = zhf('msg.card.mismatch', why, sid === null ? DASH : String(sid)); note = zh('msg.skeleton.note'); }
+  else if (mode === 'pending') { line = zhf('msg.card.pending', sid === null ? DASH : String(sid)); note = zh('msg.skeleton.note'); }
+  else { line = FALLBACK.card + ' · ' + why; note = zh('msg.skeleton.note'); }
+  const txt = line + ' · ' + zhf('msg.card.sid', sid === null ? DASH : String(sid));
+  if (card) card.classList.toggle('gray', mode !== 'pending');
+  if (bar) { bar.className = 'banner'; bar.innerHTML = ''; }
+  if (head) head.textContent = txt;
+  if (cbody) cbody.innerHTML = '<div class="na" data-fallback="' + esc(zh('fb.cost')) + '">' + esc(txt)
+    + (mode === 'fail' ? ' ' + esc(zhf('msg.cost.rows.kept', DASH)) : '')
+    + '</div>' + costHtml(mode === 'pending' ? null : { reason: (mode === 'nocard' ? zh('fb.card.nocard') : why) });
+  if (rules) rules.innerHTML = '<div class="na" data-fallback="' + esc(zh('fb.rules')) + '">' + esc(txt)
+    + (mode === 'fail' ? '' : ' · ' + esc(note)) + '</div>';
+  if (body) body.innerHTML = '<div class="na" data-fallback="' + esc(zh('fb.skeleton')) + '">' + esc(txt) + '<br>' + esc(note) + '</div>' + skeletonHtml();
+}
+function rStrategy(j, expectedSid) {
   const d = (j && typeof j.data === 'object' && j.data) ? j.data : null;
+  /* P2B2 guard: a card is only shown for the strategy it was requested for. */
+  if (d !== null && expectedSid !== undefined && expectedSid !== null) {
+    const got = (d.strategy_id === undefined || d.strategy_id === null) ? null : String(d.strategy_id);
+    if (got !== null && got !== String(expectedSid)) { cardUnavailable(expectedSid, got, 'mismatch'); return; }
+  }
   const head = document.getElementById('cardhead'), body = document.getElementById('stratbody'),
     card = document.getElementById('strategy-panel'), bar = document.getElementById('driftbar'),
     cbody = document.getElementById('costbody'), rules = document.getElementById('rulesbody');
@@ -138,4 +192,4 @@ function fillStatic() {
     if (b && h) h.textContent = b.name_zh;
   });
 }
-export { render, snapOk, staleBlock, notImpl, enforceNoBlank, rStrategy, statusHead, fillStatic };
+export { render, snapOk, staleBlock, notImpl, enforceNoBlank, rStrategy, statusHead, fillStatic, renderTabs, cardUnavailable };

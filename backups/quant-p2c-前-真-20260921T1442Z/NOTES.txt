@@ -1,0 +1,17 @@
+P2C 改前真基线（去符号链接陷阱）2026-09-21T1442Z
+背景：public/quant 是指向 public-quant/ 的符号链接；`cp -r public/quant` 会把链接本身复制过去
+      => 得到的"备份"仍指向线上文件（伪备份）。本目录为可验证真副本。
+来源与校验（sha256 与改前线上实测值逐一比对）：
+  js/render.js  308e72160d62b01b7aec1f40f4af3fe0ac91250b969431d39e28d2717d214567
+                ← backups/quant-p2b2-前-20260921T1420Z/js/render.js（同哈希）
+  js/table.js   28cca6f98737bbd5cb8403c7b11bce4c7277a85685a08635c9af5c3f84735276
+                ← backups/quant-p2b2-前-20260921T1420Z/js/table.js（同哈希）
+  js/schema.js  5ff71c9ee2a6736b53a679e75d624441f52975aafee41dc3c73323e0f8d2cac1
+                ← 由改后文件反向撤销本次 2 处编辑重建，sha256 与改前实测值完全一致（可证）
+  index.html    04de11f52a8a08bea17c424fc192466d2da47fb77f1d4008b40a56e1e6928862（本次未改）
+回滚命令：
+  cd /root/.openclaw/workspace/crypto-dashboard
+  cp backups/quant-p2c-前-真-20260921T1442Z/js/render.js public-quant/js/render.js
+  cp backups/quant-p2c-前-真-20260921T1442Z/js/table.js  public-quant/js/table.js
+  cp backups/quant-p2c-前-真-20260921T1442Z/js/schema.js public-quant/js/schema.js
+  然后 sha256sum 复核三文件回到上列哈希（index.html 无需回滚）
