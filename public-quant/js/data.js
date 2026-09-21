@@ -57,34 +57,12 @@ async function tick(){
   }catch(e){r=[{st:'neterr',msg:'Promise 聚合异常'},{st:'neterr',msg:'Promise 聚合异常'},{st:'neterr',msg:'Promise 聚合异常'}];}
   const mon=r[0],dq=r[1],dc=r[2];
   try{
-    /* 老 9 块（+市场快照）：一块失败只坏该块 */
+    /* 市场快照（老页保留）：一块失败只坏该块 */
     if(mon.st==='ok'){
       const v=mon.data||{};
-      render('procs','进程','procs',function(){return rProcs(v);});
-      render('fresh','数据新鲜度','fresh',function(){return rFresh(v);});
-      render('datavol','数据量','datavol',function(){return rDatavol(v);});
       render('mkt','市场快照','mkt',function(){return rMkt(v);});
-      render('archive','归档','archive',function(){return rArchive(v,'monitor');});
     }else{
-      ['procs','fresh','datavol','mkt','archive'].forEach(function(id){
-        staleBlock(id,{procs:'进程',fresh:'数据新鲜度',datavol:'数据量',mkt:'市场快照',archive:'归档'}[id],
-          {procs:'procs',fresh:'fresh',datavol:'datavol',mkt:'mkt',archive:'archive'}[id],mon);
-      });
-    }
-    if(dq.st==='ok'){
-      const v=dq.data||{};
-      render('alerts','告警','alerts',function(){return rAlerts(v);});
-      render('quality','数据质量','quality',function(){return rQuality(v);});
-    }else{
-      staleBlock('alerts','告警','alerts',dq);
-      staleBlock('quality','数据质量','quality',dq);
-    }
-    if(dc.st==='ok'){
-      render('health','数据源状态','health',function(){return rHealth(dc.data||{});});
-      render('kline','K线覆盖','kline',function(){return rKline(dc.data||{});});
-    }else{
-      staleBlock('health','数据源状态','health',dc);
-      staleBlock('kline','K线覆盖','kline',dc);
+      staleBlock('mkt','市场快照','mkt',mon);
     }
     statusHead(mon,dq,dc);
     /* 新增 3 块 + 策略卡：低频拉取（每 6 轮；首轮立即） */

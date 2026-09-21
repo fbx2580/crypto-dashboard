@@ -87,9 +87,7 @@ function rStrategy(j){
 function statusHead(mon,dq,dc){
   const hs=document.getElementById('hstatus'),hd=document.getElementById('hdot'),hx=document.getElementById('hstate');
   if(!hs)return;
-  const sc=document.getElementById('statuscopy');
-  const set=function(cls,head,sub){hs.textContent=head;hd.className='dot '+cls;hx.textContent=sub;document.title=head;
-    if(sc)sc.innerHTML='<div'+(cls==='ok'?'':' data-fallback="状态非正常（未知/停更）"')+'><span class="dot '+cls+'"></span> '+esc(head)+' · '+esc(sub)+'</div>';};
+  const set=function(cls,head,sub){hs.textContent=head;hd.className='dot '+cls;hx.textContent=sub;document.title=head;};
   if(mon.st!=='ok'){set('bad','🛡 数据状态未知','接口不可用，无法判定新鲜度（'+failText('monitor',mon)+'）');return;}
   const v=mon.data||{};
   const fv=Array.isArray(v.freshness)?v.freshness:null;

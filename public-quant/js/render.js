@@ -2,59 +2,11 @@
    入参＝接口载荷/规范化事实，出参＝HTML 字符串；不触碰 DOM、不发请求。
    缺失一律「—（未采集：原因）」，禁编 0；provenance 灰显「未证（无生产出处）」。
    ─────────────────────────────────────────────────────────────── */
-import { DASH, esc, num, pick, sumN, show, miss, humanAge, bjTime, srcLimits, srcStatus,
+import { DASH, esc, num, miss, bjTime,
   provMeta, provBadge, reasonTag, identityProvHtml, FALLBACK, GROUPS, FIELDS, COST,
   SUP_KEY, SUP_SRC, SUP_SRC_MORE, fieldCheck, signedBadge, needCeo } from './adapt.js';
 import { S } from './state.js';
 /* ═══ 老页 9 块渲染（字段名按真实接口，不照抄假设） ═══ */
-function rProcs(v){
-  const list=Array.isArray(v.procs)?v.procs:[];
-  if(!list.length)return '<div class="na" data-fallback="数据缺失兜底">进程状态未知（监控接口未响应或 procs 为空）</div>';
-  return list.map(function(p){
-    const ok=p&&p.status==='alive';
-    const up=(p&&p.uptime!==undefined&&p.uptime!==null)?' ↑'+esc(p.uptime):'';
-    const pid=(p&&num(p.pid)!==null)?'PID:'+num(p.pid):'PID:'+DASH;
-    return '<div class="proc"><span class="s '+(ok?'ok':'bad')+'"></span>'
-      +'<span style="flex:1">'+esc(p?p.name:DASH)+'</span>'
-      +'<span class="meta">'+(ok?(pid+up):'❌ 未运行（'+(p?esc(p.status):DASH)+'）')+'</span></div>';
-  }).join('');
-}
-function rAlerts(dq){
-  const dl=num((dq.checks&&dq.checks.alerts)?dq.checks.alerts.delay:null);
-  let html='';
-  if(dl!==null)html+='<div class="meta">告警源「异动」最近事件 '+humanAge(dl)+'前（delay 字段）</div>';
-  else html+='<div class="na" data-fallback="数据缺失兜底">告警源延迟未采集（checks.alerts.delay 缺失 → 无法判断是否为历史告警）</div>';
-  const list=Array.isArray(dq.alerts)?dq.alerts.filter(function(a){return !(a&&a.resolved);}):null;
-  if(list===null)return html+'<div class="na" data-fallback="数据缺失兜底">告警列表未采集（data-quality 未返回 alerts 数组；查询窗口/源未证）</div>';
-  if(!list.length)return html+'<div style="color:var(--gr);font-size:10px">✅ 无未解决告警（源：data-quality alerts）</div>';
-  html+=list.slice(0,5).map(function(a){
-    const lv=(a&&a.level)?String(a.level):null;
-    const cls=lv==='critical'?'p0':lv==='warn'||lv==='warning'?'p1':'';
-    const errs=(a&&Array.isArray(a.errors))?a.errors.filter(Boolean):[];
-    return '<div class="alert '+cls+'"><div style="font-weight:bold">'+(lv==='critical'?'🔴':'⚠️')+' '+esc(a&&a.message?a.message:DASH)+'</div>'
-      +(a&&a.time?'<div class="meta">'+bjTime(a.time)+' 北京</div>':'<div class="meta">时间未采集</div>')
-      +(errs.length?'<div class="meta" style="color:var(--rd)">'+errs.map(esc).join('<br>')+'</div>':'')
-      +(a&&a.fix?'<div class="meta">💡 '+esc(a.fix)+'</div>':'')+'</div>';
-  }).join('');
-  return html;
-}
-function rDatavol(v){
-  const V=(v.volumes&&typeof v.volumes==='object')?v.volumes:{};
-  const A=(v.archVolumes&&typeof v.archVolumes==='object')?v.archVolumes:{};
-  const DB=(v.dbStats&&typeof v.dbStats==='object')?v.dbStats:{};
-  const items=[
-    {n:'金十',t:pick(DB._jin10_db,V.jin10),d:pick(DB._jin10_today)},
-    {n:'RSS',t:pick(DB._rss_db,sumN(V.rss,A.news)),d:pick(DB._rss_today)},
-    {n:'鲸鱼',t:pick(DB.whale_transfers,sumN(V.whale,A.whale)),d:pick(DB._whale_today)},
-    {n:'ETH',t:pick(DB.addresses,V.eth),d:pick(DB._eth_today)}
-  ];
-  if(!Object.keys(DB).length&&!Object.keys(V).length&&!Object.keys(A).length)
-    return '<div class="na" data-fallback="数据缺失兜底">行数未采集（monitor 未返回 volumes/dbStats/archVolumes 任一字段）</div>';
-  return items.map(function(i){
-    return '<div class="dv-item">'+i.n+' <b>'+(i.t===null?DASH:i.t)+'</b>条'
-      +' <span style="color:var(--cy);font-size:9px">+'+(i.d===null?DASH:i.d)+' 今日</span></div>';
-  }).join('');
-}
 function rMkt(v){
   const m=v.marketSnapshot;
   if(!m||typeof m!=='object')return '<div class="na" data-fallback="数据缺失兜底">无数据（monitor 未返回 marketSnapshot 上游字段）</div>';
@@ -69,83 +21,6 @@ function rMkt(v){
     +'<div class="it"><div class="v">'+(dom===null?DASH:dom.toFixed(1)+'%')+'</div><div class="l">BTC.D</div></div>'
     +'<div class="it"><div class="v">'+(cap===null?DASH:'$'+(cap/1e12).toFixed(2)+'T')+'</div><div class="l">总市值</div></div></div>'
     +'<div class="meta" style="margin-top:4px">时间 '+bjTime(m.updated)+' 北京 · 缺失显示 '+DASH+'（不当 0）</div>';
-}
-function rFresh(v){
-  const list=Array.isArray(v.freshness)?v.freshness:null;
-  if(list===null)return '<div class="na" data-fallback="数据缺失兜底">新鲜度未知（monitor 未返回 freshness 数组）</div>';
-  if(!list.length)return '<div class="na" data-fallback="数据缺失兜底">新鲜度未知（freshness 为空数组）</div>';
-  return list.map(function(f){
-    const nm=f?esc(f.name):DASH;
-    const s=num(f?f.delay:null);
-    if(s===null)return '<div class="fbar"><div class="lb"><span>'+nm+'</span><i>'+miss('无 delay 字段')+'</i></div></div>';
-    const lim=srcLimits(f?f.name:null,f);
-    const st=srcStatus(s,lim);
-    const max=st==='fresh'?30:st==='stale'?180:600;
-    const pct=Math.min(100,s/max*100);
-    const cls=st==='fresh'?'ok':st==='stale'?'warn':'bad';
-    const col=st==='fresh'?'var(--gr)':st==='stale'?'var(--yl)':'var(--rd)';
-    const txt=st==='fresh'?'正常':st==='stale'?'滞后':'已停更';
-    const apiSt=(f&&f.status)?esc(f.status):'接口未给 status';
-    return '<div class="fbar"><div class="lb"><span>'+nm+'</span>'
-      +'<i style="color:'+col+'">'+txt+' · '+humanAge(s)+'前 · 阈值 '+Math.round(lim.freshMs/1000)+'s/'+Math.round(lim.deadMs/1000)+'s · 接口状态 '+apiSt+'</i>'
-      +'</div><div class="track"><div class="fill '+cls+'" style="width:'+pct.toFixed(1)+'%"></div></div></div>';
-  }).join('');
-}
-function rQuality(dq){
-  const c=(dq.checks&&typeof dq.checks==='object')?dq.checks:null;
-  if(c===null)return '<div class="na" data-fallback="数据缺失兜底">质量指标未就绪（data-quality 未返回 checks）</div>';
-  const names={jin10:'金十',rss:'RSS',whale:'鲸鱼',eth:'ETH',alerts:'异动',market_snapshot:'快照',data_quality:'质量',alerts_log:'告警'};
-  const keys=Object.keys(c);
-  if(!keys.length)return '<div class="na" data-fallback="数据缺失兜底">质量指标未就绪（checks 为空）</div>';
-  let html='<div class="meta" style="grid-column:1/-1">总体 '+show(dq.overall_score,'%')+' · 状态 '+esc(dq.status===undefined?DASH:dq.status)
-    +' · 汇总 ok='+show(dq.counts?dq.counts.ok:null)+' warn='+show(dq.counts?dq.counts.warn:null)
-    +' error='+show(dq.counts?dq.counts.error:null)+' dead='+show(dq.counts?dq.counts.dead:null)+'</div>';
-  html+=keys.map(function(k){
-    const v=c[k]||{};
-    const sc=num(v.score);
-    const col=sc===null?'var(--mut)':sc>=80?'var(--gr)':sc>=50?'var(--yl)':'var(--rd)';
-    const d=num(v.delay);
-    const errN=Array.isArray(v.errors)?v.errors.length:null;
-    const tip=v.diagnosis?(' title="诊断：'+esc(v.diagnosis)+'"'):'';
-    return '<div class="qb"'+(v.diagnosis?' style="cursor:help"':'')+tip+'><div class="v" style="color:'+col+'">'+(sc===null?DASH:sc+'%')+'</div>'
-      +'<div class="n">'+(names[k]||esc(k))+'</div>'
-      +'<div class="n">'+(d===null?miss('无 delay'):humanAge(d)+'前')+'</div>'
-      +(errN===null?'':'<div class="n" style="color:var(--rd)">'+errN+' 个问题</div>')+'</div>';
-  }).join('');
-  return html;
-}
-function rHealth(dc){
-  const srcs=(dc&&typeof dc==='object')?dc.sources:null;
-  if(!Array.isArray(srcs))return '<div class="na" data-fallback="数据缺失兜底">源状态未知（datacenter 未返回 sources 数组）</div>';
-  if(!srcs.length)return '<div class="na" data-fallback="数据缺失兜底">源状态未知（sources 为空数组）</div>';
-  return srcs.map(function(s){
-    const ok=(s&&s.ok===true)?'🟢':(s&&s.ok===false)?'🔴':DASH;
-    const last=(s&&s.lastSync)?esc(s.lastSync):miss('无 lastSync');
-    const st=(s&&s.status)?esc(s.status):miss('无 status');
-    return '<div class="row"><span>'+ok+' '+esc(s&&s.name?s.name:DASH)+'</span>'
-      +'<span class="meta">状态 '+st+' · 同步 '+last+'</span></div>';
-  }).join('');
-}
-function rKline(dc){
-  const cv=(dc&&dc.coverage&&dc.coverage.kline)?dc.coverage.kline:null;
-  if(cv===null)return '<div class="na" data-fallback="数据缺失兜底">覆盖数未采集（datacenter 未返回 coverage.kline）</div>';
-  const pct=num(cv.pct),cached=num(cv.cached),target=num(cv.target);
-  const col=pct===null?'var(--mut)':pct>70?'var(--gr)':pct>40?'var(--yl)':'var(--rd)';
-  return '<div style="text-align:center;font-size:22px;font-weight:bold;color:'+col+'">'+(pct===null?DASH:pct+'%')+'</div>'
-    +'<div style="text-align:center" class="meta">已缓存 '+show(cached)+' / 目标 '
-    +(target===null?miss('后端未提供 target，前端不写死'):target)+' 币</div>'
-    +'<div class="meta" style="text-align:center">注：target 一律取接口字段；无日线池数（19 池已知不补）未在 datacenter 返回 → '+miss('coverage 无该字段')+'</div>';
-}
-function rArchive(v,tag){
-  const a=(v&&typeof v.archive==='object'&&v.archive)?v.archive:null;
-  if(a===null)return '<div class="na" data-fallback="数据缺失兜底">无归档记录（未返回 archive 字段；归档目录可能为空或未挂载）</div>';
-  const keys=Object.keys(a);
-  if(!keys.length)return '<div class="na" data-fallback="数据缺失兜底">无归档记录（archive 为空对象；目录为空或未挂载）</div>';
-  return keys.map(function(k){
-    const o=a[k]||{};
-    return '<div class="row"><span class="k">'+esc(k)+'</span>'
-      +'<span class="meta">'+show(o.total,'条')+' / '+show(o.files,'天')+' · 源 '+tag+'</span></div>';
-  }).join('');
 }
 function rBatch(j){
   const d=(j&&typeof j.data==='object'&&j.data)?j.data:null;
@@ -329,5 +204,5 @@ function skeletonHtml(){
     +'<div class="sect" style="margin-top:8px">选池补充口径（FR-5-03）</div>'+supplementHtml(null);
 }
 
-export { rProcs, rAlerts, rDatavol, rMkt, rFresh, rQuality, rHealth, rKline, rArchive,
+export { rMkt,
   rBatch, rFunnel, rVerdict, rCardHead, costHtml, supplementHtml, fmtVal, fieldsHtml, skeletonHtml };
