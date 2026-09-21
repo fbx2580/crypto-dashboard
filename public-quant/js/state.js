@@ -1,18 +1,23 @@
 /* ── state.js · L0 runtime state (zero deps) ────────────────────────────
-   state container S (poll interval / backoff counter / block snapshots / sieveN)
-   and the poll interval constants.
+   P2 (2026-09-21): polling/backoff state removed — the 14-step view is a
+   slow-moving projection, refreshed by hand (「刷新」) instead of a timer.
    layers: L0 state -> L1 data(data.js) -> L2 contract adapt(adapt.js)
            -> L3 view(render.js/table.js) -> L4 components(components.js)
    ─────────────────────────────────────────────────────────────────────── */
-const MIN_POLL = 5;               /* hard floor, aligned with exec.poll_interval_s */
-const HIDDEN_POLL = 60;           /* lower rate while the tab is hidden */
-
-const S = { busy: false, timer: null, interval: MIN_POLL, paused: false, fail: 0,
-  lastOk: new Date(), snap: {},
-  blocks: ['blk-batch', 'blk-funnel', 'blk-verdict', 'strategy-panel', 'cost-breakdown', 'blk-rules'],
-  sieveN: null,
-  /* P2B2: strategy tabs - resolved from /api/strategy/list each round; the page
-     renders exactly one strategy's card (the active tab) and never another's. */
-  strategies: [], activeSid: null };
-
-export { MIN_POLL, HIDDEN_POLL, S };
+const S = {
+  busy: false,
+  snap: {},                    /* per-block rendered snapshot (fault isolation) */
+  /* blank-guard targets = 内容叶子节点（不许是容器：兜底会覆写容器 innerHTML，
+     把嵌套的内容节点一起抹掉 —— 2026-09-21 实测到的坑） */
+  blocks: ['topline', 'steps', 'cardhead', 'stratbody', 'rulesbody'],
+  strategies: [],              /* enabled rows from the strategy list */
+  activeSid: null,
+  sum: null,                   /* current strategy's process summary */
+  sumAt: null,
+  cache: {},                   /* strategy_id -> {data, at} (front-side short cache) */
+  loaded: {},                  /* 'sid:no' -> {html, at, json} (lazy step detail) */
+  card: null,                  /* {data, sid, at} once the card fold has been opened */
+  timing: null,                /* first-screen request breakdown */
+  sieveN: null
+};
+export { S };

@@ -1,112 +1,351 @@
 /* ── render.js · L3 pure view layer ─────────────────────────────────────
-   In: api payload / normalized facts. Out: HTML strings. No DOM touch, no fetch.
-   Every block = schema-driven table (columns: name_zh | value | unit) + a collapsed
-   <details class="tech" data-block="<id>"> holding mechanical facts only.
-   Missing value renders as — (never 0). No chinese literal here: resolve via schema.
+   In: api payload (process summary / process step / strategy card).
+   Out: HTML strings. No DOM touch, no fetch.
+   P2 (2026-09-21): renders exactly two things —
+     ① 顶部一行 策略X · 当前第 N 步（名称）· 卡在：<blocked_by>
+     ② 14 个格子（步号/名称/★DeFi/状态色块；点开才拉 step 明细）
+   The pre-existing blocks survive only folded INSIDE their step cell
+   (funnel→6, params→7, verdict→11, cost/positions→12); the batch/task block is gone.
+   No chinese literal here: every string resolves from schema.js by key.
+   No api path / contract code is ever emitted into HTML.
    ─────────────────────────────────────────────────────────────────────── */
-import { DASH, esc, num, miss, bjTime, provMeta, provBadge, reasonTag, identityProvHtml,
-  FALLBACK, GROUPS, FIELDS, FCOUNT, fpLine, mismatch, fieldCheck, needCeo, signedBadge,
-  COST, SUP_KEY, SUP_SRC, SUP_SRC_MORE, SCHEMA, zh, zhf, fieldName, fieldUnit } from './adapt.js';
-import { row, tableHtml, techTail, blockView, techRow, cell, valOf, safeJson } from './table.js';
+import { DASH, esc, num, miss, bjTime, FALLBACK, SCHEMA, zh, zhf, fieldName, fieldUnit,
+  provMeta, provBadge, reasonTag, signedBadge, fpLine, mismatch, fieldCheck,
+  FIELDS, FCOUNT, GROUPS, COST, SUP_KEY, SUP_SRC, SUP_SRC_MORE } from './adapt.js';
+import { row, tableHtml, techTail, safeJson, cell, valOf } from './table.js';
 import { S } from './state.js';
-function api(blockId) { const b = SCHEMA.blocks[blockId]; return b ? b.api : ''; }
-function code(blockId) { const b = SCHEMA.blocks[blockId]; return b ? b.contract : ''; }
-function rawFold(raw) { return raw; }
-/* ═══ blk-batch · batch progress ═══ */
-function rBatch(j) {
-  const d = (j && typeof j.data === 'object' && j.data) ? j.data : null;
-  if (d === null) return fallbackBlock('blk-batch', FALLBACK.batch, zh('msg.data.null') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
-  const list = Array.isArray(d.batches) ? d.batches : null;
-  if (list === null || !list.length) return fallbackBlock('blk-batch', FALLBACK.batch, zh('msg.batches.missing'), j);
-  const rows = [];
-  rows.push(row('current', d.current, { name_zh: zh('msg.batch.current'), type: 'str' }));
-  rows.push(row('count', list.length, { name_zh: zh('msg.batch.count'), type: 'num', unit: SCHEMA.units.count }));
-  let items = '';
-  list.forEach(function (b) {
-    const st = (b && b.state) ? String(b.state) : null;
-    const stTxt = st ? (SCHEMA.enums[st] !== undefined ? SCHEMA.enums[st] : zh('state.unknown')) : zh('state.unknown');
-    const stCode = st ? st.toUpperCase() : 'MISSING';
-    const cls = (st === 'blocked') ? 'vbad' : (st === 'done' ? 'vok' : '');
-    items += '<div class="brow" data-field="' + esc(b && b.id ? b.id : DASH) + '" data-state="' + esc(stCode) + '">'
-      + '<b>' + esc(b && b.id ? b.id : DASH) + '</b> ' + esc(b && b.title ? b.title : DASH)
-      + ' <span class="stt ' + cls + '">' + esc(stTxt) + '</span></div>';
-  });
-  rows.push(row('state', '', { name_zh: zh('msg.batch.list'), html: items, type: 'str' }));
-  if (d.mapping_note) rows.push(row('mapping_note', '', { name_zh: zh('msg.mapping.note'), html: esc(String(d.mapping_note)), type: 'str' }));
-  const tech = techRow('blk-batch', api('blk-batch'), code('blk-batch'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
-    [zh('msg.keys'), '<code>current</code> <code>batches[].id/title/state</code>'],
-    ['provenance', esc(String(d._provenance === undefined ? DASH : d._provenance))]
-  ]);
-  return blockView('blk-batch', rows, tech, j);
+/* ── shared small formatters ─────────────────────────────────────────── */
+const STATUS_KEY = { done: 'step.status.done', in_progress: 'step.status.in_progress',
+  blocked: 'step.status.blocked', not_started: 'step.status.not_started', unknown: 'step.status.unknown' };
+function statusRaw(v) { return (v === null || v === undefined || String(v) === '') ? 'unknown' : String(v); }
+function statusLabel(v) { const k = STATUS_KEY[statusRaw(v)]; return k ? zh(k) : zh('step.status.unknown'); }
+function chip(v) { const c = statusRaw(v); return '<span class="chip" data-status="' + esc(c) + '">' + esc(statusLabel(c)) + '</span>'; }
+function sha8(h) { return (h === null || h === undefined || String(h) === '') ? null : String(h).slice(0, 8); }
+function fmt(n, dp) {
+  const v = num(n); if (v === null) return null;
+  try { return (dp === undefined) ? v.toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+  catch (e) { return String(dp === undefined ? v : v.toFixed(dp)); }
 }
-/* ═══ blk-funnel · selection funnel ═══ */
-function rFunnel(j) {
-  const d = (j && typeof j.data === 'object' && j.data) ? j.data : null;
-  if (d === null) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.data.null') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
-  const st = Array.isArray(d.stages) ? d.stages : null;
-  if (st === null || !st.length) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.stages.missing'), j);
+function kv(k, v) { return '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v">' + v + '</span></div>'; }
+function sec(k) { return '<div class="sec2">' + esc(k) + '</div>'; }
+function fold(id, label, inner) {
+  return '<details class="fold" id="' + esc(id) + '"><summary>' + esc(label) + '</summary>' + (inner || '') + '</details>';
+}
+function blockData(blk) { return (blk && typeof blk === 'object' && blk.data && typeof blk.data === 'object') ? blk.data : null; }
+function reasonTxt(r, fallbackKey) {
+  const s = (r === undefined || r === null || String(r) === '') ? zh(fallbackKey) : String(r);
+  return '<span class="meta">' + esc(s) + '</span>';
+}
+function missingTxt(r) { return reasonTxt(r, 'step.grid.noreason'); }
+/* ═══ ① 顶部一行 ═══ */
+function toplineHtml(sum) {
+  const sid = (sum && sum.display_name) ? String(sum.display_name) : ((sum && sum.strategy_id) ? String(sum.strategy_id) : zh('step.cur.unknown'));
+  if (sum && sum.all_steps_done === true) return '<span class="sid">' + esc(zhf('step.line.alldone', sid)) + '</span>';
+  const no = num(sum && sum.current_step);
+  const title = (sum && sum.current_step_title) ? String(sum.current_step_title) : zh('step.title.unknown');
+  const b = (sum && sum.blocked_by !== undefined && sum.blocked_by !== null && String(sum.blocked_by) !== '') ? String(sum.blocked_by) : null;
+  const br = (sum && sum.blocked_by_reason) ? String(sum.blocked_by_reason) : zh('step.block.noreason');
+  const blk = (b !== null) ? esc(b) : '<span class="meta">' + esc(zhf('step.block.unknown', br)) + '</span>';
+  return '<span class="sid">' + esc(zhf('step.line.head', sid, no === null ? zh('step.cur.unknown') : no, title)) + '</span><span class="blk">' + blk + '</span>';
+}
+/* ═══ ② 14 个格子（首屏只用 summary，点开才拉 step） ═══ */
+function stepsEmptyHtml(why) { return '<div class="na" data-fallback="' + esc(zh('fb.blank')) + '">' + esc(zhf('step.grid.empty', why)) + '</div>'; }
+function stepsHtml(sum) {
+  const st = (sum && Array.isArray(sum.steps)) ? sum.steps : null;
+  if (st === null || !st.length) return stepsEmptyHtml(zhf('step.grid.null', (sum && sum.steps_reason) ? String(sum.steps_reason) : zh('step.grid.noreason')));
+  let h = '';
+  st.forEach(function (s) {
+    const no = num(s && s.no);
+    const title = (s && s.title !== undefined && s.title !== null && String(s.title) !== '') ? String(s.title) : zh('step.title.unknown');
+    const c = statusRaw(s && s.status);
+    const star = (s && s.deFi_specific === true) ? ' <span class="star" title="' + esc(zh('step.star.title')) + '">★</span>' : '';
+    h += '<div class="cell" id="cell-' + esc(no === null ? 'x' : no) + '" data-step="' + esc(no === null ? '' : no) + '"'
+      + ' data-key="' + esc((s && s.key) ? String(s.key) : '') + '" data-status="' + esc(c) + '">'
+      + '<div class="chd" data-step="' + esc(no === null ? '' : no) + '" role="button" tabindex="0">'
+      + '<b>' + esc(no === null ? '?' : no) + '</b><span class="ct">' + esc(title) + '</span>' + star + chip(c)
+      + '</div><div class="hint" data-hint="1">' + esc(zh('step.hint')) + '</div>'
+      + '<div class="cdet" id="step-' + esc(no === null ? 'x' : no) + '" hidden></div></div>';
+  });
+  return h;
+}
+/* ═══ 单步明细（点开才调 step 接口） ═══ */
+function artsHtml(st) {
+  const a = Array.isArray(st && st.artifacts) ? st.artifacts : null;
+  if (a === null || !a.length) return '<div class="na">' + esc(zh('d.art.none')) + '</div>';
+  let body = '';
+  a.forEach(function (x) {
+    const path = (x && x.path) ? String(x.path) : null;
+    const sh = sha8(x && x.sha256);
+    const ex = (x && typeof x.exists === 'boolean') ? x.exists : null;
+    const role = (x && x.role) ? String(x.role) : zh('d.owner.unknown');
+    const id = (x && x.id) ? String(x.id) : DASH;
+    let shaCell;
+    if (sh !== null) shaCell = '<code>' + esc(sh) + '</code>';
+    else shaCell = '<span class="meta">' + esc(zhf('d.art.sha.none', (x && x.sha256_reason) ? String(x.sha256_reason) : zh('step.grid.noreason'))) + '</span>';
+    let exCell = (ex === null) ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>'
+      : (ex ? '<span class="vok">' + esc(zh('d.art.exists.yes')) + '</span>' : '<span class="vbad">' + esc(zh('d.art.exists.no')) + '</span>');
+    body += '<tr data-artifact="' + esc(id) + '"><td>' + esc(path === null ? id : path) + '<div class="meta">' + esc(id) + ' · ' + esc(role) + '</div></td>'
+      + '<td>' + shaCell + '</td><td>' + exCell + '</td></tr>'
+      + ((x && x.reason) ? '<tr><td colspan="3"><span class="meta">' + esc(String(x.reason)) + '</span></td></tr>' : '');
+  });
+  return '<table class="dt"><thead><tr><th>' + esc(zh('msg.ref.path')) + '</th><th>' + esc(zh('msg.ref.sha')) + '</th><th>' + esc(zh('d.art.exists')) + '</th></tr></thead><tbody>' + body + '</tbody></table>';
+}
+function critHtml(st) {
+  const c = (st && st.criteria !== undefined && st.criteria !== null && String(st.criteria) !== '') ? String(st.criteria) : null;
+  let h = '<div>' + (c === null ? '<span class="meta">' + esc(zhf('d.criteria.none', (st && st.criteria_reason) ? String(st.criteria_reason) : zh('step.grid.noreason'))) + '</span>' : esc(c)) + '</div>';
+  if (st && st.criteria_source) h += '<div class="meta">' + esc(zhf('d.criteria.src', String(st.criteria_source))) + '</div>';
+  const pr = sha8(st && st.prereg_sha256);
+  let pm;
+  if (pr === null) pm = '<span class="meta">' + esc(zh('d.prereg.none')) + '</span>';
+  else if (st.prereg_sha256_match === true) pm = '<code>' + esc(pr) + '</code> <span class="vok">' + esc(zh('d.prereg.match')) + '</span>';
+  else if (st.prereg_sha256_match === false) pm = '<code>' + esc(pr) + '</code> <span class="vbad">' + esc(zh('d.prereg.mismatch')) + '</span>';
+  else pm = '<code>' + esc(pr) + '</code> <span class="meta">' + esc(zh('d.prereg.na')) + '</span>';
+  h += kv(zh('d.prereg'), pm + ((st && st.prereg_doc) ? ' <span class="meta">' + esc(String(st.prereg_doc)) + '</span>' : ''));
+  return h;
+}
+function missingHtml(st) {
+  const m = Array.isArray(st && st.missing) ? st.missing : null;
+  if (m === null) return '<div class="meta">' + esc(zhf('d.missing.nodata', (st && st.missing_reason) ? String(st.missing_reason) : zh('step.grid.noreason'))) + '</div>';
+  if (!m.length) return '<div class="meta">' + esc(zh('d.missing.none')) + '</div>';
+  return m.map(function (x) { return '<div class="li">' + esc(x === null || x === undefined ? zh('step.grid.noreason') : String(x)) + '</div>'; }).join('');
+}
+function gateHtml(st) {
+  const g = (st && typeof st.gate_passed === 'boolean') ? st.gate_passed : null;
+  if (g === true) return '<span class="vok">' + esc(zh('d.gate.pass')) + '</span>';
+  if (g === false) return '<span class="vbad">' + esc(zh('d.gate.fail')) + '</span>';
+  return '<span class="meta">' + esc(zh('d.gate.unknown')) + '</span>';
+}
+/* observed 展示出口：结构化原样序列化，null → <UNSIGNED>（与后端人话层同口径；不改 observed 数据本身）
+   仅用于门证据表 observed 列；size 上限与 safeJson 同规则（默认 4000 / 传入 200） */
+function obsJson(o, max) {
+  try {
+    const s2 = JSON.stringify(o, function (k, v) { return v === null ? '<UNSIGNED>' : v; });
+    if (typeof s2 !== 'string') return safeJson(o, max);
+    const lim = (max === undefined) ? 4000 : max;
+    return s2.length > lim ? s2.slice(0, lim) + ' …' : s2;
+  } catch (e) { return safeJson(o, max); }
+}
+function checksHtml(st) {
+  const c = Array.isArray(st && st.checks) ? st.checks : null;
+  if (c === null || !c.length) return '<div class="meta">' + esc(zh('d.checks.none')) + '</div>';
+  let body = '';
+  c.forEach(function (x) {
+    const ev = (x && x.evaluated === false) ? '<span class="vthr">' + esc(zh('d.checks.skip')) + '</span>'
+      : (x && x.ok === true ? '<span class="vok">' + esc(zh('d.checks.ok')) + '</span>' : '<span class="vbad">' + esc(zh('d.checks.fail')) + '</span>');
+    const ob = (x && x.observed) ? '<code>' + esc(obsJson(x.observed, 200)) + '</code>' : '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>';
+    body += '<tr><td>' + esc((x && x.kind) ? String(x.kind) : DASH) + '</td><td>' + ev + '</td>'
+      + '<td>' + esc((x && x.evidence) ? String(x.evidence) : zh('step.grid.noreason')) + '</td>'
+      + '<td>' + ob + ((x && x.reason) ? '<div class="meta">' + esc(String(x.reason)) + '</div>' : '')
+      + ((x && x.on_fail) ? '<div class="meta">' + esc(zhf('d.onfail', String(x.on_fail))) + '</div>' : '') + '</td></tr>';
+  });
+  return '<table class="dt"><thead><tr><th>kind</th><th>' + esc(zh('d.gate')) + '</th><th>' + esc(zh('d.checks.evidence')) + '</th><th>observed</th></tr></thead><tbody>' + body + '</tbody></table>';
+}
+function techDetail(st) {
+  const e = [];
+  e.push([zh('msg.keys'), '<code>schema_version</code> <code>generated_at</code> <code>view</code> <code>no</code> <code>key</code> <code>status</code> <code>artifacts[]</code> <code>criteria</code> <code>prereg_sha256</code> <code>checks[]</code> <code>missing[]</code> <code>gate_passed</code> <code>owner</code> <code>block</code>']);
+  e.push(['schema_version', esc((st && st.schema_version) ? String(st.schema_version) : DASH)]);
+  e.push([zh('msg.checked.at'), esc((st && st.generated_at) ? bjTime(st.generated_at) : DASH)]);
+  e.push(['key', esc((st && st.key) ? String(st.key) : DASH)]);
+  e.push([zh('d.prereg'), '<code>' + esc((st && st.prereg_sha256) ? String(st.prereg_sha256) : DASH) + '</code>']);
+  e.push([zh('msg.ref.path'), esc((st && st.prereg_doc) ? String(st.prereg_doc) : DASH)]);
+  e.push([zh('d.status.reason'), esc((st && st.status_reason) ? String(st.status_reason) : zh('step.grid.noreason'))]);
+  e.push(['view', esc((st && st.view) ? String(st.view) : DASH)]);
+  if (st && st.cache && typeof st.cache === 'object') e.push(['cache', esc('hit=' + String(st.cache.hit) + ' ttl_ms=' + String(st.cache.ttl_ms) + ' compute_ms=' + String(st.cache.compute_ms))]);
+  return techTail('step-' + ((st && st.no !== undefined) ? st.no : 'x'), e, null, 'fold.more');
+}
+function stepDetailHtml(st) {
+  const no = num(st && st.no);
+  let h = kv(zh('d.status'), chip(st && st.status) + ((st && st.status_reason) ? ' <span class="meta">' + esc(zhf('d.status.reason', String(st.status_reason))) + '</span>' : ''));
+  h += sec(zh('d.artifacts')) + artsHtml(st);
+  h += sec(zh('d.criteria')) + critHtml(st);
+  h += sec(zh('d.missing')) + missingHtml(st);
+  h += kv(zh('d.gate'), gateHtml(st));
+  h += kv(zh('d.owner'), esc((st && st.owner) ? String(st.owner) : zh('d.owner.unknown')));
+  const sf = Array.isArray(st && st.signed_fields) ? st.signed_fields : [];
+  if (sf.length) h += kv(zh('d.gate'), esc(zhf('d.signed', sf.length)) + ' ' + sf.map(function (x) {
+    return '<span class="stt ' + (x && x.signed === true ? 'vok' : 'vbad') + '">' + esc((x && x.key) ? String(x.key) : DASH) + '</span>';
+  }).join(' '));
+  h += sec(zh('d.checks')) + checksHtml(st);
+  h += blockHtml(no, st && st.block);
+  h += techDetail(st);
+  return h;
+}
+/* ═══ 折进格内的原有块（6/7/11/12）═══
+   格内先给一行主视图（人一眼要看的），明细一律默认折叠：
+     6 选池漏斗 / 7 参数总表 / 11 裁决（主视图只显示「独立复现过没」）/ 12 成本曲线·持仓与收益 */
+function naline(txt) { return '<div class="na">' + esc(txt) + '</div>'; }
+function blockHtml(no, blk) {
+  const d = blockData(blk);
+  if (no === 6) return (d === null ? naline(zh('f.none')) : headFunnel(d)) + fold('funnel', zh('fold.funnel'), d === null ? '' : bodyFunnel(d));
+  if (no === 7) return (d === null ? naline(zh('p.none')) : headParams(d)) + fold('params-table', zh('fold.params'), d === null ? '' : bodyParams(d));
+  if (no === 11) return (d === null ? naline(zh('v.none')) : headVerdict(d)) + fold('verdict', zh('fold.verdict'), d === null ? '' : bodyVerdict(d));
+  if (no === 12) return (d === null ? naline(zh('c.none')) : headCost(d)) + fold('cost-breakdown', zh('fold.cost'), d === null ? '' : bodyCost(d));
+  return '';
+}
+function stageTable(f) {
   let mx = null;
-  st.forEach(function (s) { const n = num(s ? s.count : null); if (n !== null && (mx === null || n > mx)) mx = n; });
-  if (mx === null || mx <= 0) return fallbackBlock('blk-funnel', FALLBACK.funnel, zh('msg.counts.missing'), j);
-  S.sieveN = num(st[st.length - 1] ? st[st.length - 1].count : null);
-  const rows = [];
-  rows.push(row('as_of', d.as_of, { name_zh: zh('msg.funnel.asof'), type: 'str' }));
-  st.forEach(function (s, i) {
-    const n = num(s ? s.count : null);
-    const w = (n === null) ? 0 : Math.max(2, n / mx * 100);
-    const bar = '<span class="bar"><i style="width:' + w.toFixed(1) + '%;background:var(--blue)"></i></span>';
-    const nm = (s && s.name) ? String(s.name) : zh('msg.funnel.stage');
-    rows.push({ key: 'stage.' + i, name_zh: nm, unit: fieldUnit('selection.pool_count_max'),
-      value: (n === null ? cell(null, '', 'num', 'count') : bar + '<b>' + n.toLocaleString('en-US') + '</b>'), cls: '', attrs: 'data-stage="' + i + '"' });
+  ['all', 'l1', 'l2', 'main', 'watch'].forEach(function (k) { const n = num(f[k]); if (n !== null && (mx === null || n > mx)) mx = n; });
+  let h = '<table class="dt"><thead><tr><th>' + esc(zh('f.stage.all')) + '</th><th>' + esc(zh('msg.batch.count')) + '</th></tr></thead><tbody>';
+  [['all', 'f.stage.all'], ['l1', 'f.stage.l1'], ['l2', 'f.stage.l2'], ['main', 'f.stage.main'], ['watch', 'f.stage.watch']].forEach(function (p) {
+    const n = num(f[p[0]]);
+    const w = (n === null || mx === null || mx <= 0) ? 0 : Math.max(2, n / mx * 100);
+    h += '<tr data-stage="' + esc(p[0]) + '"><td>' + esc(zh(p[1])) + '</td><td>'
+      + (n === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>'
+        : '<span class="bar"><i style="width:' + w.toFixed(1) + '%;background:var(--blue)"></i></span>' + esc(fmt(n)))
+      + '</td></tr>';
   });
-  const ob = d.observation;
-  if (ob && typeof ob === 'object') {
-    const on = num(ob.count);
-    rows.push(row('observation', '', { name_zh: (ob.name ? String(ob.name) : zh('msg.watchlist')), unit: fieldUnit('selection.pool_count_max'),
-      html: (on === null ? cell(null, '', 'num', 'count') : on.toLocaleString('en-US')) + (ob.reason ? ' · ' + esc(ob.reason) : ''), type: 'num' }));
-  } else {
-    rows.push(row('observation', null, { name_zh: zh('msg.watchlist'), unit: fieldUnit('selection.pool_count_max'), type: 'num', reason: zh('msg.watchlist.miss') }));
+  return h + '</tbody></table>';
+}
+function headFunnel(d) {
+  const un = num(d.universe_n), pc = num(d.n_pass_c1_c3);
+  let h = kv(zh('f.universe'), (un === null ? '<span class="meta">' + esc(zh('f.universe.none')) + '</span>' : '<b>' + esc(fmt(un)) + '</b>'));
+  if (pc !== null) h += kv(zh('f.pass'), '<b>' + esc(fmt(pc)) + '</b>');
+  if (d.as_of) h += kv(zh('f.asof'), esc(bjTime(d.as_of)));
+  return h;
+}
+function bodyFunnel(d) {
+  let h = '';
+  if (d.universe_name) h += '<div class="meta">' + esc(String(d.universe_name)) + '</div>';
+  const f = (d.funnel && typeof d.funnel === 'object') ? d.funnel : null;
+  h += (f === null) ? '<div class="meta">' + esc(zh('f.none')) + '</div>' : stageTable(f);
+  const cr = (d.criteria && typeof d.criteria === 'object') ? d.criteria : null;
+  if (cr !== null) {
+    h += sec(zh('f.criteria'));
+    Object.keys(cr).forEach(function (k) { h += '<div class="li"><code>' + esc(k) + '</code> ' + esc(String(cr[k])) + '</div>'; });
   }
-  const tech = techRow('blk-funnel', api('blk-funnel'), code('blk-funnel'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
-    [zh('msg.keys'), '<code>stages[].name/count</code> <code>observation.count/reason</code>']
-  ]);
-  return blockView('blk-funnel', rows, tech, j);
+  const dr = (d.dropped && typeof d.dropped === 'object') ? d.dropped : null;
+  if (dr !== null) {
+    h += sec(zh('f.dropped'));
+    Object.keys(dr).forEach(function (k) { h += '<div class="li"><code>' + esc(k) + '</code> ' + esc(String(dr[k])) + '</div>'; });
+  }
+  if (d.funnel_source) h += kv(zh('f.source'), '<span class="meta">' + esc(String(d.funnel_source)) + '</span>');
+  return h;
 }
-/* ═══ blk-verdict · verdict record (honest degraded state) ═══ */
-const V_STRUCT = ['project_id', 'verdict_type', 'result', 'judge', 'decided_at'];
-function rVerdict(j) {
-  const list = (j && Array.isArray(j.data)) ? j.data : null;
-  if (list === null) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.data.notarray') + (j && j.reason ? ' · reason=' + esc(j.reason) : ''), j);
-  if (!list.length) return fallbackBlock('blk-verdict', FALLBACK.verdict, zh('msg.verdict.empty'), j);
-  const missf = V_STRUCT.filter(function (k) {
-    return list.every(function (v) { const x = v ? v[k] : null; return x === undefined || x === null || String(x) === ''; });
-  });
-  const vcode = (missf.length === V_STRUCT.length) ? 'NOT_WIRED' : (missf.length ? 'PARTIAL' : 'WIRED');
-  const codes = missf.map(function (k) { return '<code>' + esc(k) + '</code>'; }).join(' ');
-  const rows = [row('verdict.state', null, {
-    name_zh: zh('msg.verdict.status'), type: 'code',
-    html: '<span class="vthr prov-unv" data-flag="verdict_state" data-value="' + esc(vcode) + '">' + esc(vcode) + '</span>'
-      + ' · <b data-count="verdict.n">N=' + list.length + '</b>'
-      + '<div class="meta" data-flag="verdict_missing" data-value="' + esc(missf.join(',')) + '">' + codes + ' · ' + esc(zh('msg.verdict.caliber')) + '</div>',
-    attrs: 'data-flag="verdict_state" data-value="' + esc(vcode) + '" data-count="' + list.length + '"'
-  })];
-  const grp = '<div class="grp" data-group-key="project_id" data-group-count="0">' + esc(zh('msg.verdict.group')) + '</div>'
-    + '<div class="na" data-group-empty="project_id">' + esc(zh('msg.verdict.group.empty')) + '</div>';
-  const tech = techRow('blk-verdict', api('blk-verdict'), code('blk-verdict'), j && j.generated_at ? bjTime(j.generated_at) : null, null, [
-    ['n_docs', esc(String(list.length))],
-    [zh('msg.keys'), '<code>data[].verdict_id/date/title/judge/verdict_doc_sha256/doc_path/doc_id</code>']
-  ]);
-  list.forEach(function (v) {
-    const id = (v && v.verdict_id) ? String(v.verdict_id) : ((v && v.doc_id) ? String(v.doc_id) : DASH);
-    const sha = (v && v.verdict_doc_sha256) ? String(v.verdict_doc_sha256) : null;
-    tech.push([id, ((v && v.date) ? esc(String(v.date)) : DASH) + ' · ' + esc(v && v.title ? String(v.title) : DASH)
-      + (sha ? ' · <code>' + esc(sha) + '</code>' : '') + ' · ' + esc(v && v.doc_path ? String(v.doc_path) : DASH)]);
-  });
-  return blockView('blk-verdict', rows, tech, j, grp, zh('msg.verdict.detail'));
+function headParams(d) {
+  const rows = Array.isArray(d.rows) ? d.rows : null;
+  const md = Array.isArray(d.md_rows) ? d.md_rows : null;
+  let h = kv(zh('p.total'), (rows === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>' : '<b>' + esc(zhf('p.rows', fmt(rows.length))) + '</b>')
+    + ' · ' + esc(zhf('p.signed', fmt(d.signed_true), fmt(d.signed_false), fmt(d.signed_null))));
+  h += kv('', esc(zhf('p.mdrows', md === null ? zh('step.grid.noreason') : fmt(md.length)))
+    + ' · ' + esc(zhf('p.claimed', num(d.claimed_rows_in_requirement) === null ? zh('step.grid.noreason') : fmt(d.claimed_rows_in_requirement))));
+  if (d.claimed_rows_note) h += '<div class="meta">' + esc(String(d.claimed_rows_note)) + '</div>';
+  return h;
 }
-/* ═══ strategy panel head: main view = value only, mechanics folded ═══ */
+function bodyParams(d) {
+  const rows = Array.isArray(d.rows) ? d.rows : null;
+  const md = Array.isArray(d.md_rows) ? d.md_rows : null;
+  let h = '';
+  if (rows !== null) {
+    let b = '';
+    rows.forEach(function (x) {
+      const sg = (x && x.signed === true) ? '<span class="vok">' + esc(zh('p.signed.true')) + '</span>'
+        : ((x && x.signed === false) ? '<span class="vbad">' + esc(zh('p.signed.false')) + '</span>'
+          : '<span class="vthr">' + esc(zh('p.signed.none')) + '</span>');
+      const v = (x && x.value !== undefined && x.value !== null) ? String(x.value) : plusReason(x);
+      b += '<tr data-param="' + esc((x && x.key) ? String(x.key) : DASH) + '"><td><code>' + esc((x && x.key) ? String(x.key) : DASH) + '</code></td>'
+        + '<td>' + esc(v) + '</td><td>' + esc((x && x.unit) ? String(x.unit) : '') + '</td><td>' + sg + '</td>'
+        + '<td><span class="meta">' + esc((x && x.source) ? String(x.source) : zh('step.grid.noreason')) + '</span></td></tr>';
+    });
+    h += '<details class="fold"><summary>' + esc(zhf('p.rows.fold', fmt(rows.length))) + '</summary>'
+      + '<table class="dt"><thead><tr><th>' + esc(fieldName('rule_id')) + '</th><th>' + esc(fieldName('value')) + '</th><th>' + esc(fieldName('unit')) + '</th><th>' + esc(fieldName('signed')) + '</th><th>' + esc(fieldName('params_ref')) + '</th></tr></thead><tbody>' + b + '</tbody></table></details>';
+  }
+  if (md !== null) {
+    let b = '';
+    md.forEach(function (x) {
+      b += '<tr data-param="' + esc((x && x.key) ? String(x.key) : DASH) + '"><td><code>' + esc((x && x.key) ? String(x.key) : DASH) + '</code></td>'
+        + '<td>' + esc((x && x.meaning) ? String(x.meaning) : zh('step.grid.noreason')) + '</td>'
+        + '<td>' + esc((x && x.default !== undefined && x.default !== null) ? String(x.default) : zh('step.grid.noreason')) + '</td>'
+        + '<td>' + esc((x && x.range) ? String(x.range) : zh('step.grid.noreason')) + '</td>'
+        + '<td>' + esc((x && x.signer) ? String(x.signer) : zh('step.grid.noreason')) + '</td>'
+        + '<td>' + esc((x && x.consumer) ? String(x.consumer) : zh('step.grid.noreason')) + '</td></tr>';
+    });
+    h += '<details class="fold"><summary>' + esc(zhf('p.md.fold', fmt(md.length))) + '</summary>'
+      + '<table class="dt"><thead><tr><th>' + esc(fieldName('rule_id')) + '</th><th>' + esc(zh('p.md.meaning')) + '</th><th>default</th><th>range</th><th>' + esc(fieldName('signed')) + '</th><th>' + esc(zh('msg.ref.path')) + '</th></tr></thead><tbody>' + b + '</tbody></table></details>';
+  }
+  return h;
+}
+function plusReason(x) {
+  const r = (x && x.reason) ? String(x.reason) : zh('step.grid.noreason');
+  return zhf('d.missing.nodata', r);
+}
+function headVerdict(d) {
+  const total = num(d.total), rep = num(d.independently_reproduced), jf = num(d.judge_filled);
+  let h = kv(zh('v.main'), '<b>' + esc(zhf('v.repro', rep === null ? zh('step.grid.noreason') : fmt(rep), total === null ? zh('step.grid.noreason') : fmt(total))) + '</b>');
+  h += kv('', esc(zhf('v.judge', jf === null ? zh('step.grid.noreason') : fmt(jf), total === null ? zh('step.grid.noreason') : fmt(total)))
+    + (d.judge_filled_reason ? ' <span class="meta">reason=' + esc(String(d.judge_filled_reason)) + '</span>' : ''));
+  if (d.note) h += '<div class="meta">' + esc(String(d.note)) + '</div>';
+  return h;
+}
+function bodyVerdict(d) {
+  const total = num(d.total), di = num(d.doc_id_filled);
+  let h = kv('', esc(zhf('v.docid', di === null ? zh('step.grid.noreason') : fmt(di), total === null ? zh('step.grid.noreason') : fmt(total))));
+  const rd = Array.isArray(d.rows_detail) ? d.rows_detail : null;
+  if (rd !== null && rd.length) {
+    let b = '';
+    rd.forEach(function (x) {
+      const j = (x && x.judge !== undefined && x.judge !== null && String(x.judge) !== '') ? esc(String(x.judge)) : '<span class="meta">' + esc(zh('v.judge.miss')) + '</span>';
+      const sh = sha8(x && x.verdict_doc_sha256);
+      b += '<tr data-verdict="' + esc((x && x.verdict_id) ? String(x.verdict_id) : DASH) + '"><td><code>' + esc((x && x.verdict_id) ? String(x.verdict_id) : DASH) + '</code></td>'
+        + '<td>' + esc((x && x.date) ? String(x.date) : zh('step.grid.noreason')) + '</td>'
+        + '<td>' + esc((x && x.title) ? String(x.title) : DASH) + '</td><td>' + j + '</td>'
+        + '<td>' + (sh === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>' : '<code>' + esc(sh) + '</code>') + '</td>'
+        + '<td><span class="meta">' + esc((x && x.doc_path) ? String(x.doc_path) : DASH) + '</span></td></tr>';
+    });
+    h += '<details class="fold"><summary>' + esc(zhf('v.rows.fold', fmt(rd.length))) + '</summary>'
+      + '<table class="dt"><thead><tr><th>' + esc(fieldName('rule_id')) + '</th><th>date</th><th>title</th><th>' + esc(zh('msg.verdict.judge')) + '</th><th>' + esc(zh('msg.ref.sha')) + '</th><th>' + esc(zh('msg.ref.path')) + '</th></tr></thead><tbody>' + b + '</tbody></table></details>';
+  }
+  return h;
+}
+function curveTable(d) {
+  const cc = Array.isArray(d.cost_curve) ? d.cost_curve : null;
+  if (cc === null || !cc.length) return '<div class="na">' + esc(zhf('c.curve.none', (d.cost_curve_reason) ? String(d.cost_curve_reason) : zh('step.grid.noreason'))) + '</div>';
+  const col = function (v, dp) { const s = fmt(v, dp); return s === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>' : esc(s); };
+  let b = '';
+  cc.forEach(function (x) {
+    b += '<tr data-pool="' + esc((x && x.pool) ? String(x.pool) : DASH) + '"><td><code>' + esc((x && x.pool) ? String(x.pool) : DASH) + '</code></td>'
+      + '<td>' + col(x && x.fee_usd, 2) + '</td><td>' + col(x && x.boundary_usd, 2) + '</td><td>' + col(x && x.ticket_usd, 2) + '</td>'
+      + '<td>' + col(x && x.gas_usd, 2) + '</td><td>' + col(x && x.net_usd, 2) + '</td><td>' + col(x && x.net_on_principal, 4) + '</td></tr>';
+  });
+  return '<table class="dt"><thead><tr><th>' + esc(zh('c.pool')) + '</th><th>' + esc(zh('c.fee')) + '</th><th>' + esc(zh('c.boundary')) + '</th><th>' + esc(zh('c.ticket')) + '</th><th>' + esc(zh('c.gas')) + '</th><th>' + esc(zh('c.net')) + '</th><th>' + esc(zh('c.net.principal')) + '</th></tr></thead><tbody>' + b + '</tbody></table>';
+}
+function headCost(d) {
+  const cc = Array.isArray(d.cost_curve) ? d.cost_curve : null;
+  const pl = num(d.positions_ledger_lines);
+  let h = kv(zh('c.curve'), cc === null ? '<span class="meta">' + esc(zhf('c.curve.none', (d.cost_curve_reason) ? String(d.cost_curve_reason) : zh('step.grid.noreason'))) + '</span>'
+    : '<b>' + esc(zhf('p.rows', fmt(cc.length))) + '</b>');
+  h += kv(zh('c.positions'), (pl === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>'
+    : esc(zhf('c.positions.zero', fmt(pl), (d.positions_reason) ? String(d.positions_reason) : zh('step.grid.noreason')))));
+  if (d.equity_curve === true) h += '<div>' + esc(zh('c.equity.yes')) + '</div>';
+  else h += '<div class="meta">' + esc(zhf('c.equity.no', (d && d.equity_curve_reason) ? String(d.equity_curve_reason) : zh('step.grid.noreason'))) + '</div>';
+  return h;
+}
+function bodyCost(d) {
+  let h = curveTable(d);
+  if (Array.isArray(d.cost_items) && d.cost_items.length) h += '<div class="meta">' + d.cost_items.map(function (k) { return '<code>' + esc(String(k)) + '</code>'; }).join(' ') + '</div>';
+  const cd = S.card && S.card.data;
+  h += sec(zh('c.card.src'));
+  h += cd ? costHtml(cd) : '<div class="meta">' + esc(zh('c.card.src')) + '</div>';
+  return h;
+}
+/* ═══ 策略清单（顶部，来自 /api/strategy/list） ═══ */
+function cardListLine(row) {
+  const dn = (row && row.display_name !== undefined && row.display_name !== null && String(row.display_name) !== '') ? String(row.display_name)
+    : ((row && row.strategy_id) ? String(row.strategy_id) : DASH);
+  const pc = num(row && row.pools_count);
+  const pools = (pc === null) ? zhf('strat.pools.unset', (row && row.status_reason) ? String(row.status_reason) : zh('step.grid.noreason')) : fmt(pc);
+  const pr = sha8(row && row.prereg_sha256);
+  const prereg = (pr === null) ? zhf('strat.prereg.unset', (row && row.prereg_reason) ? String(row.prereg_reason) : zh('step.grid.noreason'))
+    : '<code>' + esc(pr) + '</code>' + ((row && row.prereg_doc) ? ' ' + esc(String(row.prereg_doc)) : '');
+  let card;
+  if (row && row.has_card === true) card = zh('strat.card.yes') + ((row.card_strategy_id) ? ' → ' + esc(String(row.card_strategy_id)) : '');
+  else if (row && row.has_card === false) card = zhf('strat.card.no', (row.has_card_reason) ? String(row.has_card_reason) : zh('step.grid.noreason'));
+  else card = zh('strat.card.loading');
+  const st = (row && row.status !== undefined && row.status !== null && String(row.status) !== '') ? String(row.status)
+    : zhf('strat.status.unset', (row && row.status_reason) ? String(row.status_reason) : zh('step.grid.noreason'));
+  return zhf('strat.row', esc(dn), pools, prereg, card) + ' <span class="meta">status=' + esc(st) + '</span>';
+}
+/* ═══ strategy card — 顶部折叠，点开才拉 ═══ */
 function rCardHead(d, root) {
-  const ga = (d && d.generated_at) ? d.generated_at : ((root && root.generated_at) ? root.generated_at : null);
   const fp = fpLine(d);
   const name = d ? (d.display_name !== undefined && d.display_name !== null ? String(d.display_name) : (d.name !== undefined && d.name !== null ? String(d.name) : (d.strategy_id !== undefined && d.strategy_id !== null ? String(d.strategy_id) : DASH))) : DASH;
   const fl = (d && typeof d.fingerprint_match === 'boolean') ? d.fingerprint_match : null;
@@ -141,8 +380,6 @@ function fieldsHtml(d) {
   return html;
 }
 function fieldsTech(d) {
-  const map = {};
-  (Array.isArray(d.fields) ? d.fields : []).forEach(function (f) { if (f && f.key) map[f.key] = f; });
   const out = [[zh('msg.keys'), '<code>' + FIELDS.map(function (f) { return f.k; }).join('</code> <code>') + '</code>']];
   const pv = (d && d.provenance && typeof d.provenance === 'object') ? d.provenance : {};
   ['strategy_id', 'name', 'status', 'param_table_version'].forEach(function (k) {
@@ -153,22 +390,10 @@ function fieldsTech(d) {
   out.push([zh('msg.card.fp'), '<code>' + esc(d && d.card_fingerprint_sha256 ? String(d.card_fingerprint_sha256) : DASH) + '</code>']);
   out.push([zh('msg.ref.path'), esc(d && d.prereg_doc ? String(d.prereg_doc) : DASH)]);
   out.push([zh('msg.param.version'), esc(d && d.param_table_version ? String(d.param_table_version) : DASH)]);
-  const frz = FIELDS.map(function (f) {
-    const o = map[f.k];
-    if (!o) return null;
-    return '<code>' + f.k + '</code> '
-      + (o.source ? 'src=' + esc(String(o.source)) : 'src=—')
-      + ' readonly=' + esc(String(o.readonly))
-      + ' frozen=' + esc(String(o.frozen))
-      + (o.frozen_by ? ' frozen_by=' + esc(String(o.frozen_by)) : '')
-      + (o.frozen_at ? ' frozen_at=' + esc(String(o.frozen_at)) : '')
-      + (o.thresholds || o.invariant || o.threshold ? ' thresholds=' + esc(safeJson(o.thresholds || o.invariant || o.threshold, 300)) : ' thresholds=none');
-  }).filter(Boolean).join('<br>');
-  out.push([zh('msg.keys') + ' · ' + 'field-meta', frz]);
   out.push([zh('msg.checked.at'), bjTime(d && d.generated_at ? d.generated_at : new Date())]);
   return out;
 }
-/* ═══ cost four items ═══ */
+/* ═══ cost four items (folded into step 12) ═══ */
 function costHtml(d) {
   const cb = (d && Array.isArray(d.cost_breakdown)) ? d.cost_breakdown : null;
   const map = {};
@@ -202,31 +427,7 @@ function costHtml(d) {
   }
   return html;
 }
-/* ═══ FR-5-03 supplement row ═══ */
-function supplementHtml(d) {
-  const arr = (d && Array.isArray(d.supplement)) ? d.supplement.filter(function (x) { return x && x.key === SUP_KEY; }) : [];
-  const it = arr.length ? arr[0] : null;
-  const v = it ? num(it.value) : null;
-  const rows = [];
-  rows.push([zh('msg.api.path'), '<code>' + esc(SUP_SRC) + '</code> · <code>' + esc(SUP_SRC_MORE) + '</code>',
-    zh('msg.suppl.src.note', '') , '']);
-  let body;
-  if (it === null) body = '<tr data-field="' + esc(SUP_KEY) + '" data-fallback="' + esc(zh('msg.suppl.miss')) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + esc(zh('msg.suppl.miss')) + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
-  else {
-    const shown = (v === null) ? cell(null, '', 'num', (it.reason) ? String(it.reason) : zh('prov.unverified') + zh('msg.unverified.na')) : String(v);
-    body = '<tr data-field="' + esc(SUP_KEY) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + shown
-      + (it.provisional === true ? '<div class="meta">' + esc(zh('msg.suppl.provisional')) + '</div>' : '') + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
-  }
-  const n = num(S.sieveN);
-  let judge;
-  if (v === null || n === null) judge = zh('msg.suppl.undecided');
-  else if (n < v) judge = zhf('msg.suppl.below', n, v);
-  else judge = zhf('msg.suppl.above', n, v);
-  return '<div class="grp">' + esc(zh('msg.suppl.extra')) + '</div>'
-    + '<table class="dt"><thead><tr><th>' + esc(SCHEMA.cols.name) + '</th><th>' + esc(SCHEMA.cols.value) + '</th><th>' + esc(SCHEMA.cols.unit) + '</th></tr></thead><tbody>'
-    + body + '</tbody></table><div class="meta">' + esc(judge) + '</div>';
-}
-/* ═══ 8 red-line rows: headers + enum labels from schema, values from data only ═══ */
+/* ═══ red lines (8 rows) — folded into the strategy card ═══ */
 function rRules(d) {
   const map = {};
   (d && Array.isArray(d.fields) ? d.fields : []).forEach(function (f) { if (f && f.key) map[String(f.key)] = f; });
@@ -253,29 +454,38 @@ function rulesTech(d) {
   return [
     [zh('msg.keys'), '<code>rule_id</code> <code>subject_id</code> <code>operator</code> <code>value</code> <code>unit</code> <code>signed</code> <code>status</code> <code>reason_code</code> <code>ref_sha256</code>'],
     [zh('msg.ref.sha'), '<code>' + esc(d && d.prereg_sha256 ? String(d.prereg_sha256) : DASH) + '</code>'],
-    [zh('msg.ref.path'), esc(d && d.prereg_doc ? String(d.prereg_doc) : DASH)],
-    [zh('msg.api.code'), esc('C-02')],
-    [zh('msg.evaluated.at'), DASH]
+    [zh('msg.ref.path'), esc(d && d.prereg_doc ? String(d.prereg_doc) : DASH)]
   ];
 }
-/* ═══ fallbacks ═══ */
-function fallbackBlock(blockId, title, why, raw) {
-  const tech = techRow(blockId, api(blockId), code(blockId), null, null, [[zh('msg.keys'), esc(why)]]);
-  return '<div class="na" data-fallback="' + esc(zh('fb.fallback.generic')) + '">' + esc(title) + ' · ' + esc(why) + '</div>' + techTail(blockId, tech, raw);
+/* ═══ supplement row (card) ═══ */
+function supplementHtml(d) {
+  const arr = (d && Array.isArray(d.supplement)) ? d.supplement.filter(function (x) { return x && x.key === SUP_KEY; }) : [];
+  const it = arr.length ? arr[0] : null;
+  const v = it ? num(it.value) : null;
+  let body;
+  if (it === null) body = '<tr data-field="' + esc(SUP_KEY) + '" data-fallback="' + esc(zh('msg.suppl.miss')) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + esc(zh('msg.suppl.miss')) + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
+  else {
+    const shown = (v === null) ? cell(null, '', 'num', (it.reason) ? String(it.reason) : zh('prov.unverified') + zh('msg.unverified.na')) : String(v);
+    body = '<tr data-field="' + esc(SUP_KEY) + '"><td class="nm">' + esc(fieldName(SUP_KEY)) + '</td><td class="vl">' + shown
+      + (it.provisional === true ? '<div class="meta">' + esc(zh('msg.suppl.provisional')) + '</div>' : '') + '</td><td class="un">' + esc(fieldUnit(SUP_KEY)) + '</td></tr>';
+  }
+  const n = num(S.sieveN);
+  let judge;
+  if (v === null || n === null) judge = zh('msg.suppl.undecided');
+  else if (n < v) judge = zhf('msg.suppl.below', n, v);
+  else judge = zhf('msg.suppl.above', n, v);
+  return '<div class="grp">' + esc(zh('msg.suppl.extra')) + '</div>'
+    + '<table class="dt"><thead><tr><th>' + esc(SCHEMA.cols.name) + '</th><th>' + esc(SCHEMA.cols.value) + '</th><th>' + esc(SCHEMA.cols.unit) + '</th></tr></thead><tbody>'
+    + body + '</tbody></table><div class="meta">' + esc(judge) + '</div>';
 }
 function skeletonHtml() {
   const rows = FIELDS.map(function (f) {
     return row(f.k, null, { name_zh: f.zh, unit: f.u, type: f.type, reason: zh('fb.skeleton'), attrs: 'data-fallback="' + esc(zh('fb.param')) + '"' });
   });
-  return '<div class="grp">' + esc(zh('fb.skeleton')) + '</div>' + tableHtml(rows)
-    + '<div class="meta">' + esc(zh('msg.skeleton.note')) + '</div>';
-}
-function fmtVal(f, unit) {
-  const u = (f && f.unit) ? String(f.unit) : ((unit === undefined) ? '' : unit);
-  const v = (f === null || f === undefined) ? null : f.value;
-  if (v === null || v === undefined) return miss((f && f.reason) ? esc(String(f.reason)) : zh('reason.none'));
-  return valOf(v, u, (f && f.type) ? f.type : 'num') + (u === 'USD' ? ' ' + u : '');
+  return '<div class="grp">' + esc(zh('fb.skeleton')) + '</div>' + tableHtml(rows);
 }
 export {
-  rBatch, rFunnel, rVerdict, rCardHead, costHtml, supplementHtml, fmtVal, fieldsHtml, fieldsTech,
-  skeletonHtml, rRules, rulesTech, fallbackBlock, rawFold };
+  STATUS_KEY, statusRaw, statusLabel, chip, sha8, fmt, fold, blockData,
+  toplineHtml, stepsHtml, stepsEmptyHtml, stepDetailHtml, blockHtml,
+  cardListLine, rCardHead, fieldsHtml, fieldsTech, costHtml, supplementHtml, skeletonHtml,
+  rRules, rulesTech, FALLBACK };

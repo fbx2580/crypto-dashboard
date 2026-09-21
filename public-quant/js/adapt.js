@@ -1,6 +1,6 @@
 /* ── adapt.js · L2 contract adapter (zero deps) ─────────────────────────
    api payload -> normalized facts: null discipline (never 0), provenance class,
-   fingerprint recompute/compare (C-02), field-level threshold check, failure text
+   fingerprint recompute/compare, field-level threshold check, failure text
    (not-wired | reason passthrough). No chinese literal: all display text comes
    from schema.js by key.
    ─────────────────────────────────────────────────────────────────────── */
@@ -153,7 +153,7 @@ function sha256(msg) {
   }
   return H.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
 }
-/* ── fingerprint alignment: local recompute == contract C-02 frozen algorithm
+/* ── fingerprint alignment: local recompute == frozen card fingerprint algorithm
       key list = this page's 15 fields; key=value; ASCII key order; '\n'; UTF-8; sha256 hex.
       compare target = api card_fingerprint_sha256 (same list, same algorithm). ── */
 function rLocalFp(d) {
@@ -228,7 +228,7 @@ function signedBadge(o) {
   if (o.signed === false) return '<span class="unsig" data-flag="unsigned">&lt;UNSIGNED&gt; ' + esc(zh('msg.signed.no')) + '</span>';
   return '';
 }
-/* ── cost four items (contract C-02 / design delta-1): null => 4 rows — + watermark,
+/* ── cost four items (card contract / design delta-1): missing => 4 rows — + watermark,
       never omitted, never 0 ── */
 const COST = ['cost.fees_usd', 'cost.boundary_pnl_usd', 'cost.entry_fee_usd', 'cost.gas_usd'].map(function (k) {
   const f = SCHEMA.fields[k] || {};
