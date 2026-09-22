@@ -157,6 +157,20 @@ function setAsisEntry(open) {
   b.textContent = open ? zh('asis.btn.hide') : zh('asis.btn');
   b.setAttribute('aria-expanded', open ? 'true' : 'false');
   b.setAttribute('data-open', open ? 'true' : 'false');
+  setView(open ? 'asis' : 'steps');   /* 入口＝视图切换：展开进「策略原貌」视图，收起回「14 步进度」 */
+}
+/* ── 顶部并列视图（14 步进度 / 策略原貌）──────────────────────────────
+   只切 DOM 显隐与选中态，**不发任何请求**：策略原貌仍只在点入口时拉一次。 ── */
+function setView(v) {
+  const on = (v === 'asis') ? 'asis' : 'steps';
+  S.view = on;
+  const vs = document.getElementById('view-steps'), va = document.getElementById('view-asis');
+  if (vs) vs.hidden = (on === 'asis');
+  if (va) va.hidden = (on !== 'asis');
+  const bs = document.getElementById('viewbtn-steps'), ba = document.getElementById('asisbtn');
+  if (bs) { bs.className = 'tb' + (on === 'steps' ? ' on' : ''); bs.setAttribute('aria-selected', on === 'steps' ? 'true' : 'false'); }
+  if (ba) { ba.className = 'tb' + (on === 'asis' ? ' on' : ''); ba.setAttribute('aria-selected', on === 'asis' ? 'true' : 'false'); }
+  return on;
 }
 function closeAsis() {
   const p = asisPanel(); if (p) { p.hidden = true; p.innerHTML = ''; }
@@ -196,9 +210,13 @@ function fillStatic() {
   const st = document.getElementById('sec-steps'); if (st) st.textContent = zh('sect.steps');
   const sp = document.getElementById('h-strategy-panel'); if (sp) sp.textContent = SCHEMA.blocks['strategy-panel'].name_zh;
   const cf = document.getElementById('cardfoldsum'); if (cf) cf.textContent = zh('fold.card');
+  const vt = document.getElementById('viewtabs'); if (vt) vt.setAttribute('aria-label', zh('view.switch.aria'));
+  const v1 = document.getElementById('viewbtn-steps'); if (v1) v1.textContent = zh('view.steps');
+  const vh = document.getElementById('viewhint'); if (vh) vh.textContent = zh('view.hint');
+  const sa = document.getElementById('sec-asis'); if (sa) sa.textContent = zh('asis.label');
   setAsisEntry(false);
   document.title = zh('page.title');
 }
 export { render, enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
   cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic,
-  setAsisEntry, closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid };
+  setAsisEntry, setView, closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid };

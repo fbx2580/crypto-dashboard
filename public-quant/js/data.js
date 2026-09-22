@@ -9,7 +9,7 @@
    ─────────────────────────────────────────────────────────────────────────── */
 import { TMO, num, failText, bjTime, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
-  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic,
+  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic, setView,
   closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid } from './components.js';
 import { stepDetailHtml } from './render.js';
 import { S } from './state.js';
@@ -244,6 +244,16 @@ async function toggleAsis() {
     if (no === null) return;
     toggleStep(no, false);
   });
+  /* 顶部「14 步进度」视图（与「策略原貌」并列）：只切视图，不发请求 */
+  const vb = document.getElementById('viewbtn-steps');
+  if (vb) {
+    const toSteps = function () { if (S.asisOpen) { S.asisOpen = false; closeAsis(); } setView('steps'); };
+    vb.addEventListener('click', toSteps);
+    vb.addEventListener('keydown', function (ev) {
+      const k = ev && ev.key ? String(ev.key) : '';
+      if (k === 'Enter' || k === ' ') { ev.preventDefault(); toSteps(); }
+    });
+  }
   const ab = document.getElementById('asisbtn');
   if (ab) {
     ab.addEventListener('click', function () { toggleAsis(); });

@@ -98,6 +98,7 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 .st-unk{border-color:var(--rd);color:var(--rd)}
 .st-na{border-style:dashed;color:#bdbdbd}
 .unkrow{display:none}
+#viewtabs{margin:8px 0 2px}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 @media(min-width:481px) and (max-width:1024px){.steps{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -112,6 +113,13 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 </div>
 <div class="banner" id="gbanner"></div>
 
+<div class="tabs" id="viewtabs" role="tablist">
+  <span class="tb on" id="viewbtn-steps" role="tab" tabindex="0" aria-selected="true"></span>
+  <span class="tb" id="asisbtn" role="tab" tabindex="0" aria-expanded="false" aria-selected="false"></span>
+  <span class="nv" id="viewhint"></span>
+</div>
+
+<div id="view-steps">
 <div class="topline" id="topline"></div>
 
 <div class="sect" id="sec-stratlist"></div>
@@ -119,8 +127,6 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 <div class="card" id="strategy-panel">
   <h3><span id="h-strategy-panel"></span></h3>
   <div id="cardhead" class="meta"></div>
-  <div class="asisbar"><span class="btn" id="asisbtn" role="button" tabindex="0" aria-expanded="false"></span></div>
-  <div id="asispanel" hidden></div>
   <details class="fold" id="cardfold"><summary id="cardfoldsum"></summary>
     <div id="stratbody"></div>
     <div id="blk-rules"><div id="rulesbody"></div></div>
@@ -129,6 +135,12 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 
 <div class="sect" id="sec-steps"></div>
 <div class="steps" id="steps"></div>
+</div>
+
+<div id="view-asis" hidden>
+<div class="sect" id="sec-asis"></div>
+<div id="asispanel" hidden></div>
+</div>
 
 <div class="meta" id="foot" style="text-align:center;margin:10px 0 20px"></div>
 </div>
