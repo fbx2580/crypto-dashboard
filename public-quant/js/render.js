@@ -484,8 +484,112 @@ function skeletonHtml() {
   });
   return '<div class="grp">' + esc(zh('fb.skeleton')) + '</div>' + tableHtml(rows);
 }
+/* ═══ 策略原貌（as-is 规则清单）· 逐字渲染接口，零硬编码 ═══
+   数据来源：GET /api/strategy/as-is?strategy_id=<sid>（点开入口才拉）。
+   本段不写任何规则文本/规则值/阈值数字/模块标题：模块 title_zh、规则 text_zh、
+   value/unit、source、source_ref、action_owner、note、unknown_items 全部取自入参 d。
+   §C 唯一例外 = 来源标签配色键（SCHEMA.asis_source_class）。 ═══ */
+const SRC_CLS = SCHEMA.asis_source_class;
+function srcEnum() { return Object.keys(SRC_CLS); }
+/* 配色键 -> class；枚举外的来源值一律走中性虚线样式（不猜、不翻译） */
+function srcCls(v) { const k = (v === undefined || v === null) ? '' : String(v); return SRC_CLS[k] || 'st-na'; }
+function asisStatusLabel(st) {
+  if (st === 'ok') return zh('asis.status.ok');
+  if (st === 'partial') return zh('asis.status.partial');
+  if (st === 'unknown') return zh('asis.status.unknown');
+  return zhf('asis.status.raw', st);
+}
+function txt(v) { return (v === undefined || v === null) ? '' : String(v); }
+function cellOrDash(v) { const t = txt(v); return t === '' ? DASH : t; }
+function asisItemHtml(it) {
+  const o = (it && typeof it === 'object') ? it : {};
+  const id = txt(o.id);
+  const src = txt(o.source);
+  const ref = txt(o.source_ref);
+  const unit = txt(o.unit);
+  const val = (o.value === undefined || o.value === null || o.value === '') ? null : o.value;
+  const valHtml = (val === null)
+    ? '<span class="meta">' + esc(zh('asis.value.none')) + '</span>'
+    : esc(String(val)) + (unit === '' ? '' : ' <span class="meta">' + esc(unit) + '</span>');
+  const srcHtml = (src === '' ? esc(DASH)
+    : '<span class="srctag ' + srcCls(src) + '" data-source="' + esc(src) + '">' + esc(src) + '</span>')
+    + (ref === '' ? '' : '<div class="meta" data-source-ref="' + esc(ref) + '">' + esc(zhf('asis.row.ref', ref)) + '</div>');
+  const extra = [];
+  if (id !== '') extra.push(zhf('asis.row.id', id));
+  if (txt(o.basis_zh) !== '') extra.push(zhf('asis.row.basis', txt(o.basis_zh)));
+  if (txt(o.decided_by) !== '') extra.push(zhf('asis.row.decided', txt(o.decided_by)));
+  return '<tr data-item-id="' + esc(id) + '" data-source="' + esc(src) + '" data-owner="' + esc(txt(o.action_owner)) + '">'
+    + '<td>' + esc(cellOrDash(o.text_zh)) + (extra.length ? '<div class="hint">' + esc(extra.join(' · ')) + '</div>' : '') + '</td>'
+    + '<td>' + valHtml + '</td>'
+    + '<td>' + srcHtml + '</td>'
+    + '<td>' + esc(cellOrDash(o.action_owner)) + '</td></tr>';
+}
+function asisModuleHtml(key, m) {
+  const mod = (m && typeof m === 'object') ? m : {};
+  const items = Array.isArray(mod.items) ? mod.items : [];
+  const st = statusRaw(mod.status);
+  const title = (txt(mod.title_zh) === '') ? String(key) : txt(mod.title_zh);
+  let h = '<div class="mod" data-module="' + esc(String(key)) + '" data-status="' + esc(st) + '">'
+    + '<div class="modhd">' + esc(title) + ' <span class="chip" data-status="' + esc(st) + '">' + esc(asisStatusLabel(st)) + '</span>'
+    + ' <span class="meta">' + esc(zhf('asis.mod.items', items.length)) + '</span></div>';
+  if (txt(mod.note) !== '') h += '<div class="hint" data-module-note="1">' + esc(zhf('asis.note', txt(mod.note))) + '</div>';
+  if (!items.length) return h + '<div class="na">' + esc(zh('asis.mod.noitems')) + '</div></div>';
+  return h + '<table class="dt"><thead><tr><th>' + esc(zh('asis.col.rule')) + '</th><th>' + esc(zh('col.value'))
+    + '</th><th>' + esc(zh('asis.col.source')) + '</th><th>' + esc(zh('asis.col.owner')) + '</th></tr></thead><tbody>'
+    + items.map(asisItemHtml).join('') + '</tbody></table></div>';
+}
+/* 未知项专区：unknown_items[] 逐条给 module / id / reason / basis */
+function asisUnknownHtml(d, mods) {
+  const un = Array.isArray(d.unknown_items) ? d.unknown_items : [];
+  let h = sec(zhf('asis.sect.unknown', un.length));
+  if (!un.length) return h + naline(zh('asis.mod.noitems'));
+  const rows = un.map(function (x) {
+    const o = (x && typeof x === 'object') ? x : {};
+    const k = txt(o.module);
+    const mm = (mods && mods[k] && txt(mods[k].title_zh) !== '') ? txt(mods[k].title_zh) : k;
+    return '<tr data-unknown-module="' + esc(k) + '" data-unknown-id="' + esc(txt(o.id)) + '">'
+      + '<td>' + esc(cellOrDash(mm)) + '</td><td>' + esc(cellOrDash(o.id)) + '</td>'
+      + '<td>' + esc(cellOrDash(o.reason)) + '</td><td>' + esc(cellOrDash(o.basis)) + '</td></tr>';
+  }).join('');
+  return h + '<table class="dt"><thead><tr><th>' + esc(zh('asis.col.module')) + '</th><th>' + esc(zh('asis.unk.id'))
+    + '</th><th>' + esc(zh('asis.unk.why')) + '</th><th>' + esc(zh('asis.unk.basis')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+/* 只读提取源（sources_index）：文件 / sha256 / 行段 / 用途，全来自接口 */
+function asisSourcesHtml(d) {
+  const sx = Array.isArray(d.sources_index) ? d.sources_index : [];
+  if (!sx.length) return '';
+  const rows = sx.map(function (x) {
+    const o = (x && typeof x === 'object') ? x : {};
+    const ln = Array.isArray(o.lines_used) ? o.lines_used.map(function (r) {
+      return Array.isArray(r) ? r.map(function (n) { return txt(n); }).join('-') : txt(r);
+    }).join(', ') : '';
+    return '<tr><td>' + esc(cellOrDash(o.file)) + '</td><td><code>' + esc(cellOrDash(o.sha256))
+      + '</code></td><td>' + esc(cellOrDash(o.role)) + '</td><td>' + esc(ln) + '</td></tr>';
+  }).join('');
+  return '<details class="tech" data-block="asis-sources"><summary>' + esc(zhf('asis.sect.src', sx.length)) + '</summary>'
+    + '<table class="dt"><thead><tr><th>' + esc(zh('asis.col.file')) + '</th><th>' + esc(zh('asis.col.sha'))
+    + '</th><th>' + esc(zh('asis.col.role')) + '</th><th>' + esc(zh('asis.col.lines')) + '</th></tr></thead><tbody>'
+    + rows + '</tbody></table></details>';
+}
+/* 原貌主视图：13 模块（缺内容模块仍显示 + note）＋ 未知项专区 ＋ 提取源 */
+function asisHtml(d) {
+  const mods = (d && typeof d.modules === 'object' && d.modules) ? d.modules : null;
+  const keys = mods ? Object.keys(mods) : [];
+  let nItems = 0;
+  keys.forEach(function (k) {
+    nItems += (mods[k] && Array.isArray(mods[k].items)) ? mods[k].items.length : 0;
+  });
+  const name = (txt(d && d.display_name) === '') ? txt(d && d.strategy_id) : txt(d.display_name);
+  let h = '<div class="meta" data-flag="asis-identity" data-strategy="' + esc(txt(d && d.strategy_id))
+    + '" data-generated="' + esc(txt(d && d.generated_at)) + '">' + esc(zhf('asis.meta', cellOrDash(name), bjTime(d && d.generated_at))) + '</div>';
+  h += sec(zhf('asis.sect.rules', keys.length, nItems));
+  h += keys.map(function (k) { return asisModuleHtml(k, mods[k]); }).join('');
+  h += asisUnknownHtml(d, mods);
+  h += asisSourcesHtml(d);
+  return h;
+}
 export {
   STATUS_KEY, statusRaw, statusLabel, chip, sha8, fmt, fold, blockData,
   toplineHtml, stepsHtml, stepsEmptyHtml, stepDetailHtml, blockHtml,
   cardListLine, rCardHead, fieldsHtml, fieldsTech, costHtml, supplementHtml, skeletonHtml,
-  rRules, rulesTech, FALLBACK };
+  rRules, rulesTech, FALLBACK, asisHtml, asisItemHtml, asisModuleHtml, srcEnum, srcCls };

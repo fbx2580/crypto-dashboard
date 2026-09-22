@@ -8,7 +8,8 @@
    ─────────────────────────────────────────────────────────────────────── */
 import { DASH, esc, num, bjTime, failText, fpLine, mismatch, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { toplineHtml, stepsHtml, stepsEmptyHtml, stepDetailHtml, cardListLine,
-  costHtml, fieldsHtml, fieldsTech, rCardHead, rRules, rulesTech, supplementHtml, skeletonHtml, sha8 } from './render.js';
+  costHtml, fieldsHtml, fieldsTech, rCardHead, rRules, rulesTech, supplementHtml, skeletonHtml, sha8,
+  asisHtml } from './render.js';
 import { techTail } from './table.js';
 import { S } from './state.js';
 /* per-block render: independent try/catch; failure keeps the previous snapshot */
@@ -146,6 +147,44 @@ function rStrategy(j, expectedSid) {
   if (rules) rules.innerHTML = rRules(d) + techTail('blk-rules', rulesTech(d), null);
   S.card = { data: d, sid: (d.strategy_id === undefined || d.strategy_id === null) ? null : String(d.strategy_id), at: new Date() };
 }
+/* ── 策略原貌（as-is）· 入口 ＋ 视图挂载 ──
+   入口按钮与面板都在布局里（index.html），本层只管写文案/内容并保持「不空白」：
+   折叠态面板清空；点开态必先写「取数中」，成功写接口原貌，失败写原因（不留空块）。
+   全中文文案走 schema.js 字典；接口值（规则/模块标题/来源）逐字渲染，不翻译。 ── */
+function asisPanel() { return document.getElementById('asispanel'); }
+function setAsisEntry(open) {
+  const b = document.getElementById('asisbtn'); if (!b) return;
+  b.textContent = open ? zh('asis.btn.hide') : zh('asis.btn');
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  b.setAttribute('data-open', open ? 'true' : 'false');
+}
+function closeAsis() {
+  const p = asisPanel(); if (p) { p.hidden = true; p.innerHTML = ''; }
+  setAsisEntry(false);
+}
+function mountAsis(d) {
+  const p = asisPanel(); if (!p) return;
+  p.hidden = false; p.innerHTML = asisHtml(d);
+  setAsisEntry(true);
+}
+function asisLoading(sid) {
+  const p = asisPanel(); if (!p) return;
+  p.hidden = false;
+  p.innerHTML = '<div class="meta" data-loading="1">' + esc(zhf('asis.loading', sid === null ? DASH : String(sid))) + '</div>';
+  setAsisEntry(true);
+}
+function asisNotice(html) {
+  const p = asisPanel(); if (!p) return;
+  p.hidden = false; p.innerHTML = html; setAsisEntry(true);
+}
+/* 失败/结构不符一律明说原因，并留下只读重试路径（再点一次入口＝再发一次 GET） */
+function asisFailText(txt) {
+  asisNotice('<div class="fail" data-fallback="' + esc(zh('fb.fail.fetch')) + '">'
+    + esc(zhf('asis.fail.tpl', txt)) + '<br><span class="meta">' + esc(zhf('asis.fail.retry', zh('asis.btn'))) + '</span></div>');
+}
+function asisBadShape() { asisNotice('<div class="fail" data-fallback="' + esc(zh('fb.fail.render')) + '">' + esc(zh('asis.badshape')) + '</div>'); }
+function asisMismatch(got, want) { asisNotice('<div class="fail" data-fallback="' + esc(zh('fb.fail.render')) + '">' + esc(zhf('asis.mismatch', got, want)) + '</div>'); }
+function asisNoSid() { asisNotice('<div class="na" data-fallback="' + esc(zh('fb.list')) + '">' + esc(zh('asis.nosid')) + '</div>'); }
 /* static head/section labels (page holds no copy) */
 function fillStatic() {
   const t = document.getElementById('hstatus'); if (t) t.textContent = SCHEMA.page.title;
@@ -157,7 +196,9 @@ function fillStatic() {
   const st = document.getElementById('sec-steps'); if (st) st.textContent = zh('sect.steps');
   const sp = document.getElementById('h-strategy-panel'); if (sp) sp.textContent = SCHEMA.blocks['strategy-panel'].name_zh;
   const cf = document.getElementById('cardfoldsum'); if (cf) cf.textContent = zh('fold.card');
+  setAsisEntry(false);
   document.title = zh('page.title');
 }
 export { render, enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
-  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic };
+  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic,
+  setAsisEntry, closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid };

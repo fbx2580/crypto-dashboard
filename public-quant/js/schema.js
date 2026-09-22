@@ -366,8 +366,50 @@ const M = {
   'strat.card.no': '无卡（reason={0}）',
   'strat.card.loading': '策略卡明细未取（点开本折叠加拉取）',
   'strat.card.fail': '策略卡明细未取到：{0}',
-  'strat.status.unset': '策略状态未下发（reason={0}）'
+  'strat.status.unset': '策略状态未下发（reason={0}）',
+  /* ── 策略原貌（as-is 规则清单）· 仅通用 UI 文案 ──────────────────────
+     本段只放 UI 文案（按钮/加载/表头/状态/错误），**不含**任何规则文本、
+     规则值、阈值数字、模块标题：规则 text_zh、模块 title_zh、source、
+     执行方一律由接口逐字渲染（见 render.js::asisHtml）。
+     模块数/条目数一律由接口计数回填，不在前端写死。 ─────────────────── */
+  'asis.btn': '查看策略原貌',
+  'asis.btn.hide': '收起策略原貌',
+  'asis.label': '策略原貌',
+  'asis.loading': '正在取策略原貌（只读 GET，点开才拉 · 策略 {0}）',
+  'asis.meta': '{0} · 接口生成 {1} · 只读提取（无写入口）',
+  'asis.sect.rules': '规则清单 · 模块 {0} 个 / 条目 {1} 条（逐字来自接口）',
+  'asis.sect.unknown': '未知项专区（{0} 条 · 追不到出处就不补数字）',
+  'asis.sect.src': '只读提取源（{0} 个）',
+  'asis.col.rule': '规则（接口原文）',
+  'asis.col.source': '来源',
+  'asis.col.module': '模块',
+  'asis.col.owner': '执行方',
+  'asis.col.lines': '用到的行',
+  'asis.col.file': '文件',
+  'asis.col.sha': 'sha256',
+  'asis.col.role': '用途',
+  'asis.mod.items': '条目 {0} 条',
+  'asis.mod.noitems': '本模块无可列条目',
+  'asis.note': '模块说明：{0}',
+  'asis.status.ok': '完整',
+  'asis.status.partial': '部分有出处',
+  'asis.status.unknown': '未知',
+  'asis.status.raw': '状态 {0}',
+  'asis.row.id': '条目键 {0}',
+  'asis.row.ref': '出处 {0}',
+  'asis.row.basis': '依据：{0}',
+  'asis.row.decided': '定源：{0}',
+  'asis.value.none': '未下发（接口 value=null，见依据）',
+  'asis.unk.id': '条目键',
+  'asis.unk.why': '追不到什么',
+  'asis.unk.basis': '依据',
+  'asis.fail.tpl': '策略原貌未取到：{0}',
+  'asis.fail.retry': '再点一次「{0}」即重试（只读 GET，无写路径）',
+  'asis.badshape': '接口未返回 modules（结构不符）⇒ 不渲染，禁张冠李戴',
+  'asis.mismatch': '接口返回的原貌不属于本策略（返回 {0}，请求 {1}）⇒ 不渲染，禁张冠李戴',
+  'asis.nosid': '未选中策略 ⇒ 不发策略原貌请求'
 };
+
 const UNITS = { USD: 'USD', pct: '%', min: '分钟', sec: '秒', times: '倍', count: '个', pool: '池', ratio: '比例', enum: '枚举' };
 const N = {
   'blk-funnel': '选池漏斗',
@@ -443,6 +485,20 @@ const F = {
   'count': '数量',
   'signed': '是否签约',
   'status': '当前状态'
+};
+/* ── ★ 全仓唯一的中文字面量例外（需求书 delta §C）────────────────────
+   下面 7 个字面量 = 接口 meta.source_enum 的枚举值，**仅**用作来源标签的
+   CSS 配色键（不是显示文本：标签文本逐字取 items[].source 渲染）。
+   集合必须与接口 meta.source_enum 逐字相等 —— 见 render.js::srcEnum() 自检。
+   其余任何位置不得出现规则文本 / 规则值 / 阈值数字 / 模块标题。 ───── */
+const SRC_CLS = {
+  '策略代码': 'st-code',
+  '参数配置': 'st-param',
+  '数据库': 'st-db',
+  '历史交易记录': 'st-hist',
+  '执行日志': 'st-log',
+  '推断': 'st-infer',
+  '未知': 'st-unk'
 };
 export const SCHEMA = {
   units: UNITS,
@@ -537,6 +593,7 @@ export const SCHEMA = {
     OK: 'OK', STALE_CODE: 'STALE'
   },
   enum_codes: { PASS: 'PASS', FAIL: 'FAIL', NA: 'NA', STALE: 'STALE', SIGNED: 'SIGNED', UNSIGNED: 'UNSIGNED' },
+  asis_source_class: SRC_CLS,        /* key=接口 source 值 -> CSS 类；键集合 == meta.source_enum（§C 例外） */
   msg: M,
   names: N
 };
@@ -556,3 +613,5 @@ export function node(key) { return SCHEMA.names[key] || key; }
 export function fieldName(key) { const f = SCHEMA.fields[key]; return f ? f.name_zh : key; }
 export function fieldUnit(key) { const f = SCHEMA.fields[key]; return f ? String(f.unit || '') : ''; }
 export function enumZh(code) { return SCHEMA.enums[code] || ''; }
+/* 来源标签配色键集合（用于与接口 meta.source_enum 逐字比对；无中→中翻译表） */
+export function srcEnum() { return Object.keys(SCHEMA.asis_source_class); }

@@ -17,6 +17,8 @@ const S = {
   cache: {},                   /* strategy_id -> {data, at} (front-side short cache) */
   loaded: {},                  /* 'sid:no' -> {html, at, json} (lazy step detail) */
   card: null,                  /* {data, sid, at} once the card fold has been opened */
+  asis: null,                 /* {sid, data, at} 策略原貌：只在点开入口时拉，一次一份（切策略即失效） */
+  asisOpen: false,            /* 原貌面板是否展开（展开/收起不发请求） */
   timing: null,                /* first-screen request breakdown */
   sieveN: null
 };

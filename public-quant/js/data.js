@@ -9,7 +9,8 @@
    ─────────────────────────────────────────────────────────────────────────── */
 import { TMO, num, failText, bjTime, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
-  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic } from './components.js';
+  cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic,
+  closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid } from './components.js';
 import { stepDetailHtml } from './render.js';
 import { S } from './state.js';
 /* ══ api base is configurable (S3 wiring rule, hard) ══
@@ -18,7 +19,8 @@ import { S } from './state.js';
    directly - documented as an override only; no fetch path may hardcode it as the only route. */
 const API_BASE = (typeof window !== 'undefined' && window.QUANT_API_BASE) ? String(window.QUANT_API_BASE) : '/quant-next-api';
 const API = { list: API_BASE + '/api/strategy/list', card: API_BASE + '/api/strategy/card',
-  summary: API_BASE + '/api/process/summary', step: API_BASE + '/api/process/step' };
+  summary: API_BASE + '/api/process/summary', step: API_BASE + '/api/process/step',
+  asis: API_BASE + '/api/strategy/as-is' };
 const SUMMARY_TTL_MS = 8000;      /* front-side mirror of the backend's 5–10 s summary cache */
 /* ── fetch: per-request timeout; failures distinguish not-wired / bad param / not implemented ── */
 async function getJSON(url, ms) {
@@ -101,6 +103,7 @@ async function refresh(force) {
   if (S.busy) return;
   S.busy = true;
   S.timing = [];
+  resetAsis();                     /* 手动刷新只收起原貌面板：不发请求（懒加载纪律） */
   const t0 = performance.now();
   try {
     const L = await timed('list', getJSON(API.list));
@@ -154,6 +157,7 @@ function selectStrategy(sid) {
   renderTabs(S.strategies, S.activeSid);
   clearCells();
   const fold = document.getElementById('cardfold'); if (fold) fold.open = false;
+  resetAsis();                     /* 原貌按策略一份：切策略即收起并作废，点开才重拉 */
   cardUnavailable(s, '', 'pending');
   loadSummary(s, false).then(function () { enforceNoBlank(); });
 }
@@ -197,6 +201,28 @@ async function loadCard() {
   }
   enforceNoBlank();
 }
+/* ── 策略原貌（as-is）：只在点开入口时拉一次；收起/刷新/切策略都不发请求 ──
+   出口仍只有 getJSON（固定 GET，只读）；失败只在面板内明说原因，不影响首屏。 ── */
+function resetAsis() { S.asis = null; S.asisOpen = false; closeAsis(); }
+async function toggleAsis() {
+  const sid = S.activeSid;
+  if (S.asisOpen) { S.asisOpen = false; closeAsis(); return; }   /* 收起：不发请求，保留已拉快照 */
+  S.asisOpen = true;
+  if (sid === null) { asisNoSid(); return; }
+  const c = S.asis;
+  if (c && String(c.sid) === String(sid) && c.data) { mountAsis(c.data); return; }
+  asisLoading(sid);
+  const r = await timed('as-is', getJSON(API.asis + '?strategy_id=' + encodeURIComponent(String(sid))));
+  if (String(S.activeSid) !== String(sid)) return;   /* 中途切了策略：丢弃结果，禁张冠李戴 */
+  if (r.st === 'ok' && r.data && typeof r.data === 'object') {
+    const got = (r.data.strategy_id === undefined || r.data.strategy_id === null) ? null : String(r.data.strategy_id);
+    if (got !== null && got !== String(sid)) { asisMismatch(got, String(sid)); return; }
+    if (!r.data.modules || typeof r.data.modules !== 'object') { asisBadShape(); return; }
+    S.asis = { sid: String(sid), data: r.data, at: new Date() };
+    mountAsis(r.data);
+  } else asisFailText(failText(zh('asis.label'), r));
+  enforceNoBlank();
+}
 /* ── boot ── */
 (function boot() {
   fillStatic();
@@ -218,9 +244,17 @@ async function loadCard() {
     if (no === null) return;
     toggleStep(no, false);
   });
+  const ab = document.getElementById('asisbtn');
+  if (ab) {
+    ab.addEventListener('click', function () { toggleAsis(); });
+    ab.addEventListener('keydown', function (ev) {
+      const k = ev && ev.key ? String(ev.key) : '';
+      if (k === 'Enter' || k === ' ') { ev.preventDefault(); toggleAsis(); }
+    });
+  }
   const cf = document.getElementById('cardfold');
   if (cf) cf.addEventListener('toggle', function () { if (cf.open && !S.card) loadCard(); });
   refresh(false);
   /* 只读面板：无定时轮询（首屏不许有第二个数据源在跑） */
 })();
-export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard };
+export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis };
