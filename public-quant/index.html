@@ -103,6 +103,16 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 #replaybox .meta{word-break:break-all}
 #replaybox .cell,#replaybox{min-width:0}
 #replaybox .mod .v{word-break:break-all}
+/* ── 合约雷达（第三个 tab）· 2026-09-25 新增；只增不改，颜色/间距全用上面的 :root 变量 ── */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.dt td.num,table.dt th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.rsum>td{border-bottom:1px dashed #1a2235}
+tr.rsum.mon{background:rgba(74,222,128,.10)}
+tr.rsum.mon>td:first-child{box-shadow:inset 3px 0 0 var(--gr)}
+tr.rdet>td{background:#0d1521;border-bottom:1px solid var(--bd);padding:6px 8px}
+.rsw{min-width:44px;min-height:44px;padding:0 8px;font-weight:bold}
+.sig-t{color:var(--gr);border:1px solid var(--gr);border-radius:3px;padding:0 4px;font-size:11px;line-height:16px;white-space:nowrap}
+.sig-f{color:var(--mut);border:1px dashed var(--mut);border-radius:3px;padding:0 4px;font-size:11px;line-height:16px;white-space:nowrap}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 @media(min-width:481px) and (max-width:1024px){.steps{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -120,6 +130,7 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 <div class="tabs" id="viewtabs" role="tablist">
   <span class="tb on" id="viewbtn-steps" role="tab" tabindex="0" aria-selected="true"></span>
   <span class="tb" id="asisbtn" role="tab" tabindex="0" aria-expanded="false" aria-selected="false"></span>
+  <span class="tb" id="radar-btn" role="tab" tabindex="0" aria-selected="false" aria-controls="view-radar"></span>
   <span class="nv" id="viewhint"></span>
 </div>
 
@@ -144,6 +155,10 @@ code{color:var(--cy);font-size:11px;line-height:16px}
 <div id="view-asis" hidden>
 <div class="sect" id="sec-asis"></div>
 <div id="asispanel" hidden></div>
+</div>
+<div id="view-radar" hidden>
+<div class="sect" id="sec-radar"></div>
+<div id="radarpanel"><div class="hint" id="radar-idle"></div></div>
 </div>
 
 <div class="meta" id="foot" style="text-align:center;margin:10px 0 20px"></div>

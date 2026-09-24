@@ -13,6 +13,7 @@ import { enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, s
   closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid,
   setReplayLoading, setReplayHtml, setReplayNote, setReplayFail } from './components.js';
 import { stepDetailHtml, replayHtml } from './render.js';
+import { radarHtml, radarLoadingHtml, radarFailHtml } from './radar.js';
 import { S, REPLAY_STEP } from './state.js';
 /* ══ api base is configurable (S3 wiring rule, hard) ══
    default: same-origin reverse prefix window.QUANT_API_BASE || '/quant-next-api'
@@ -21,7 +22,8 @@ import { S, REPLAY_STEP } from './state.js';
 const API_BASE = (typeof window !== 'undefined' && window.QUANT_API_BASE) ? String(window.QUANT_API_BASE) : '/quant-next-api';
 const API = { list: API_BASE + '/api/strategy/list', card: API_BASE + '/api/strategy/card',
   summary: API_BASE + '/api/process/summary', step: API_BASE + '/api/process/step',
-  asis: API_BASE + '/api/strategy/as-is', replay: API_BASE + '/api/replay/latest' };
+  asis: API_BASE + '/api/strategy/as-is', replay: API_BASE + '/api/replay/latest',
+  radar: API_BASE + '/api/perp-radar/latest' };
 const SUMMARY_TTL_MS = 8000;      /* front-side mirror of the backend's 5–10 s summary cache */
 /* ── fetch: per-request timeout; failures distinguish not-wired / bad param / not implemented ── */
 async function getJSON(url, ms) {
@@ -252,6 +254,66 @@ async function toggleAsis() {
   } else asisFailText(failText(zh('asis.label'), r));
   enforceNoBlank();
 }
+/* ── 合约雷达（perp-radar）· 第三个 tab ────────────────────────────────────
+   懒加载纪律（与 as-is / replay 同款）：只在点开本 tab 时发一次 GET；
+   30s TTL 内再点不重取（与后端 30s/mtime 缓存对齐）；切走则丢弃结果，禁张冠李戴。
+   网络出口仍只有本文件的 getJSON（固定 GET，只读，无写路径）；渲染全在 radar.js（纯函数）。 ── */
+const RADAR_TTL_MS = 30000;
+function radarPanel() { return document.getElementById('radarpanel'); }
+function setRadarHtml(html) { const p = radarPanel(); if (p) { p.hidden = false; p.innerHTML = html; } }
+function setRadarLoading() { setRadarHtml(radarLoadingHtml()); }
+function setRadarFail(txt) { setRadarHtml(radarFailHtml(txt)); }
+/* 503 = 生产者本轮无产出（后端 RADAR_NO_DATA）⇒ 明说原因，不显示假数据 */
+function radarWhy(r) {
+  if (r && r.st === 'httperr' && r.code === 503) return zh('radar.fail.nodata');
+  return zhf('radar.fail.tpl', failText(zh('radar.btn'), r));
+}
+async function openRadar(force) {
+  const c = S.radar;
+  if (!force && c && c.data && (Date.now() - c.at) < RADAR_TTL_MS) {
+    S.timing.push({ label: 'perp-radar', ms: 0, st: 'ok', cache: true });
+    setRadarHtml(radarHtml(c.data));
+    return;
+  }
+  setRadarLoading();
+  const r = await timed('perp-radar', getJSON(API.radar));
+  if (S.view !== 'radar') return;              /* 中途切走：丢弃结果（禁张冠李戴） */
+  if (r.st === 'ok' && r.data && typeof r.data === 'object' && !Array.isArray(r.data)) {
+    if (!Array.isArray(r.data.rows) || !r.data.criteria || typeof r.data.criteria !== 'object') {
+      setRadarFail(zh('radar.badshape'));
+      return;
+    }
+    S.radar = { data: r.data, at: Date.now() };
+    let html;
+    try { html = radarHtml(r.data); }
+    catch (e) { setRadarFail(zhf('radar.fail.tpl', (e && e.message) ? e.message : '')); return; }
+    setRadarHtml(html);
+  } else setRadarFail(radarWhy(r));
+  enforceNoBlank();
+}
+/* 展开/收起单行明细（纯 DOM 显隐，不发请求） */
+function toggleRadarRow(tog) {
+  if (!tog || !tog.getAttribute) return;
+  const k = tog.getAttribute('data-tog');
+  if (k === null || k === '') return;
+  const det = document.getElementById('rdet-' + k);
+  if (!det) return;
+  const open = (det.hidden === true);
+  det.hidden = !open;
+  tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+  tog.textContent = open ? '-' : '+';
+}
+function radarRowToggleFrom(ev, root) {
+  let t = ev && ev.target ? ev.target : null;
+  while (t && t !== root) {
+    if (t.getAttribute && t.getAttribute('data-tog') !== null) return t;
+    if (t.tagName === 'TR' && t.classList && t.classList.contains('rsum') && t.querySelector) {
+      return t.querySelector('[data-tog]');
+    }
+    t = t.parentNode;
+  }
+  return null;
+}
 /* ── boot ── */
 (function boot() {
   fillStatic();
@@ -291,9 +353,37 @@ async function toggleAsis() {
       if (k === 'Enter' || k === ' ') { ev.preventDefault(); toggleAsis(); }
     });
   }
+  /* 第三个视图「合约雷达」：切视图 ＋ 懒加载（只在点开时 GET，30s TTL 内不重取）*/
+  const rdb = document.getElementById('radar-btn');
+  if (rdb) {
+    const toRadar = function () {
+      if (S.asisOpen) { S.asisOpen = false; closeAsis(); }
+      setView('radar');
+      openRadar(false);
+    };
+    rdb.addEventListener('click', toRadar);
+    rdb.addEventListener('keydown', function (ev) {
+      const k = ev && ev.key ? String(ev.key) : '';
+      if (k === 'Enter' || k === ' ') { ev.preventDefault(); toRadar(); }
+    });
+  }
+  const rp = document.getElementById('radarpanel');
+  if (rp) {
+    rp.addEventListener('click', function (ev) {
+      const tog = radarRowToggleFrom(ev, rp);
+      if (tog) toggleRadarRow(tog);
+    });
+    rp.addEventListener('keydown', function (ev) {
+      const k = ev && ev.key ? String(ev.key) : '';
+      if (k !== 'Enter' && k !== ' ') return;
+      const t = ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-tog') !== null) { ev.preventDefault(); toggleRadarRow(t); }
+    });
+  }
   const cf = document.getElementById('cardfold');
   if (cf) cf.addEventListener('toggle', function () { if (cf.open && !S.card) loadCard(); });
   refresh(false);
   /* 只读面板：无定时轮询（首屏不许有第二个数据源在跑） */
 })();
-export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis, loadReplay };
+export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis, loadReplay,
+  openRadar, toggleRadarRow };

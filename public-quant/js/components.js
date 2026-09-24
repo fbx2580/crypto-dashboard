@@ -192,14 +192,16 @@ function setAsisEntry(open) {
 /* ── 顶部并列视图（14 步进度 / 策略原貌）──────────────────────────────
    只切 DOM 显隐与选中态，**不发任何请求**：策略原貌仍只在点入口时拉一次。 ── */
 function setView(v) {
-  const on = (v === 'asis') ? 'asis' : 'steps';
+  const on = (v === 'asis') ? 'asis' : ((v === 'radar') ? 'radar' : 'steps');
   S.view = on;
-  const vs = document.getElementById('view-steps'), va = document.getElementById('view-asis');
-  if (vs) vs.hidden = (on === 'asis');
+  const vs = document.getElementById('view-steps'), va = document.getElementById('view-asis'), vr = document.getElementById('view-radar');
+  if (vs) vs.hidden = (on !== 'steps');
   if (va) va.hidden = (on !== 'asis');
-  const bs = document.getElementById('viewbtn-steps'), ba = document.getElementById('asisbtn');
+  if (vr) vr.hidden = (on !== 'radar');
+  const bs = document.getElementById('viewbtn-steps'), ba = document.getElementById('asisbtn'), br = document.getElementById('radar-btn');
   if (bs) { bs.className = 'tb' + (on === 'steps' ? ' on' : ''); bs.setAttribute('aria-selected', on === 'steps' ? 'true' : 'false'); }
   if (ba) { ba.className = 'tb' + (on === 'asis' ? ' on' : ''); ba.setAttribute('aria-selected', on === 'asis' ? 'true' : 'false'); }
+  if (br) { br.className = 'tb' + (on === 'radar' ? ' on' : ''); br.setAttribute('aria-selected', on === 'radar' ? 'true' : 'false'); }
   return on;
 }
 function closeAsis() {
@@ -244,6 +246,10 @@ function fillStatic() {
   const v1 = document.getElementById('viewbtn-steps'); if (v1) v1.textContent = zh('view.steps');
   const vh = document.getElementById('viewhint'); if (vh) vh.textContent = zh('view.hint');
   const sa = document.getElementById('sec-asis'); if (sa) sa.textContent = zh('asis.label');
+  /* 第三个视图「合约雷达」的静态文案（只写文字，不发请求；数据由 data.js 懒加载）*/
+  const rb2 = document.getElementById('radar-btn'); if (rb2) rb2.textContent = zh('radar.btn');
+  const sr2 = document.getElementById('sec-radar'); if (sr2) sr2.textContent = zh('radar.sect');
+  const ri2 = document.getElementById('radar-idle'); if (ri2) ri2.textContent = zh('radar.idle');
   setAsisEntry(false);
   document.title = zh('page.title');
 }

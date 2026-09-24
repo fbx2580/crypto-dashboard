@@ -21,7 +21,8 @@ const S = {
   replay: null,               /* {sid, data, at} 回放结果：只在点开第 8 格时拉，一次一份（切策略/刷新即失效） */
   replayOpen: false,          /* 第 8 格回放块是否已展开（展开/收起由格子的懒加载状态决定，不发请求） */
   asisOpen: false,            /* 原貌面板是否展开（展开/收起不发请求） */
-  view: 'steps',              /* 顶部并列视图：'steps'=14 步进度 / 'asis'=策略原貌（切视图不发请求） */
+  radar: null,                /* {data, at} 合约雷达：只在点开第三个 tab 时拉，30s TTL 内不重取 */
+  view: 'steps',              /* 顶部并列视图：'steps'=14 步进度 / 'asis'=策略原貌 / 'radar'=合约雷达（切视图不发请求） */
   timing: null,                /* first-screen request breakdown */
   sieveN: null
 };
