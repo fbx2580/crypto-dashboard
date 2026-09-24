@@ -26,8 +26,9 @@ function d(v) { return (v === null || v === undefined || v === '') ? DASH : Stri
 function tok(v) { const x = n(v); return x === null ? DASH : String(x); }
 /* 千分位（负号保留；dp 省略时用原样字符串） */
 function grp(x, dp) {
-  if (!Number.isFinite(x)) return DASH;
-  const s = (dp === null || dp === undefined) ? String(x) : x.toFixed(dp);
+  const y = (typeof x === 'number') ? x : Number(x);   /* 归一：字符串数字也接受，禁把 '1,234' 类字符串漏成 DASH-NaN */
+  if (!Number.isFinite(y)) return DASH;
+  const s = (dp === null || dp === undefined) ? String(y) : y.toFixed(dp);
   const neg = s.charAt(0) === '-';
   const b = neg ? s.slice(1) : s;
   const i = b.indexOf('.');
@@ -41,7 +42,8 @@ function usd(v) {
   const x = n(v);
   if (x === null) return DASH;
   const a = Math.abs(x);
-  return (x < 0 ? '-$' : '$') + grp(a >= 1000 ? a.toFixed(0) : a.toFixed(2));
+  /* 注意：必须把「数字」交给 grp，不能先 toFixed 成字符串（否则 grp 的 Number.isFinite 判定失败 ⇒ 全部美元值退化成 $—）*/
+  return (x < 0 ? '-$' : '$') + grp(a >= 1000 ? Math.round(a) : Math.round(a * 100) / 100, a >= 1000 ? 0 : 2);
 }
 
 /* ── 契约字段 → 显示单位。键名逐字取自 SCHEMA.md 的 perp / spot / cross / positioning /
