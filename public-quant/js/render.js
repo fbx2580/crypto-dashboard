@@ -588,8 +588,236 @@ function asisHtml(d) {
   h += asisSourcesHtml(d);
   return h;
 }
+/* ═══ 回放结果（第 8 格内 · 数据点开该格才拉 · GET 只读）══════════════════════
+   取值纪律：判词 / 窗口 / 池数 / 格数 / BNB 价 / 本金 / 半宽 / 预注册指纹 /
+   成本四项与净额 / HOLD 对照 / 每格循环数 / 两份报告口径 —— **一律逐字取自入参 j**，
+   本段不写任何业务数值、池地址、日期（唯一数字常量 = 显示小数位 RDP）。
+   成本四项带符号展示：接口 cost_breakdown.items[].sign 为「+」→ 取原值符号；
+   为「-」→ 取幅度负号；使页面「四项带符号求和 ＝ 净额」直观成立。
+   原值另挂行内 data-* 属性（JSON 原样字符串），供逐格精确核验（禁前端四舍五入再算）。 */
+const RDP = 6;                                  /* 显示小数位（展示精度，非业务数值） */
+function rSigned(v, sign) {
+  const n = num(v); if (n === null) return null;
+  const x = (String(sign) === '-') ? -n : n;   /* 接口 items[].sign 是「对该项取正/负」，逐字照做（禁再取幅度） */
+  return (x < 0 ? '-' : '+') + Math.abs(x).toFixed(RDP);
+}
+function rPlain(v) {
+  const n = num(v); if (n === null) return null;
+  return (n < 0 ? '-' : '') + Math.abs(n).toFixed(RDP);
+}
+function rRaw(v) { return esc(JSON.stringify(v === undefined ? null : v)); }
+function rReason(o) {
+  if (o && o.note !== undefined && o.note !== null && String(o.note) !== '') return String(o.note);
+  if (o && o.cycles_detail_reason !== undefined && o.cycles_detail_reason !== null && String(o.cycles_detail_reason) !== '') return String(o.cycles_detail_reason);
+  return zh('replay.reason.none');
+}
+function rMissTxt(reason) {
+  const r = (reason === undefined || reason === null || String(reason) === '') ? zh('replay.reason.none') : String(reason);
+  return '<span class="meta">' + esc(zhf('replay.miss.tpl', r)) + '</span>';
+}
+function rCostCols(cb) {
+  const it = (cb && Array.isArray(cb.items)) ? cb.items : [];
+  const out = [];
+  it.forEach(function (x) {
+    if (out.length >= 4) return;
+    out.push({ key: (x && x.key) ? String(x.key) : ('#' + (out.length + 1)),
+      label: (x && x.label_zh) ? String(x.label_zh) : zh('replay.col.item'),
+      sign: (x && x.sign) ? String(x.sign) : '+' });
+  });
+  return out;
+}
+function rPoolCell(o) {
+  const tag = (o.tag !== undefined && o.tag !== null && String(o.tag) !== '') ? String(o.tag)
+    : ((o.pool !== undefined && o.pool !== null) ? String(o.pool) : DASH);
+  const nm = (o.name !== undefined && o.name !== null && String(o.name) !== '') ? String(o.name) : null;
+  const grp = (o.group !== undefined && o.group !== null && String(o.group) !== '') ? String(o.group) : null;
+  const sub = [nm, grp].filter(function (x) { return x !== null; }).join(' · ');
+  return '<td>' + esc(tag) + (sub === '' ? '' : '<div class="meta">' + esc(sub) + '</div>') + '</td>';
+}
+function rCostCells(o, cols, reason) {
+  return cols.map(function (c) {
+    const s = rSigned(o[c.key], c.sign);
+    return '<td data-cost="' + esc(c.key) + '" data-sign="' + esc(c.sign) + '">'
+      + (s === null ? rMissTxt(reason) : esc(s)) + '</td>';
+  }).join('');
+}
+function rGridTable(rows, cols, id, flag) {
+  let b = '';
+  rows.forEach(function (r) {
+    const o = (r && typeof r === 'object') ? r : {};
+    const v = (o.variant !== undefined && o.variant !== null && String(o.variant) !== '') ? String(o.variant) : DASH;
+    const kind = (o.row_kind !== undefined && o.row_kind !== null) ? String(o.row_kind) : DASH;
+    const rsn = rReason(o);
+    const net = rPlain(o.net_usd);
+    b += '<tr ' + esc(flag) + '="1" data-row-kind="' + esc(kind) + '" data-variant="' + esc(v) + '"'
+      + ' data-fee_usd="' + rRaw(o.fee_usd) + '" data-boundary_usd="' + rRaw(o.boundary_usd) + '"'
+      + ' data-ticket_usd="' + rRaw(o.ticket_usd) + '" data-gas_usd="' + rRaw(o.gas_usd) + '"'
+      + ' data-net_usd="' + rRaw(o.net_usd) + '">'
+      + rPoolCell(o) + '<td>' + esc(v) + '</td>' + rCostCells(o, cols, rsn)
+      + '<td data-cost="net">' + (net === null ? rMissTxt(rsn) : esc(net)) + '</td></tr>';
+  });
+  const head = [zh('replay.col.pool'), zh('replay.col.variant')]
+    .concat(cols.map(function (c) { return c.label; })).concat([zh('replay.col.net')]);
+  return '<table class="dt" id="' + esc(id) + '" data-replay-rows="' + esc(String(rows.length)) + '"><thead><tr>'
+    + head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + b + '</tbody></table>';
+}
+function rCyclesTable(j) {
+  const c = (j && j.cycles && typeof j.cycles === 'object') ? j.cycles : null;
+  const rows = (c && Array.isArray(c.rows)) ? c.rows : null;
+  if (rows === null) return naline(zh('replay.grid.none'));
+  let b = '';
+  rows.forEach(function (r) {
+    const o = (r && typeof r === 'object') ? r : {};
+    const v = (o.variant !== undefined && o.variant !== null && String(o.variant) !== '') ? String(o.variant) : DASH;
+    const tag = (o.pool !== undefined && o.pool !== null && String(o.pool) !== '') ? String(o.pool) : DASH;
+    const rsn = rReason(o);
+    const iv = function (x) { const n = num(x); return n === null ? rMissTxt(rsn) : esc(String(n)); };
+    const dur = num(o.cycle_dur_med_s);
+    b += '<tr data-cycles-row="1" data-variant="' + esc(v) + '"><td>' + esc(tag) + '</td><td>' + esc(v) + '</td>'
+      + '<td>' + iv(o.cycles) + '</td><td>' + iv(o.reopens) + '</td><td>' + iv(o.exits) + '</td>'
+      + '<td>' + (dur === null ? rMissTxt(rsn) : esc(String(dur) + ' ' + zh('replay.col.med.unit'))) + '</td></tr>';
+  });
+  const head = [zh('replay.col.pool'), zh('replay.col.variant'), zh('replay.col.cycles'),
+    zh('replay.col.reopens'), zh('replay.col.exits'), zh('replay.col.med')];
+  return '<table class="dt" id="replay-cycles" data-replay-rows="' + esc(String(rows.length)) + '"><thead><tr>'
+    + head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + b + '</tbody></table>';
+}
+function rWindowText(w) {
+  if (!w || typeof w !== 'object') return DASH;
+  const st = (w.start_utc !== undefined && w.start_utc !== null) ? String(w.start_utc) : null;
+  const en = (w.end_utc !== undefined && w.end_utc !== null) ? String(w.end_utc) : null;
+  if (st !== null && en !== null) {
+    const dy = num(w.span_days);
+    const bf = (w.block_from !== undefined && w.block_from !== null) ? String(w.block_from) : null;
+    const bt = (w.block_to !== undefined && w.block_to !== null) ? String(w.block_to) : null;
+    if (bf !== null && bt !== null) return st + ' .. ' + en + zhf('replay.window.blocks', fmt(dy), bf, bt);
+    return st + ' .. ' + en + (dy === null ? '' : zhf('replay.window.days', fmt(dy)));
+  }
+  const hr = num(w.span_hours);
+  if (hr !== null) return zhf('replay.window.hours', fmt(hr));
+  if (w.raw) return String(w.raw);
+  return zhf('replay.window.na', (w.reason ? String(w.reason) : zh('replay.reason.none')), DASH);
+}
+function rVerdictHtml(j) {
+  const v = (j && j.verdict !== undefined && j.verdict !== null && String(j.verdict) !== '') ? String(j.verdict) : null;
+  return kv(zh('replay.verdict'), '<b data-flag="replay-verdict">'
+    + (v === null ? esc(zh('replay.verdict.none')) : esc(v)) + '</b>');
+}
+function rMetaHtml(j) {
+  const m = (j && j.meta && typeof j.meta === 'object') ? j.meta : {};
+  const w = (m.window && typeof m.window === 'object') ? m.window : null;
+  const src = (m.bnb_usd_src === undefined || m.bnb_usd_src === null || String(m.bnb_usd_src) === '') ? DASH : String(m.bnb_usd_src);
+  let h = sec(zh('replay.meta'));
+  h += kv(zh('replay.window'), esc(rWindowText(w)));
+  h += kv(zh('replay.pools'), esc(zhf('replay.pools.val', fmt(m.n_pools), fmt(m.coverage_pools))));
+  h += kv(zh('replay.rows'), esc(zhf('replay.rows.val', fmt(m.rows_total), fmt(m.rows_variant), fmt(m.rows_aggregate))));
+  h += kv(zh('replay.bnb'), esc(zhf('replay.bnb.val', fmt(m.bnb_usd, 4), src)));
+  h += kv(zh('replay.principal'), esc(fmt(m.principal, 2) + ' ' + zh('replay.unit.usd')));
+  h += kv(zh('replay.half'), esc(zhf('replay.half.val', fmt(m.half_ticks))));
+  h += kv(zh('replay.finished'), esc(m.finished_utc ? bjTime(m.finished_utc) : DASH));
+  if (m.rows_note_zh) h += '<div class="meta">' + esc(String(m.rows_note_zh)) + '</div>';
+  if (m.pool_count_note_zh) h += '<div class="meta">' + esc(String(m.pool_count_note_zh)) + '</div>';
+  return h;
+}
+function rPreregHtml(j) {
+  const p = (j && j.prereg && typeof j.prereg === 'object') ? j.prereg : null;
+  let h = sec(zh('replay.prereg'));
+  if (p === null) return h + naline(zh('replay.prereg.na'));
+  const sh = (p.sha256 !== undefined && p.sha256 !== null && String(p.sha256) !== '') ? String(p.sha256) : null;
+  let st;
+  if (p.match === true) st = '<span class="vok">' + esc(zh('replay.prereg.ok')) + '</span>';
+  else if (p.match === false) st = '<span class="vbad">' + esc(zh('replay.prereg.bad')) + '</span>';
+  else st = '<span class="meta">' + esc(zh('replay.prereg.na')) + '</span>';
+  h += kv(zh('replay.prereg'), (sh === null ? rMissTxt(p.sha256_reason) : '<code>' + esc(sh) + '</code>') + ' ' + st);
+  if (p.doc) h += '<div class="meta">' + esc(zhf('replay.prereg.doc', String(p.doc))) + '</div>';
+  if (p.report_declared_sha256) h += '<div class="meta">' + esc(zhf('replay.prereg.declared', String(p.report_declared_sha256))) + '</div>';
+  return h;
+}
+function rSourcesHtml(j) {
+  const sc = (j && Array.isArray(j.sources_compare)) ? j.sources_compare : [];
+  let h = sec(zh('replay.src.sec'));
+  if (!sc.length) return h + naline(zh('replay.src.none'));
+  let cur = null, leg = null;
+  sc.forEach(function (s) {
+    const o = (s && typeof s === 'object') ? s : {};
+    const auth = (o.is_authoritative === true);
+    const sid = (o.source_id !== undefined && o.source_id !== null) ? String(o.source_id) : DASH;
+    if (auth) { if (cur === null) cur = o; } else if (leg === null) leg = o;
+    h += '<div class="mod" data-report="' + esc(sid) + '" data-authoritative="' + (auth ? 'true' : 'false') + '" data-status="' + (auth ? 'ok' : 'unknown') + '">'
+      + '<div class="modhd">' + esc(auth ? zh('replay.src.current') : zh('replay.src.legacy'))
+      + ' <span class="srctag st-code" data-source-id="' + esc(sid) + '">' + esc(sid) + '</span>'
+      + ' <span class="chip" data-status="' + (auth ? 'done' : 'unknown') + '">' + esc(auth ? zh('replay.src.auth.yes') : zh('replay.src.auth.no')) + '</span></div>'
+      + kv(zh('replay.window'), esc(rWindowText(o.window)))
+      + kv(zh('replay.pools'), esc(zhf('replay.src.pools', fmt(o.pool_count))))
+      + kv(zh('replay.verdict'), '<b data-flag="report-verdict">' + esc((o.verdict === undefined || o.verdict === null) ? DASH : String(o.verdict)) + '</b>')
+      + (o.purpose ? '<div class="meta">' + esc(zhf('replay.src.purpose', String(o.purpose))) + '</div>' : '')
+      + (o.authority_basis_zh ? '<div class="meta">' + esc(zhf('replay.src.basis', String(o.authority_basis_zh))) + '</div>' : '')
+      + '</div>';
+  });
+  if (leg !== null) h += '<div class="meta" data-flag="replay-note-status">' + esc(zhf('replay.note.status', fmt(leg.pool_count), rWindowText(leg.window))) + '</div>';
+  if (cur !== null) h += '<div class="meta" data-flag="replay-note-authority">' + esc(zhf('replay.note.authority', fmt(cur.pool_count), rWindowText(cur.window))) + '</div>';
+  return h;
+}
+function rHoldHtml(j, cols) {
+  const hd = (j && j.hold && typeof j.hold === 'object') ? j.hold : null;
+  const rows = (hd && Array.isArray(hd.rows)) ? hd.rows : null;
+  if (rows === null) return sec(zh('replay.hold.sec.unknown')) + naline(zh('replay.grid.none'));
+  let h = sec(zhf('replay.hold.sec', fmt(rows.length)));
+  h += rGridTable(rows, cols, 'replay-hold', 'data-hold-row');
+  const idn = (hd.identity_signed_cost_items && typeof hd.identity_signed_cost_items === 'object') ? hd.identity_signed_cost_items : null;
+  if (idn !== null) h += '<div class="meta" data-flag="replay-hold-identity">'
+    + esc(zhf('replay.hold.identity', fmt(idn.rows_passed), fmt(idn.rows_checked))) + '</div>';
+  return h;
+}
+function rCyclesFold(j) {
+  const c = (j && j.cycles && typeof j.cycles === 'object') ? j.cycles : null;
+  const rows = (c && Array.isArray(c.rows)) ? c.rows : null;
+  const label = (rows === null) ? zh('replay.cycles.sec.unknown') : zhf('replay.cycles.sec', fmt(rows.length));
+  let inner = '<div class="meta">' + esc((c && c.note_zh) ? String(c.note_zh) : zh('replay.reason.none')) + '</div>';
+  inner += (rows === null ? naline(zh('replay.grid.none')) : rCyclesTable(j));
+  return fold('replay-cycles', label, inner);
+}
+function rAllRowInfo(rows) {
+  for (let i = 0; i < rows.length; i++) {
+    const k = rows[i] && rows[i].row_kind;
+    if (k !== undefined && k !== null && String(k) !== 'variant_grid') return { no: i + 1, kind: String(k) };
+  }
+  return null;
+}
+function replayHtml(j) {
+  const cb = (j && j.cost_breakdown && typeof j.cost_breakdown === 'object') ? j.cost_breakdown : null;
+  const cols = rCostCols(cb);
+  const g = (j && j.grid && typeof j.grid === 'object') ? j.grid : null;
+  const grows = (g && Array.isArray(g.rows)) ? g.rows : null;
+  let h = sec(zh('replay.sec'));
+  h += rVerdictHtml(j);
+  h += rMetaHtml(j);
+  h += rPreregHtml(j);
+  h += rSourcesHtml(j);
+  if (grows === null) {
+    h += sec(zh('replay.grid.none')) + naline(zh('replay.grid.none'));
+    return h;
+  }
+  h += sec(zhf('replay.grid.sec', fmt(grows.length)));
+  h += rGridTable(grows, cols, 'replay-grid', 'data-replay-row');
+  h += '<div class="meta">' + esc(zh('replay.grid.signed')) + '</div>';
+  const idn = (cb && cb.identity_signed_cost_items && typeof cb.identity_signed_cost_items === 'object') ? cb.identity_signed_cost_items : null;
+  if (idn !== null) {
+    h += '<div class="meta" data-flag="replay-identity">' + esc(zhf('replay.grid.identity', fmt(idn.rows_passed),
+      fmt(idn.rows_checked), fmt(idn.rows_skipped_missing_values),
+      (idn.expr === undefined || idn.expr === null) ? DASH : String(idn.expr))) + '</div>';
+    h += '<div class="meta">' + esc(zhf('replay.grid.precision', String(RDP),
+      (idn.tolerance_num === undefined || idn.tolerance_num === null) ? DASH : String(idn.tolerance_num))) + '</div>';
+  }
+  const ai = rAllRowInfo(grows);
+  if (ai !== null) h += '<div class="meta" data-flag="replay-allrow">' + esc(zhf('replay.allrow', fmt(ai.no), ai.kind)) + '</div>';
+  h += rHoldHtml(j, cols);
+  h += rCyclesFold(j);
+  return h;
+}
 export {
   STATUS_KEY, statusRaw, statusLabel, chip, sha8, fmt, fold, blockData,
   toplineHtml, stepsHtml, stepsEmptyHtml, stepDetailHtml, blockHtml,
   cardListLine, rCardHead, fieldsHtml, fieldsTech, costHtml, supplementHtml, skeletonHtml,
-  rRules, rulesTech, FALLBACK, asisHtml, asisItemHtml, asisModuleHtml, srcEnum, srcCls };
+  rRules, rulesTech, FALLBACK, asisHtml, asisItemHtml, asisModuleHtml, srcEnum, srcCls,
+  replayHtml };

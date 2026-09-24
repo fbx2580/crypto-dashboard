@@ -11,7 +11,7 @@ import { toplineHtml, stepsHtml, stepsEmptyHtml, stepDetailHtml, cardListLine,
   costHtml, fieldsHtml, fieldsTech, rCardHead, rRules, rulesTech, supplementHtml, skeletonHtml, sha8,
   asisHtml } from './render.js';
 import { techTail } from './table.js';
-import { S } from './state.js';
+import { S, REPLAY_STEP } from './state.js';
 /* per-block render: independent try/catch; failure keeps the previous snapshot */
 function render(id, label, contentEl, fn, when) {
   const box = document.getElementById(contentEl);
@@ -79,6 +79,36 @@ function cellFail(no, r) {
   b.hidden = false;
   b.innerHTML = '<div class="fail" data-fallback="' + esc(zh('fb.fail.fetch')) + '">'
     + esc(zhf('step.load.fail', no, failText('', r))) + '</div>';
+}
+/* ── 第 8 格内的回放结果容器（点开该格才建、才拉 · 只读 GET）─────────────
+   容器挂在格子明细之首：第 8 格要看的是「回放判词 + 净额表」。
+   本层只做 DOM；数据取数在 data.js（唯一出口 getJSON），HTML 由 render.js 给。 ── */
+function replayBox() {
+  const cell = document.getElementById('step-' + REPLAY_STEP);
+  if (!cell) return null;
+  let box = document.getElementById('replaybox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'replaybox';
+    box.setAttribute('data-block', 'replay');
+    cell.insertBefore(box, cell.firstChild);
+  }
+  return box;
+}
+function setReplayLoading(sid) {
+  const b = replayBox(); if (!b) return;
+  b.innerHTML = '<div class="meta" data-loading="1">' + esc(zhf('replay.loading', sid === null ? DASH : String(sid))) + '</div>';
+}
+function setReplayHtml(html) { const b = replayBox(); if (!b) return; b.innerHTML = html; }
+function setReplayNote(txt) {
+  const b = replayBox(); if (!b) return;
+  b.innerHTML = '<div class="na">' + esc(txt === undefined || txt === null ? '' : String(txt)) + '</div>';
+}
+function setReplayFail(html) {
+  const b = replayBox(); if (!b) return;
+  b.innerHTML = '<div class="fail" data-fallback="' + esc(zh('fb.fail.fetch')) + '">'
+    + (html === undefined || html === null ? '' : String(html))
+    + '<br><span class="meta">' + esc(zh('replay.fail.retry')) + '</span></div>';
 }
 /* ── 策略清单（顶部；来自策略清单接口，不拉卡） ── */
 function renderTabs(rows, activeSid) {
@@ -219,4 +249,5 @@ function fillStatic() {
 }
 export { render, enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
   cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic,
+  setReplayLoading, setReplayHtml, setReplayNote, setReplayFail,
   setAsisEntry, setView, closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid };

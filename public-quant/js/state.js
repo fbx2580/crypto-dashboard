@@ -18,9 +18,12 @@ const S = {
   loaded: {},                  /* 'sid:no' -> {html, at, json} (lazy step detail) */
   card: null,                  /* {data, sid, at} once the card fold has been opened */
   asis: null,                 /* {sid, data, at} 策略原貌：只在点开入口时拉，一次一份（切策略即失效） */
+  replay: null,               /* {sid, data, at} 回放结果：只在点开第 8 格时拉，一次一份（切策略/刷新即失效） */
+  replayOpen: false,          /* 第 8 格回放块是否已展开（展开/收起由格子的懒加载状态决定，不发请求） */
   asisOpen: false,            /* 原貌面板是否展开（展开/收起不发请求） */
   view: 'steps',              /* 顶部并列视图：'steps'=14 步进度 / 'asis'=策略原貌（切视图不发请求） */
   timing: null,                /* first-screen request breakdown */
   sieveN: null
 };
-export { S };
+const REPLAY_STEP = 8;          /* 第 8 格 = backtest_replay（回测 / 回放）；结构常量，非业务数值 */
+export { S, REPLAY_STEP };

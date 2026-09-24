@@ -10,9 +10,10 @@
 import { TMO, num, failText, bjTime, FALLBACK, SCHEMA, zh, zhf } from './adapt.js';
 import { enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, setCellDetail,
   cellFail, renderTabs, cardUnavailable, rStrategy, fillStatic, setView,
-  closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid } from './components.js';
-import { stepDetailHtml } from './render.js';
-import { S } from './state.js';
+  closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid,
+  setReplayLoading, setReplayHtml, setReplayNote, setReplayFail } from './components.js';
+import { stepDetailHtml, replayHtml } from './render.js';
+import { S, REPLAY_STEP } from './state.js';
 /* ══ api base is configurable (S3 wiring rule, hard) ══
    default: same-origin reverse prefix window.QUANT_API_BASE || '/quant-next-api'
    debug: set window.QUANT_API_BASE='http://127.0.0.1:3012' in console to hit staging
@@ -20,7 +21,7 @@ import { S } from './state.js';
 const API_BASE = (typeof window !== 'undefined' && window.QUANT_API_BASE) ? String(window.QUANT_API_BASE) : '/quant-next-api';
 const API = { list: API_BASE + '/api/strategy/list', card: API_BASE + '/api/strategy/card',
   summary: API_BASE + '/api/process/summary', step: API_BASE + '/api/process/step',
-  asis: API_BASE + '/api/strategy/as-is' };
+  asis: API_BASE + '/api/strategy/as-is', replay: API_BASE + '/api/replay/latest' };
 const SUMMARY_TTL_MS = 8000;      /* front-side mirror of the backend's 5–10 s summary cache */
 /* ── fetch: per-request timeout; failures distinguish not-wired / bad param / not implemented ── */
 async function getJSON(url, ms) {
@@ -181,8 +182,36 @@ async function toggleStep(no, force) {
   } else {
     cellFail(no, r);
   }
+  /* 第 8 格（回测/回放）：点开本格才拉 /api/replay/latest（GET 只读）；收起 / 命中快照不发请求 */
+  if (no === REPLAY_STEP) await loadReplay(force);
   enforceNoBlank();
 }
+/* ── 回放结果（第 8 格内）· 只在点开该格时拉一次；只读 GET ──
+   走 data.js 唯一网络出口 getJSON（固定 GET，无写路径）；
+   失败只在第 8 格内明说原因，不影响首屏与其它格子。 ── */
+async function loadReplay(force) {
+  const sid = S.activeSid;
+  if (sid === null) { setReplayNote(zh('replay.nosid')); return; }
+  const c = S.replay;
+  if (!force && c && String(c.sid) === String(sid) && c.data) {   /* 命中前端快照：0 新增请求 */
+    S.replayOpen = true; setReplayHtml(replayHtml(c.data)); return;
+  }
+  S.replayOpen = true;
+  setReplayLoading(sid);
+  const r = await timed('replay', getJSON(API.replay + '?strategy_id=' + encodeURIComponent(String(sid))));
+  if (String(S.activeSid) !== String(sid)) return;                /* 中途切了策略：丢弃结果，禁张冠李戴 */
+  if (r.st === 'ok' && r.data && typeof r.data === 'object') {
+    const got = (r.data.strategy_id === undefined || r.data.strategy_id === null) ? null : String(r.data.strategy_id);
+    if (got !== null && got !== String(sid)) { setReplayFail(escTxt(zhf('replay.mismatch', got, String(sid)))); return; }
+    if (!(r.data.grid && typeof r.data.grid === 'object' && Array.isArray(r.data.grid.rows))) {
+      setReplayFail(escTxt(zh('replay.badshape'))); return;
+    }
+    S.replay = { sid: String(sid), data: r.data, at: new Date() };
+    setReplayHtml(replayHtml(r.data));
+  } else setReplayFail(escTxt(zhf('replay.fail.tpl', failText(zh('replay.sec'), r))));
+  enforceNoBlank();
+}
+function resetReplay() { S.replay = null; S.replayOpen = false; }
 /* ── strategy card: folded at the top, fetched only when opened ── */
 async function loadCard() {
   const sid = S.activeSid;
@@ -203,7 +232,7 @@ async function loadCard() {
 }
 /* ── 策略原貌（as-is）：只在点开入口时拉一次；收起/刷新/切策略都不发请求 ──
    出口仍只有 getJSON（固定 GET，只读）；失败只在面板内明说原因，不影响首屏。 ── */
-function resetAsis() { S.asis = null; S.asisOpen = false; closeAsis(); }
+function resetAsis() { S.asis = null; S.asisOpen = false; closeAsis(); resetReplay(); }
 async function toggleAsis() {
   const sid = S.activeSid;
   if (S.asisOpen) { S.asisOpen = false; closeAsis(); return; }   /* 收起：不发请求，保留已拉快照 */
@@ -267,4 +296,4 @@ async function toggleAsis() {
   refresh(false);
   /* 只读面板：无定时轮询（首屏不许有第二个数据源在跑） */
 })();
-export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis };
+export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis, loadReplay };
