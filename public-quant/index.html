@@ -113,8 +113,28 @@ tr.rdet>td{background:#0d1521;border-bottom:1px solid var(--bd);padding:6px 8px}
 .rsw{min-width:44px;min-height:44px;padding:0 8px;font-weight:bold}
 .sig-t{color:var(--gr);border:1px solid var(--gr);border-radius:3px;padding:0 4px;font-size:11px;line-height:16px;white-space:nowrap}
 .sig-f{color:var(--mut);border:1px dashed var(--mut);border-radius:3px;padding:0 4px;font-size:11px;line-height:16px;white-space:nowrap}
+/* 页头限定表述（本模块未通过验收 ⇒ 不许自称通用）：复用 .banner.warn 的告警配色 */
+.rqual{font-size:11px;line-height:16px;color:#fde68a;border:1px dashed var(--yl);background:#78350f;border-radius:5px;padding:4px 6px;margin:0 0 8px}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 @media(min-width:481px) and (max-width:1024px){.steps{grid-template-columns:repeat(2,1fr)}}
+/* ── 合约雷达 · 手机（≤480px）：主表 .rmob 改纵向卡片，表格宽度＝容器宽，不依赖横滑 ──
+   只作用于 radar.js 里显式加了 .rmob 的那张主表；其它 tab 的 table.dt 一律不受影响。
+   注意：绝不能给 tr 写无条件的 display:block —— 那会盖掉 [hidden] 的 display:none。 */
+@media(max-width:480px){
+  table.dt.rmob{display:block;width:100%;max-width:100%}
+  table.dt.rmob>thead{display:none}
+  table.dt.rmob>tbody{display:block}
+  table.dt.rmob>tbody>tr.rsum{display:block;background:var(--card);border:1px solid var(--bd);border-left:3px solid #334155;border-radius:6px;padding:6px 8px;margin:0 0 6px}
+  table.dt.rmob>tbody>tr.rsum.mon{border-left-color:var(--gr);background:rgba(74,222,128,.10)}
+  table.dt.rmob>tbody>tr.rsum>td{display:block;border:0;padding:1px 0;text-align:left;white-space:normal;word-break:break-all}
+  table.dt.rmob>tbody>tr.rsum>td[data-l]::before{content:attr(data-l);color:var(--mut);font-size:11px;line-height:16px;margin-right:5px}
+  table.dt.rmob>tbody>tr.rsum>td:first-child{padding:0 0 4px}
+  table.dt.rmob>tbody>tr.rdet:not([hidden]){display:block}
+  table.dt.rmob>tbody>tr.rdet>td{display:block;background:#0d1521;border:1px solid var(--bd);border-radius:6px;padding:6px 8px;margin:0 0 6px}
+  table.dt.rmob .rsw{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;box-sizing:border-box}
+  #radarpanel table{max-width:100%}
+  #radarpanel .bar{width:60px}
+}
 </style>
 </head>
 <body>
@@ -158,6 +178,7 @@ tr.rdet>td{background:#0d1521;border-bottom:1px solid var(--bd);padding:6px 8px}
 </div>
 <div id="view-radar" hidden>
 <div class="sect" id="sec-radar"></div>
+<div class="rqual" id="radar-qual"></div>
 <div id="radarpanel"><div class="hint" id="radar-idle"></div></div>
 </div>
 

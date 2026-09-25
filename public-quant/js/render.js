@@ -153,7 +153,7 @@ function techDetail(st) {
   if (st && st.cache && typeof st.cache === 'object') e.push(['cache', esc('hit=' + String(st.cache.hit) + ' ttl_ms=' + String(st.cache.ttl_ms) + ' compute_ms=' + String(st.cache.compute_ms))]);
   return techTail('step-' + ((st && st.no !== undefined) ? st.no : 'x'), e, null, 'fold.more');
 }
-function stepDetailHtml(st) {
+function stepDetailHtml(st, opt) {
   const no = num(st && st.no);
   let h = kv(zh('d.status'), chip(st && st.status) + ((st && st.status_reason) ? ' <span class="meta">' + esc(zhf('d.status.reason', String(st.status_reason))) + '</span>' : ''));
   h += sec(zh('d.artifacts')) + artsHtml(st);
@@ -166,7 +166,7 @@ function stepDetailHtml(st) {
     return '<span class="stt ' + (x && x.signed === true ? 'vok' : 'vbad') + '">' + esc((x && x.key) ? String(x.key) : DASH) + '</span>';
   }).join(' '));
   h += sec(zh('d.checks')) + checksHtml(st);
-  h += blockHtml(no, st && st.block);
+  h += blockHtml(no, st && st.block, opt);
   h += techDetail(st);
   return h;
 }
@@ -174,10 +174,10 @@ function stepDetailHtml(st) {
    格内先给一行主视图（人一眼要看的），明细一律默认折叠：
      6 选池漏斗 / 7 参数总表 / 11 裁决（主视图只显示「独立复现过没」）/ 12 成本曲线·持仓与收益 */
 function naline(txt) { return '<div class="na">' + esc(txt) + '</div>'; }
-function blockHtml(no, blk) {
+function blockHtml(no, blk, opt) {
   const d = blockData(blk);
   if (no === 6) return (d === null ? naline(zh('f.none')) : headFunnel(d)) + fold('funnel', zh('fold.funnel'), d === null ? '' : bodyFunnel(d));
-  if (no === 7) return (d === null ? naline(zh('p.none')) : headParams(d)) + fold('params-table', zh('fold.params'), d === null ? '' : bodyParams(d));
+  if (no === 7) return paramsBlockHtml(d, opt && opt.p7);
   if (no === 11) return (d === null ? naline(zh('v.none')) : headVerdict(d)) + fold('verdict', zh('fold.verdict'), d === null ? '' : bodyVerdict(d));
   if (no === 12) return (d === null ? naline(zh('c.none')) : headCost(d)) + fold('cost-breakdown', zh('fold.cost'), d === null ? '' : bodyCost(d));
   return '';
@@ -224,12 +224,74 @@ function bodyFunnel(d) {
 function headParams(d) {
   const rows = Array.isArray(d.rows) ? d.rows : null;
   const md = Array.isArray(d.md_rows) ? d.md_rows : null;
-  let h = kv(zh('p.total'), (rows === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>' : '<b>' + esc(zhf('p.rows', fmt(rows.length))) + '</b>')
+  /* 折叠态 rows/md_rows 为 null：行数改读汇总字段 rows_total / table_md_rows（后端折叠时仍下发）
+     ⇒ 不再落「没有原因」占位；展开态 rows 为数组时按数组长度，两条路同一行数字口径一致。 */
+  const rn = (rows !== null) ? rows.length : num(d.rows_total);
+  const mdn = (md !== null) ? md.length : num(d.table_md_rows);
+  let h = kv(zh('p.total'), (rn === null ? '<span class="meta">' + esc(zh('step.grid.noreason')) + '</span>' : '<b>' + esc(zhf('p.rows', fmt(rn))) + '</b>')
     + ' · ' + esc(zhf('p.signed', fmt(d.signed_true), fmt(d.signed_false), fmt(d.signed_null))));
-  h += kv('', esc(zhf('p.mdrows', md === null ? zh('step.grid.noreason') : fmt(md.length)))
+  h += kv('', esc(zhf('p.mdrows', mdn === null ? zh('step.grid.noreason') : fmt(mdn)))
     + ' · ' + esc(zhf('p.claimed', num(d.claimed_rows_in_requirement) === null ? zh('step.grid.noreason') : fmt(d.claimed_rows_in_requirement))));
   if (d.claimed_rows_note) h += '<div class="meta">' + esc(String(d.claimed_rows_note)) + '</div>';
   return h;
+}
+/* ── 第 7 步「参数总表」：默认折叠（后端只给汇总，rows/md_rows=null）；
+   点「展开参数总表」才带 expand=1 再拉一次，全表复用下方 bodyParams 同一套表格逻辑（不另写一套）。
+   展开态只取一次、可收起；切策略/刷新按懒加载纪律作废（见 data.js expandStep7）。
+   后端未折叠（rows 为数组）时就地按老路直接渲染 ⇒ 向后兼容。 ── */
+function p7Folded(d) {
+  if (d.rows_reason === 'folded_use_expand_1') return true;
+  if (d.md_rows_reason === 'folded_use_expand_1') return true;
+  return !Array.isArray(d.rows) && num(d.rows_total) !== null;
+}
+function paramsBlockHtml(d, o) {
+  if (d === null) return naline(zh('p.none'));
+  const st = (o && typeof o === 'object') ? o : {};
+  const h = headParams(d) + paramsFoldInfoHtml(d);
+  if (st.st === 'ok' && st.data && typeof st.data === 'object') {
+    const ed = blockData(st.data.block);
+    if (ed !== null && Array.isArray(ed.rows)) {
+      return h + fold('params-table', zh('fold.params'), bodyParams(ed)) + paramsFoldActionHtml('collapse');
+    }
+  }
+  if (st.st === 'loading') return h + paramsFoldActionHtml('loading');
+  if (st.st === 'fail') {
+    const msg = (st.msg === undefined || st.msg === null || String(st.msg) === '') ? zh('p.fold.fail') : String(st.msg);
+    return h + '<div class="na">' + esc(msg) + '</div>' + paramsFoldActionHtml('idle');
+  }
+  if (!p7Folded(d)) return h + fold('params-table', zh('fold.params'), bodyParams(d));
+  return h + paramsFoldActionHtml('idle');
+}
+/* 「齐不齐」（表＝镜像 / 全签）＋「缺哪些」（未签键名，可折叠）——三值都给，判不出就明说判不出 */
+function paramsFoldInfoHtml(d) {
+  const rt = num(d.rows_total), mdr = num(d.table_md_rows);
+  const eq = (d.rows_eq_mirror === true) ? true : ((d.rows_eq_mirror === false) ? false : null);
+  const all = (d.all_rows_signed === true) ? true : ((d.all_rows_signed === false) ? false : null);
+  const uk = Array.isArray(d.unsigned_keys) ? d.unsigned_keys : null;
+  let h = kv(zh('p.mirror'), eq === null ? '<span class="meta">' + esc(zh('p.mirror.unknown')) + '</span>'
+    : (eq ? '<span class="vok">' + esc(zhf('p.mirror.eq', fmt(rt), fmt(mdr))) + '</span>'
+      : '<span class="vbad">' + esc(zhf('p.mirror.ne', fmt(rt), fmt(mdr))) + '</span>'));
+  h += kv(zh('p.allsigned'), all === null ? '<span class="meta">' + esc(zh('p.allsigned.unknown')) + '</span>'
+    : (all ? '<span class="vok">' + esc(zh('p.allsigned.yes')) + '</span>'
+      : '<span class="vbad">' + esc(zh('p.allsigned.no')) + '</span>'));
+  if (uk === null) h += '<div class="meta">' + esc(zh('p.unsigned.unknown')) + '</div>';
+  else if (!uk.length) h += '<div class="meta">' + esc(zh('p.unsigned.none')) + '</div>';
+  else {
+    let b = '';
+    uk.forEach(function (k) { b += '<tr data-unsigned="' + esc(String(k)) + '"><td><code>' + esc(String(k)) + '</code></td></tr>'; });
+    h += fold('params-unsigned', zhf('p.unsigned.fold', fmt(uk.length)),
+      '<table class="dt"><thead><tr><th>' + esc(zh('p.unsigned.key')) + '</th></tr></thead><tbody>' + b + '</tbody></table>');
+  }
+  return h;
+}
+/* 展开/收起控件（纯 DOM 事件，data.js 接线；按钮文案一律取自 schema.js） */
+function paramsFoldActionHtml(state) {
+  if (state === 'loading') return '<div class="meta" id="p7-foldnote">' + esc(zh('p.fold.loading')) + '</div>'
+    + '<span class="btn" id="p7-expand" data-p7="expand" role="button" tabindex="0" aria-busy="true">' + esc(zh('p.fold.loading')) + '</span>';
+  if (state === 'collapse') return '<div class="meta" id="p7-foldnote">' + esc(zh('p.fold.expanded')) + '</div>'
+    + '<span class="btn" id="p7-expand" data-p7="collapse" role="button" tabindex="0" aria-expanded="true">' + esc(zh('p.fold.collapse')) + '</span>';
+  return '<div class="meta" id="p7-foldnote">' + esc(zh('p.fold.hint')) + '</div>'
+    + '<span class="btn" id="p7-expand" data-p7="expand" role="button" tabindex="0" aria-expanded="false">' + esc(zh('p.fold.btn')) + '</span>';
 }
 function bodyParams(d) {
   const rows = Array.isArray(d.rows) ? d.rows : null;

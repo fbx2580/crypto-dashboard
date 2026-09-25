@@ -250,6 +250,8 @@ function fillStatic() {
   const rb2 = document.getElementById('radar-btn'); if (rb2) rb2.textContent = zh('radar.btn');
   const sr2 = document.getElementById('sec-radar'); if (sr2) sr2.textContent = zh('radar.sect');
   const ri2 = document.getElementById('radar-idle'); if (ri2) ri2.textContent = zh('radar.idle');
+  /* 页头限定表述：本模块未通过验收 ⇒ 不许自称通用（数字由 data.js 拿到接口后回填）*/
+  const rq2 = document.getElementById('radar-qual'); if (rq2) rq2.textContent = zh('radar.qual');
   setAsisEntry(false);
   document.title = zh('page.title');
 }

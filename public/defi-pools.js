@@ -106,7 +106,10 @@
           '<td>' + (p.tx_24h || 0) + '</td>' +
           '<td>' + (p.unique_addresses || 0) + '</td>' +
           '<td>' + esc(p.fee_tier || '—') + '</td>' +
-          '<td>' + fmtApy(p.annualized) + '</td>' +
+          '<td>' + fmtApy(p.annualized) +
+            (p.apr_saturated === true
+              ? ' <span class="defi-apr-capped" title="换手已到封顶档：该行 APR 为封顶值（min（换手, 封顶）），不是真实值">封顶</span>'
+              : '') + '</td>' +
           '<td>' + badge + '</td>' +
           '</tr>';
       }).join('');

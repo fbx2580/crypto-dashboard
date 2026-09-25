@@ -210,6 +210,10 @@ function normalize(pool, dex, network) {
   // 计算时取 min(turnover, 20)，防止瞬时爆量妖池登顶；turnover 字段仍存真实值，展示层照实显示。
   const feeDec = feeTierToDecimal(fee_tier);
   const annualized = feeDec == null ? null : r6(feeDec * Math.min(turnover, TURNOVER_CAP) * 365);
+  // APR 封顶标注（S7 2026-09-25）：**只加标注、不改公式**（改公式会断历史可比性）。
+  // 换手 ≥ TURNOVER_CAP 时 annualized 取的是 min(turnover, TURNOVER_CAP) 的封顶值，
+  // 榜顶会挤成一片精确并列的 73.0%（fee 0.01% × 20 × 365）⇒ 该行 APR 是封顶值、不是真实值。
+  const apr_saturated = turnover >= TURNOVER_CAP;
 
   // ─── 假量 F1~F5 五 flag（能跑全跑，缺字段的见报告；此处 Gecko 快照字段全覆盖） ───
   const flags = [];
@@ -237,6 +241,7 @@ function normalize(pool, dex, network) {
     volume_6h_usd: r2(h6),
     turnover: r4(turnover),
     annualized,
+    apr_saturated,
     tx_24h: tx,
     unique_addresses: addr,
     risk_score,

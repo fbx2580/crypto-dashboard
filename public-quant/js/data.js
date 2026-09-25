@@ -13,7 +13,7 @@ import { enforceNoBlank, mountTopline, mountSteps, clearCells, setCellLoading, s
   closeAsis, mountAsis, asisLoading, asisFailText, asisBadShape, asisMismatch, asisNoSid,
   setReplayLoading, setReplayHtml, setReplayNote, setReplayFail } from './components.js';
 import { stepDetailHtml, replayHtml } from './render.js';
-import { radarHtml, radarLoadingHtml, radarFailHtml } from './radar.js';
+import { radarHtml, radarLoadingHtml, radarFailHtml, radarRowDetailHtml, radarQualText } from './radar.js';
 import { S, REPLAY_STEP } from './state.js';
 /* ══ api base is configurable (S3 wiring rule, hard) ══
    default: same-origin reverse prefix window.QUANT_API_BASE || '/quant-next-api'
@@ -188,6 +188,40 @@ async function toggleStep(no, force) {
   if (no === REPLAY_STEP) await loadReplay(force);
   enforceNoBlank();
 }
+/* ── 第 7 步「参数总表」：默认折叠（后端只给汇总）；点「展开参数总表」才带 expand=1 再拉一次 ──
+   纪律与 replay / as-is 同款：展开态**只取一次**（缓存进 S.loaded[k].p7），再点=收起（0 请求）；
+   切策略 / 刷新会重建该格记录 ⇒ 展开态自动作废，回来仍是折叠态（懒加载纪律）。
+   出口仍只有本文件 getJSON（固定 GET，只读，无写路径）；渲染全在 render.js（纯函数）。 ── */
+async function expandStep7() {
+  const sid = S.activeSid;
+  const no = 7;
+  if (sid === null) return;
+  const k = String(sid) + ':' + no;
+  const rec = S.loaded[k];
+  if (!rec || !rec.json) return;                    /* 本格还没点开过：不越权发请求 */
+  if (rec.p7Shown) { rec.p7Shown = false; reRenderStep7(no, { st: 'idle' }); return; }   /* 收起：0 请求 */
+  if (rec.p7 && rec.p7.data) { rec.p7Shown = true; reRenderStep7(no, { st: 'ok', data: rec.p7.data }); return; }   /* 命中快照：0 请求 */
+  reRenderStep7(no, { st: 'loading' });
+  const r = await timed('step' + no + '-expand', getJSON(API.step + '?strategy_id=' + encodeURIComponent(String(sid)) + '&no=' + no + '&expand=1'));
+  if (String(S.activeSid) !== String(sid)) return;   /* 中途切了策略：丢弃结果，禁张冠李戴 */
+  if (r.st === 'ok' && r.data && typeof r.data === 'object' && num(r.data.no) === no) {
+    const ed = (r.data.block && typeof r.data.block === 'object' && r.data.block.data && typeof r.data.block.data === 'object') ? r.data.block.data : null;
+    if (ed === null || !Array.isArray(ed.rows)) { reRenderStep7(no, { st: 'fail', msg: zh('p.fold.badshape') }); enforceNoBlank(); return; }
+    rec.p7 = { data: r.data, at: new Date() };
+    rec.p7Shown = true;
+    reRenderStep7(no, { st: 'ok', data: r.data });
+  } else reRenderStep7(no, { st: 'fail', msg: failText(zh('p.fold.btn'), r) });
+  enforceNoBlank();
+}
+/* 只重渲染第 7 格（不回服务端）：复用 render.js 的 stepDetailHtml，展开态由 opt.p7 传入 */
+function reRenderStep7(no, o) {
+  const k = String(S.activeSid) + ':' + no;
+  const rec = S.loaded[k];
+  if (!rec || !rec.json) return;
+  const html = stepDetailHtml(rec.json, { p7: o });
+  rec.html = html;
+  setCellDetail(no, html);
+}
 /* ── 回放结果（第 8 格内）· 只在点开该格时拉一次；只读 GET ──
    走 data.js 唯一网络出口 getJSON（固定 GET，无写路径）；
    失败只在第 8 格内明说原因，不影响首屏与其它格子。 ── */
@@ -260,6 +294,11 @@ async function toggleAsis() {
    网络出口仍只有本文件的 getJSON（固定 GET，只读，无写路径）；渲染全在 radar.js（纯函数）。 ── */
 const RADAR_TTL_MS = 30000;
 function radarPanel() { return document.getElementById('radarpanel'); }
+/* 页头限定表述（未通过验收 ⇒ 不许自称通用）；数字来自接口 counts.flagged */
+function setRadarQual(d) {
+  const q = document.getElementById('radar-qual');
+  if (q) q.textContent = radarQualText(d);
+}
 function setRadarHtml(html) { const p = radarPanel(); if (p) { p.hidden = false; p.innerHTML = html; } }
 function setRadarLoading() { setRadarHtml(radarLoadingHtml()); }
 function setRadarFail(txt) { setRadarHtml(radarFailHtml(txt)); }
@@ -273,6 +312,7 @@ async function openRadar(force) {
   if (!force && c && c.data && (Date.now() - c.at) < RADAR_TTL_MS) {
     S.timing.push({ label: 'perp-radar', ms: 0, st: 'ok', cache: true });
     setRadarHtml(radarHtml(c.data));
+    setRadarQual(c.data);
     return;
   }
   setRadarLoading();
@@ -288,10 +328,19 @@ async function openRadar(force) {
     try { html = radarHtml(r.data); }
     catch (e) { setRadarFail(zhf('radar.fail.tpl', (e && e.message) ? e.message : '')); return; }
     setRadarHtml(html);
+    setRadarQual(r.data);
   } else setRadarFail(radarWhy(r));
   enforceNoBlank();
 }
-/* 展开/收起单行明细（纯 DOM 显隐，不发请求） */
+/* 展开/收起单行明细（纯 DOM 显隐，不发请求）；
+   明细内容二次懒渲染：首次展开该行时才生成（原先 35 行 × 9 张子表一次性入 DOM）*/
+function hydrateRadarRow(det) {
+  if (!det || !det.querySelector) return;
+  const body = det.querySelector('[data-detbody]');
+  if (!body || body.getAttribute('data-filled') === '1') return;
+  body.innerHTML = radarRowDetailHtml(num(det.getAttribute('data-di')));
+  body.setAttribute('data-filled', '1');
+}
 function toggleRadarRow(tog) {
   if (!tog || !tog.getAttribute) return;
   const k = tog.getAttribute('data-tog');
@@ -299,6 +348,7 @@ function toggleRadarRow(tog) {
   const det = document.getElementById('rdet-' + k);
   if (!det) return;
   const open = (det.hidden === true);
+  if (open) hydrateRadarRow(det);              /* 先填内容再展开，避免闪空 */
   det.hidden = !open;
   tog.setAttribute('aria-expanded', open ? 'true' : 'false');
   tog.textContent = open ? '-' : '+';
@@ -310,6 +360,15 @@ function radarRowToggleFrom(ev, root) {
     if (t.tagName === 'TR' && t.classList && t.classList.contains('rsum') && t.querySelector) {
       return t.querySelector('[data-tog]');
     }
+    t = t.parentNode;
+  }
+  return null;
+}
+/* 点/回车命中「展开参数总表」按钮（data-p7）时返回该节点；否则 null（让格头点击走老路） */
+function p7TargetFrom(ev, root) {
+  let t = ev && ev.target ? ev.target : null;
+  while (t && t !== root) {
+    if (t.getAttribute && t.getAttribute('data-p7') !== null) return t;
     t = t.parentNode;
   }
   return null;
@@ -328,12 +387,20 @@ function radarRowToggleFrom(ev, root) {
   });
   const steps = document.getElementById('steps');
   if (steps) steps.addEventListener('click', function (ev) {
+    const p7 = p7TargetFrom(ev, steps);
+    if (p7) { if (ev.preventDefault) ev.preventDefault(); expandStep7(); return; }
     let n = ev.target;
     while (n && n !== steps && !(n.classList && n.classList.contains('chd'))) n = n.parentNode;
     if (!n || n === steps) return;
     const no = num(n.getAttribute ? n.getAttribute('data-step') : null);
     if (no === null) return;
     toggleStep(no, false);
+  });
+  if (steps) steps.addEventListener('keydown', function (ev) {
+    const k = ev && ev.key ? String(ev.key) : '';
+    if (k !== 'Enter' && k !== ' ') return;
+    const p7 = p7TargetFrom(ev, steps);
+    if (p7) { ev.preventDefault(); expandStep7(); }
   });
   /* 顶部「14 步进度」视图（与「策略原貌」并列）：只切视图，不发请求 */
   const vb = document.getElementById('viewbtn-steps');
@@ -386,4 +453,4 @@ function radarRowToggleFrom(ev, root) {
   /* 只读面板：无定时轮询（首屏不许有第二个数据源在跑） */
 })();
 export { API_BASE, API, getJSON, refresh, selectStrategy, toggleStep, loadCard, toggleAsis, loadReplay,
-  openRadar, toggleRadarRow };
+  openRadar, toggleRadarRow, expandStep7 };

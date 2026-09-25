@@ -5,6 +5,9 @@
    输出：HTML 字符串。本文件不碰 DOM、不发请求 —— 网络出口仍只有 data.js 的 getJSON。
    文案：全部走 schema.js 的 radar.* 键（本项目硬约定：只有 schema.js 可以带中文）。
    懒加载：本模块只在用户点开「合约雷达」tab 时被 data.js 调用一次。
+   2026-09-25 手机可用性修复：行明细（9 张子表 + 原始 JSON）改为二次懒渲染 ——
+   mainTable() 只输出空占位 <div class="cdet">，首次展开该行时 data.js 才调
+   radarRowDetailHtml(i) 生成内容（原实现一次性生成 318 张 table / 2679 个 tr）。
    ───────────────────────────────────────────────────────────────────────────── */
 import { zh, zhf } from './schema.js';
 
@@ -66,6 +69,9 @@ function fmt(u, v, raw) {
   if (v === null || v === undefined || v === '') return DASH;
   if (u === 'str') return esc(String(v));
   if (typeof v === 'boolean') return v ? zh('radar.yes') : zh('radar.no');
+  /* 契约里确实存在嵌套值（如 cross.daily[] / cross.daily_recent_segments[]）；
+     直接 String(v) 会渲染成 "[object Object]" ⇒ 这里逐字给 JSON（禁 undefined/NaN/[object）*/
+  if (isObj(v) || Array.isArray(v)) return '<code>' + esc(safeJson(v)) + '</code>';
   const x = n(v);
   if (x === null) return esc(String(v));
   let plain;
@@ -222,7 +228,41 @@ function errorsBlock(o) {
   return h;
 }
 
-/* ── 主表：rows[] 按 score 降序；每行可展开（展开行 = 全字段明细）── */
+/* ── 主表：rows[] 按 score 降序；每行可展开（展开行 = 全字段明细）──
+   2026-09-25：明细改为「首次展开才生成」。mainTable() 只给占位 div，
+   真实内容由 radarRowDetailHtml(i) 产出（data.js 在展开时调用）。 */
+let ROWDATA = [];          /* 本次渲染的 rows[]（已排序），radarRowDetailHtml 按序取 */
+let CRITDATA = {};         /* 本次渲染的 criteria */
+/* 窄屏卡片布局用的列标签（中文一律走 schema.js） */
+function L(key) { return ' data-l="' + esc(zh(key)) + '"'; }
+function radarRowDetailHtml(i) {
+  try { return rowDetailHtmlOf(i); }
+  catch (e) {
+    return '<div class="na">' + esc(zhf('radar.det.fail', (e && e.message) ? e.message : '')) + '</div>';
+  }
+}
+function rowDetailHtmlOf(i) {
+  const r = ROWDATA[i];
+  if (!isObj(r)) return '<div class="meta">' + esc(zh('radar.none')) + '</div>';
+  const critSignals = Array.isArray(pk(CRITDATA, 'signals')) ? pk(CRITDATA, 'signals') : [];
+  const perp = pk(r, 'perp'), spot = pk(r, 'spot'), cross = pk(r, 'cross'), price = pk(r, 'price');
+  let h = '';
+  h += noteOf('radar.sig.title', signalsTable(critSignals, pk(r, 'signals')));
+  h += noteOf('radar.sv.title', kvTable(pk(r, 'signal_values')));
+  h += noteOf('radar.ladder.title', ladderTable(pk(r, 'ladder')));
+  h += noteOf('radar.liq.title', liqLine(pk(r, 'at_liquidation_line')));
+  h += noteOf('radar.funding.title', fieldTable('funding', pk(r, 'funding')));
+  h += noteOf('radar.rent.title', '<div class="meta">' + fmt('usd', pk(r, 'rent_estimate_usd')) + '</div>');
+  h += noteOf('radar.block.perp', fieldTable('perp', perp));
+  h += noteOf('radar.block.spot', fieldTable('spot', spot));
+  h += noteOf('radar.block.cross', fieldTable('cross', cross));
+  h += noteOf('radar.block.positioning', fieldTable('positioning', pk(r, 'positioning')));
+  h += noteOf('radar.block.price', fieldTable('price', price));
+  h += '<details class="fold"><summary>' + esc(zh('radar.raw.summary')) + '</summary>'
+    + '<pre class="raw">' + esc(safeJson(r)) + '</pre></details>';
+  h += noteOf('radar.notes.title', notesList(pk(r, 'notes')));
+  return h;
+}
 function mainTable(o, crit) {
   const rs = Array.isArray(o.rows) ? o.rows.slice() : [];
   rs.sort(function (a, b) {                   /* 契约已按 score 降序；此处防御性稳定排序，保证前端也不乱序 */
@@ -232,10 +272,10 @@ function mainTable(o, crit) {
     if (y === null) return -1;
     return y - x;
   });
-  const critSignals = Array.isArray(pk(crit, 'signals')) ? pk(crit, 'signals') : [];
+  ROWDATA = rs; CRITDATA = isObj(crit) ? crit : {};
   let h = '<div class="sect">' + esc(zhf('radar.table.title', rs.length)) + '</div>';
   h += '<div class="hint">' + esc(zh('radar.table.hint')) + '</div>';
-  h += '<div class="card scrollx"><table class="dt"><thead><tr>';
+  h += '<div class="card scrollx"><table class="dt rmob"><thead><tr>';
   h += '<th>' + esc(zh('radar.col.toggle')) + '</th><th>symbol</th><th class="num">score</th><th>machine_on</th>'
     + '<th class="num">perp.quote_volume_24h</th><th class="num">perp.funding_rate</th>'
     + '<th class="num">perp.funding_interval_h</th><th class="num">spot.depth_1pct_usd</th>'
@@ -244,7 +284,7 @@ function mainTable(o, crit) {
   if (!rs.length) {
     h += '<tr><td colspan="11" class="meta">' + esc(zh('radar.none')) + '（rows[]）</td></tr>';
   }
-  rs.forEach(function (r) {
+  rs.forEach(function (r, i) {
     const sym = (pk(r, 'symbol') === null || pk(r, 'symbol') === undefined) ? null : String(pk(r, 'symbol'));
     const k = (sym === null) ? 'NOSYM' : sym.replace(/[^A-Za-z0-9_.-]/g, '_');
     const score = n(pk(r, 'score'));
@@ -255,34 +295,20 @@ function mainTable(o, crit) {
     h += '<tr class="rsum' + (mon ? ' mon' : '') + '" data-row="' + esc(k) + '">';
     h += '<td><span class="btn rsw" data-tog="' + esc(k) + '" role="button" tabindex="0" aria-expanded="false"'
       + ' aria-controls="rdet-' + esc(k) + '" title="' + esc(zh('radar.row.open')) + '">+</span></td>';
-    h += '<td><b>' + esc(d(sym)) + '</b><div class="meta">' + esc(d(pk(r, 'base'))) + '</div></td>';
-    h += '<td class="num"><span class="bar"><i style="width:' + w + '%;background:' + barc + '"></i></span>'
+    h += '<td' + L('radar.col.sym') + '><b>' + esc(d(sym)) + '</b><div class="meta">' + esc(d(pk(r, 'base'))) + '</div></td>';
+    h += '<td' + L('radar.col.score') + ' class="num"><span class="bar"><i style="width:' + w + '%;background:' + barc + '"></i></span>'
       + esc(tok(score)) + '</td>';
-    h += '<td>' + (mon ? '<span class="sig-t">ON</span>' : '<span class="sig-f">off</span>') + '</td>';
-    h += '<td class="num">' + fmt('usd', pk(perp, 'quote_volume_24h')) + '</td>';
-    h += '<td class="num">' + fmt('ratio', pk(perp, 'funding_rate')) + '</td>';
-    h += '<td class="num">' + fmt('h', pk(perp, 'funding_interval_h')) + '</td>';
-    h += '<td class="num">' + fmt('usd', pk(spot, 'depth_1pct_usd')) + '</td>';
-    h += '<td class="num">' + fmt('ratio', pk(cross, 'spread')) + '</td>';
-    h += '<td class="num">' + fmt('pct', pk(price, 'drawdown_from_high_pct')) + '</td>';
-    h += '<td class="num">' + fmt('usd', pk(r, 'rent_estimate_usd')) + '</td></tr>';
-    h += '<tr class="rdet" id="rdet-' + esc(k) + '" data-det="' + esc(k) + '" hidden><td colspan="11">';
-    h += '<div class="cdet">';
-    h += noteOf('radar.sig.title', signalsTable(critSignals, pk(r, 'signals')));
-    h += noteOf('radar.sv.title', kvTable(pk(r, 'signal_values')));
-    h += noteOf('radar.ladder.title', ladderTable(pk(r, 'ladder')));
-    h += noteOf('radar.liq.title', liqLine(pk(r, 'at_liquidation_line')));
-    h += noteOf('radar.funding.title', fieldTable('funding', pk(r, 'funding')));
-    h += noteOf('radar.rent.title', '<div class="meta">' + fmt('usd', pk(r, 'rent_estimate_usd')) + '</div>');
-    h += noteOf('radar.block.perp', fieldTable('perp', perp));
-    h += noteOf('radar.block.spot', fieldTable('spot', spot));
-    h += noteOf('radar.block.cross', fieldTable('cross', cross));
-    h += noteOf('radar.block.positioning', fieldTable('positioning', pk(r, 'positioning')));
-    h += noteOf('radar.block.price', fieldTable('price', price));
-    h += '<details class="fold"><summary>' + esc(zh('radar.raw.summary')) + '</summary>'
-      + '<pre class="raw">' + esc(safeJson(r)) + '</pre></details>';
-    h += noteOf('radar.notes.title', notesList(pk(r, 'notes')));
-    h += '</div></td></tr>';
+    h += '<td' + L('radar.col.mon') + '>' + (mon ? '<span class="sig-t">ON</span>' : '<span class="sig-f">off</span>') + '</td>';
+    h += '<td' + L('radar.col.vol') + ' class="num">' + fmt('usd', pk(perp, 'quote_volume_24h')) + '</td>';
+    h += '<td' + L('radar.col.fr') + ' class="num">' + fmt('ratio', pk(perp, 'funding_rate')) + '</td>';
+    h += '<td' + L('radar.col.fi') + ' class="num">' + fmt('h', pk(perp, 'funding_interval_h')) + '</td>';
+    h += '<td' + L('radar.col.d1') + ' class="num">' + fmt('usd', pk(spot, 'depth_1pct_usd')) + '</td>';
+    h += '<td' + L('radar.col.spr') + ' class="num">' + fmt('ratio', pk(cross, 'spread')) + '</td>';
+    h += '<td' + L('radar.col.dd') + ' class="num">' + fmt('pct', pk(price, 'drawdown_from_high_pct')) + '</td>';
+    h += '<td' + L('radar.col.rent') + ' class="num">' + fmt('usd', pk(r, 'rent_estimate_usd')) + '</td></tr>';
+    /* 明细占位：内容在首次展开时才生成（见 rowDetailHtml / data.js::hydrateRadarRow）*/
+    h += '<tr class="rdet" id="rdet-' + esc(k) + '" data-det="' + esc(k) + '" data-di="' + i + '" hidden>'
+      + '<td colspan="11"><div class="cdet" data-detbody="1"></div></td></tr>';
   });
   return h + '</tbody></table></div>';
 }
@@ -307,4 +333,14 @@ function radarFailHtml(txt) {
   return '<div class="fail" data-fallback="' + esc(zh('radar.fail.tb')) + '">' + esc(d(txt))
     + '<br><span class="meta">' + esc(zhf('radar.fail.retry', zh('radar.btn'))) + '</span></div>';
 }
-export { radarHtml, radarLoadingHtml, radarFailHtml };
+/* ── 面板页头的「限定表述」纯文本（未通过验收 ⇒ 不许自称通用/可复用）──
+   有 counts.flagged 时把真实样本量写进去（数字来自接口，不写死）；
+   拿不到就退化为不带数字的限定句。返回纯文本，由 data.js 写入 textContent。 */
+function radarQualText(d) {
+  const o = isObj(d) ? d : {};
+  const c = isObj(o.counts) ? o.counts : {};
+  const f = n(c.flagged);
+  if (f === null) return zh('radar.qual');
+  return zhf('radar.qual.v', String(Math.round(f)));
+}
+export { radarHtml, radarLoadingHtml, radarFailHtml, radarRowDetailHtml, radarQualText };

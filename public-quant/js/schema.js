@@ -331,6 +331,25 @@ const M = {
   'p.signed.true': '已签',
   'p.signed.false': '未签',
   'p.signed.none': '签署未下发',
+  'p.mirror': '表与镜像',
+  'p.mirror.eq': '行数一致（表 {0} = 镜像 {1}）',
+  'p.mirror.ne': '行数不一致（表 {0} ≠ 镜像 {1}）',
+  'p.mirror.unknown': '镜像行数未下发，比不了',
+  'p.allsigned': '签署齐不齐',
+  'p.allsigned.yes': '全部已签',
+  'p.allsigned.no': '有未签（见下）',
+  'p.allsigned.unknown': '签署判不出',
+  'p.unsigned.fold': '未签 {0} 个键名（点开看是哪些）',
+  'p.unsigned.none': '无未签键名',
+  'p.unsigned.unknown': '未签键名未下发',
+  'p.unsigned.key': '参数键名',
+  'p.fold.hint': '明细已折叠（默认只给汇总），点下面按钮加载全表',
+  'p.fold.btn': '展开参数总表',
+  'p.fold.collapse': '收起参数总表',
+  'p.fold.loading': '正在加载全表…',
+  'p.fold.expanded': '全表已展开（yaml 明细表 ＋ 人读镜像表）',
+  'p.fold.fail': '展开失败',
+  'p.fold.badshape': '展开响应缺少全表数据',
   'v.main': '独立复现过没',
   'v.repro': '{0} / {1}',
   'v.judge': '判者非空 {0} / {1}',
@@ -367,7 +386,7 @@ const M = {
   'strat.card.loading': '策略卡明细未取（点开本折叠加拉取）',
   'strat.card.fail': '策略卡明细未取到：{0}',
   'strat.status.unset': '策略状态未下发（reason={0}）',
-  /* ── 策略原貌（as-is 规则清单）· 仅通用 UI 文案 ──────────────────────
+  /* ── 策略原貌（as-is 规则清单）· 仅 UI 文案（不含任何规则内容）─────────
      本段只放 UI 文案（按钮/加载/表头/状态/错误），**不含**任何规则文本、
      规则值、阈值数字、模块标题：规则 text_zh、模块 title_zh、source、
      执行方一律由接口逐字渲染（见 render.js::asisHtml）。
@@ -415,6 +434,23 @@ const M = {
      契约 = /root/.openclaw/workspace-developer/perp-radar/SCHEMA.md（radar-1，已冻结）。 */
   'radar.btn': '合约雷达',
   'radar.sect': '合约雷达（perp-radar · 机器判据扫描）',
+  /* 限定表述（2026-09-25）：本模块未通过验收 ⇒ 页头必须自带限定语，
+     不许自称「通用」/可复用。样本量一律由接口 counts.flagged 回填（radar.qual.v），
+     拿不到数字时才退化为不含数字的 radar.qual。 */
+  'radar.qual': '实验性 · 未做样本外验证 · 未通过验收 —— 只作单标的观察，不构成可复用结论',
+  'radar.qual.v': '实验性 · 命中样本 {0} · 未做样本外验证 · 未通过验收 —— 只作单标的观察，不构成可复用结论',
+  'radar.det.fail': '本行明细渲染失败：{0}',
+  /* 窄屏（≤480px）主表改纵向卡片后，每个单元格左侧显示的列标签 */
+  'radar.col.sym': '标的',
+  'radar.col.score': 'score',
+  'radar.col.mon': 'machine_on',
+  'radar.col.vol': '24h 成交额',
+  'radar.col.fr': '资金费率',
+  'radar.col.fi': '结算间隔',
+  'radar.col.d1': '1% 深度',
+  'radar.col.spr': '跨所价差',
+  'radar.col.dd': '30d 高回撤',
+  'radar.col.rent': '租金估算',
   'radar.idle': '懒加载：点开本 tab 才发一次 GET /quant-next-api/api/perp-radar/latest（30s TTL 内不重取）',
   'radar.loading': '正在取合约雷达（只读 GET，点开才拉）…',
   'radar.fail.tb': '合约雷达取数失败',
