@@ -17,9 +17,9 @@ const DATA_DIR = path.join(__dirname, 'public', 'data');
 // ─── SQLite 写入器 ───
 const inserters = {
   // 金十快讯
-  jin10: db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts, news_time, imp) VALUES (?, ?, ?, ?, ?, ?, ?)'),
+  jin10: db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts) VALUES (?, ?, ?, ?, ?)'),
   // RSS 新闻
-  news: db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts, news_time, imp) VALUES (?, ?, ?, ?, ?, ?, ?)'),
+  news: db.prepare('INSERT OR IGNORE INTO news_archive (source, title, content, url, ts) VALUES (?, ?, ?, ?, ?)'),
   // 鲸鱼转账
   whale: db.prepare('INSERT OR IGNORE INTO whale_transfers (chain, value, hash, ts, from_addr, to_addr, ex_from, ex_to, direction) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
   // 异动告警 (实际schema: type, message, data, ts)
@@ -62,7 +62,8 @@ function save(type, records, idField, sortNewest) {
           const src = (r.src || r.source || type).slice(0, 50);
           const newsTime = (r.t || r.news_time || '').slice(0, 10);
           const imp = r.imp ? 1 : 0;
-          inserter.run(src, title, content, url, ts, newsTime, imp);
+          // newsTime/imp 无对应列，不进库（保留变量以免动到上游语义）
+          inserter.run(src, title, content, url, ts);
           sqlCount++;
         } else if (type === 'whale') {
           const _dir = r.direction || (() => {
@@ -97,7 +98,7 @@ function save(type, records, idField, sortNewest) {
           );
           sqlCount++;
         }
-      } catch(e) { /* 唯一约束冲突静默跳过 */ }
+      } catch(e) { if (!global.__storeErrLogged) { global.__storeErrLogged = true; console.error('[data-store] 写入失败(仅首次打印):', e && e.message); } }
     }
   }
 

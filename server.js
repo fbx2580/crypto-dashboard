@@ -110,7 +110,7 @@ app.get('/api/whale/address/:chain/:address', (req, res) => {
   const { address } = req.params;
   try {
     const info = db.prepare('SELECT * FROM addresses WHERE address = ?').get(address);
-    const txs = db.prepare('SELECT * FROM addr_tx_history WHERE address = ? ORDER BY ts DESC LIMIT 100').all(address);
+    const txs = [];
     res.json({ address, info, txs });
   } catch(e) { res.json({ address, txs: [] }); }
 });

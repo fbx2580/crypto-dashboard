@@ -47,16 +47,6 @@ db.exec(`
     created_at INTEGER DEFAULT (strftime('%s','now'))
   );
 
-  CREATE TABLE IF NOT EXISTS news (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    source TEXT NOT NULL,
-    title TEXT,
-    content TEXT,
-    url TEXT UNIQUE,
-    ts INTEGER NOT NULL,
-    lang TEXT DEFAULT 'zh',
-    created_at INTEGER DEFAULT (strftime('%s','now'))
-  );
 
   CREATE TABLE IF NOT EXISTS alerts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -77,16 +67,6 @@ db.exec(`
     created_at INTEGER DEFAULT (strftime('%s','now'))
   );
 
-  CREATE TABLE IF NOT EXISTS addr_tx_history (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    address TEXT NOT NULL,
-    hash TEXT NOT NULL,
-    ts INTEGER NOT NULL,
-    net_val REAL NOT NULL,
-    is_send INTEGER DEFAULT 0,
-    is_receive INTEGER DEFAULT 0,
-    FOREIGN KEY (address) REFERENCES addresses(address)
-  );
 
   -- ─── 数据对齐层：DeFi 量化（v2 需求「四、建表对齐设计」）───
 
@@ -123,8 +103,6 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_whale_ts ON whale_transfers(ts);
   CREATE INDEX IF NOT EXISTS idx_whale_chain ON whale_transfers(chain);
-  CREATE INDEX IF NOT EXISTS idx_news_ts ON news(ts);
-  CREATE INDEX IF NOT EXISTS idx_addr_ts ON addr_tx_history(ts);
   CREATE INDEX IF NOT EXISTS idx_pool_meta_dex ON pool_meta(dex);
   CREATE INDEX IF NOT EXISTS idx_pool_meta_network ON pool_meta(network);
   CREATE INDEX IF NOT EXISTS idx_pool_axis_time ON pool_axis(time);
