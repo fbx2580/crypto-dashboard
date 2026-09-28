@@ -33,6 +33,7 @@ db.pragma('synchronous = NORMAL');
 
 // ─── 建表 ───
 db.exec(`
+  CREATE UNIQUE INDEX IF NOT EXISTS uniq_news_src_title ON news_archive(source, title);
   CREATE TABLE IF NOT EXISTS whale_transfers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     chain TEXT NOT NULL,
